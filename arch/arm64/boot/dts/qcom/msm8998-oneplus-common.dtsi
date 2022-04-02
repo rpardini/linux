@@ -312,6 +312,12 @@
 	};
 };
 
+&pmi8998_charger {
+	status = "okay";
+
+	monitored-battery = <&blp637_bat>;
+};
+
 &pmi8998_lpg {
 	status = "okay";
 
