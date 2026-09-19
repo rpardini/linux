@@ -262,6 +262,13 @@ static void mtk_vdec_stateless_cap_to_disp(struct mtk_vcodec_dec_ctx *ctx, int e
 		state = VB2_BUF_STATE_DONE;
 
 	dst_buf = v4l2_m2m_dst_buf_remove(ctx->m2m_ctx);
+	if (!dst_buf) {
+		mtk_v4l2_vdec_err(ctx,
+			"[%d] CAPTURE buffer unavailable on decode completion", ctx->id);
+		kref_put(&req->refcount, mtk_vcodec_dec_request_release);
+		return;
+	}
+
 	v4l2_m2m_buf_done(dst_buf, state);
 	kref_put(&req->refcount, mtk_vcodec_dec_request_release);
 }
