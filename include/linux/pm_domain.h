@@ -129,6 +129,11 @@ struct dev_pm_domain_list {
  *				powered on during boot, genpd will prevent it
  *				from being powered off until the ->sync_state
  *				callback is invoked for it.
+ *
+ * GENPD_FLAG_NO_REQUIRED_OPP_DEV: Don't link the consumer's required-opps to
+ *				the PM domain when a single PM domain gets
+ *				attached. For providers whose ->attach_dev()
+ *				populates the consumer's OPP table themselves.
  */
 #define GENPD_FLAG_PM_CLK	 (1U << 0)
 #define GENPD_FLAG_IRQ_SAFE	 (1U << 1)
@@ -142,6 +147,7 @@ struct dev_pm_domain_list {
 #define GENPD_FLAG_NO_SYNC_STATE (1U << 9)
 #define GENPD_FLAG_NO_STAY_ON	 (1U << 10)
 #define GENPD_FLAG_POWER_UNKNOWN (1U << 11)
+#define GENPD_FLAG_NO_REQUIRED_OPP_DEV (1U << 12)
 
 enum gpd_status {
 	GENPD_STATE_ON = 0,	/* PM domain is on */

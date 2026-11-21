@@ -191,6 +191,7 @@ static const struct genpd_lock_ops genpd_raw_spin_ops = {
 #define genpd_is_no_sync_state(genpd)	(genpd->flags & GENPD_FLAG_NO_SYNC_STATE)
 #define genpd_is_no_stay_on(genpd)	(genpd->flags & GENPD_FLAG_NO_STAY_ON)
 #define genpd_is_power_unknown(genpd)	(genpd->flags & GENPD_FLAG_POWER_UNKNOWN)
+#define genpd_is_no_required_opp_dev(genpd)	(genpd->flags & GENPD_FLAG_NO_REQUIRED_OPP_DEV)
 
 static inline bool irq_safe_dev_in_sleep_domain(struct device *dev,
 		const struct generic_pm_domain *genpd)
@@ -3516,7 +3517,7 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
 	 * let's try to assign a required dev in that case. In the multiple PM
 	 * domains case, we need platform code to specify the index.
 	 */
-	if (num_domains == 1) {
+	if (num_domains == 1 && !genpd_is_no_required_opp_dev(pd)) {
 		ret = genpd_set_required_opp_dev(dev, base_dev);
 		if (ret)
 			goto err;

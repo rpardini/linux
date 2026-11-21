@@ -2442,6 +2442,13 @@ static int cpr_thread_init(struct cpr_drv *drv, int tid)
 	/* Anything later than CPR1 must be always-on for now */
 	thread->pd.flags = GENPD_FLAG_ALWAYS_ON;
 
+	/*
+	 * On CPRh ->attach_dev() populates the CPU OPP table; genpd must not
+	 * try to link required-opps on it afterwards (and nothing uses it).
+	 */
+	if (desc->cpr_type == CTRL_TYPE_CPRH)
+		thread->pd.flags |= GENPD_FLAG_NO_REQUIRED_OPP_DEV;
+
 	drv->cell_data.domains[tid] = &thread->pd;
 
 	ret = pm_genpd_init(&thread->pd, NULL, false);
