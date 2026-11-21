@@ -550,8 +550,13 @@ static int qcom_cpufreq_gen_params(struct device *cpu_dev,
 	if (!cpr_data)
 		return dev_err_probe(dev, -ENODATA, "Cannot get CPR data\n");
 
-	/* Get the count of available OPPs coming from the power domain */
-	gpd_opp_cnt = dev_pm_opp_get_opp_count(cpu_dev);
+	/*
+	 * Get the count of available OPPs coming from the power domain. CPR3
+	 * populated the (shared) CPU OPP table through the genpd virtual
+	 * device; the CPU device itself is only attached to it later, when the
+	 * LUT gets read back.
+	 */
+	gpd_opp_cnt = dev_pm_opp_get_opp_count(*genpd_cpr_vdev);
 	if (gpd_opp_cnt < 2) {
 		ret = gpd_opp_cnt > 0 ? -EINVAL : gpd_opp_cnt;
 		return dev_err_probe(dev, ret, "Got invalid number of OPPs\n");
@@ -598,7 +603,7 @@ static int qcom_cpufreq_gen_params(struct device *cpu_dev,
 		 * defined frequency, so we quit the loop gracefully without
 		 * signaling any error, as this is the expected behavior.
 		 */
-		genpd_opp = dev_pm_opp_find_freq_ceil(cpu_dev, &rate);
+		genpd_opp = dev_pm_opp_find_freq_ceil(*genpd_cpr_vdev, &rate);
 		if (IS_ERR(genpd_opp))
 			break;
 
@@ -695,7 +700,8 @@ static int qcom_cpufreq_gen_params(struct device *cpu_dev,
 
 	*num_entries = i;
 
-	return ret;
+	/* ret still holds the number of attached PM domains */
+	return 0;
 }
 
 static inline u32 qcom_cpufreq_acd_regbit(u8 acd_reg_offset)
