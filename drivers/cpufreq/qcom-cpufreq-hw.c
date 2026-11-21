@@ -296,10 +296,16 @@ static struct {
 } qcom_cpufreq;
 
 static const char * const cprh_genpd_names[] = { "perf" };
+/*
+ * No PD_FLAG_REQUIRED_OPP: the CPR3 attach_dev callback populates the (shared)
+ * CPU OPP table while the genpd attaches, and dev_pm_opp_set_config() refuses
+ * an already populated table. OSM does the DVFS in hardware; we only read the
+ * CPR-adjusted voltages, so the required-opps link is not needed.
+ */
 static const struct dev_pm_domain_attach_data cprh_pd_data = {
 	.pd_names = cprh_genpd_names,
 	.num_pd_names = ARRAY_SIZE(cprh_genpd_names),
-	.pd_flags = PD_FLAG_DEV_LINK_ON | PD_FLAG_REQUIRED_OPP,
+	.pd_flags = PD_FLAG_DEV_LINK_ON,
 };
 static unsigned long cpu_hw_rate, xo_rate;
 static bool icc_scaling_enabled;
