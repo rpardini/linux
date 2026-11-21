@@ -143,6 +143,10 @@ void ath10k_thermal_set_throttling(struct ath10k *ar)
 	if (!ar->wmi.ops->gen_pdev_set_quiet_mode)
 		return;
 
+	/* WCN3990 firmware advertises THERM_THROT but crashes on the quiet mode command */
+	if (QCA_REV_WCN3990(ar))
+		return;
+
 	if (ar->state != ATH10K_STATE_ON)
 		return;
 
