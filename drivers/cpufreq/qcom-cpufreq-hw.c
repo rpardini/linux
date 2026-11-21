@@ -295,7 +295,12 @@ static struct {
 	const struct qcom_cpufreq_soc_data *soc_data;
 } qcom_cpufreq;
 
-static const char *cprh_genpd_names[] = { "perf", NULL };
+static const char * const cprh_genpd_names[] = { "perf" };
+static const struct dev_pm_domain_attach_data cprh_pd_data = {
+	.pd_names = cprh_genpd_names,
+	.num_pd_names = ARRAY_SIZE(cprh_genpd_names),
+	.pd_flags = PD_FLAG_DEV_LINK_ON | PD_FLAG_REQUIRED_OPP,
+};
 static unsigned long cpu_hw_rate, xo_rate;
 static bool icc_scaling_enabled;
 
@@ -510,6 +515,7 @@ static int qcom_cpufreq_gen_params(struct device *cpu_dev,
 				   u8 *num_entries)
 {
 	struct device **genpd_cpr_vdev;
+	struct dev_pm_domain_list *pd_list;
 	struct platform_device *pdev = cpufreq_get_driver_data();
 	const struct qcom_cpufreq_soc_data *soc_data = qcom_cpufreq.soc_data;
 	struct device *dev = &pdev->dev;
@@ -518,9 +524,13 @@ static int qcom_cpufreq_gen_params(struct device *cpu_dev,
 	unsigned long rate;
 	int apm_uV, acc_uV, i, gpd_opp_cnt, ret = 0;
 
-	ret = devm_pm_opp_attach_genpd(cpu_dev, cprh_genpd_names, &genpd_cpr_vdev);
-	if (ret)
+	ret = devm_pm_domain_attach_list(cpu_dev, &cprh_pd_data, &pd_list);
+	if (ret < 0)
 		return dev_err_probe(dev, ret, "Could not attach to pm_domain: %d\n", ret);
+	if (!ret || !pd_list)
+		return dev_err_probe(dev, -ENODEV, "No CPR power domain attached\n");
+
+	genpd_cpr_vdev = pd_list->pd_devs;
 
 	if (IS_ERR_OR_NULL(*genpd_cpr_vdev))
 		return dev_err_probe(dev, -EINVAL, "Got a NULL genpd vdev");
