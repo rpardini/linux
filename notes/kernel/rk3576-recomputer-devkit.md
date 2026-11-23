@@ -4,12 +4,13 @@
 - Goes out before K10 (reComputer RK3588).
 - Series: 1. `dt-bindings: arm: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit`, 2. `arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit`. The `seeed` vendor prefix exists already.
 - Board: no SoM. Storage is SPI NOR + microSD + NVMe, no eMMC. The vendor tree's `rk3576-recomputer-som*.dtsi` belong to the different "industrial" product. Don't mix them up.
+- Schematic (public, Seeed, V1.0, "RK3576_AIOT_REF_SCH", 38 pages, a reference design with options): <https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3576/RECOMPUTER%20RK3576_V1.0_SCH_2026.pdf>. RAM variants: 4/8/16 GB (user).
 - Sources: Armbian `rockchip64-7.4/dt/rk3576-recomputer-devkit.dts` (= old fork branch `mainline/recomputer-rk3576-devkit`), vendor `kernel-armbian-linux-rockchip/rk-6.1-rkr7.2:arch/arm64/boot/dts/rockchip/rk3576-recomputer-rk3576-devkit.dts`.
 
 ## Resume here
 
 - Series prepared, not tested on the board yet. User builds Armbian edge in CI from `extensions`, then flashes via UMS from another machine.
-- Before sending: board tests (below), fill in the RAM line (`TODO sizes`) in the DTS commit message, cover letter, user adds SoB, `b4 prep --auto-to-cc`, `b4 send -o`.
+- Before sending: board tests (below), cover letter (draft in the session scratchpad, to be redone from these notes if lost), user adds SoB, `b4 prep --auto-to-cc`, `b4 send -o`.
 
 ## Decisions (user, 2026-11-23)
 
@@ -19,6 +20,9 @@
 - ES8311 analog audio stays upstream even if it needs the Armbian SAI fix (`rk3576-0015`); mention in the cover if so.
 - DP alt mode upstream if it tests OK.
 - `pd_gpu` domain-supply upstream: driver in linux-next (8b2e3ed31c3de, pmdomain), label in mmind (ac5f8e47fcb2e) → series based on mmind dts64.
+- RAM in the DTS commit: just "4/8/16 GB RAM" (schematic is ambiguous: cover says LPDDR4X, memory sheet p23 is LPDDR5).
+- USB-C CC chip is an Awinic AW35615 (schematic p21; HUSB311 option): keep `fcs,fusb302` as the vendor DT does, brief note in the cover only.
+- DT comments: single line, very brief, only when needed.
 - Armbian-only: PWM fan (no PWMv4 upstream), NPU (rocket/pmdomain v17), DP audio (dw-dp audio + dtsi dp0-sound).
 
 ## Changes vs the Armbian DT
@@ -30,6 +34,14 @@
 - `dr_mode = "otg"` dropped from usb_drd0 (default), as EVB1.
 - LED nodes led-0/1/2; SD: `cap-mmc-highspeed` dropped (c7502a4308774); `gpio` (not `gpios`) on all fixed regulators; realtek,clkout-disable after the reset props; blank lines before child nodes; regulator node order per dt-check-style.
 - u2phy0_otg has no phy-supply (good: see mmind 1b0bcdaa4de97, CM5-IO VBUS fix).
+
+## Schematic cross-check (2026-11-23)
+
+Full report: session scratchpad `sch/crosscheck.md` (Sonnet subagent; key points verified by hand). Everything else matches (GPIOs, PHY addresses/resets, RK806 rails, PCA9535 map + RGB LED, PCIe, SD, ES8311, header pins).
+- Fixed: USB-C source-only 5V/1A (no USB-C power input; SY6280 VBUS switch, ISET 1.0 A, p21); SARADC keys = maskrom ch0 (KEY_SETUP) + recovery ch1 (KEY_VENDOR), 100R to GND, NanoPi M5 style (bc2e69f575631); there is no Volume Up key; saradc vref = vcca1v8_pldo2_s0; EEPROM on vcc_1v8_s3 (p25); comments shortened, spi3/uart5 are on the 40-pin header too (p35/p38, 1.8 V via TXS0108).
+- Kept: vcc_2v0_pldo_s3 at 2.0 V (schematic computes 2.09 V; name/common practice); u2phy1_otg phy-supply vcc5v0_usb30_host (powers only the stacked USB3 Type-A; both host rails always-on).
+- Not described (possible later): headset hook on SARADC ch3, CAN0/CAN1 on the header, miniPCIe LTE/LoRa control, PCIe0 CLKREQ (GPIO2_B2)/PEWAKE (GPIO0_D2), GMAC PHY interrupts.
+- Hardware facts: 2x RTL8211F-CG with own 25 MHz crystals, delay straps off; 2x GL852G USB2 hubs on u2phy1 (reset GPIO0_C3); M.2 M-key x1; ES8311 at 0x18, CTIA jack, no speaker amps; debug UART0 on header pins 8/10.
 
 ## Checks (2026-11-23, on mmind dts64)
 
@@ -73,5 +85,6 @@ Dropped (user, 2026-11-23):
 
 - Lore sources: b4 dumps via `30-armbian-b4.sh ext`. Collabora-only (not on lore): typec mux switch array (c28c98098a709), tcpm SNK_WAIT vbus_never_low (12415b27f849b), realtek reset/re-init (f8b1e58affab2, 2fa49d2edb13f), vop2 clock-rate check (5db9201af4548), rk3576 dp0-sound (665d5e9f9d8ab). Appended as `git format-patch --zero-commit`.
 - Backups: `backup/extensions-pre-recomputer-rk3576-dt-update-20261123` (before rewriting the DT commit), `backup/extensions-pre-recomputer-rk3576-drops-20261123` (before dropping 912/1256/1258).
+8. `... DT fixes from schematic review` (added on top of 1–7 instead of rewriting them; series part identical again). A history-rewritten alternative is in `backup/extensions-recomputer-rk3576-schematic-rewrite-20261123` (same tree).
 - Local check: `compile.sh rpardini-generic kernel BOARD=recomputer-rk3576-devkit BRANCH=edge`. The first run failed on 1248 (vs 912), 1256 (vs megi's rk3399 patch) and 1258 (vs rk3562 DFI); all three resolved as above.
 - u-boot `v2026.07/dt_upstream_rockchip/rk3576-recomputer-devkit.dts` not synced (its dts/upstream may lack the dp0/usbdp labels).
