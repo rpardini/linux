@@ -108,7 +108,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: drd1 xHCI: USB2 root → GL850G (05e3:0610) → second GL850G on port 4; SuperSpeed root hub with 1 port.
 - [x] **T-USB2** USB 3 stick in the stacked Type-A USB3 port enumerates at 5000M, throughput OK.
   - 2026-11-23: SanDisk Extreme Pro (BOT, not UAS) on the USB3 Type-A port at 5000M, `dd` O_DIRECT read 153 MB/s (stick-limited in BOT mode, plausibly).
-- [ ] **T-USB3** A device in each USB 2.0 Type-A port (via the hubs) enumerates at 480M.
+- [x] **T-USB3** A device in each USB 2.0 Type-A port (via the hubs) enumerates at 480M.
+  - 2026-11-23: All USB 2.0 Type-A ports filled (user): MacroSilicon capture (hub 1 port 2), MFH201 stick (hub 2 port 3), SanDisk Extreme Pro (hub 2 port 4), all 480M behind the GL850G pair; O_DIRECT reads 29.9 MB/s (SanDisk) and 17.5 MB/s (MFH201). No errors.
 - [x] **T-USB4** VBUS: unbind/rebind or `regulator_summary` shows vcc5v0_host / vcc5v0_usb30_host on (PCA9535 pins 2/1).
   - 2026-11-23: PCA9535 line 1 `USB_USB30_PWREN_H` → vcc5v0-usb30-host, line 2 `USB_HOST_PWREN_H` → vcc5v0-host, both output/on.
 
