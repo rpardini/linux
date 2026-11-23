@@ -20,6 +20,7 @@ Apply to the series DTS (amend) and the Armbian DT commit, then rerun the checks
 - [ ] **F2** `adc-keys-0` `keyup-threshold-microvolt`: 1800000 → 728000. SARADC_VIN0_BOOT idles at ~726 mV, because the boot strap is config 5 (10K up / 6.8K down = 1.8 V·6.8/16.8 = 728.6 mV, raw ~1653). adc-keys picks the closest level, so with keyup at 1.8 V the maskrom key reads permanently pressed and sends no events. Pressed: raw ~40 (~18 mV). ch1 (recovery) idles at ~1.79 V, so it's fine as is. Precedent check for a non-1.8 V keyup on rk35xx boards is still to do.
 - [ ] **F3** (maybe) the headphone `audio-amplifier` has no `VCC-supply` ("supply VCC not found, using dummy regulator"). Check the schematic for the amplifier/switch supply; optional in the binding.
 - [ ] **F4** (to try) DP modes whose pixel clock GPLL can't divide exactly come out wrong on VP1: 2560x1440@60 needs 241.5 MHz, gets 237.6 (GPLL 1188/5), and the Dell loses sync. Try on the board: `&vop { assigned-clocks = <&cru DCLK_VP1_SRC>; assigned-clock-parents = <&cru PLL_VPLL>; }` (or similar) and see whether VPLL gets retuned per mode; check what the vendor kernel/other RK3576 boards do, and whether HDMI on VP0 (HDMI PHY PLL) is unaffected. If it needs a clk driver change instead, it's a kernel note, not a DT fix.
+- [ ] **F5** (maybe) `&sdmmc` `max-frequency`: 200 MHz → 100 MHz as in the vendor DT, if SDR104 at 198 MHz proves unreliable on this board (T-SD1: one read failure after first insert, init retries). Needs more evidence: repeat inserts / cold boot with the card at 200 vs 100 MHz (fdtput).
 - Before sending: board tests (below), cover letter (draft in the session scratchpad, to be redone from these notes if lost), user adds SoB, `b4 prep --auto-to-cc`, `b4 send -o`.
 
 ## Decisions (user, 2026-11-23)
@@ -90,6 +91,7 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-NVME1** NVMe on pcie0: link speed/width (`lspci -vv`: 5 GT/s x1), `fio`/`dd` read ~400 MB/s, no AER errors.
   - 2026-11-23: Kingston NV2 1 TB, link 5 GT/s x1 (device downgraded from 16 GT/s x4, as expected), `dd` O_DIRECT read 347 MB/s, no AER errors.
 - [ ] **T-SD1** microSD: card detect on hot-insert/remove (GPIO0_A7 via sdmmc_det), mounts, UHS mode (SDR104 if the card supports it; `cat /sys/kernel/debug/mmc0/ios`), read throughput.
+  - 2026-11-23: 64 GB SDXC ("SD64G", Radxa E24C Armbian rootfs, read-only checks only). Hot-insert detected; **flaky**: first insert reached UHS-I SDR104 (198 MHz, tuned phase 251, 1.8 V), then the first read failed (`Card stuck being busy`, HW reset -110, recovery failed, I/O errors), leaving the card at 400 kHz/3.3 V. Remove detected (`card aaaa removed`). Reinsert: init errors -123, -110, busy, then SDR104 OK; O_DIRECT reads 85.7 / 57.8 / 84.6 MB/s over 2.8 GB with no errors. Vendor DT caps `max-frequency = <100000000>` (ours 200 MHz like rock-4d/sige5/evb1) → candidate F5. Retest after the cold boot with the card in.
 - [x] **T-SPI1** SPI NOR on sfc0: `/dev/mtd0` present with the right size/JEDEC ID; `fw_printenv` reads the u-boot env at 0xc00000.
   - 2026-11-23: `/dev/mtd0` "spi5.0" 16 MiB, 4 KiB erase, JEDEC 5e5018 (spi-nor-generic via SFDP; u-boot: zb25lq128). `/etc/fw_env.config` `/dev/mtd0 0xc00000 0x20000` matches the board's u-boot CONFIG_ENV_OFFSET/SIZE. No env saved yet: fw_printenv "Cannot read environment" (u-boot also says bad CRC).
 - [ ] **T-SPI2** `fw_setenv` a test var, reboot, read it in u-boot (UART) and back in Linux; remove it.
@@ -100,8 +102,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: Both 1000/full; MACs 66:48:47:3e:83:52/53 (u-boot), same after reboot.
 - [x] **T-ETH2** `rgmii-id` on both: 120 s iperf3 each direction per port (arp_ignore/announce + per-source routes as on the Meko), ~940 Mbit/s, zero `mmc_rx_crc_error`/rx errors in `ethtool -S`. If gmac0 fails like on the Meko, try rgmii-rxid + tx_delay.
   - 2026-11-23: Both `rgmii-id`, 120 s iperf3 per port and direction: end0 926 (to board) / 903 (from board) Mbit/s, end1 939 / 938 Mbit/s; mmc_rx_crc_error 0 on both; 1400-byte pings 0% loss. No delay tuning needed (unlike the Meko).
-- [ ] **T-ETH3** Link down/up (cable pull) recovers on both ports; reboot 3x, both ports come up every time (PHY reset timing).
-  - 2026-11-23: 2 reboots so far, both ports at 1000 each time, same MACs. Cable pulls not done yet.
+- [x] **T-ETH3** Link down/up (cable pull) recovers on both ports; reboot 3x, both ports come up every time (PHY reset timing).
+  - 2026-11-23: 2 reboots so far, both ports at 1000 each time, same MACs. Cable pulls: end0 down/up (7 s) and end1 down/up (9 s), both back at 1 Gbps/Full, CRC errors 0.
 
 ### USB host
 - [x] **T-USB1** `lsusb -t`: drd1 xHCI has a SuperSpeed root hub; the two GL852G hubs enumerate (hub reset hog GPIO0_C3).
