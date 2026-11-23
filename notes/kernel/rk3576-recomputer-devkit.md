@@ -9,15 +9,17 @@
 
 ## Resume here
 
-- Series prepared. Board testing started 2026-11-23 (Armbian edge on NVMe): follow "Board test plan" below, check items off.
-- DT fixes found by the tests are listed in "DT fixes to do (from board tests)" below; not applied to the series / Armbian DT yet (user: do later).
+- Board tests done for now (2026-11-23, user: "that's enough for now"): 43/53 checked, see "Board test plan". F1 + F2 folded into the series and the Armbian DT; cover filled. **Series ready for the user's review:** user adds SoB to the DTS patch (`git commit --amend -s` on HEAD), `b4 prep --auto-to-cc`, `b4 send --dry-run`, then `b4 send` (user).
+- Cover text source: session scratchpad `k11-cover.txt`; to edit, write the text without the tracking block and `GIT_EDITOR="cp <file>" b4 prep --edit-cover`.
+- Open, not blocking v1: F3 (amp VCC-supply), F4 (VP1 dclk from GPLL, 2560x1440 over DP), F5 (SD max-frequency 100 MHz?), T-SD1 first-insert failure, T-AUD4 low mic level, T-DP4 cold boot with the adapter, T-TC6 device mode (tcpm PD interop with the Mac), T-NPU2 (Mesa RK3576). Vendor DT fixes V1/V2.
+- Board: still boots the CI dtb patched with fdtput (= F1/F2, same as the new DT); original in `.orig-ci`. Next Armbian build replaces it.
 
 ## DT fixes to do (from board tests)
 
 Apply to the series DTS (amend) and the Armbian DT commit, then rerun the checks (T-END1). The board currently boots a dtb patched with fdtput for the first two (`/boot/dtb/rockchip/rk3576-recomputer-devkit.dtb`, original saved as `.orig-ci`).
 
-- [ ] **F1** `es8311-sound` `simple-audio-card,hp-det-gpios`: `GPIO_ACTIVE_LOW` → `GPIO_ACTIVE_HIGH`. GPIO2_B7 reads high with a plug in, low when empty (pull-up). The vendor DT also uses ACTIVE_HIGH. With LOW, the jack reads inverted, so DAPM turns off the headphone switch (GPIO2_A6) while a headset is in: silence (T-AUD2/3).
-- [ ] **F2** `adc-keys-0` `keyup-threshold-microvolt`: 1800000 → 728000. SARADC_VIN0_BOOT idles at ~726 mV, because the boot strap is config 5 (10K up / 6.8K down = 1.8 V·6.8/16.8 = 728.6 mV, raw ~1653). adc-keys picks the closest level, so with keyup at 1.8 V the maskrom key reads permanently pressed and sends no events. Pressed: raw ~40 (~18 mV). ch1 (recovery) idles at ~1.79 V, so it's fine as is. Precedent check for a non-1.8 V keyup on rk35xx boards is still to do.
+- [x] **F1** `es8311-sound` `simple-audio-card,hp-det-gpios`: `GPIO_ACTIVE_LOW` → `GPIO_ACTIVE_HIGH`. GPIO2_B7 reads high with a plug in, low when empty (pull-up). The vendor DT also uses ACTIVE_HIGH. With LOW, the jack reads inverted, so DAPM turns off the headphone switch (GPIO2_A6) while a headset is in: silence (T-AUD2/3).
+- [x] **F2** `adc-keys-0` `keyup-threshold-microvolt`: 1800000 → 728000. SARADC_VIN0_BOOT idles at ~726 mV, because the boot strap is config 5 (10K up / 6.8K down = 1.8 V·6.8/16.8 = 728.6 mV, raw ~1653). adc-keys picks the closest level, so with keyup at 1.8 V the maskrom key reads permanently pressed and sends no events. Pressed: raw ~40 (~18 mV). ch1 (recovery) idles at ~1.79 V, so it's fine as is. Precedent check for a non-1.8 V keyup on rk35xx boards is still to do.
 - [ ] **F3** (maybe) the headphone `audio-amplifier` has no `VCC-supply` ("supply VCC not found, using dummy regulator"). Check the schematic for the amplifier/switch supply; optional in the binding.
 - [ ] **F4** (to try) DP modes whose pixel clock GPLL can't divide exactly come out wrong on VP1: 2560x1440@60 needs 241.5 MHz, gets 237.6 (GPLL 1188/5), and the Dell loses sync. Try on the board: `&vop { assigned-clocks = <&cru DCLK_VP1_SRC>; assigned-clock-parents = <&cru PLL_VPLL>; }` (or similar) and see whether VPLL gets retuned per mode; check what the vendor kernel/other RK3576 boards do, and whether HDMI on VP0 (HDMI PHY PLL) is unaffected. If it needs a clk driver change instead, it's a kernel note, not a DT fix.
 - [ ] **F5** (maybe) `&sdmmc` `max-frequency`: 200 MHz → 100 MHz as in the vendor DT, if SDR104 at 198 MHz proves unreliable on this board (T-SD1: one read failure after first insert, init retries). Needs more evidence: repeat inserts / cold boot with the card at 200 vs 100 MHz (fdtput).
@@ -201,8 +203,10 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [ ] **T-VEN1** For any failing item, compare on the Seeed vendor 6.1 image (same board): AW35615 behaviour, audio levels, Ethernet delays, DP alt mode.
 
 ### Wrap-up
-- [ ] **T-END1** Fold results into the DTS if anything changed (Armbian DT commit + series amend), rerun CHECK_DTBS / dt-check-style / `b4 prep --check`.
-- [ ] **T-END2** Fill the cover's "Tested on the board" sentence and the DP alt mode paragraph from the checked items; links [1]–[3] for Sebastian's series.
+- [x] **T-END1** Fold results into the DTS if anything changed (Armbian DT commit + series amend), rerun CHECK_DTBS / dt-check-style / `b4 prep --check`.
+  - 2026-11-23: F1 (hp-det ACTIVE_HIGH) + F2 (adc-keys-0 keyup 728000) amended into the series DTS commit (backup `backup/b4-recomputer-rk3576-pre-board-fixes-20261123`) and folded into the Armbian "DT from the upstream submission" commit with two new bullets (backup `backup/extensions-pre-recomputer-rk3576-board-fixes-20261123`); byte-identical again. CHECK_DTBS W=1 and dt_binding_check clean; dt-check-style strict report identical to before (documented exceptions only); 728000 has precedent (non-1.8 V keyup on 9 Rockchip boards). `b4 prep --check`: MAINTAINERS warning + missing SoB (user adds).
+- [x] **T-END2** Fill the cover's "Tested on the board" sentence and the DP alt mode paragraph from the checked items; links [1]–[3] for Sebastian's series.
+  - 2026-11-23: Cover filled: DP alt mode paragraph (A2119, both orientations, hot flips, USB 3.0 on the adapter, together with HDMI; needs [1]–[3]), tested list (NVMe via SPI U-Boot, both GbE, HDMI + audio, USB 3.0/2.0 Type-A, Type-C USB 3.0 both orientations, DP alt mode, microSD, headphones + jack detect, RTC, EEPROM, keys, LEDs, GPU, header I2C); not claimed: device mode, mic, NPU. Links [1] dwc3 glue v19, [2] usbdp part3 v18, [3] dw-dp v12 (cover msgids verified on lore), [4] schematic.
 
 ## Armbian (armbian-build `extensions`, 2026-11-23, on top of b53cfb2a7)
 
