@@ -71,20 +71,22 @@ Full report: session scratchpad `sch/crosscheck.md` (Sonnet subagent; key points
 
 ## Armbian (armbian-build `extensions`, 2026-11-23, on top of b53cfb2a7)
 
-1. `rockchip64-7.4: recomputer-rk3576-devkit: DT rework for upstream submission`: DT byte-identical to the series. Keep in sync on every revision.
-2. `... PWM fan (Armbian-only)`
-3. `rockchip64-7.4: USB-C fusb302/tcpm/typec fixes`: rk35xx-1248..1254; drops the old `912-usb-typec-tcpm-fusb302-drain-rx-fifo-on-tx_success-gcrcsent.patch` (user's own, same problem, conflicts with Charkov's 1248)
-4. `rockchip64-7.4: realtek PHY reset after clock enable, re-init after reset`: rk35xx-1255
-5. `rockchip64-7.4: rk3576 clk platform device, vop2 clock rate check`: rk35xx-1257, rk3576-0020
+History reworked 2026-11-23 (user: patches first, then the submission DT, then Armbian-only DT additions; no back-and-forth). Every commit bullet carries its lore link (or Collabora commit URL).
+
+1. `rockchip64-7.4: USB-C fusb302/tcpm/typec fixes`: rk35xx-1248..1254; drops the old `912-usb-typec-tcpm-fusb302-drain-rx-fifo-on-tx_success-gcrcsent.patch` (user's own, same problem, conflicts with Charkov's 1248)
+2. `rockchip64-7.4: realtek PHY reset after clock enable, re-init after reset`: rk35xx-1255
+3. `rockchip64-7.4: rk3576 clk platform device, vop2 clock rate check`: rk35xx-1257, rk3576-0020
+4. `rockchip64-7.4: rk3576: DP sound card in rk3576.dtsi`: rk3576-0021 (Collabora)
+5. `rockchip64-7.4: recomputer-rk3576-devkit: DT from the upstream submission`: byte-identical to the series. Keep in sync on every revision; add the lore link once sent.
+6. `... PWM fan (Armbian-only)`
+7. `... DP audio over S/PDIF on USB-C DP alt mode (Armbian-only)`: dp0_sound + spdif_tx3
+8. `... NPU (Armbian-only)`: pd_npu domain-supply, rknn cores + IOMMUs
 
 Dropped (user, 2026-11-23):
 - rk35xx-1256 inno-usb2 soft vbusvalid (lore v5 2025 and the Collabora copy): conflicts with megi's `rk3399-usbc-phy-phy-rockchip-inno-usb2-Decrease-delay-between-po.patch` on the initial otg_sm_work delay (500 ms vs 0). Its author called it "abandoned, maybe unnecessary" on v5 (couldn't reproduce the Type-C enumeration problem on Sige5/RK3588). Megi's patch (rk3399 TCPM charger detection) stays. Revisit only if USB-C device mode fails on this board.
 - rk35xx-1258 rockchip-dfi v4 + Collabora DFI clk/dts: conflicts with Armbian's rk3562-0021 DFI and rk3328 dmc patches, and needs 09d77df766c9f (linux-next). Revisit when upstream.
-6. `... DP audio over S/PDIF on USB-C DP alt mode`: rk3576-0021 (dtsi dp0-sound, Collabora) + board dp0_sound/spdif_tx3
-7. `... NPU (Armbian-only)`: pd_npu domain-supply, rknn cores + IOMMUs
 
 - Lore sources: b4 dumps via `30-armbian-b4.sh ext`. Collabora-only (not on lore): typec mux switch array (c28c98098a709), tcpm SNK_WAIT vbus_never_low (12415b27f849b), realtek reset/re-init (f8b1e58affab2, 2fa49d2edb13f), vop2 clock-rate check (5db9201af4548), rk3576 dp0-sound (665d5e9f9d8ab). Appended as `git format-patch --zero-commit`.
-- Backups: `backup/extensions-pre-recomputer-rk3576-dt-update-20261123` (before rewriting the DT commit), `backup/extensions-pre-recomputer-rk3576-drops-20261123` (before dropping 912/1256/1258).
-8. `... DT fixes from schematic review` (added on top of 1–7 instead of rewriting them; series part identical again). A history-rewritten alternative is in `backup/extensions-recomputer-rk3576-schematic-rewrite-20261123` (same tree).
-- Local check: `compile.sh rpardini-generic kernel BOARD=recomputer-rk3576-devkit BRANCH=edge`. The first run failed on 1248 (vs 912), 1256 (vs megi's rk3399 patch) and 1258 (vs rk3562 DFI); all three resolved as above.
+- Backup of the old history (same final tree): `backup/extensions-pre-recomputer-rk3576-history-rework-20261123`; older intermediate backups `backup/extensions-*-recomputer-rk3576-*-20261123`.
+- Local check: `compile.sh rpardini-generic kernel BOARD=recomputer-rk3576-devkit BRANCH=edge`: 400/400 patches applied, DTB builds (same final tree as the reworked history). The first run had failed on 1248 (vs 912), 1256 (vs megi's rk3399 patch) and 1258 (vs rk3562 DFI); all three resolved as above.
 - u-boot `v2026.07/dt_upstream_rockchip/rk3576-recomputer-devkit.dts` not synced (its dts/upstream may lack the dp0/usbdp labels).
