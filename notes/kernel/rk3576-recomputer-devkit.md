@@ -137,15 +137,15 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: Cards DP0, RK3576 HDMI, reComputer ES8311 (SAI1); headphone switch and jack GPIOs claimed.
 - [x] **T-AUD2** Headphone playback L/R correct and clean (`speaker-test -c2 -t wav`), headphone switch GPIO2_A6 follows DAPM.
   - 2026-11-23: After F1: clean (user). ES8311 is a mono DAC: `Mono DAC Source Mux` Left/Right selects the channel on both ears (verified). Defaults are silent: DAC volume 0% and Output Mode Lineout; set `DAC` 75% and `Output Mode` Headphones (UCM/userspace, not DT).
-- [ ] **T-AUD3** Jack detect (GPIO2_B7): plug/unplug shows as a jack event (`evtest` / `amixer` Headphone Jack control).
-  - 2026-11-23: **FAIL → F1**: jack reads inverted (GPIO2_B7 high = plugged, DT says ACTIVE_LOW), so DAPM switches the headphone amp off with a headset in. With the fdtput-patched dtb: jack "on" with the headset in, switch GPIO2_A6 high, playback audible. Unplug event check still to do.
+- [x] **T-AUD3** Jack detect (GPIO2_B7): plug/unplug shows as a jack event (`evtest` / `amixer` Headphone Jack control).
+  - 2026-11-23: **FAIL → F1**: jack reads inverted (GPIO2_B7 high = plugged, DT says ACTIVE_LOW), so DAPM switches the headphone amp off with a headset in. With the fdtput-patched dtb: jack "on" with the headset in, switch GPIO2_A6 high, playback audible. Retest with F1 applied (patched dtb): `SW_HEADPHONE_INSERT` 0 on unplug, 1 on replug.
 - [ ] **T-AUD4** Headset mic capture (MIC1, CTIA): `arecord` gives non-silent samples at a sane level.
   - 2026-11-23: Path works but needs userspace setup: with defaults (ADC HPF off, ADC Scale +24 dB) capture is a constant 0x7fff (DC offset saturates). With `ADC HPF Capture Switch` on, `ADC Scale` 0 dB, `PGA` 18 dB: idle ~-87 dBFS, speech only ~-70 dBFS (peaks ~300–3000). **Mic level is low**: check mic bias / headset pinout in the schematic or on the vendor image (T-VEN1).
 - [ ] **T-AUD5** If any of AUD2/AUD4 fail: retest knowing Armbian carries the SAI "32-bit slots in provider mode" fix; note what the series depends on.
 
 ### Keys, LEDs, misc I2C
-- [ ] **T-KEY1** `evtest`: recovery button → KEY_VENDOR (saradc ch1 ~18 mV pressed), maskrom button → KEY_SETUP (ch0); no spurious events at idle.
-  - 2026-11-23: Recovery: KEY_VENDOR events on adc-keys-1 (ch1 idle raw ~4084, pressed ~40). **Maskrom: no events → F2** (ch0 idles at ~726 mV from the boot strap; pressed raw ~40). Retest with the patched dtb pending.
+- [x] **T-KEY1** `evtest`: recovery button → KEY_VENDOR (saradc ch1 ~18 mV pressed), maskrom button → KEY_SETUP (ch0); no spurious events at idle.
+  - 2026-11-23: Recovery: KEY_VENDOR events on adc-keys-1 (ch1 idle raw ~4084, pressed ~40). **Maskrom: no events → F2** (ch0 idles at ~726 mV from the boot strap; pressed raw ~40). Retest with F2 applied (keyup 728000, patched dtb): maskrom gives KEY_SETUP press/release.
 - [x] **T-LED1** RGB LED: `/sys/class/leds/{red,green,blue}:*` names, each colour turns on/off; blue heartbeat default.
   - 2026-11-23: `red:indicator`, `green:indicator`, `blue:heartbeat` (PCA9535 lines 8/10/9); red and green each lit alone (user); blue heartbeat at boot.
 - [ ] **T-RTC1** pcf8563 rtc0: `hwclock -r/-w`, time survives a power cycle (with backup battery, if fitted); alarm IRQ (GPIO0_A5) via `rtcwake -m no -s 10`.
