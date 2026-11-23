@@ -10,6 +10,7 @@
 ## Resume here (sent v1 2026-11-20)
 
 - **Sent v1 2026-11-20** by the user: `<20261120-rk3588-mekotronics-r58x-pro-v1-0-4e70c077c7b4@pardini.net>`, tag `sent/20261118-rk3588-mekotronics-r58x-pro-54cfda4bd8a4-v1`; b4 branch now at revision 2. Next: collect feedback with `scripts/20-lore.sh all K30`, then prepare v2 if needed.
+- **v2 readiness (checked 2026-11-23): ready, held until ~2026-11-27 (user).** `b4 prep --check` only MAINTAINERS; DTS identical to the tested `test/meko-dp-altmode-v2-20261120`; dt-check-style same documented exceptions; applies cleanly on mmind `v7.5-armsoc/dts64` (9dc1e2851750e). Alt mode nodes match the structure of LubanCat 4's, which Heiko applied (dbc094626a087). Cover [3] stays on dw-dp v12, the version tested; if v13 is out at send time, add a "tested with v12" note or update the link (user). Before sending: refresh lore (`20-lore.sh all K30`), `b4 prep --auto-to-cc` (backup branch first), `b4 send --dry-run`, user unlocks gpg.
 - **v1 feedback (fetched 2026-11-20):** no human replies yet. Sashiko (patch 3/3 only) found 3 issues; the bot also mailed them to devicetree@, Rob, Conor (`<sashiko-outbox-224280@kernel.org>`). See "v1 review feedback" below.
 - **State before sending (for reference):**
   - Series: 3 patches + cover on `b4/rk3588-mekotronics-r58x-pro` (worktree `kernel-rk3588-meko-r58x-pro`), base torvalds master (v7.4-rc3 merge), user's SoB on all 3. Commit messages and cover approved by the user.
