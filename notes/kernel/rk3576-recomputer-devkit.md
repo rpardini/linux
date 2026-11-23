@@ -9,7 +9,9 @@
 
 ## Resume here
 
-- Board tests done for now (2026-11-23, user: "that's enough for now"): 43/53 checked, see "Board test plan". F1 + F2 folded into the series and the Armbian DT; cover filled. **Series ready for the user's review:** user adds SoB to the DTS patch (`git commit --amend -s` on HEAD), `b4 prep --auto-to-cc`, `b4 send --dry-run`, then `b4 send` (user).
+- Board tests done for now (2026-11-23, user: "that's enough for now"): 43/53 checked, see "Board test plan". F1 + F2 folded into the series and the Armbian DT; cover filled. **Ready to send; the user sends later.** SoB added by the user to both patches; `b4 prep --check` only the MAINTAINERS warning; `b4 prep --auto-to-cc` done: To Rob Herring, Krzysztof Kozlowski, Conor Dooley, Heiko Stuebner; Cc devicetree, linux-arm-kernel, linux-rockchip, LKML. **No Cc to Sebastian** (user, 2026-11-23: already overloaded with reviews), although the cover cites his series. `b4 send --dry-run` OK.
+- After sending: add the series lore link to the Armbian "DT from the upstream submission" commit bullets.
+- Cover AI sentence (user's wording, 2026-11-23): "Cleanups, ordering and naming were done with Claude's help, based on review feedback on recent series."
 - Cover text source: session scratchpad `k11-cover.txt`; to edit, write the text without the tracking block and `GIT_EDITOR="cp <file>" b4 prep --edit-cover`.
 - Open, not blocking v1: F3 (amp VCC-supply), F4 (VP1 dclk from GPLL, 2560x1440 over DP), F5 (SD max-frequency 100 MHz?), T-SD1 first-insert failure, T-AUD4 low mic level, T-DP4 cold boot with the adapter, T-TC6 device mode (tcpm PD interop with the Mac), T-NPU2 (Mesa RK3576). Vendor DT fixes V1/V2.
 - Board: still boots the CI dtb patched with fdtput (= F1/F2, same as the new DT); original in `.orig-ci`. Next Armbian build replaces it.
