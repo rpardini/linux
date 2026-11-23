@@ -156,15 +156,15 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: nvmem `4-00572` readable: ASCII `rk35xx00A0SN261800054` then 0xff (serial/board ID, no MAC). Not written.
 - [x] **T-EXP1** PCA9535 at 0x21: `gpioinfo` shows the line names; LTE_RESET/LoRa lines untouched.
   - 2026-11-23: gpiochip5 `4-0021`, 16 lines named (MIPI_DPHY_CSI0_IO1, USB_*_PWREN_H, BRD_ID_WP, LTE_RESET, LoRaWan_SX1262_CS, USER_LED_R/B/G); LTE/LoRa lines inputs, untouched.
-- [ ] **T-HDR1** i2c3 on the header: `i2cdetect -y 3` finds the SSD1306 (0x3c); drive it (ssd130x DRM driver or userspace) if easy.
-  - 2026-11-23: `i2cdetect -y -r 3` finds the SSD1306 at 0x3c. Driven from userspace (i2ctransfer: init sequence + a 16x8-pixel checkerboard), no I2C errors. **User to confirm the pattern.**
+- [x] **T-HDR1** i2c3 on the header: `i2cdetect -y 3` finds the SSD1306 (0x3c); drive it (ssd130x DRM driver or userspace) if easy.
+  - 2026-11-23: `i2cdetect -y -r 3` finds the SSD1306 at 0x3c. Driven from userspace (i2ctransfer: init sequence + a 16x8-pixel checkerboard), no I2C errors. User: checkerboard shown.
   - 2026-11-23: `i2cdetect -y -r 3` finds the SSD1306 at 0x3c. Driving it still to do.
 - [x] **T-HDR2** (optional) uart5 / spi3 on the header: not wired; just confirm they stay disabled and don't conflict.
   - 2026-11-23: uart5 (serial@2ad80000) and spi3 (spi@2ad20000) disabled, no spidev; i2c3 okay.
 
 ### GPU / NPU / fan / thermal
-- [ ] **T-GPU1** Panfrost probes (Mali-G52), `pd_gpu` holds vdd_gpu_s0 (`regulator_summary`), kmscube renders on HDMI (user confirms), GPU devfreq scales.
-  - 2026-11-23: Panfrost probes (Mali-G52 r1, id 0x7402, 3 shader cores), Mesa 25.0.7 GLES 3.1. GPU domain on during rendering; vdd_gpu_s0 712 mV, held by the domain (pd_gpu domain-supply) and the GPU. Devfreq 200 → 900 MHz under glmark2 (off-screen), back to 200 at idle; no errors. glmark2 terrain 10 FPS, refract 2 FPS, jellyfish 99 FPS (refract looks slow; userspace/driver, not DT). kmscube running on DP-1 via the A2119: **user to confirm the picture**.
+- [x] **T-GPU1** Panfrost probes (Mali-G52), `pd_gpu` holds vdd_gpu_s0 (`regulator_summary`), kmscube renders on HDMI (user confirms), GPU devfreq scales.
+  - 2026-11-23: Panfrost probes (Mali-G52 r1, id 0x7402, 3 shader cores), Mesa 25.0.7 GLES 3.1. GPU domain on during rendering; vdd_gpu_s0 712 mV, held by the domain (pd_gpu domain-supply) and the GPU. Devfreq 200 → 900 MHz under glmark2 (off-screen), back to 200 at idle; no errors. glmark2 terrain 10 FPS, refract 2 FPS, jellyfish 99 FPS (refract looks slow; userspace/driver, not DT). kmscube running on DP-1 via the A2119: user: spinning cube, smooth.
 - [ ] **T-NPU1** (Armbian-only) rocket probes both cores, `/dev/accel/accel0`; `pd_npu` holds vdd_npu_s0.
   - 2026-11-23: rocket bound to 27700000.npu and 27708000.npu, `/dev/accel/accel0`; npu domains runtime-off at idle. pd_npu domain-supply in regulator_summary. Load test pending (T-NPU2).
 - [ ] **T-NPU2** (Armbian-only) Mesa Teflon docker (as on the Meko) MobileNet v1 classification works, record ms/inference. Check first that the image's Mesa supports RK3576.
