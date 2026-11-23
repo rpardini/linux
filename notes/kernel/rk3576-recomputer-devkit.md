@@ -83,7 +83,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: model/compatible = series values; `fdtfile=rockchip/rk3576-recomputer-devkit.dtb`.
 - [x] **T-PMIC1** RK806 rails match the DT (`/sys/kernel/debug/regulator/regulator_summary`): cpu/npu/gpu/logic ranges, vccio_sd_s0 3.3 V → 1.8 V on UHS cards.
   - 2026-11-23: All rails as in the DT; vdd_gpu_s0 and vdd_npu_s0 list the power-controller domain as consumer (pd_gpu/pd_npu domain-supply); vcc5v0_usb30_host/vcc5v0_host on via PCA9535 lines 1/2. vccio_sd 1.8 V switch pending T-SD1.
-- [ ] **T-PMIC2** `reboot` comes back cleanly; `poweroff` powers the board off (RK806 system-power-controller), power button/DC re-power boots again.
+- [x] **T-PMIC2** `reboot` comes back cleanly; `poweroff` powers the board off (RK806 system-power-controller), power button/DC re-power boots again.
+  - 2026-11-23: `systemctl reboot` x3 clean. `systemctl poweroff`: board fully off (user: LEDs dark, fan stopped), powered on again by the user after ~30 s, booted normally.
 - [x] **T-CPU1** cpufreq scales on both clusters (`cpupower frequency-info`, a short stress), no regulator errors.
   - 2026-11-23: policy0 408–2016 MHz, policy4 408–2208 MHz; 3 min stress-ng --cpu 8 at max clocks, no throttling, no regulator errors, back to 408 MHz at idle.
 
@@ -92,9 +93,11 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: Kingston NV2 1 TB, link 5 GT/s x1 (device downgraded from 16 GT/s x4, as expected), `dd` O_DIRECT read 347 MB/s, no AER errors.
 - [ ] **T-SD1** microSD: card detect on hot-insert/remove (GPIO0_A7 via sdmmc_det), mounts, UHS mode (SDR104 if the card supports it; `cat /sys/kernel/debug/mmc0/ios`), read throughput.
   - 2026-11-23: 64 GB SDXC ("SD64G", Radxa E24C Armbian rootfs, read-only checks only). Hot-insert detected; **flaky**: first insert reached UHS-I SDR104 (198 MHz, tuned phase 251, 1.8 V), then the first read failed (`Card stuck being busy`, HW reset -110, recovery failed, I/O errors), leaving the card at 400 kHz/3.3 V. Remove detected (`card aaaa removed`). Reinsert: init errors -123, -110, busy, then SDR104 OK; O_DIRECT reads 85.7 / 57.8 / 84.6 MB/s over 2.8 GB with no errors. Vendor DT caps `max-frequency = <100000000>` (ours 200 MHz like rock-4d/sige5/evb1) → candidate F5. Retest after the cold boot with the card in.
+  - 2026-11-23: cold boot (poweroff/on) with the card in: SDR104 198 MHz at 1.56 s, no errors. Still unchecked: the first-insert failure hasn't repeated; decide on F5 with more inserts.
 - [x] **T-SPI1** SPI NOR on sfc0: `/dev/mtd0` present with the right size/JEDEC ID; `fw_printenv` reads the u-boot env at 0xc00000.
   - 2026-11-23: `/dev/mtd0` "spi5.0" 16 MiB, 4 KiB erase, JEDEC 5e5018 (spi-nor-generic via SFDP; u-boot: zb25lq128). `/etc/fw_env.config` `/dev/mtd0 0xc00000 0x20000` matches the board's u-boot CONFIG_ENV_OFFSET/SIZE. No env saved yet: fw_printenv "Cannot read environment" (u-boot also says bad CRC).
-- [ ] **T-SPI2** `fw_setenv` a test var, reboot, read it in u-boot (UART) and back in Linux; remove it.
+- [x] **T-SPI2** `fw_setenv` a test var, reboot, read it in u-boot (UART) and back in Linux; remove it.
+  - 2026-11-23: User ran `saveenv` in u-boot (UART) after the power cycle; then `fw_printenv` reads the env (29 vars, `bootcmd=bootflow scan -lb`). `fw_setenv extraboardargs spienvtest=1` → reboot → `spienvtest=1` in /proc/cmdline (boot.cmd appends `${extraboardargs}`) → `fw_setenv extraboardargs` removed it (29 vars again).
   - 2026-11-23: Deferred until the user is at the UART: with no saved env and no default-env file, `fw_setenv` would write an env holding only the test var; u-boot would then load it instead of its built-in defaults (no bootcmd). Plan: in u-boot `saveenv` first (writes the defaults), then `fw_setenv extraboardargs spienvtest=1` from Linux (boot.cmd appends `${extraboardargs}` to bootargs, nothing else sets it), reboot, check /proc/cmdline, then `fw_setenv extraboardargs`.
 
 ### Ethernet
@@ -103,7 +106,7 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-ETH2** `rgmii-id` on both: 120 s iperf3 each direction per port (arp_ignore/announce + per-source routes as on the Meko), ~940 Mbit/s, zero `mmc_rx_crc_error`/rx errors in `ethtool -S`. If gmac0 fails like on the Meko, try rgmii-rxid + tx_delay.
   - 2026-11-23: Both `rgmii-id`, 120 s iperf3 per port and direction: end0 926 (to board) / 903 (from board) Mbit/s, end1 939 / 938 Mbit/s; mmc_rx_crc_error 0 on both; 1400-byte pings 0% loss. No delay tuning needed (unlike the Meko).
 - [x] **T-ETH3** Link down/up (cable pull) recovers on both ports; reboot 3x, both ports come up every time (PHY reset timing).
-  - 2026-11-23: 2 reboots so far, both ports at 1000 each time, same MACs. Cable pulls: end0 down/up (7 s) and end1 down/up (9 s), both back at 1 Gbps/Full, CRC errors 0.
+  - 2026-11-23: 4 boots (3 reboots + 1 cold), both ports at 1000 each time, same MACs. Cable pulls: end0 down/up (7 s) and end1 down/up (9 s), both back at 1 Gbps/Full, CRC errors 0.
 
 ### USB host
 - [x] **T-USB1** `lsusb -t`: drd1 xHCI has a SuperSpeed root hub; the two GL852G hubs enumerate (hub reset hog GPIO0_C3).
@@ -170,8 +173,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: Recovery: KEY_VENDOR events on adc-keys-1 (ch1 idle raw ~4084, pressed ~40). **Maskrom: no events → F2** (ch0 idles at ~726 mV from the boot strap; pressed raw ~40). Retest with F2 applied (keyup 728000, patched dtb): maskrom gives KEY_SETUP press/release.
 - [x] **T-LED1** RGB LED: `/sys/class/leds/{red,green,blue}:*` names, each colour turns on/off; blue heartbeat default.
   - 2026-11-23: `red:indicator`, `green:indicator`, `blue:heartbeat` (PCA9535 lines 8/10/9); red and green each lit alone (user); blue heartbeat at boot.
-- [ ] **T-RTC1** pcf8563 rtc0: `hwclock -r/-w`, time survives a power cycle (with backup battery, if fitted); alarm IRQ (GPIO0_A5) via `rtcwake -m no -s 10`.
-  - 2026-11-23: rtc-pcf8563 4-0051 → rtc0, `hwclock -w/-r` OK, alarm IRQ (GPIO0_A5) fires (count 0→1, AF cleared; minute-resolution alarm). Power-cycle retention to do.
+- [x] **T-RTC1** pcf8563 rtc0: `hwclock -r/-w`, time survives a power cycle (with backup battery, if fitted); alarm IRQ (GPIO0_A5) via `rtcwake -m no -s 10`.
+  - 2026-11-23: rtc-pcf8563 4-0051 → rtc0, `hwclock -w/-r` OK, alarm IRQ (GPIO0_A5) fires (count 0→1, AF cleared; minute-resolution alarm). Kept time across a poweroff (~1.5 min off): system clock set from rtc0 at boot, matches NTP.
 - [x] **T-EEP1** 24c256 at 0x57 (1.8 V): readable via `/sys/bus/nvmem/devices/*/nvmem`; note contents (MAC/serial?). Don't write.
   - 2026-11-23: nvmem `4-00572` readable: ASCII `rk35xx00A0SN261800054` then 0xff (serial/board ID, no MAC). Not written.
 - [x] **T-EXP1** PCA9535 at 0x21: `gpioinfo` shows the line names; LTE_RESET/LoRa lines untouched.
