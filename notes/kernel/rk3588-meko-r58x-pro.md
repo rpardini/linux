@@ -7,7 +7,11 @@
   - No public schematic exists.
 - Not in the series: the VK2C21 segment LCD (stays in Armbian only).
 
-## Resume here (sent v1 2026-11-20)
+## Resume here (sent v2 2026-11-23)
+
+- **Sent v2 2026-11-23** by the user: `<20261123-rk3588-mekotronics-r58x-pro-v2-0-2a3430cf5f88@pardini.net>`, tag `sent/20261118-rk3588-mekotronics-r58x-pro-54cfda4bd8a4-v2`; b4 branch now at revision 3 (HEAD identical to the v2 tag). Sent earlier than the planned ~11-27 hold. Cover [3] links dw-dp v12 (the tested version).
+- **v2 feedback (fetched 2026-11-23):** Sashiko v2: all 3 patches reviewed, no findings. No human replies on v1 or v2 yet (Rob's bot, Krzysztof, Conor, Heiko). Next: wait for review; re-run `scripts/20-lore.sh all K30` periodically.
+- **History below is from the v1 → v2 cycle.**
 
 - **Sent v1 2026-11-20** by the user: `<20261120-rk3588-mekotronics-r58x-pro-v1-0-4e70c077c7b4@pardini.net>`, tag `sent/20261118-rk3588-mekotronics-r58x-pro-54cfda4bd8a4-v1`; b4 branch now at revision 2. Next: collect feedback with `scripts/20-lore.sh all K30`, then prepare v2 if needed.
 - **v2 readiness (checked 2026-11-23): ready, held until ~2026-11-27 (user).** `b4 prep --check` only MAINTAINERS; DTS identical to the tested `test/meko-dp-altmode-v2-20261120`; dt-check-style same documented exceptions; applies cleanly on mmind `v7.5-armsoc/dts64` (9dc1e2851750e). Alt mode nodes match the structure of LubanCat 4's, which Heiko applied (dbc094626a087). Cover [3] stays on dw-dp v12, the version tested; if v13 is out at send time, add a "tested with v12" note or update the link (user). `b4 prep --auto-to-cc` done 2026-11-23. It appended a second To/Cc block (without Sebastian) after "Changes in v2", which I removed with `--edit-cover`; backups `backup/b4-meko-r58x-pro-{pre,post}-auto-to-cc-20261123`. `b4 send -o` gives 4 messages, `[PATCH v2 n/3]`, same recipients as v1 (+ Sebastian), patatt-signed, user's SoB on 1–3; b4 flags all clear. **Fully ready; the user sends it themselves** (Claude never runs `b4 send`). Before that: refresh lore (`20-lore.sh all K30`), user unlocks gpg.
