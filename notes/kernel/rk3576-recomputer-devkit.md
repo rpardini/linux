@@ -146,6 +146,7 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-HDMI1** HDMI-A-1 connected, EDID read, console + `modetest` 1080p60 stable (user confirms picture); 4K if the monitor supports it.
   - 2026-11-23: **EDID read fails** with the small TV on the HDMI port: DDC (dw-hdmi-qp internal I2C, i2c-11) ACKs 0x50, every read gives `i2c read error` / `failed to get edid`, so the modes fall back to 1024x768 (user sees a login prompt). The same TV's EDID reads fine through the A2119 (DP AUX). Next: another monitor/cable on HDMI; vendor image baseline; vendor sets `ddc-i2c-scl-high/low-time-ns` 4812/5000 (mainline hardcodes I2CM_FM_SCL_CONFIG0 0x085c085c).
   - 2026-11-23, Dell U3415W on the HDMI port: **EDID reads** (256 B), so the board's DDC path is fine and the failure is specific to the small TV's DDC (it works through the A2119, whose own DDC master is in between). 3440x1440@50 (dclk_vp0 exactly 265.25 MHz, VP0) stable (user). The sysfs `modes` list was stale until a probe (`echo detect`); userspace probes anyway (modetest -c), so possibly benign.
+  - 2026-11-23, vendor baseline (6.1.172, RK15 build): the small TV on the HDMI port **also fails EDID on the vendor kernel** (`dw_hdmi_qp-rockchip 27da0000.hdmi: ddc read failed offset:0x10/0x20/0x30`, `failed to get edid`), despite its ~100 kHz DDC timing (ddc-i2c-scl-high/low-time-ns). Picture via fallback modes (user). So it's this TV's DDC with the board's DDC level shifter, not the mainline driver; nothing to fix in the DT. The Dell works on both.
 - [x] **T-HDMI2** HDMI hotplug (unplug/replug) restores the picture.
   - 2026-11-23: Dell: HDMI cable out ~3 s and back in at the board, the running 3440x1440 modetest picture came back by itself (user); no errors.
 - [x] **T-HDMI3** HDMI audio (sai6 / hdmi_sound): `speaker-test` on the HDMI card, user hears L/R.
@@ -204,7 +205,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: 6 zones sane (36–38 °C idle); 3 min stress-ng (user: 3 min only): max 50 °C big / 49 little / 45 package, no throttling.
 
 ### Vendor baseline (only when needed)
-- [ ] **T-VEN1** For any failing item, compare on the Seeed vendor 6.1 image (same board): AW35615 behaviour, audio levels, Ethernet delays, DP alt mode.
+- [x] **T-VEN1** For any failing item, compare on the Seeed vendor 6.1 image (same board): AW35615 behaviour, audio levels, Ethernet delays, DP alt mode.
+  - 2026-11-23: vendor 6.1.172 (Armbian, RK15) booted via extlinux: adc keys + jack OK (see Vendor DT section); small TV EDID fails there too (T-HDMI1). Mic level and DP alt mode not compared.
 
 ### Wrap-up
 - [x] **T-END1** Fold results into the DTS if anything changed (Armbian DT commit + series amend), rerun CHECK_DTBS / dt-check-style / `b4 prep --check`.
