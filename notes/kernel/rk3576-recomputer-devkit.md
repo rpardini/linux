@@ -101,6 +101,7 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-ETH2** `rgmii-id` on both: 120 s iperf3 each direction per port (arp_ignore/announce + per-source routes as on the Meko), ~940 Mbit/s, zero `mmc_rx_crc_error`/rx errors in `ethtool -S`. If gmac0 fails like on the Meko, try rgmii-rxid + tx_delay.
   - 2026-11-23: Both `rgmii-id`, 120 s iperf3 per port and direction: end0 926 (to board) / 903 (from board) Mbit/s, end1 939 / 938 Mbit/s; mmc_rx_crc_error 0 on both; 1400-byte pings 0% loss. No delay tuning needed (unlike the Meko).
 - [ ] **T-ETH3** Link down/up (cable pull) recovers on both ports; reboot 3x, both ports come up every time (PHY reset timing).
+  - 2026-11-23: 2 reboots so far, both ports at 1000 each time, same MACs. Cable pulls not done yet.
 
 ### USB host
 - [x] **T-USB1** `lsusb -t`: drd1 xHCI has a SuperSpeed root hub; the two GL852G hubs enumerate (hub reset hog GPIO0_C3).
@@ -114,12 +115,17 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 ### USB-C (AW35615 driven as fusb302, source only)
 - [x] **T-TC1** fusb302 driver probes the AW35615 (device ID read, no I2C errors); `/sys/class/typec/port0` exists, power role source.
   - 2026-11-23: fusb302 driver reads device ID 0x91 from the AW35615, no I2C errors; port0 power_role [source], port_type [source]. `tcpm: Unable to find pd-revision property` (info).
-- [ ] **T-TC2** Sink detection with the 5V/1A PDO (Rp-1.5/default; Meko failed with Rp-3.0): plugging the USB-C stick gives attach, VBUS on (GPIO2_B6, SY6280), orientation reported.
-- [ ] **T-TC3** USB 3 in normal orientation: stick / RTL8156 at 5000M, throughput OK.
-- [ ] **T-TC4** USB 3 in reverse orientation, and hot flips normal↔reverse: PHY re-init (`flipped=yes/no`), 5000M every time (needs dwc3 glue + usbdp part3, in Armbian).
-- [ ] **T-TC5** Cold boot with the device already plugged, both orientations.
+- [x] **T-TC2** Sink detection with the 5V/1A PDO (Rp-1.5/default; Meko failed with Rp-3.0): plugging the USB-C stick gives attach, VBUS on (GPIO2_B6, SY6280), orientation reported.
+  - 2026-11-23: RTL8156 direct: attach, source caps sent (no PD sink, repeats until SRC_READY), VBUS on, data role host, orientation reported (normal/reverse).
+- [x] **T-TC3** USB 3 in normal orientation: stick / RTL8156 at 5000M, throughput OK.
+  - 2026-11-23: Normal orientation: RTL8156 at 5000M, 2.5G link, iperf3 30 s: 2034 Mbit/s to the board, 1367 Mbit/s from the board (per-source route + arp_ignore/announce on the board, removed after).
+- [x] **T-TC4** USB 3 in reverse orientation, and hot flips normal↔reverse: PHY re-init (`flipped=yes/no`), 5000M every time (needs dwc3 glue + usbdp part3, in Armbian).
+  - 2026-11-23: Hot flip to reverse: 5000M, 2.5G, iperf3 15 s 2024 / 1376 Mbit/s. Hot flip back to normal: 5000M, 2.5G link (no iperf, server already stopped). No xHCI/PHY errors.
+- [x] **T-TC5** Cold boot with the device already plugged, both orientations.
+  - 2026-11-23: Reboot (warm, `systemctl reboot`) with the RTL8156 plugged in normal orientation: attach, 5000M, 2.5G link after boot; devices_deferred empty. Reverse-orientation boot skipped (user).
 - [ ] **T-TC6** Device mode: USB-C cable to a host, data role swaps to device, a gadget (e.g. `g_ether` / configfs NCM) enumerates on the host. If it doesn't, note it (soft vbusvalid was dropped).
-- [ ] **T-TC7** dmesg: note "PD retry failed" or other tcpm noise (known on fusb302 boards).
+- [x] **T-TC7** dmesg: note "PD retry failed" or other tcpm noise (known on fusb302 boards).
+  - 2026-11-23: `fusb302: IRQ: PD retry failed` bursts after attaching a non-PD sink (RTL8156), as on the Meko; harmless. `tcpm: Unable to find pd-revision property` at probe (info).
 
 ### Display
 - [x] **T-HDMI1** HDMI-A-1 connected, EDID read, console + `modetest` 1080p60 stable (user confirms picture); 4K if the monitor supports it.
@@ -134,7 +140,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23, Dell U3415W on the A2119: EDID read, link trained HBR3 x2 (DPCD 0x100=0x1e, 0x101=0x82, lane status 0x77), **1920x1080@60 stable** (user). 3440x1440 (@50 265.25 MHz and @30 157.75 MHz) is filtered: DP0 is on VP1, which has max_output 2560x1600 on RK3576 (EVB1 and the vendor DT also use VP1, so this is a SoC limit). **2560x1440@60 unstable/no signal** (user): dclk_vp1 = 237.6 MHz instead of 241.5 (GPLL 1188 / 5; VP1 dclk can only divide GPLL, VPLL unused at 594 MHz) → F4. Also again: after swapping the TV for the Dell, DP-1 kept the TV's mode list until `echo detect > .../card0-DP-1/status` (stale probe, kernel).
 - [x] **T-DP2** DP alt mode in the other orientation, and hot flips: retrain on its own, picture back.
   - 2026-11-23: A2119 + small TV: reverse → normal (picture back, EDID modes, Apple USB3 hub at 5000M) → hot flip to reverse (~1 s unplugged; picture back, 5000M), no errors. Unplugged/replugged several times in between (user).
-- [ ] **T-DP3** DP alt mode with a USB 3 stick on the adapter's USB-A: 5000M (pin assignment D) together with the picture.
+- [x] **T-DP3** DP alt mode with a USB 3 stick on the adapter's USB-A: 5000M (pin assignment D) together with the picture.
+  - 2026-11-23: SanDisk Extreme Pro on the A2119's USB-A, TV picture on: enumerates behind the Apple hub at 5000M, O_DIRECT read 174 MB/s, picture stays (user).
 - [ ] **T-DP4** Cold boot with the adapter plugged: picture comes up (boot-time HPD needs the drm/connector OOB cache patch, in Armbian).
 - [x] **T-DP5** HDMI and DP alt mode at the same time (VP0 + VP1), both outputs with a picture.
   - 2026-11-23: Dell on HDMI (VP0) + small TV via the A2119 in reverse orientation (VP1) at the same time: `modetest -s 76@71:2560x1440 -s 74@72:1280x720` (one shared 3840-wide fb; 3440+1280 exceeds the 4096 fb width), dclk_vp0 241.5 MHz exact, dclk_vp1 74.25 MHz; both pictures stable (user; TV shows its slice of the shared pattern, as expected). No errors.
