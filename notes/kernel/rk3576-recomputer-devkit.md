@@ -125,6 +125,7 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-TC5** Cold boot with the device already plugged, both orientations.
   - 2026-11-23: Reboot (warm, `systemctl reboot`) with the RTL8156 plugged in normal orientation: attach, 5000M, 2.5G link after boot; devices_deferred empty. Reverse-orientation boot skipped (user).
 - [ ] **T-TC6** Device mode: USB-C cable to a host, data role swaps to device, a gadget (e.g. `g_ether` / configfs NCM) enumerates on the host. If it doesn't, note it (soft vbusvalid was dropped).
+  - 2026-11-23: **Not testable here** (user has only a USB-A host). Port is source-only (`power-role = "source"`, `data-role = "dual"`; port_type [source], data_role [host] device; dwc3 drd0 OTG with role switch, no UDC registered in host role). An A-to-C cable presents Rp (source) on CC, so a source-only port never attaches. Device mode needs a dual-role USB-C host (laptop/Mac) and a PD DR_SWAP (`echo device > /sys/class/typec/port0/data_role`). Prepared: `/root/gadget-ncm.sh` on the board (configfs CDC-NCM, usb0 10.66.0.1/24; script in the session scratchpad). Cover: don't claim device mode.
 - [x] **T-TC7** dmesg: note "PD retry failed" or other tcpm noise (known on fusb302 boards).
   - 2026-11-23: `fusb302: IRQ: PD retry failed` bursts after attaching a non-PD sink (RTL8156), as on the Meko; harmless. `tcpm: Unable to find pd-revision property` at probe (info).
 
