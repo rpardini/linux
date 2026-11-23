@@ -12,7 +12,7 @@ K7	kernel	b4/nio-12l-add-i2c-40-pin	-	keep	-	-	kernel-rpardini-linux	y	-
 K8	kernel	mainline/nio-12l-fixes	v7.2-mediatek-nio-12l-fixes	copy	-	-	kernel-rpardini-linux	-	-
 K9	kernel	b4/rk3588-combphy-sata2-6g	-	keep	-	-	kernel-rpardini-linux	y	rk3588-combphy-sata2-6g
 K10	kernel	mainline/recomputer-rk3588-devkit	v7.2-add-recomputer-rk3588-devkit	copy	-	-	kernel-rpardini-linux	-	-
-K11	kernel	mainline/recomputer-rk3576-devkit	v7.2-rc2-add-recomputer-rk3576-devkit	copy	-	-	kernel-rpardini-linux	-	-
+K11	kernel	b4/rk3576-recomputer-devkit	-	keep	-	-	kernel-rpardini-linux	y	rk3576-recomputer-rk3576-devkit
 K12	kernel	mainline/mixtile-blade3-rework	v7.2-rcX-rework-mixtile-blade3	copy	-	-	kernel-rpardini-linux	-	-
 #K13	kernel	mainline/rk3528-tsadc	-	pick	v7.3	c9b9ecddb12855c3a32c2993183e436aa4b03fc2,a04e8ba8ef8d101d976b8da29249fff928fd164a,fd6f28ece9da7f3ae9f6d0b52ac80140d8cafdd0,9e0b1b348a8e75e1ee70f8692c84094accbab8d2	kernel-rpardini-linux	-	-
 #K14	kernel	mainline/pmdomain-rockchip-dev-err-probe	-	pick	v7.3	ba4c7d41127a1b8a05445d2e220858519c5c3df2	kernel-rpardini-linux	-	-
