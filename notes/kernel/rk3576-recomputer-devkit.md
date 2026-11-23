@@ -89,8 +89,10 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-NVME1** NVMe on pcie0: link speed/width (`lspci -vv`: 5 GT/s x1), `fio`/`dd` read ~400 MB/s, no AER errors.
   - 2026-11-23: Kingston NV2 1 TB, link 5 GT/s x1 (device downgraded from 16 GT/s x4, as expected), `dd` O_DIRECT read 347 MB/s, no AER errors.
 - [ ] **T-SD1** microSD: card detect on hot-insert/remove (GPIO0_A7 via sdmmc_det), mounts, UHS mode (SDR104 if the card supports it; `cat /sys/kernel/debug/mmc0/ios`), read throughput.
-- [ ] **T-SPI1** SPI NOR on sfc0: `/dev/mtd0` present with the right size/JEDEC ID; `fw_printenv` reads the u-boot env at 0xc00000.
+- [x] **T-SPI1** SPI NOR on sfc0: `/dev/mtd0` present with the right size/JEDEC ID; `fw_printenv` reads the u-boot env at 0xc00000.
+  - 2026-11-23: `/dev/mtd0` "spi5.0" 16 MiB, 4 KiB erase, JEDEC 5e5018 (spi-nor-generic via SFDP; u-boot: zb25lq128). `/etc/fw_env.config` `/dev/mtd0 0xc00000 0x20000` matches the board's u-boot CONFIG_ENV_OFFSET/SIZE. No env saved yet: fw_printenv "Cannot read environment" (u-boot also says bad CRC).
 - [ ] **T-SPI2** `fw_setenv` a test var, reboot, read it in u-boot (UART) and back in Linux; remove it.
+  - 2026-11-23: Deferred until the user is at the UART: with no saved env and no default-env file, `fw_setenv` would write an env holding only the test var; u-boot would then load it instead of its built-in defaults (no bootcmd). Plan: in u-boot `saveenv` first (writes the defaults), then `fw_setenv extraboardargs spienvtest=1` from Linux (boot.cmd appends `${extraboardargs}` to bootargs, nothing else sets it), reboot, check /proc/cmdline, then `fw_setenv extraboardargs`.
 
 ### Ethernet
 - [x] **T-ETH1** gmac0 (end0, RTL8211F addr 1) and gmac1 (end1, addr 0) link at 1000/full; MACs stable across reboots.
@@ -155,14 +157,18 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [x] **T-EXP1** PCA9535 at 0x21: `gpioinfo` shows the line names; LTE_RESET/LoRa lines untouched.
   - 2026-11-23: gpiochip5 `4-0021`, 16 lines named (MIPI_DPHY_CSI0_IO1, USB_*_PWREN_H, BRD_ID_WP, LTE_RESET, LoRaWan_SX1262_CS, USER_LED_R/B/G); LTE/LoRa lines inputs, untouched.
 - [ ] **T-HDR1** i2c3 on the header: `i2cdetect -y 3` finds the SSD1306 (0x3c); drive it (ssd130x DRM driver or userspace) if easy.
+  - 2026-11-23: `i2cdetect -y -r 3` finds the SSD1306 at 0x3c. Driven from userspace (i2ctransfer: init sequence + a 16x8-pixel checkerboard), no I2C errors. **User to confirm the pattern.**
   - 2026-11-23: `i2cdetect -y -r 3` finds the SSD1306 at 0x3c. Driving it still to do.
-- [ ] **T-HDR2** (optional) uart5 / spi3 on the header: not wired; just confirm they stay disabled and don't conflict.
+- [x] **T-HDR2** (optional) uart5 / spi3 on the header: not wired; just confirm they stay disabled and don't conflict.
+  - 2026-11-23: uart5 (serial@2ad80000) and spi3 (spi@2ad20000) disabled, no spidev; i2c3 okay.
 
 ### GPU / NPU / fan / thermal
 - [ ] **T-GPU1** Panfrost probes (Mali-G52), `pd_gpu` holds vdd_gpu_s0 (`regulator_summary`), kmscube renders on HDMI (user confirms), GPU devfreq scales.
+  - 2026-11-23: Panfrost probes (Mali-G52 r1, id 0x7402, 3 shader cores), Mesa 25.0.7 GLES 3.1. GPU domain on during rendering; vdd_gpu_s0 712 mV, held by the domain (pd_gpu domain-supply) and the GPU. Devfreq 200 → 900 MHz under glmark2 (off-screen), back to 200 at idle; no errors. glmark2 terrain 10 FPS, refract 2 FPS, jellyfish 99 FPS (refract looks slow; userspace/driver, not DT). kmscube running on DP-1 via the A2119: **user to confirm the picture**.
 - [ ] **T-NPU1** (Armbian-only) rocket probes both cores, `/dev/accel/accel0`; `pd_npu` holds vdd_npu_s0.
   - 2026-11-23: rocket bound to 27700000.npu and 27708000.npu, `/dev/accel/accel0`; npu domains runtime-off at idle. pd_npu domain-supply in regulator_summary. Load test pending (T-NPU2).
 - [ ] **T-NPU2** (Armbian-only) Mesa Teflon docker (as on the Meko) MobileNet v1 classification works, record ms/inference. Check first that the image's Mesa supports RK3576.
+  - 2026-11-23: **Blocked on userspace.** `ghcr.io/rpardini/mesa-teflon-etnaviv-rocket-docker:latest` has Mesa 26.2.0-devel (aee10432272, 2026-05-13) with no RK3576 support (no DRM_ROCKET_GET_PARAM, no 3576 in the rocket driver), so it builds RK3588 jobs: `rocket 27700000.npu: NPU job timed out`, `rk_iommu 27702000.iommu: Enable stall request timed out` / `Error during raw reset`, scores all 0. Needs the Mesa side of the RK3576 rocket v17 series (Jiaxing Hu). The kernel side (binding, both cores, IOMMUs, domains) probes.
 - [x] **T-FAN1** (Armbian-only) pwm-fan: off at idle, steps up with the package_thermal trips under load (stress), tach RPM plausible (pulses-per-revolution 4?).
   - 2026-11-23: pwm-fan: idle pwm 32 (~670 rpm, trip0 35 °C already crossed at 36 °C idle, so never fully off), at 45 °C pwm 48 (~1120 rpm), back down after the load. Tach plausible.
 - [x] **T-THM1** tsadc: all thermal zones read sane values; no critical trips under a 10 min stress with the fan.
