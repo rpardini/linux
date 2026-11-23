@@ -122,10 +122,13 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 - [ ] **T-TC7** dmesg: note "PD retry failed" or other tcpm noise (known on fusb302 boards).
 
 ### Display
-- [ ] **T-HDMI1** HDMI-A-1 connected, EDID read, console + `modetest` 1080p60 stable (user confirms picture); 4K if the monitor supports it.
+- [x] **T-HDMI1** HDMI-A-1 connected, EDID read, console + `modetest` 1080p60 stable (user confirms picture); 4K if the monitor supports it.
   - 2026-11-23: **EDID read fails** with the small TV on the HDMI port: DDC (dw-hdmi-qp internal I2C, i2c-11) ACKs 0x50, every read gives `i2c read error` / `failed to get edid`, so the modes fall back to 1024x768 (user sees a login prompt). The same TV's EDID reads fine through the A2119 (DP AUX). Next: another monitor/cable on HDMI; vendor image baseline; vendor sets `ddc-i2c-scl-high/low-time-ns` 4812/5000 (mainline hardcodes I2CM_FM_SCL_CONFIG0 0x085c085c).
-- [ ] **T-HDMI2** HDMI hotplug (unplug/replug) restores the picture.
-- [ ] **T-HDMI3** HDMI audio (sai6 / hdmi_sound): `speaker-test` on the HDMI card, user hears L/R.
+  - 2026-11-23, Dell U3415W on the HDMI port: **EDID reads** (256 B), so the board's DDC path is fine and the failure is specific to the small TV's DDC (it works through the A2119, whose own DDC master is in between). 3440x1440@50 (dclk_vp0 exactly 265.25 MHz, VP0) stable (user). The sysfs `modes` list was stale until a probe (`echo detect`); userspace probes anyway (modetest -c), so possibly benign.
+- [x] **T-HDMI2** HDMI hotplug (unplug/replug) restores the picture.
+  - 2026-11-23: Dell: HDMI cable out ~3 s and back in at the board, the running 3440x1440 modetest picture came back by itself (user); no errors.
+- [x] **T-HDMI3** HDMI audio (sai6 / hdmi_sound): `speaker-test` on the HDMI card, user hears L/R.
+  - 2026-11-23: ELD from the Dell (monitor_name DELL U3415W); `speaker-test -D plughw:HDMI` heard L/R correct on the Dell (user).
 - [x] **T-DP1** DP alt mode, Apple A2119 → HDMI monitor: Enter Mode, pin assignment, HPD, DP-1 connected, link trained, 1080p60 `modetest` stable (user confirms).
   - 2026-11-23: A2119 → small TV (RTK '32V3H-H6A', 720p native): reverse orientation, Enter Mode OK, Apple USB3 hub at 5000M, DP-1 connected, EDID read (256 B), modetest 1280x720@60 stable (user). **Issue (kernel, not DT):** the first probe after attach kept the no-EDID fallback modes (1024x768...), so fbcon ran in a mode the TV doesn't list ("picture comes and goes"); `echo detect > .../card0-DP-1/status` re-probed and got the EDID modes. `typec_displayport: no extcon found for current port, not notifying hpd change`.
   - 2026-11-23, Dell U3415W on the A2119: EDID read, link trained HBR3 x2 (DPCD 0x100=0x1e, 0x101=0x82, lane status 0x77), **1920x1080@60 stable** (user). 3440x1440 (@50 265.25 MHz and @30 157.75 MHz) is filtered: DP0 is on VP1, which has max_output 2560x1600 on RK3576 (EVB1 and the vendor DT also use VP1, so this is a SoC limit). **2560x1440@60 unstable/no signal** (user): dclk_vp1 = 237.6 MHz instead of 241.5 (GPLL 1188 / 5; VP1 dclk can only divide GPLL, VPLL unused at 594 MHz) → F4. Also again: after swapping the TV for the Dell, DP-1 kept the TV's mode list until `echo detect > .../card0-DP-1/status` (stale probe, kernel).
