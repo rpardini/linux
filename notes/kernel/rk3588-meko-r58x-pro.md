@@ -25,7 +25,7 @@
   - fusb302 "IRQ: PD retry failed" spam at boot (also without Sebastian's series).
   - On mmind dts64, CHECK_DTBS warns about vop resets for every rk3588 board (mmind f245313cd545).
 - **Not tested / not described (cover says nothing, answer "per schematic/vendor DT" if asked):** USB-A devices, SATA (no disk), RS232/RS485, HDMI-in, mic (needs es8328 `slrck` driver fix), microSD (dropped). DP alt mode is not in v1, but works on the test branch (see "DP alt mode test 2").
-- **Pending elsewhere:** Tested-by tags for Sebastian's series, see [`tested-by-pending.md`](tested-by-pending.md) (send only with the user's OK).
+- **Tested-by tags for Sebastian's series: all sent 2026-11-21**, see [`tested-by-pending.md`](tested-by-pending.md). dw-dp v12 got runtime/system PM review from Laurent Pinchart (2026-11-22, 14/23 and 16/23; details there): retest DP alt mode when v13 comes out.
 - **Optional later:** es8328 slrck (0x2B) driver fix for capture; SD slot debug; decide whether DP alt mode goes back into v2 (works with the Apple adapter, `test/meko-dp-altmode-v2-20261120`); boot-time HPD race (below).
 
 ## v1 review feedback
@@ -54,7 +54,7 @@ Fetched 2026-11-20 (`scripts/20-lore.sh all K30`): `lore/topics/K30/mbox/v1.mbx`
   - armbian-build `extensions`: `rk35xx-1246-drm-connector-cache-oob-hotplug-events-v1.patch` (Collabora copy + lore `Link:`), and the 7.4 Meko DT synced to local v2 with alt mode (two commits). Edge kernel built and installed on the board; extlinux `default edge` (Armbian's own dtb) with `drm.debug=0x100` on the edge entry (backup `extlinux.conf.bak-20261120-pre-oob-edge`).
   - Result (reboot with the Apple adapter plugged, reverse): Attention+HPD at 3.36 s, dw-dp bound 5.40 s, DRM registered 5.51 s, AUX/EDID from 5.63 s with no new Type-C event (= replayed cached HPD), adapter's second Attention 5.73 s (reaction to AUX), link trained HBR3 x2 at 5.74 s, console on DP-1. Stick at 5 Gbps.
   - Retests on the new edge build (2026-11-20, for the Tested-by replies): Apple adapter is an **A2119** (HDMI 2.0, "EMC 3279"). Dell U3415W on its HDMI input via the adapter: EDID max 3440x1440@50 (265.25 MHz; also @30), modetest 3440x1440@50 stable (user), and back on its own after a hot flip (link retrained HBR3 x2). RTL8156 2.5G NIC direct on Type-C, hot flips reverse → normal → reverse: 5 Gbps and 2.5G link each time, iperf3 from this VM ~1.8 Gbit/s to the board and ~1.0–1.2 Gbit/s back (needs arp_ignore/announce + a source policy route on the board, removed afterwards), no xHCI errors.
-  - Next: send Tested-by for the OOB cache patch (with the user's OK); remove `drm.debug=0x100` from the edge entry when done.
+  - Tested-by for the OOB cache patch sent 2026-11-21. Next: remove `drm.debug=0x100` from the edge entry when done.
 - armbian-build `extensions` 7.4 DT synced to local v2 (byte-identical again), as a separate commit "rockchip64-7.4: mekotronics-r58x-pro: DT fixes from review" (user's choice: not folded into the DT rework commit).
 
 ## DP audio (2026-11-20)

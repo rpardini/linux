@@ -8,7 +8,12 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ## Pending
 
-Reply drafts for the five open ones: [`tested-by-replies-2026-11-20.md`](tested-by-replies-2026-11-20.md) (user sends them from Thunderbird).
+(none)
+
+## Sent
+
+All five sent by the user on 2026-11-21 (to the cover letters, or to the single patch for the OOB cache one), drafts in
+[`tested-by-replies-2026-11-20.md`](tested-by-replies-2026-11-20.md). The inno-usb2 entry is obsolete (v5 already applied); kept for the record.
 
 ### Sebastian Reichel: usb: dwc3: introduce Rockchip glue driver v19
 
@@ -42,12 +47,14 @@ Reply drafts for the five open ones: [`tested-by-replies-2026-11-20.md`](tested-
 - Applied on v7.4-rc3 with prerequisite `941e3acfb358` ("drm/bridge: Do not include <drm/drm_simple_kms_helper.h>", in linux-next): v12 is based on a DRM tree where that include is already gone; without it patch 22 does not apply.
 - Tested 2026-11-19 (light): full-size DP (dp1, VP2) to a Dell U3415W: DP-1 connected, 3440x1440 active, no dw-dp errors. DP audio: tested 2026-11-20 on dp0 and dp1 with the CRU mux workaround (see K30 notes "DP audio").
 - Tested 2026-11-20: Type-C DP alt mode (dp0, VP1, via usbdp_phy0 + fusb302, K30 local v2 DT) with an Apple USB-C Digital AV Multiport adapter, pin assignment D: 1080p60 stable in both orientations; OOB HPD retrains the link after hot replug/flip. HPD sent before dw-dp binds at boot is lost without Sebastian's "drm/connector: Cache out-of-band hotplug events" (verified 2026-11-20; the reply mentions it).
+- Review of v12 (lore, 2026-11-22; none of it is a reply to us):
+  - Laurent Pinchart, 06/23 (AUX timeout race): prefers `AUX_RESET, AUX_RESET` / `0` over `FIELD_PREP`; asks why `usleep_range(10, 20)` instead of `fsleep()` and where the delay value comes from (document in the commit message).
+  - Arun Iyengar, 06/23: proposed `synchronize_irq()` + `try_wait_for_completion()` after a timeout to catch a late reply (183 → 0 timeouts with an IRQ-thread hog), disclosed as written by Claude. Laurent rejected it as "a big hack" whose author doesn't seem to understand it.
+  - Laurent, 14/23 (runtime PM): why `pm_runtime_get_active(..., RPM_TRANSPARENT)` and the `pm_active` flag instead of plain `pm_runtime_resume_and_get()` + put; asks why the IRQ is disabled manually in runtime suspend.
+  - Laurent, 16/23 (system PM via `pm_runtime_force_suspend/resume`): questions the need; the display pipeline is shut down and restarted on sleep and should runtime-suspend/resume through 14/23.
+  - Expect v13 to rework 14/23 and 16/23 (runtime/system PM). That's the USB-C HPD state path used by K30 DP alt mode, so retest alt mode (hot flip and boot-time HPD) on v13 and resend the Tested-by if Sebastian drops it.
 
 ### Sebastian Reichel: drm/connector: Cache out-of-band hotplug events v1
 
 - Reply to: `<20260821-drm-connector-oob-hotplug-cache-v1-1-e92e146fdc7b@collabora.com>` (single patch; Igor Paunovic already gave a Tested-by)
 - Tested 2026-11-20: Meko R58X-Pro (RK3588, fusb302, dw-dp v12, usbdp part3), Apple USB-C to HDMI adapter plugged at boot: without the patch DP stays disconnected until re-plug; with it the cached HPD is replayed when the connector registers and the link comes up at boot. Tested via Armbian 7.4-rc3 with Collabora's rebased copy (v1 has stale context on 7.4).
-
-## Sent
-
-(none yet)
