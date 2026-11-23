@@ -136,7 +136,8 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
   - 2026-11-23: A2119 + small TV: reverse → normal (picture back, EDID modes, Apple USB3 hub at 5000M) → hot flip to reverse (~1 s unplugged; picture back, 5000M), no errors. Unplugged/replugged several times in between (user).
 - [ ] **T-DP3** DP alt mode with a USB 3 stick on the adapter's USB-A: 5000M (pin assignment D) together with the picture.
 - [ ] **T-DP4** Cold boot with the adapter plugged: picture comes up (boot-time HPD needs the drm/connector OOB cache patch, in Armbian).
-- [ ] **T-DP5** HDMI and DP alt mode at the same time (VP0 + VP1), both outputs with a picture.
+- [x] **T-DP5** HDMI and DP alt mode at the same time (VP0 + VP1), both outputs with a picture.
+  - 2026-11-23: Dell on HDMI (VP0) + small TV via the A2119 in reverse orientation (VP1) at the same time: `modetest -s 76@71:2560x1440 -s 74@72:1280x720` (one shared 3840-wide fb; 3440+1280 exceeds the 4096 fb width), dclk_vp0 241.5 MHz exact, dclk_vp1 74.25 MHz; both pictures stable (user; TV shows its slice of the shared pattern, as expected). No errors.
 - [x] **T-DPA1** (Armbian-only) DP audio over S/PDIF on the alt mode output: `speaker-test` on the DP0 card, user hears L/R; check the spdif3 frac mux isn't left on the gated divider (clk POST_RATE_CHANGE fix).
   - 2026-11-23: speaker-test on the DP0 card (spdif_tx3) through the A2119 → TV speakers: user heard L/R correct.
 
