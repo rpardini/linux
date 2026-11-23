@@ -38,6 +38,7 @@ KA2	kernel	armbian-tree/rockchip64-7.2-20260813-e24c	armbian-armsurvivors-rockch
 KA3	kernel	armbian-tree/rockchip64-7.3-20261022-blade3-fusb302	armbian-armsurvivors-rockchip64-7.3-20261022-blade3-tcpm-fusb302-debug	copy	-	-	kernel-rpardini-linux	-	-
 KA4	kernel	armbian-tree/sc8280xp-7.3-20261104-x13s	armbian-armsurvivors-sc8280xp-7.3-20261104-x13s	copy	-	-	kernel-rpardini-linux	-	-
 KA5	kernel	armbian-tree/meson64-7.2-20260923-t95z	armbian-armsurvivors-meson64-7.2-20260923	copy	-	-	kernel-rpardini-linux	-	-
+KA6	kernel	armbian-tree/rk3576-npu-v17-v7.4-rc4	-	keep	-	-	kernel-rpardini-linux	-	rk3576-npu
 RK1	kernel	rk61/blade3-fusb302-pd-debug	nyanmisaka-rk-6.1-rkr7.2-fixes	copy	-	-	kernel-rpardini-armbian-linux-rockchip-rk3588	-	-
 RK2	kernel	rk61/bcmdhd-pcie-sdio	rk-6.1-rkr7.2-20260807-bcmdhd-pcie-sdio	copy	-	-	kernel-rpardini-armbian-linux-rockchip-rk3588	-	-
 U1	u-boot	b4/rk35xx-sata-fixes	-	keep	-	-	uboot-rpardini-armbian	y	rk35xx-sata-fixes
