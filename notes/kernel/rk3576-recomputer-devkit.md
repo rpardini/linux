@@ -10,6 +10,15 @@
 ## Resume here
 
 - Series prepared. Board testing started 2026-11-23 (Armbian edge on NVMe): follow "Board test plan" below, check items off.
+- DT fixes found by the tests are listed in "DT fixes to do (from board tests)" below; not applied to the series / Armbian DT yet (user: do later).
+
+## DT fixes to do (from board tests)
+
+Apply to the series DTS (amend) and the Armbian DT commit, then rerun the checks (T-END1). The board currently boots a dtb patched with fdtput for the first two (`/boot/dtb/rockchip/rk3576-recomputer-devkit.dtb`, original saved as `.orig-ci`).
+
+- [ ] **F1** `es8311-sound` `simple-audio-card,hp-det-gpios`: `GPIO_ACTIVE_LOW` → `GPIO_ACTIVE_HIGH`. GPIO2_B7 reads high with a plug in, low when empty (pull-up). The vendor DT also uses ACTIVE_HIGH. With LOW, the jack reads inverted, so DAPM turns off the headphone switch (GPIO2_A6) while a headset is in: silence (T-AUD2/3).
+- [ ] **F2** `adc-keys-0` `keyup-threshold-microvolt`: 1800000 → 728000. SARADC_VIN0_BOOT idles at ~726 mV, because the boot strap is config 5 (10K up / 6.8K down = 1.8 V·6.8/16.8 = 728.6 mV, raw ~1653). adc-keys picks the closest level, so with keyup at 1.8 V the maskrom key reads permanently pressed and sends no events. Pressed: raw ~40 (~18 mV). ch1 (recovery) idles at ~1.79 V, so it's fine as is. Precedent check for a non-1.8 V keyup on rk35xx boards is still to do.
+- [ ] **F3** (maybe) the headphone `audio-amplifier` has no `VCC-supply` ("supply VCC not found, using dummy regulator"). Check the schematic for the amplifier/switch supply; optional in the binding.
 - Before sending: board tests (below), cover letter (draft in the session scratchpad, to be redone from these notes if lost), user adds SoB, `b4 prep --auto-to-cc`, `b4 send -o`.
 
 ## Decisions (user, 2026-11-23)
@@ -49,6 +58,14 @@ Full report: session scratchpad `sch/crosscheck.md` (Sonnet subagent; key points
 - dt-check-style strict: only the documented Rockchip exceptions (pinctrl-names before pinctrl-0, no blank before status, rk806 dcdc→pldo→nldo, VOP2 EP unit addresses, adc-keys linux,code before press-threshold, binding-fixed clock_in_out / simple-audio-card,*).
 - `b4 prep --check`: only MAINTAINERS + missing SoB.
 
+### Vendor DT (Seeed rk-6.1, `rk3576-recomputer-rk3576-devkit.dts`) fixes to do
+
+From the same board tests. For the Armbian vendor kernel (RK topics); not started.
+
+- [ ] **V1** `adc-keys`: one key `volumeup-key`, KEY_VOLUMEUP, `press-threshold-microvolt = <1750000>` on saradc ch1. The recovery button pulls ch1 from ~1.79 V **down to ~18 mV**, so 1.75 V is next to the keyup level (1.8 V) and the press is unreliable at best. Should be press ~0 V (and arguably KEY_VENDOR / label "recovery", as in the mainline DT).
+- [ ] **V2** No maskrom key: saradc ch0 (SARADC_VIN0_BOOT) idles at ~728 mV (boot strap config 5) and drops to ~18 mV when pressed. A second adc-keys with `keyup-threshold-microvolt = <728000>` would add it (same as F2).
+- jack detect is already right in the vendor DT (`hp-det-gpio` ACTIVE_HIGH); the mainline DT has it wrong (F1).
+
 ## Board test plan
 
 Setup (user, 2026-11-23): Armbian edge (rockchip64-7.4, `extensions`) on NVMe, mainline u-boot in SPI NOR. Tests run on the **Armbian dtb only** (series part is byte-identical). Both GbE ports on the LAN; iperf3 from this VM. At the desk: Apple A2119 USB-C→HDMI adapter, HDMI monitor with speakers, USB-C stick + RTL8156 2.5G NIC, USB-C cable to a host (device mode), CTIA headset, fan, microSD card, SSD1306 OLED on header i2c3. Vendor (Seeed 6.1) image only as a baseline when something fails.
@@ -56,32 +73,44 @@ Setup (user, 2026-11-23): Armbian edge (rockchip64-7.4, `extensions`) on NVMe, m
 Check items off as we go (`- [x]`), with a short result after the ID. Series-relevant items decide what goes into the cover's "Tested on the board" sentence; anything that fails gets fixed in the DT or noted in the cover.
 
 ### Boot and basics
-- [ ] **T-BOOT1** Boots edge from NVMe via SPI u-boot; record kernel version, board IP(s), RAM size/type from the DDR blob banner on UART.
-- [ ] **T-BOOT2** `dmesg --level=err,warn` clean of DT-related errors (missing supplies, probe deferrals that never resolve, pinctrl conflicts); `cat /sys/kernel/debug/devices_deferred` empty.
-- [ ] **T-BOOT3** `/proc/device-tree/model` and `compatible` are the series values; Armbian dtb in use (`/boot/dtb/rockchip/rk3576-recomputer-devkit.dtb`).
-- [ ] **T-PMIC1** RK806 rails match the DT (`/sys/kernel/debug/regulator/regulator_summary`): cpu/npu/gpu/logic ranges, vccio_sd_s0 3.3 V → 1.8 V on UHS cards.
+- [x] **T-BOOT1** Boots edge from NVMe via SPI u-boot; record kernel version, board IP(s), RAM size/type from the DDR blob banner on UART.
+  - 2026-11-23: 7.4.0-rc4-edge #10 from NVMe via SPI u-boot 2026.07; end0 .176 / end1 .177; DDR blob v1.12: **LPDDR5 2736 MHz, 8 GB** (2ch x 4096 MB, 2 CS). u-boot: `pca953x gpio@21: Error reading output register` (u-boot DT, not Linux), no saved env yet (bad CRC → defaults).
+- [x] **T-BOOT2** `dmesg --level=err,warn` clean of DT-related errors (missing supplies, probe deferrals that never resolve, pinctrl conflicts); `cat /sys/kernel/debug/devices_deferred` empty.
+  - 2026-11-23: devices_deferred empty, no failed units. Noise only: pm-domain `Failed to create device link (0x180) with supplier 1-0023` for domain@0/@4 (sync-state-only link to the RK806, harmless); dwmac `Can not read property: tx_delay/rx_delay` (expected with rgmii-id); `simple-amplifier ... supply VCC not found` (F3); `HDMI Sink doesn't support RGB` (from the empty EDID, see T-HDMI1).
+- [x] **T-BOOT3** `/proc/device-tree/model` and `compatible` are the series values; Armbian dtb in use (`/boot/dtb/rockchip/rk3576-recomputer-devkit.dtb`).
+  - 2026-11-23: model/compatible = series values; `fdtfile=rockchip/rk3576-recomputer-devkit.dtb`.
+- [x] **T-PMIC1** RK806 rails match the DT (`/sys/kernel/debug/regulator/regulator_summary`): cpu/npu/gpu/logic ranges, vccio_sd_s0 3.3 V → 1.8 V on UHS cards.
+  - 2026-11-23: All rails as in the DT; vdd_gpu_s0 and vdd_npu_s0 list the power-controller domain as consumer (pd_gpu/pd_npu domain-supply); vcc5v0_usb30_host/vcc5v0_host on via PCA9535 lines 1/2. vccio_sd 1.8 V switch pending T-SD1.
 - [ ] **T-PMIC2** `reboot` comes back cleanly; `poweroff` powers the board off (RK806 system-power-controller), power button/DC re-power boots again.
-- [ ] **T-CPU1** cpufreq scales on both clusters (`cpupower frequency-info`, a short stress), no regulator errors.
+- [x] **T-CPU1** cpufreq scales on both clusters (`cpupower frequency-info`, a short stress), no regulator errors.
+  - 2026-11-23: policy0 408–2016 MHz, policy4 408–2208 MHz; 3 min stress-ng --cpu 8 at max clocks, no throttling, no regulator errors, back to 408 MHz at idle.
 
 ### Storage
-- [ ] **T-NVME1** NVMe on pcie0: link speed/width (`lspci -vv`: 5 GT/s x1), `fio`/`dd` read ~400 MB/s, no AER errors.
+- [x] **T-NVME1** NVMe on pcie0: link speed/width (`lspci -vv`: 5 GT/s x1), `fio`/`dd` read ~400 MB/s, no AER errors.
+  - 2026-11-23: Kingston NV2 1 TB, link 5 GT/s x1 (device downgraded from 16 GT/s x4, as expected), `dd` O_DIRECT read 347 MB/s, no AER errors.
 - [ ] **T-SD1** microSD: card detect on hot-insert/remove (GPIO0_A7 via sdmmc_det), mounts, UHS mode (SDR104 if the card supports it; `cat /sys/kernel/debug/mmc0/ios`), read throughput.
 - [ ] **T-SPI1** SPI NOR on sfc0: `/dev/mtd0` present with the right size/JEDEC ID; `fw_printenv` reads the u-boot env at 0xc00000.
 - [ ] **T-SPI2** `fw_setenv` a test var, reboot, read it in u-boot (UART) and back in Linux; remove it.
 
 ### Ethernet
-- [ ] **T-ETH1** gmac0 (end0, RTL8211F addr 1) and gmac1 (end1, addr 0) link at 1000/full; MACs stable across reboots.
-- [ ] **T-ETH2** `rgmii-id` on both: 120 s iperf3 each direction per port (arp_ignore/announce + per-source routes as on the Meko), ~940 Mbit/s, zero `mmc_rx_crc_error`/rx errors in `ethtool -S`. If gmac0 fails like on the Meko, try rgmii-rxid + tx_delay.
+- [x] **T-ETH1** gmac0 (end0, RTL8211F addr 1) and gmac1 (end1, addr 0) link at 1000/full; MACs stable across reboots.
+  - 2026-11-23: Both 1000/full; MACs 66:48:47:3e:83:52/53 (u-boot), same after reboot.
+- [x] **T-ETH2** `rgmii-id` on both: 120 s iperf3 each direction per port (arp_ignore/announce + per-source routes as on the Meko), ~940 Mbit/s, zero `mmc_rx_crc_error`/rx errors in `ethtool -S`. If gmac0 fails like on the Meko, try rgmii-rxid + tx_delay.
+  - 2026-11-23: Both `rgmii-id`, 120 s iperf3 per port and direction: end0 926 (to board) / 903 (from board) Mbit/s, end1 939 / 938 Mbit/s; mmc_rx_crc_error 0 on both; 1400-byte pings 0% loss. No delay tuning needed (unlike the Meko).
 - [ ] **T-ETH3** Link down/up (cable pull) recovers on both ports; reboot 3x, both ports come up every time (PHY reset timing).
 
 ### USB host
-- [ ] **T-USB1** `lsusb -t`: drd1 xHCI has a SuperSpeed root hub; the two GL852G hubs enumerate (hub reset hog GPIO0_C3).
-- [ ] **T-USB2** USB 3 stick in the stacked Type-A USB3 port enumerates at 5000M, throughput OK.
+- [x] **T-USB1** `lsusb -t`: drd1 xHCI has a SuperSpeed root hub; the two GL852G hubs enumerate (hub reset hog GPIO0_C3).
+  - 2026-11-23: drd1 xHCI: USB2 root → GL850G (05e3:0610) → second GL850G on port 4; SuperSpeed root hub with 1 port.
+- [x] **T-USB2** USB 3 stick in the stacked Type-A USB3 port enumerates at 5000M, throughput OK.
+  - 2026-11-23: SanDisk Extreme Pro (BOT, not UAS) on the USB3 Type-A port at 5000M, `dd` O_DIRECT read 153 MB/s (stick-limited in BOT mode, plausibly).
 - [ ] **T-USB3** A device in each USB 2.0 Type-A port (via the hubs) enumerates at 480M.
-- [ ] **T-USB4** VBUS: unbind/rebind or `regulator_summary` shows vcc5v0_host / vcc5v0_usb30_host on (PCA9535 pins 2/1).
+- [x] **T-USB4** VBUS: unbind/rebind or `regulator_summary` shows vcc5v0_host / vcc5v0_usb30_host on (PCA9535 pins 2/1).
+  - 2026-11-23: PCA9535 line 1 `USB_USB30_PWREN_H` → vcc5v0-usb30-host, line 2 `USB_HOST_PWREN_H` → vcc5v0-host, both output/on.
 
 ### USB-C (AW35615 driven as fusb302, source only)
-- [ ] **T-TC1** fusb302 driver probes the AW35615 (device ID read, no I2C errors); `/sys/class/typec/port0` exists, power role source.
+- [x] **T-TC1** fusb302 driver probes the AW35615 (device ID read, no I2C errors); `/sys/class/typec/port0` exists, power role source.
+  - 2026-11-23: fusb302 driver reads device ID 0x91 from the AW35615, no I2C errors; port0 power_role [source], port_type [source]. `tcpm: Unable to find pd-revision property` (info).
 - [ ] **T-TC2** Sink detection with the 5V/1A PDO (Rp-1.5/default; Meko failed with Rp-3.0): plugging the USB-C stick gives attach, VBUS on (GPIO2_B6, SY6280), orientation reported.
 - [ ] **T-TC3** USB 3 in normal orientation: stick / RTL8156 at 5000M, throughput OK.
 - [ ] **T-TC4** USB 3 in reverse orientation, and hot flips normal↔reverse: PHY re-init (`flipped=yes/no`), 5000M every time (needs dwc3 glue + usbdp part3, in Armbian).
@@ -91,37 +120,53 @@ Check items off as we go (`- [x]`), with a short result after the ID. Series-rel
 
 ### Display
 - [ ] **T-HDMI1** HDMI-A-1 connected, EDID read, console + `modetest` 1080p60 stable (user confirms picture); 4K if the monitor supports it.
+  - 2026-11-23: **EDID read fails** with the small TV on the HDMI port: DDC (dw-hdmi-qp internal I2C, i2c-11) ACKs 0x50, every read gives `i2c read error` / `failed to get edid`, so the modes fall back to 1024x768 (user sees a login prompt). The same TV's EDID reads fine through the A2119 (DP AUX). Next: another monitor/cable on HDMI; vendor image baseline; vendor sets `ddc-i2c-scl-high/low-time-ns` 4812/5000 (mainline hardcodes I2CM_FM_SCL_CONFIG0 0x085c085c).
 - [ ] **T-HDMI2** HDMI hotplug (unplug/replug) restores the picture.
 - [ ] **T-HDMI3** HDMI audio (sai6 / hdmi_sound): `speaker-test` on the HDMI card, user hears L/R.
-- [ ] **T-DP1** DP alt mode, Apple A2119 → HDMI monitor: Enter Mode, pin assignment, HPD, DP-1 connected, link trained, 1080p60 `modetest` stable (user confirms).
+- [x] **T-DP1** DP alt mode, Apple A2119 → HDMI monitor: Enter Mode, pin assignment, HPD, DP-1 connected, link trained, 1080p60 `modetest` stable (user confirms).
+  - 2026-11-23: A2119 → small TV (RTK '32V3H-H6A', 720p native): reverse orientation, Enter Mode OK, Apple USB3 hub at 5000M, DP-1 connected, EDID read (256 B), modetest 1280x720@60 stable (user). **Issue (kernel, not DT):** the first probe after attach kept the no-EDID fallback modes (1024x768...), so fbcon ran in a mode the TV doesn't list ("picture comes and goes"); `echo detect > .../card0-DP-1/status` re-probed and got the EDID modes. `typec_displayport: no extcon found for current port, not notifying hpd change`.
 - [ ] **T-DP2** DP alt mode in the other orientation, and hot flips: retrain on its own, picture back.
 - [ ] **T-DP3** DP alt mode with a USB 3 stick on the adapter's USB-A: 5000M (pin assignment D) together with the picture.
 - [ ] **T-DP4** Cold boot with the adapter plugged: picture comes up (boot-time HPD needs the drm/connector OOB cache patch, in Armbian).
 - [ ] **T-DP5** HDMI and DP alt mode at the same time (VP0 + VP1), both outputs with a picture.
-- [ ] **T-DPA1** (Armbian-only) DP audio over S/PDIF on the alt mode output: `speaker-test` on the DP0 card, user hears L/R; check the spdif3 frac mux isn't left on the gated divider (clk POST_RATE_CHANGE fix).
+- [x] **T-DPA1** (Armbian-only) DP audio over S/PDIF on the alt mode output: `speaker-test` on the DP0 card, user hears L/R; check the spdif3 frac mux isn't left on the gated divider (clk POST_RATE_CHANGE fix).
+  - 2026-11-23: speaker-test on the DP0 card (spdif_tx3) through the A2119 → TV speakers: user heard L/R correct.
 
 ### Analog audio (ES8311)
-- [ ] **T-AUD1** Card "reComputer ES8311" probes; codec on i2c4 0x18, MCLK 12.288 MHz from SAI1.
-- [ ] **T-AUD2** Headphone playback L/R correct and clean (`speaker-test -c2 -t wav`), headphone switch GPIO2_A6 follows DAPM.
+- [x] **T-AUD1** Card "reComputer ES8311" probes; codec on i2c4 0x18, MCLK 12.288 MHz from SAI1.
+  - 2026-11-23: Cards DP0, RK3576 HDMI, reComputer ES8311 (SAI1); headphone switch and jack GPIOs claimed.
+- [x] **T-AUD2** Headphone playback L/R correct and clean (`speaker-test -c2 -t wav`), headphone switch GPIO2_A6 follows DAPM.
+  - 2026-11-23: After F1: clean (user). ES8311 is a mono DAC: `Mono DAC Source Mux` Left/Right selects the channel on both ears (verified). Defaults are silent: DAC volume 0% and Output Mode Lineout; set `DAC` 75% and `Output Mode` Headphones (UCM/userspace, not DT).
 - [ ] **T-AUD3** Jack detect (GPIO2_B7): plug/unplug shows as a jack event (`evtest` / `amixer` Headphone Jack control).
+  - 2026-11-23: **FAIL → F1**: jack reads inverted (GPIO2_B7 high = plugged, DT says ACTIVE_LOW), so DAPM switches the headphone amp off with a headset in. With the fdtput-patched dtb: jack "on" with the headset in, switch GPIO2_A6 high, playback audible. Unplug event check still to do.
 - [ ] **T-AUD4** Headset mic capture (MIC1, CTIA): `arecord` gives non-silent samples at a sane level.
+  - 2026-11-23: Path works but needs userspace setup: with defaults (ADC HPF off, ADC Scale +24 dB) capture is a constant 0x7fff (DC offset saturates). With `ADC HPF Capture Switch` on, `ADC Scale` 0 dB, `PGA` 18 dB: idle ~-87 dBFS, speech only ~-70 dBFS (peaks ~300–3000). **Mic level is low**: check mic bias / headset pinout in the schematic or on the vendor image (T-VEN1).
 - [ ] **T-AUD5** If any of AUD2/AUD4 fail: retest knowing Armbian carries the SAI "32-bit slots in provider mode" fix; note what the series depends on.
 
 ### Keys, LEDs, misc I2C
 - [ ] **T-KEY1** `evtest`: recovery button → KEY_VENDOR (saradc ch1 ~18 mV pressed), maskrom button → KEY_SETUP (ch0); no spurious events at idle.
-- [ ] **T-LED1** RGB LED: `/sys/class/leds/{red,green,blue}:*` names, each colour turns on/off; blue heartbeat default.
+  - 2026-11-23: Recovery: KEY_VENDOR events on adc-keys-1 (ch1 idle raw ~4084, pressed ~40). **Maskrom: no events → F2** (ch0 idles at ~726 mV from the boot strap; pressed raw ~40). Retest with the patched dtb pending.
+- [x] **T-LED1** RGB LED: `/sys/class/leds/{red,green,blue}:*` names, each colour turns on/off; blue heartbeat default.
+  - 2026-11-23: `red:indicator`, `green:indicator`, `blue:heartbeat` (PCA9535 lines 8/10/9); red and green each lit alone (user); blue heartbeat at boot.
 - [ ] **T-RTC1** pcf8563 rtc0: `hwclock -r/-w`, time survives a power cycle (with backup battery, if fitted); alarm IRQ (GPIO0_A5) via `rtcwake -m no -s 10`.
-- [ ] **T-EEP1** 24c256 at 0x57 (1.8 V): readable via `/sys/bus/nvmem/devices/*/nvmem`; note contents (MAC/serial?). Don't write.
-- [ ] **T-EXP1** PCA9535 at 0x21: `gpioinfo` shows the line names; LTE_RESET/LoRa lines untouched.
+  - 2026-11-23: rtc-pcf8563 4-0051 → rtc0, `hwclock -w/-r` OK, alarm IRQ (GPIO0_A5) fires (count 0→1, AF cleared; minute-resolution alarm). Power-cycle retention to do.
+- [x] **T-EEP1** 24c256 at 0x57 (1.8 V): readable via `/sys/bus/nvmem/devices/*/nvmem`; note contents (MAC/serial?). Don't write.
+  - 2026-11-23: nvmem `4-00572` readable: ASCII `rk35xx00A0SN261800054` then 0xff (serial/board ID, no MAC). Not written.
+- [x] **T-EXP1** PCA9535 at 0x21: `gpioinfo` shows the line names; LTE_RESET/LoRa lines untouched.
+  - 2026-11-23: gpiochip5 `4-0021`, 16 lines named (MIPI_DPHY_CSI0_IO1, USB_*_PWREN_H, BRD_ID_WP, LTE_RESET, LoRaWan_SX1262_CS, USER_LED_R/B/G); LTE/LoRa lines inputs, untouched.
 - [ ] **T-HDR1** i2c3 on the header: `i2cdetect -y 3` finds the SSD1306 (0x3c); drive it (ssd130x DRM driver or userspace) if easy.
+  - 2026-11-23: `i2cdetect -y -r 3` finds the SSD1306 at 0x3c. Driving it still to do.
 - [ ] **T-HDR2** (optional) uart5 / spi3 on the header: not wired; just confirm they stay disabled and don't conflict.
 
 ### GPU / NPU / fan / thermal
 - [ ] **T-GPU1** Panfrost probes (Mali-G52), `pd_gpu` holds vdd_gpu_s0 (`regulator_summary`), kmscube renders on HDMI (user confirms), GPU devfreq scales.
 - [ ] **T-NPU1** (Armbian-only) rocket probes both cores, `/dev/accel/accel0`; `pd_npu` holds vdd_npu_s0.
+  - 2026-11-23: rocket bound to 27700000.npu and 27708000.npu, `/dev/accel/accel0`; npu domains runtime-off at idle. pd_npu domain-supply in regulator_summary. Load test pending (T-NPU2).
 - [ ] **T-NPU2** (Armbian-only) Mesa Teflon docker (as on the Meko) MobileNet v1 classification works, record ms/inference. Check first that the image's Mesa supports RK3576.
-- [ ] **T-FAN1** (Armbian-only) pwm-fan: off at idle, steps up with the package_thermal trips under load (stress), tach RPM plausible (pulses-per-revolution 4?).
-- [ ] **T-THM1** tsadc: all thermal zones read sane values; no critical trips under a 10 min stress with the fan.
+- [x] **T-FAN1** (Armbian-only) pwm-fan: off at idle, steps up with the package_thermal trips under load (stress), tach RPM plausible (pulses-per-revolution 4?).
+  - 2026-11-23: pwm-fan: idle pwm 32 (~670 rpm, trip0 35 °C already crossed at 36 °C idle, so never fully off), at 45 °C pwm 48 (~1120 rpm), back down after the load. Tach plausible.
+- [x] **T-THM1** tsadc: all thermal zones read sane values; no critical trips under a 10 min stress with the fan.
+  - 2026-11-23: 6 zones sane (36–38 °C idle); 3 min stress-ng (user: 3 min only): max 50 °C big / 49 little / 45 package, no throttling.
 
 ### Vendor baseline (only when needed)
 - [ ] **T-VEN1** For any failing item, compare on the Seeed vendor 6.1 image (same board): AW35615 behaviour, audio levels, Ethernet delays, DP alt mode.
