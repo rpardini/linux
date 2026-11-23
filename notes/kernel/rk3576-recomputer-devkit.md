@@ -14,7 +14,7 @@
 - Cover AI sentence (user's wording, 2026-11-23): "Cleanups, ordering and naming were done with Claude's help, based on review feedback on recent series."
 - Cover text source: session scratchpad `k11-cover.txt`; to edit, write the text without the tracking block and `GIT_EDITOR="cp <file>" b4 prep --edit-cover`.
 - Open, not blocking v1: F3 (amp VCC-supply), F4 (VP1 dclk from GPLL, 2560x1440 over DP), F5 (SD max-frequency 100 MHz?), T-SD1 first-insert failure, T-AUD4 low mic level, T-DP4 cold boot with the adapter, T-TC6 device mode (tcpm PD interop with the Mac), T-NPU2 (Mesa RK3576). Vendor DT fixes V1/V2.
-- Board: still boots the CI dtb patched with fdtput (= F1/F2, same as the new DT); original in `.orig-ci`. Next Armbian build replaces it.
+- Board: `/boot/extlinux/extlinux.conf` (2026-11-23), `prompt 0`/`timeout 10`, no menu; `default edge` (Armbian edge 7.4-rc4, CI dtb patched with fdtput = F1/F2, original `.orig-ci`) or `default vendor` (6.1.172 with RK15, `console=ttyFIQ0`). Switch by editing `default` from Linux. Raw `initrd.img-*` (not uInitrd). boot.scr stays as the fallback; /boot Image/uInitrd/dtb symlinks point back at edge after the vendor deb install.
 
 ## DT fixes to do (from board tests)
 
@@ -68,9 +68,11 @@ Full report: session scratchpad `sch/crosscheck.md` (Sonnet subagent; key points
 
 From the same board tests. For the Armbian vendor kernel (RK topics); not started.
 
-- [ ] **V1** `adc-keys`: one key `volumeup-key`, KEY_VOLUMEUP, `press-threshold-microvolt = <1750000>` on saradc ch1. The recovery button pulls ch1 from ~1.79 V **down to ~18 mV**, so 1.75 V is next to the keyup level (1.8 V) and the press is unreliable at best. Should be press ~0 V (and arguably KEY_VENDOR / label "recovery", as in the mainline DT).
-- [ ] **V2** No maskrom key: saradc ch0 (SARADC_VIN0_BOOT) idles at ~728 mV (boot strap config 5) and drops to ~18 mV when pressed. A second adc-keys with `keyup-threshold-microvolt = <728000>` would add it (same as F2).
+- [x] **V1** `adc-keys`: one key `volumeup-key`, KEY_VOLUMEUP, `press-threshold-microvolt = <1750000>` on saradc ch1. The recovery button pulls ch1 from ~1.79 V **down to ~18 mV**, so 1.75 V is next to the keyup level (1.8 V) and the press is unreliable at best. Should be press ~0 V (and arguably KEY_VENDOR / label "recovery", as in the mainline DT).
+- [x] **V2** No maskrom key: saradc ch0 (SARADC_VIN0_BOOT) idles at ~728 mV (boot strap config 5) and drops to ~18 mV when pressed. A second adc-keys with `keyup-threshold-microvolt = <728000>` would add it (same as F2).
 - jack detect is already right in the vendor DT (`hp-det-gpio` ACTIVE_HIGH); the mainline DT has it wrong (F1).
+- Done 2026-11-23 (RK15): commit "arm64: dts: rockchip: recomputer-rk3576-devkit: fix the adc keys" on the user's fork branch `nyanmisaka-rk-6.1-rkr7.2-fixes` (rebased onto upstream rk-6.1-rkr7.2 first, user pushed; RK1 DEBUG commit kept below it; backup `backup/nyanmisaka-rk61-fixes-pre-rebase-20261123`). User's choices: 6.1 only, keep KEY_VOLUMEUP. Recovery press threshold 1750000 → 0 (#483 had moved it from 1750 µV, which was nearly right); new `adc-keys-maskrom` (ch0, KEY_SETUP, keyup 728000). Not touched: the same #483 value in `rk3588-recomputer-rk3588-devkit.dts`.
+- Tested 2026-11-23 on Armbian vendor 6.1.172 (built with `compile.sh rpardini-generic kernel BOARD=recomputer-rk3576-devkit BRANCH=vendor`; userpatches redirect rk-6.1-rkr7.2 to the fork branch): recovery → KEY_VOLUMEUP press/release, maskrom → KEY_SETUP press/release, headset unplug/replug → SW_HEADPHONE_INSERT + SW_MICROPHONE_INSERT 0/1 (jack polarity correct). Idle ADC same as mainline (ch0 ~1654, ch1 ~4084). Vendor dmesg noise (not ours): fiq_debugger "could not install nmi irq handler", dw-pcie 2a200000 "Failed to initialize host", usb2phy IRQ index 0.
 
 ## Board test plan
 

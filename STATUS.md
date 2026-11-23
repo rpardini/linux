@@ -119,6 +119,7 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 |---|---|---|---|---|---|
 | RK1 | Blade 3 fusb302 PD console tracing | `rk61/blade3-fusb302-pd-debug` | debug | keep | DO NOT UPSTREAM |
 | RK2 | bcmdhd: build SDIO and PCIe as two modules | `rk61/bcmdhd-pcie-sdio` | PR draft open | someone else picking it up | |
+| RK15 | reComputer RK3576 Dev Kit: adc keys (recovery press threshold, maskrom key) | `nyanmisaka-rk-6.1-rkr7.2-fixes` (on top of RK1's DEBUG commit) | wip | board-tested 2026-11-23 on vendor 6.1.172; PR to armbian/linux-rockchip (user) | DT fixes V1/V2 from K11 board tests; worktree `kernel-rk61-fixes`; notes [`notes/kernel/rk3576-recomputer-devkit.md`](notes/kernel/rk3576-recomputer-devkit.md) |
 
 ### Landed in armbian/linux-rockchip (checked 2026-11-06; not migrated)
 
