@@ -85,8 +85,12 @@ Cover: "rockchip: fix on-board SATA on RK3588 and RK356x" (retitled 2026-11-09, 
   - `ahci-common.yaml`: `phys` maxItems 1, `phy-names` optional, const `sata-phy`, so index 0 == "sata-phy" on valid DTs. In-tree users: RK3576, RK3568 sata0, TI dra7 (no subnodes, same PHY as before); RK3588 and RK356x sata1/2 (subnodes).
   - User decision: one patch, worded to stay very close to Linux. New `dwc_ahci_get_phy()`: `dev_get_child_count()` → `generic_phy_get_by_index()`, else the first enabled subnode's `generic_phy_get_by_index_nodev()` (its error fails the probe, as in Linux), else `-ENODEV`. Left out: Linux's optional PHY, and `reg`/port mask.
   - Retitled: "ata: dwc_ahci: get the PHY like Linux's libahci_platform".
+  - Then shortened (user): one-line comment, no loop braces; commit message only says what it does and which SoCs it fixes. The reasoning (Linux, binding's single PHY, RK3576/RK3568 sata0/TI DRA7 unchanged) and "Only tested on RK3588" moved into cover point (1) and the Tested paragraph.
+  - b4 quirk: `--auto-to-cc` appends a second To/Cc block after the changelog; delete it (recipients belong above `---`).
+  - Quentin is Cc'd at both addresses (MAINTAINERS u-boot@0leil.net, R-b cherry.de) on purpose (user).
 - 3/3 keeps the user's authorship (K9 still not applied on 2026-11-26).
 - Built rock5b-rk3588 and odroid-m1-rk3568 (`.build-<defconfig>`), clean. am57xx (arm32) not built: no cross toolchain.
 - `b4 prep --check` clean; `b4 send -o` output checked (recipients the same as v1, plus Quentin's cherry.de address).
 - Backup: `backup/u1-v1-pre-quentin`.
-- Next: Blade 3 retest (scsi scan + ums) on an Armbian v2026.10 build, then the user sends. No reply to Quentin on the list; the v2 changelog answers him.
+- Armbian: `u-boot/v2026.10/rk35xx-sata-fixes-v2.patch` is a `b4 am -T` dump of the local v2 (placeholder Message-Ids); after sending, regenerate with `30-armbian-b4.sh U1` but watch for K9's R-bs (Shawn Lin, Sebastian Reichel) leaking into 3/3 via `-t`.
+- Next: the user builds and tests on the Blade 3 (scsi scan + ums), then sends. No reply to Quentin on the list; the v2 changelog answers him.
