@@ -76,3 +76,17 @@ Cover: "rockchip: fix on-board SATA on RK3588 and RK356x" (retitled 2026-11-09, 
 - Still to do:
   - Armbian PR: cherry-pick armbian-build `extensions` 222d20421 onto armbian/build main (rpardini/armbian-build).
   - Post the iav reply there, with a link to this series.
+
+## v2 (prepared 2026-11-26): Quentin Schulz's v1 review
+
+- 2/3, 3/3: `Reviewed-by: Quentin Schulz <quentin.schulz@cherry.de>` (added by hand; `b4 trailers -u` hung on lore).
+- 1/3, his two points: (a) ignore phy-names and take the first PHY, like Linux; (b) no fallback: subnodes only if there are any, else the controller node, like Linux.
+  - Linux: `drivers/ata/libahci_platform.c` `ahci_platform_get_resources()` (shared by ~15 AHCI drivers, incl. `ahci_dwc.c` for `snps,dwc-ahci`): `of_get_child_count()` → enabled children only, else controller node; `devm_of_phy_get(dev, node, NULL)` = first PHY. Nothing in it is Rockchip-specific.
+  - `ahci-common.yaml`: `phys` maxItems 1, `phy-names` optional, const `sata-phy`, so index 0 == "sata-phy" on valid DTs. In-tree users: RK3576, RK3568 sata0, TI dra7 (no subnodes, same PHY as before); RK3588 and RK356x sata1/2 (subnodes).
+  - User decision: one patch, worded to stay very close to Linux. New `dwc_ahci_get_phy()`: `dev_get_child_count()` → `generic_phy_get_by_index()`, else the first enabled subnode's `generic_phy_get_by_index_nodev()` (its error fails the probe, as in Linux), else `-ENODEV`. Left out: Linux's optional PHY, and `reg`/port mask.
+  - Retitled: "ata: dwc_ahci: get the PHY like Linux's libahci_platform".
+- 3/3 keeps the user's authorship (K9 still not applied on 2026-11-26).
+- Built rock5b-rk3588 and odroid-m1-rk3568 (`.build-<defconfig>`), clean. am57xx (arm32) not built: no cross toolchain.
+- `b4 prep --check` clean; `b4 send -o` output checked (recipients the same as v1, plus Quentin's cherry.de address).
+- Backup: `backup/u1-v1-pre-quentin`.
+- Next: Blade 3 retest (scsi scan + ums) on an Armbian v2026.10 build, then the user sends. No reply to Quentin on the list; the v2 changelog answers him.
