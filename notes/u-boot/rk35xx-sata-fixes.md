@@ -93,4 +93,18 @@ Cover: "rockchip: fix on-board SATA on RK3588 and RK356x" (retitled 2026-11-09, 
 - `b4 prep --check` clean; `b4 send -o` output checked (recipients the same as v1, plus Quentin's cherry.de address).
 - Backup: `backup/u1-v1-pre-quentin`.
 - Armbian: `u-boot/v2026.10/rk35xx-sata-fixes-v2.patch` is a `b4 am -T` dump of the local v2 (placeholder Message-Ids); after sending, regenerate with `30-armbian-b4.sh U1` but watch for K9's R-bs (Shawn Lin, Sebastian Reichel) leaking into 3/3 via `-t`.
-- Next: the user builds and tests on the Blade 3 (scsi scan + ums), then sends. No reply to Quentin on the list; the v2 changelog answers him.
+### v2 rework (2026-11-27): 1/3 split in two (Quentin's 2nd reply, `d76caaa3-8dc0-4eb5-80de-a412888ec046@0leil.net`)
+- Now 4 patches: 1/4 `ata: dwc_ahci: use the first PHY, ignoring phy-names` (one-liner, by_name → by_index 0); 2/4 `ata: dwc_ahci: get the PHY from the sata-port subnodes if any` (Link to Heiko's DT change, Cc Jonas, "fixes probing" wording).
+- No helper function anymore (user): the subnode lookup is inline in `dwc_ahci_probe()`. Final code same behaviour as the earlier v2 (diff vs `backup/u1-v2-pre-split` is helper → inline only).
+- 1/4 and 2/4 got the SoB from the user afterwards (see below).
+- Cover point (1) and changelog updated for the split; 3/4, 4/4 unchanged (Quentin's R-b).
+- Built rock5b at 1/4 and at the tip, odroid-m1 at the tip: clean. `b4 prep --check` clean, `b4 send -o` checked.
+- Backups: `backup/u1-v1-pre-quentin`, `backup/u1-v2-pre-split`.
+- Armbian dump regenerated (4 patches, still placeholder Message-Ids), new local commit "SATA fixes: v2: split dwc_ahci PHY patch (not sent yet)".
+
+- 2026-11-27: user added SoB (rebase --exec -s doubled the SoB on 3/4, 4/4 after the R-b; dropped, backup `backup/u1-v2-dup-sob`). Armbian dump regenerated with SoBs.
+- 2026-11-27 Blade 3 test (CaptainOS node, root on the mSATA SSD, u-boot on eMMC via `linux-u-boot-mixtile-blade3-edge` + `write_uboot_platform … /dev/mmcblk0`; env in boot0/boot1 untouched): `Pc721` u-boot, `scsi scan` finds the mSATA SSD (no PHY error), capacity 1000215216 x 512 (correct). User also checked UMS and booting from SATA: both work.
+
+- Sent v2 2026-11-27 (user): <https://lore.kernel.org/u-boot/20261127-rk3588-sata-fixes-v2027-01-v2-0-dbdf7770972a@pardini.net/>. Armbian `rk35xx-sata-fixes-v2.patch` regenerated from lore with `30-armbian-b4.sh U1`; K9's R-bs (Shawn Lin, Sebastian Reichel) that `-t` leaked into 4/4 removed by hand.
+
+**Resume here:** wait for v2 review/apply; on replies, `20-lore.sh all U1`. When K9 is merged, consider Yifeng's authorship on 4/4 (as in K9 v2).

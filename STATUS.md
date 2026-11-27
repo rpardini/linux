@@ -57,8 +57,10 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 - Sashiko v1 (3 findings on 3/3, fixed in v2): <https://sashiko.dev/#/patchset/20261120-rk3588-mekotronics-r58x-pro-v1-0-4e70c077c7b4%40pardini.net>
 - Sashiko v2 (no findings): <https://sashiko.dev/#/patchset/20261123-rk3588-mekotronics-r58x-pro-v2-0-2a3430cf5f88%40pardini.net>
 
-### U1: RK3588/RK356x SATA fixes, u-boot (sent v1)
+### U1: RK3588/RK356x SATA fixes, u-boot (sent v2)
 
+- Lore, v2 thread: <https://lore.kernel.org/u-boot/20261127-rk3588-sata-fixes-v2027-01-v2-0-dbdf7770972a@pardini.net/>
+- Patchwork, U-Boot (ozlabs, v2 cover): <https://patchwork.ozlabs.org/project/uboot/cover/20261127-rk3588-sata-fixes-v2027-01-v2-0-dbdf7770972a@pardini.net/>
 - Lore, v1 thread: <https://lore.kernel.org/u-boot/20261109-rk3588-sata-fixes-v2027-01-v1-0-e54ca8e68f18@pardini.net/>
 - Lore, all versions: <https://lore.kernel.org/all/?q=b%3A20261024-rk3588-sata-fixes-v2027-01-892bf10a3512>
 - Patchwork, U-Boot (ozlabs, v1 cover): <https://patchwork.ozlabs.org/project/uboot/cover/20261109-rk3588-sata-fixes-v2027-01-v1-0-e54ca8e68f18@pardini.net/>
@@ -144,7 +146,7 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| U1 | RK3588/RK356x SATA: dwc_ahci sata-port PHY, ahci READ CAPACITY last LBA, combphy pipe_con1 (sata2 6G, K9 twin) | `b4/rk35xx-sata-fixes` | sent v1 (2026-11-09, main v2027.01-rc1+); v2 prepared (2026-11-26) | Blade 3 retest of v2, then user sends. Quentin Schulz reviewed v1 2026-11-26: R-b on 2/3 and 3/3, 1/3 reworked to match Linux's libahci_platform (see notes); 3/3 Yifeng authorship (as in K9 v2) waits for K9 to be merged (user 2026-11-15); no Sashiko (U-Boot list not covered). Links: [Sent series](#u1-rk3588rk356x-sata-fixes-u-boot-sent-v1) | change-id `20261024-rk3588-sata-fixes-v2027-01-892bf10a3512`; worktree `u-boot-rk35xx-sata-fixes`; Arm: `u-boot/v2026.10/rk35xx-sata-fixes-v1.patch`; notes `notes/u-boot/rk35xx-sata-fixes.md`, `notes/u-boot/BLADE3-SATA-REPORT.md` |
+| U1 | RK3588/RK356x SATA: dwc_ahci sata-port PHY, ahci READ CAPACITY last LBA, combphy pipe_con1 (sata2 6G, K9 twin) | `b4/rk35xx-sata-fixes` | sent v2 (2026-11-27, 4 patches; v1 2026-11-09, main v2027.01-rc1+) | await review / apply (Kever). v2 tested on Blade 3 (scsi scan, SATA boot, UMS). Quentin Schulz reviewed v1 2026-11-26: R-b on 2/3 and 3/3, 1/3 reworked to match Linux's libahci_platform and split in two at his request (2026-11-27, see notes); 3/3 Yifeng authorship (as in K9 v2) waits for K9 to be merged (user 2026-11-15); no Sashiko (U-Boot list not covered). Links: [Sent series](#u1-rk3588rk356x-sata-fixes-u-boot-sent-v2) | change-id `20261024-rk3588-sata-fixes-v2027-01-892bf10a3512`; worktree `u-boot-rk35xx-sata-fixes`; Arm: `u-boot/v2026.10/rk35xx-sata-fixes-v2.patch`; notes `notes/u-boot/rk35xx-sata-fixes.md`, `notes/u-boot/BLADE3-SATA-REPORT.md` |
 | U2 | tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 USB-C1 sink-only; Sebastian Reichel's tcpm fixes | — (on UA1; was `mainline/blade3-fusb302-tcpm`) | needs port | port onto v2026.10 | `rk3588-mixtile-blade3-u-boot.dtsi` is not in v2026.10; Arm: `u-boot/v2026.10/board_mixtile-blade3/020-*`; reports `notes/u-boot/BLADE3-USBPD-REPORT.md`, `Blade3-usbpd-powering-submit.md` |
 | UA1 | Armbian context for U2 (+DEBUG, + full PD logs "keep forever") | `armbian-tree/blade3-edge-20261022-debug-usbpd` | debug | keep | |
 | U3 | PXE/extlinux over HTTP(S) + docs | `mainline/pxe-http-boot` | wip | b4 prep | Arm: `u-boot/v2026.{07,10}/pxe-over-http-v0.patch`; Armbian context UA2 `armbian-tree/pxe-http-boot` (has DEBUG) |
