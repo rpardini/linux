@@ -13,7 +13,11 @@
 - Backups: `backup/k12-pre-wording-20261128`, `backup/k12-pre-auto-to-cc-20261128`.
 - armbian-build `extensions` (local, not pushed; backup `backup/extensions-pre-blade3-upstream-dt-20261128`): bc851c375 series DT byte-identical, 0cf61f08d Armbian-only vendor 5-step fan curve. U-Boot DT copy untouched (user).
 - Board blade3c: extlinux `default k12` (series dtb in `/boot/dtb-k12/`), powered through the Fresco-Logic dock on USB-C1 at the end of the session; iperf3/kmscube/libdrm-tests/edid-decode/alsa-utils/v4l-utils installed (user OK). Teflon image `ghcr.io/rpardini/mesa-teflon-etnaviv-rocket-docker:latest` pulled.
-- Not done/possible later: mSATA `.dtso` (user: not in v1; test on blade3a first), microSD / HDMI-in / mini-PCIe / U.2 SATA tests, auto data-role (USB-C1 alt mode needs `echo host > /sys/class/typec/port0/data_role`).
+- **Cover edit (2026-11-28, later):** the USB-C1 data role swap sentence removed (user); SoBs/To/Cc kept; `b4 send -o` + dry-run regenerated (4 messages, signed). Backup `backup/k12-pre-cover-noswap-20261128`. Still ready; the user sends.
+- **Armbian udev rule (2026-11-28):** armbian-build commit "mixtile-blade3: udev rule to make USB-C1 the USB host on attach" (board `.csc`, `post_family_tweaks__mixtile_blade3_usbc1_data_role_host`, non-vendor branches): rule `90-mixtile-blade3-usbc1-host.rules` (typec_partner add under `1-0022`) → `systemd-run` → `/usr/lib/armbian/mixtile-blade3-usbc1-host` writes `host` to data_role, retrying on EAGAIN. Installed by hand on blade3c. Reboot with the dock on USB-C1: host, DP alt mode D, console on the dock's monitor (user), dock USB 3 at 5 Gbps, 12 V held.
+  - **Never swap USB-C1 back to device while DP alt mode is active:** it resets the port, the dock drops VBUS and the board loses power (happened 2026-11-28 21:36, my test; files not yet synced were lost).
+  - Replaying the attach event late on a running system (after that power loss) gave DP but no USB 3 ("USB0 root hub has no ports"): a dwc3/usbdp runtime-muxing race, not seen at boot. Watch for it in Sebastian's series.
+- Not done/possible later: mSATA `.dtso` (user: not in v1; test on blade3a first), microSD / HDMI-in / mini-PCIe / U.2 SATA tests, auto data-role in the kernel (tcpm has no sink-prefers-host policy; Armbian uses the udev rule).
 
 ## Sources
 
@@ -65,7 +69,7 @@ Report: session scratchpad `sch/crosscheck.md` (Sonnet; key points verified by h
 | boot / dmesg | clean; only pm-domain domain-supply device-link noise (as K11), sync_state pending on video codecs |
 | DRM | card0 with DP-1, DP-2, HDMI-A-1 (Armbian DT: no display card at all) |
 | USB-C0 + Apple A2119 | DP alt mode active (vdo 0x1c46), DP-1 1920x1080@60 on VP1, console seen by the user; both orientations (tcpm orientation 2 at boot, 1 after the user's flip); SanDisk on the adapter at 5 Gbps both ways |
-| USB-C1 + dock (Fresco Logic VID 0x1d5c, PD pass-through; model not noted) | The A2119 with the charger through it did **not** power the board. The dock does: 12 V sink contract, board comes up as UFP (data role device), so tcpm does no discovery; after `echo host > /sys/class/typec/port0/data_role` (DR_SWAP): DP alt mode active, DP-2 on VP2 (iiyama PLX2481H), console seen by the user; dock hub/SD reader/SanDisk/AX88179 at 5 Gbps; power held at 12 V. Flip on C1 skipped (user) |
+| USB-C1 + dock (Fresco Logic VID 0x1d5c, PD pass-through; model not noted) | The A2119 with the charger through it did **not** power the board. The dock does: 12 V sink contract, board comes up as UFP (data role device), so tcpm does no discovery; after `echo host > /sys/class/typec/port0/data_role` (DR_SWAP): DP alt mode active, DP-2 on VP2 (iiyama PLX2481H), console seen by the user; dock hub/SD reader/SanDisk/AX88179 at 5 Gbps; power held at 12 V. Flip on C1 skipped (user). The data role swap sentence was later dropped from the cover (user); Armbian handles it with a udev rule (below) |
 | GPU | kmscube (Mesa 25.0.7 Panfrost, Mali-G610) spinning cube seen on DP-2 and on HDMI0 |
 | HDMI0 | hotplug + EDID (iiyama PLX2481H) OK (modes appear after a probe, `echo detect > status`, while kmscube is master); kmscube seen; speaker-test L/R correct on the monitor speakers; frl-enable GPIO4_B1 drives high (TMDS) |
 | USB-C1 PD | 12 V / 1.67 A contract, stable over 3 reboots, no hard resets |
