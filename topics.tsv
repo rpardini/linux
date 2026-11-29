@@ -51,3 +51,4 @@ U4	u-boot	mainline/rk3528-e24c	radxa-e24c-26.07-split	copy	-	-	uboot-rpardini-ar
 U5	u-boot	mainline/rk3588-stable-gmac-mac	rk3588-stable-gmac-of-wip	copy	-	-	uboot-rpardini-armbian	-	-
 U6	u-boot	mainline/genio-mt8195-nio-12l	work-genio-mt8195-final	copy	-	-	uboot-rpardini-armbian	-	-
 UA3	u-boot	armbian-tree/blade3-vendor-20261022-pd-debug	armbian-armsurvivors-mixtile-blade3-vendor-20261022	copy	-	-	uboot-rpardini-armbian	-	-
+K34	kernel	mainline/pcie-ep-ntb-fixes	-	keep	-	-	kernel-rpardini-linux	-	pcie-ep-ntb

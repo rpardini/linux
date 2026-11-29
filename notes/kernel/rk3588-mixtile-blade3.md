@@ -17,6 +17,7 @@
 - **Armbian udev rule (2026-11-28):** armbian-build commit "mixtile-blade3: udev rule to make USB-C1 the USB host on attach" (board `.csc`, `post_family_tweaks__mixtile_blade3_usbc1_data_role_host`, non-vendor branches): rule `90-mixtile-blade3-usbc1-host.rules` (typec_partner add under `1-0022`) → `systemd-run` → `/usr/lib/armbian/mixtile-blade3-usbc1-host` writes `host` to data_role, retrying on EAGAIN. Installed by hand on blade3c. Reboot with the dock on USB-C1: host, DP alt mode D, console on the dock's monitor (user), dock USB 3 at 5 Gbps, 12 V held.
   - **Never swap USB-C1 back to device while DP alt mode is active:** it resets the port, the dock drops VBUS and the board loses power (happened 2026-11-28 21:36, my test; files not yet synced were lost).
   - Replaying the attach event late on a running system (after that power loss) gave DP but no USB 3 ("USB0 root hub has no ports"): a dwc3/usbdp runtime-muxing race, not seen at boot. Watch for it in Sebastian's series.
+- **U.2 PCIe endpoint (board to board, 2026-11-29):** separate note [`rk3588-mixtile-blade3-pcie-ep.md`](rk3588-mixtile-blade3-pcie-ep.md).
 - Not done/possible later: mSATA `.dtso` (user: not in v1; test on blade3a first), microSD / HDMI-in / mini-PCIe / U.2 SATA tests, auto data-role in the kernel (tcpm has no sink-prefers-host policy; Armbian uses the udev rule).
 
 ## Sources
