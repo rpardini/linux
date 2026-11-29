@@ -813,7 +813,12 @@ static int ntb_alloc_mw_buffer(struct ntb_transport_mw *mw,
 	 */
 	if (!IS_ALIGNED(dma_addr, align)) {
 		if (mw->alloc_size > mw->buff_size) {
-			virt_addr = PTR_ALIGN(alloc_addr, align);
+			/*
+			 * Move the CPU pointer by the same offset as the DMA
+			 * address: the two are not congruent modulo align when
+			 * the buffer is remapped (e.g. non-coherent DMA).
+			 */
+			virt_addr = alloc_addr + (ALIGN(dma_addr, align) - dma_addr);
 			dma_addr = ALIGN(dma_addr, align);
 		} else {
 			rc = -ENOMEM;
