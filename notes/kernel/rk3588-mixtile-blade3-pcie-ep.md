@@ -4,6 +4,15 @@ Goal: link two Blade 3 (blade3a + blade3c) over the U.2 breakout boards + SFF-86
 
 ## Resume here
 
+- **PARKED 2026-11-29 (user):** 3.5 Gbit/s doesn't beat 2x RTL8125 (5 Gbit/s bonded). Restart only if Koichiro's eDMA-backed ntb_transport becomes available (ask in the Tested-by mail, drafts in [`k34-koichiro-mail-drafts.md`](k34-koichiro-mail-drafts.md), not sent).
+- **Upper-limit estimate (per direction, link is full duplex):** Gen3 x2 raw 15.75 Gbit/s, ~13 after TLP overhead; eDMA measured ~10 (pci-epf-test 1.2–1.3 GB/s, 1 MB, 1 channel); CPU copy (1 core, WC) ~3.5 = today's single-flow limit; CPU reads across the link ~0.06 (push-only designs).
+  - Today: ntb_transport, 1 QP, CPU copy: 3.0–3.5 Gbit/s.
+  - Multi-QP over the 4 A76: ~5–7 Gbit/s aggregate (single flow still ~3.5); modest effort; ~ties bonded 2.5G.
+  - eDMA-backed transport (Den's out-of-tree "direct TX" on top of v10): ~8–10 Gbit/s single flow; large effort / depends on him.
+  - Unsplit x4 (EP pcie3x4_ep x4 ↔ peer pcie3x4 RC x4): ~15–20 Gbit/s with eDMA; needs a custom U.2-to-U.2 crossover cable (breakouts force x2+x2).
+  - Caveats: eDMA figure from pci-epf-test's own timing; multi-QP scaling not measured.
+- State left behind: boards on the test kernel (local userpatches: v10, fixes v4, our 2 fixes, mw_64pref debug), extlinux `u2ep` + panic auto-reboot, `blade3-vntb-net.service` enabled on both (auto roles). armbian-build commits (not pushed): edge config EP/NTB modules + DW_EDMA=y, `u2-pcie-ep` overlay, PCI_ENDPOINT_MSI_DOORBELL=y, userpatches extension `mixtile-blade3-vntb-net`.
+
 - 2026-11-29 (session 2): boards wired (one cable, A↔B). blade3a = root@192.168.66.145 (eMMC), blade3c = root@192.168.66.123 (sata2); both Armbian edge 7.4.0-rc4, same freedom (debs, reboots).
 - **Both boot via hand-written `/boot/extlinux/extlinux.conf`** (user: use extlinux; boot.scr is the fallback if the file is removed). Labels `u2ep` (default: sata2 + `/boot/overlay-local/mixtile-blade3-u2-pcie-ep.dtbo`) and `plain`. Kernel version is pinned: fix it after every `dpkg -i`.
 - User decisions: scope = pci-epf-test, then vNTB networking (no nvmet this round); config in **edge only**; overlay name `u2-pcie-ep`.
