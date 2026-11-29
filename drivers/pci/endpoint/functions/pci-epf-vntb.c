@@ -1702,9 +1702,28 @@ static int vntb_epf_mw_get_align(struct ntb_dev *ndev, int pidx, int idx,
 			resource_size_t *size_max)
 {
 	struct epf_ntb *ntb = ntb_ndev(ndev);
+	const struct pci_epc_features *epc_features;
+	enum pci_barno barno;
+	resource_size_t align;
+
+	if (idx < 0 || idx >= ntb->num_mws)
+		return -EINVAL;
+
+	/*
+	 * The peer accesses the memory window through a BAR, and the EPC maps
+	 * the BAR to the translated address (e.g. DWC BAR Match Mode iATU).
+	 * That address must be aligned to the BAR size, and to the inbound
+	 * translation alignment of the EPC.
+	 */
+	barno = ntb->epf_ntb_bar[BAR_MW1 + idx];
+	epc_features = pci_epc_get_features(ntb->epf->epc, ntb->epf->func_no,
+					    ntb->epf->vfunc_no);
+	align = roundup_pow_of_two(ntb->epf->bar[barno].size);
+	if (epc_features && epc_features->align)
+		align = max_t(resource_size_t, align, epc_features->align);
 
 	if (addr_align)
-		*addr_align = SZ_4K;
+		*addr_align = max_t(resource_size_t, align, SZ_4K);
 
 	if (size_align)
 		*size_align = 1;
