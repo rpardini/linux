@@ -2257,13 +2257,28 @@ static int vntb_epf_mw_get_align(struct ntb_dev *ndev, int pidx, int idx,
 {
 	struct epf_ntb *ntb = ntb_ndev(ndev);
 	enum pci_barno barno = ntb->epf_ntb_bar[BAR_MW1 + idx];
+	const struct pci_epc_features *epc_features;
 	resource_size_t aalign = SZ_4K;
 	u64 size = ntb->mws_size[idx];
 
-	if (epf_ntb_dma_shares_bar(ntb, barno) && ntb->dma->mw_fallback) {
-		size = ntb->epf->bar[barno].size;
-		aalign = size;
+	if (epf_ntb_dma_shares_bar(ntb, barno)) {
+		if (ntb->dma->mw_fallback) {
+			size = ntb->epf->bar[barno].size;
+			aalign = size;
+		}
+	} else {
+		/*
+		 * The MW owns the whole BAR, and the EPC maps the BAR to the
+		 * translated address (e.g. DWC BAR Match Mode iATU), so that
+		 * address must be aligned to the BAR size.
+		 */
+		aalign = roundup_pow_of_two(ntb->epf->bar[barno].size);
 	}
+
+	epc_features = pci_epc_get_features(ntb->epf->epc, ntb->epf->func_no,
+					    ntb->epf->vfunc_no);
+	if (epc_features && epc_features->align)
+		aalign = max_t(resource_size_t, aalign, epc_features->align);
 
 	if (addr_align)
 		*addr_align = max_t(resource_size_t, SZ_4K, aalign);
