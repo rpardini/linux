@@ -1,7 +1,9 @@
 # K34: mail drafts to Koichiro Den (DRAFTS — the user reviews, edits and sends)
 
 Two replies, one per thread, so each Tested-by lands on its series. Send from your own client / `b4`-free
-reply (`Reply-to-all` on the cover letter). Nothing has been sent.
+reply (`Reply-to-all` on the cover letter).
+
+**Superseded 2026-11-30:** the user replied to Koichiro by hand; these drafts are kept for reference only and may differ from what was sent.
 
 ---
 
