@@ -53,28 +53,13 @@
 			"Headphone", "Headphones",
 			"Microphone", "Microphone Jack";
 
-		simple-audio-card,cpu {
-			sound-dai = <&i2s0_8ch>;
-		};
-
 		simple-audio-card,codec {
 			sound-dai = <&rt5616>;
 		};
-	};
 
-	buzzer: pwm-beeper {
-		compatible = "pwm-beeper";
-		amp-supply = <&vcc_5v0_sys>;
-		beeper-hz = <500>;
-		pwms = <&pwm8 0 500000 0>;
-	};
-
-	fan: pwm-fan {
-		compatible = "pwm-fan";
-		#cooling-cells = <2>;
-		cooling-levels = <0 50 80 120 160 220>;
-		fan-supply = <&vcc_5v0_sys>;
-		pwms = <&pwm1 0 50000 0>;
+		simple-audio-card,cpu {
+			sound-dai = <&i2s0_8ch>;
+		};
 	};
 
 	gpio_keys: gpio-keys {
@@ -118,13 +103,32 @@
 		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_LOW>;
 	};
 
-	vcc_12v_dcin: regulator-vcc-12v-dcin {
+	buzzer: pwm-beeper {
+		compatible = "pwm-beeper";
+		amp-supply = <&vcc_5v0_sys>;
+		beeper-hz = <500>;
+		pwms = <&pwm8 0 500000 0>;
+	};
+
+	fan: pwm-fan {
+		compatible = "pwm-fan";
+		#cooling-cells = <2>;
+		cooling-levels = <0 50 80 120 160 220>;
+		fan-supply = <&vcc_5v0_sys>;
+		pwms = <&pwm1 0 50000 0>;
+	};
+
+	/* SY6280AAC power switch (U10 in schematics) */
+	vbus_5v0_typec: regulator-vbus-5v0-typec {
 		compatible = "regulator-fixed";
-		regulator-name = "vcc_12v_dcin";
-		regulator-always-on;
-		regulator-boot-on;
-		regulator-min-microvolt = <12000000>;
-		regulator-max-microvolt = <12000000>;
+		enable-active-high;
+		gpios = <&gpio1 RK_PD2 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&typec_5v_pwr_en>;
+		regulator-name = "vbus_5v0_typec";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		vin-supply = <&vcc_5v0_sys>;
 	};
 
 	vcc_3v3_m2_a: regulator-vcc-3v3-m2-a {
@@ -167,17 +171,6 @@
 		vin-supply = <&vcc_12v_dcin>;
 	};
 
-	/* vcc_5v0_sys powers the peripherals */
-	vcc_5v0_sys: regulator-vcc-5v0-sys {
-		compatible = "regulator-fixed";
-		regulator-name = "vcc_5v0_sys";
-		regulator-always-on;
-		regulator-boot-on;
-		regulator-min-microvolt = <5000000>;
-		regulator-max-microvolt = <5000000>;
-		vin-supply = <&vcc_12v_dcin>;
-	};
-
 	/* SY6280AAC power switch (U14 in schematics) */
 	vcc_5v0_host_20: regulator-vcc-5v0-host-20 {
 		compatible = "regulator-fixed";
@@ -217,17 +210,24 @@
 		vin-supply = <&vcc_5v0_sys>;
 	};
 
-	/* SY6280AAC power switch (U10 in schematics) */
-	vbus_5v0_typec: regulator-vbus-5v0-typec {
+	/* vcc_5v0_sys powers the peripherals */
+	vcc_5v0_sys: regulator-vcc-5v0-sys {
 		compatible = "regulator-fixed";
-		enable-active-high;
-		gpios = <&gpio1 RK_PD2 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&typec_5v_pwr_en>;
-		regulator-name = "vbus_5v0_typec";
+		regulator-name = "vcc_5v0_sys";
+		regulator-always-on;
+		regulator-boot-on;
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
-		vin-supply = <&vcc_5v0_sys>;
+		vin-supply = <&vcc_12v_dcin>;
+	};
+
+	vcc_12v_dcin: regulator-vcc-12v-dcin {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_12v_dcin";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <12000000>;
+		regulator-max-microvolt = <12000000>;
 	};
 };
 
@@ -469,6 +469,18 @@
 &package_thermal {
 	polling-delay = <1000>;
 
+	cooling-maps {
+		map0 {
+			trip = <&package_warm>;
+			cooling-device = <&fan THERMAL_NO_LIMIT 1>;
+		};
+
+		map1 {
+			trip = <&package_hot>;
+			cooling-device = <&fan 2 THERMAL_NO_LIMIT>;
+		};
+	};
+
 	trips {
 		package_warm: package-warm {
 			temperature = <55000>;
@@ -480,18 +492,6 @@
 			temperature = <65000>;
 			hysteresis = <2000>;
 			type = "active";
-		};
-	};
-
-	cooling-maps {
-		map0 {
-			trip = <&package_warm>;
-			cooling-device = <&fan THERMAL_NO_LIMIT 1>;
-		};
-
-		map1 {
-			trip = <&package_hot>;
-			cooling-device = <&fan 2 THERMAL_NO_LIMIT>;
 		};
 	};
 };
@@ -616,12 +616,12 @@
 	};
 
 	usb-typec {
-		usbc0_int: usbc0-int {
-			rockchip,pins = <0 RK_PD3 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-
 		typec_5v_pwr_en: typec-5v-pwr-en {
 			rockchip,pins = <1 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		usbc0_int: usbc0-int {
+			rockchip,pins = <0 RK_PD3 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 };
