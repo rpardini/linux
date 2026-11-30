@@ -23,5 +23,5 @@
 ## Status
 
 - `b4 prep --check` is clean (no SoB yet). `CHECK_DTBS=y` on the NAS dtb (2026-11-30): only base-SoC warnings (vop2 resets, rk3588 dfi clocks), none from these patches. Recipients come from `--auto-to-cc`: Rob/Krzysztof/Conor/Heiko, devicetree, linux-arm-kernel, linux-rockchip, LKML.
-- The cover was drafted in the session scratchpad (`k35-cover.txt`). It has a TODO for the user's test statement (HDMI0/HDMI1 audio, kernel).
-- Open: hardware test of HDMI audio (the user's CM3588; the NanoPC-T6 LTS box is production and must not be touched), user SoB, then `b4 send -o` for review.
+- Cover is final in the b4 cover commit. **No test statement** (user, 2026-11-30); the series is sent untested on hardware. If you edit the cover with `GIT_EDITOR="cp <file>" b4 prep --edit-cover`, the To/Cc lines are dropped, so rerun `b4 prep --auto-to-cc` afterwards.
+- Open: user SoB, then `b4 send -o` for the user to review. The user sends.
