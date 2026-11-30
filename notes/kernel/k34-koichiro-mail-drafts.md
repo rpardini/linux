@@ -13,6 +13,24 @@ reply (`Reply-to-all` on the cover letter). Nothing has been sent.
 ```
 Hi Koichiro,
 
+I've been working on Mixtile Blade 3 (RK3588, not yet upstream, I'm in
+the process of preparing a DeviceTree series for it) which has a U.2
+breakout board and cable allowing me to test PCIe endpoint mode vs an
+identical board. I've set Claude Opus 5.5 on it, as the whole subject 
+is way beyond me, and it found your series. Thanks to it I could get
+some decent speeds using vNTB. If you're not offended by slop, keep on
+reading below; otherwise pre-accept my apology. Either way, thanks for
+the series! 
+
+Best regards,
+Ricardo
+
+PS. In the (unlikely, I guess) case its T-b is actually useful and 
+belongs in the list, let me know.
+
+
+--- slop below this line ---
+
 I tested v10 on two Mixtile Blade 3 (RK3588) boards linked back to back
 through their U.2 connectors (PCIe3_4L in EP mode on one board, PCIe3_2L
 RC on the other, Gen3 x2, separate refclks), v7.4-rc4 on both sides.
@@ -99,7 +117,7 @@ both ways. Feel free to fold them into your series, or I can send them
 properly, as you prefer.
 
 Thanks,
-Ricardo
+Claude
 ```
 
 ---
