@@ -8,7 +8,7 @@
 
 - **2026-12-01: Armbian PR 11607 feedback addressed (local, not pushed).**
   - evtest-hash: AX200 in mini-PCIe didn't link ("Device found, but not active") → `vcc3v3_minipcie` always-on + boot-on restored. K12 DT commit amended (backup `backup/rk3588-mixtile-blade3-20261201-pre-minipcie`); **rerun `b4 send -o`/dry-run before sending**.
-  - Cover letter: paragraph on vcc3v3_minipcie always-on/boot-on (AX200, mSATA) after the NIC paragraph (backup `backup/rk3588-mixtile-blade3-20261201-pre-cover-regulator`).
+  - Cover letter: one sentence on vcc3v3_minipcie always-on/boot-on (AX200, mSATA) after the NIC paragraph; no `&sata2` in the DT (already disabled in rk3588-base.dtsi; user) (backup `backup/rk3588-mixtile-blade3-20261201-pre-cover-regulator`).
   - iav: udev rule + helper moved to `post_family_tweaks_bsp__` (BSP-owned; plain files, Armbian's BSP conffiles are an allow-list), PREBOOT quoting comment fixed, helper exits quietly on EINVAL (non-PD charger). CodeRabbit: `LC_ALL=C` in the helper.
   - Amended in armbian-build `extensions` (backup `backup/extensions-20261201-pre-pr11607-feedback`).
   - No upstream credit tag for evtest-hash for now (user).
