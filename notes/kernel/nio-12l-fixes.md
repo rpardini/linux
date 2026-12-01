@@ -13,6 +13,7 @@
   3. Enable i2c3 on 40-pin header (K7 2/2); now with a blank line before `status` (dt-check-style strict)
   4. add onboard LEDs; `pinctrl-0` before `pinctrl-names`; red LED `panic-indicator` instead of `linux,default-trigger = "panic"` (not in leds/common.yaml, CHECK_DTBS warned); message adjusted
 - `Assisted-by` stripped from 2; the user's old SoBs are still on all 4.
-- Cover drafted by Claude (needs user review): summary bullets, [1] = K7 v2 link, "Tested on the board (UFS boot, SSD1306 on i2c3, LEDs)": from the v7.2 tests; no retest (user).
+- Cover drafted by Claude (needs user review): summary bullets, [1] = K7 v2 link. No testing statement (user); no retest (user).
 - Checks: CHECK_DTBS W=1 only the SoC-level mt8195 jpgdec/jpgenc unit-address warnings; dt-check-style strict: no new findings vs base; `b4 prep --check` 4/4 clean; `b4 prep --auto-to-cc`: To Rob, Krzysztof, Conor, Matthias, AngeloGioacchino; Cc devicetree, LKML, linux-arm-kernel, linux-mediatek.
-- Open (user): Fixes/stable on 1; subject case (1 and 4 lower-case); cover wording; SoB; `b4 send -o` check.
+- 2026-12-01 user decisions: **no Fixes/stable** on 1; subjects capitalized ("Set UFS …", "Add onboard LEDs"; lore precedent: 151 vs 51 capitalized in mediatek DT subjects since 2025-06, and this file's history is mostly "Add/Enable"); **cover doesn't mention testing** (line dropped). Backup `backup/b4-nio-12l-fixes-pre-casing-20261201`; tree unchanged, `b4 prep --check` 4/4 clean.
+- Open (user): cover wording review; SoB; `b4 send -o` check.

@@ -70,6 +70,7 @@ Prefer extending these scripts (they share `lib.sh`: `run`, `each_topic`, `topic
   - rk806 dcdc→pldo→nldo.
   - Names fixed by bindings (eg. `AVDD-supply`, `clock_in_out`) can't change.
   - See `notes/kernel/rk3588-meko-r58x-pro.md`.
+- Rockchip microSD: a removable `&sdmmc` always gets `cd-gpios` (runtime PM powers off the controller's own card detect; RK3576 also needs a GPIO `vmmc-supply`). Story, styles and checklist: `notes/kernel/rockchip-sdmmc-cd-gpios.md`.
 - **Never** run `b4 send`, `git push` or `02-push.sh` (with DRY_RUN=0), and never post to lists, without the user's explicit OK.
 - Before rewriting a branch that matters (rebase, drop, `b4 trailers -u`), make a backup branch.
 
