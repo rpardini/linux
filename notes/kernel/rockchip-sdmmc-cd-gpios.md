@@ -34,7 +34,7 @@
 | Topic | Board | State |
 |---|---|---|
 | K11 | reComputer RK3576 | v2 local: cd-gpios GPIO0_A7, function mux kept; GPIO vmmc already there. Armbian commit added. Hot-plug test pending (user) |
-| K12 | Mixtile Blade 3 | cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux). Schematic p.24: SDMMC_DET_L has an external 100K (R298) pull-up to VCC1V8_PMU_DDR_S3 + ESD ED42, socket CD to GND (active low). Pull setting: see the K12 notes. Untested |
+| K12 | Mixtile Blade 3 | cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux). Schematic p.24: SDMMC_DET_L has an external 100K (R298) pull-up to VCC1V8_PMU_DDR_S3 + ESD ED42, socket CD to GND (active low). `pcfg_pull_none` (user, given the external pull-up), cover mentions it. Untested |
 | K30 | Meko R58X-Pro | no `&sdmmc` (SD dropped) |
 | K10 | reComputer RK3588 | check before sending |
 
