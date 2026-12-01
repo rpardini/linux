@@ -9,7 +9,7 @@ K4	kernel	b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4	-	keep	-	-	kernel-rpar
 K4b	kernel	b4/dt-bindings-net-realtek-rtl8125	-	keep	-	-	kernel-rpardini-linux	y	rtl8125-binding
 K6	kernel	mainline/rk35xx-mac-from-otp	v7.3-rcX-rk35xx-MAC-from-OTP-plus-RTL-DT	copy	-	-	kernel-rpardini-linux	-	-
 K7	kernel	b4/nio-12l-add-i2c-40-pin	-	keep	-	-	kernel-rpardini-linux	y	-
-K8	kernel	mainline/nio-12l-fixes	v7.2-mediatek-nio-12l-fixes	copy	-	-	kernel-rpardini-linux	-	-
+K8	kernel	mainline/nio-12l-fixes	v7.2-mediatek-nio-12l-fixes	copy	-	-	kernel-rpardini-linux	-	nio-12l-fixes
 K9	kernel	b4/rk3588-combphy-sata2-6g	-	keep	-	-	kernel-rpardini-linux	y	rk3588-combphy-sata2-6g
 K10	kernel	mainline/recomputer-rk3588-devkit	v7.2-add-recomputer-rk3588-devkit	copy	-	-	kernel-rpardini-linux	-	-
 K11	kernel	b4/rk3576-recomputer-devkit	-	keep	-	-	kernel-rpardini-linux	y	rk3576-recomputer-rk3576-devkit
