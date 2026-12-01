@@ -81,6 +81,7 @@ User's reply, 2026-11-10 02:30, `<f225b5f6-13eb-40d0-a9ca-7efab0e6876c@pardini.n
 - Shawn Lin (Rockchip), 2026-11-16 10:31, `<eb51e0bf-148a-4d8b-8110-b65094fa1b43@rock-chips.com>`: `Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>`. No comments. `b4 trailers -u` picks it up if there's a v3.
 - No other replies. Not applied by Vinod yet. Still no Tested-by from &sata2 board owners.
 - Sashiko v2: no findings.
+- Checked 2026-12-01: Manivannan Sadhasivam, 2026-11-27, `<179578795149.13164.15084635377833975036.b4-reply@b4>`: `Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`. Heiko Stuebner, 2026-11-29, `<i-wwXwYMQ-qNwLCAxm5RIw@sntech.de>`: `Reviewed-by: Heiko Stuebner <heiko@sntech.de>`. No comments from either. Still not applied by Vinod, still no Tested-by.
 
 ## Checks run
 

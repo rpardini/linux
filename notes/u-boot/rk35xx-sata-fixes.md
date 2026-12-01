@@ -107,4 +107,6 @@ Cover: "rockchip: fix on-board SATA on RK3588 and RK356x" (retitled 2026-11-09, 
 
 - Sent v2 2026-11-27 (user): <https://lore.kernel.org/u-boot/20261127-rk3588-sata-fixes-v2027-01-v2-0-dbdf7770972a@pardini.net/>. Armbian `rk35xx-sata-fixes-v2.patch` regenerated from lore with `30-armbian-b4.sh U1`; K9's R-bs (Shawn Lin, Sebastian Reichel) that `-t` leaked into 4/4 removed by hand.
 
-**Resume here:** wait for v2 review/apply; on replies, `20-lore.sh all U1`. When K9 is merged, consider Yifeng's authorship on 4/4 (as in K9 v2).
+- v2 review (checked 2026-12-01): Quentin Schulz R-b on 1/4 (`<05416c2e-a62d-4bd2-af9f-094efbb3e7ef@cherry.de>`) and 2/4 (`<93a0cc9d-4705-4fba-b55e-074aaa66f701@cherry.de>`), both 2026-11-27, no comments. 3/4 and 4/4 carry his v1 R-b. So all 4 patches are reviewed; nothing from Kever yet.
+
+**Resume here:** wait for v2 apply (Kever); on replies, `20-lore.sh all U1`. When K9 is merged, consider Yifeng's authorship on 4/4 (as in K9 v2).
