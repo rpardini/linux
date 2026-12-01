@@ -10,6 +10,8 @@
 ## Resume here
 
 - **v1 review, 2026-12-01:** Shawn Lin (Rockchip) on 2/2, `<8e4cd322-a3f3-40ac-8c4e-3531f0851251@rock-chips.com>`, quoting `&sdmmc`: "Please change to use cd-gpios method for hot-plug support." Sashiko v1: no findings. Background (see "cd-gpios" below): on RK3576 the dw_mmc runtime-suspends and PD_SDGMAC powers off, so the controller's own card detect (`sdmmc0_det` function) can't see insertions; Shawn's Jan 2026 series fixed EVB1 + NanoPi R76S that way. Our DT already has the GPIO `vmmc-supply` (vcc3v3_sd_s0 on GPIO0_B6), so only `cd-gpios = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>` is missing. v2 to-do, pending user decisions.
+- **v2 prepared 2026-12-01 (local, not sent):** user chose Shawn's EVB1 style: `cd-gpios = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>` added to `&sdmmc`, `sdmmc0_det` stays in pinctrl-0. Amended into 2/2 (SoB kept); cover "Changes in v2": cd-gpios (Shawn Lin). Backup `backup/b4-recomputer-rk3576-pre-v2-cd-gpios-20261201`. Checks: CHECK_DTBS W=1 clean, dt-check-style strict same findings as v1, `b4 prep --check` only MAINTAINERS. Not done: auto-to-cc refresh (unchanged recipients), `b4 send -o`, hot-plug test.
+- Armbian: the "DT from the upstream submission" commit is already in armbian-upstream/main (can't be rewritten), so a new commit on `extensions` (local): "rockchip64-7.4: recomputer-rk3576-devkit: sdmmc card detect via cd-gpios" with the lore links (v1, Shawn's review, his RK3576 series). The pending "add the v1 lore link to the Armbian DT commit" is moot for the same reason; the new commit carries it. **User tests hot-plug later** (the 2026-11-23 test saw hot-insert detected but flaky reads with one 64 GB card; recheck with a known-good card).
 
 ## cd-gpios on Rockchip dw_mmc (researched 2026-12-01)
 
