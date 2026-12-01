@@ -6,6 +6,14 @@
 
 ## Resume here
 
+- **2026-12-01: Armbian PR 11607 feedback addressed (local, not pushed).**
+  - evtest-hash: AX200 in mini-PCIe didn't link ("Device found, but not active") → `vcc3v3_minipcie` always-on + boot-on restored. K12 DT commit amended (backup `backup/rk3588-mixtile-blade3-20261201-pre-minipcie`); **rerun `b4 send -o`/dry-run before sending**.
+  - Cover letter: paragraph on vcc3v3_minipcie always-on/boot-on (AX200, mSATA) after the NIC paragraph (backup `backup/rk3588-mixtile-blade3-20261201-pre-cover-regulator`).
+  - iav: udev rule + helper moved to `post_family_tweaks_bsp__` (BSP-owned; plain files, Armbian's BSP conffiles are an allow-list), PREBOOT quoting comment fixed, helper exits quietly on EINVAL (non-PD charger). CodeRabbit: `LC_ALL=C` in the helper.
+  - Amended in armbian-build `extensions` (backup `backup/extensions-20261201-pre-pr11607-feedback`).
+  - No upstream credit tag for evtest-hash for now (user).
+  - Tested on blade3a + blade3c (edge 7.4.0-rc5, extlinux `u2ep`, pinned versions updated, `.bak-20261201`): blade3a mSATA (sata2 overlay) now links at 6 Gbps (before: link down, regulator disabled after probe); both: 2x 2.5GbE, DRM binds, blade3c HDMI console OK (user). BSP debs from `output/debs` installed, dpkg owns the rule. blade3a USB-C1 swapped to host. blade3c on a plain PD supply that Rejects DR_SWAP → helper logs "Operation not supported": kept on purpose (user). AX200 itself not tested (no card).
+
 - **2026-11-28: series ready except the user's SoB.** 3 patches + cover on `b4/rk3588-mixtile-blade3`: 1 `dt-bindings: vendor-prefixes: Add Mixtile`, 2 `dt-bindings: arm: rockchip: Add Mixtile Blade 3`, 3 `arm64: dts: rockchip: Add Mixtile Blade 3`. Commit messages and cover approved by the user (DTS spec list says "4-pin 5V PWM fan header", user's addition). Cover = b4 cover commit (source text also in the session scratchpad `k12-cover.txt`; to edit, write the text without the tracking block and `GIT_EDITOR="cp <file>" b4 prep --edit-cover`).
 - `b4 prep --auto-to-cc` done: To Rob Herring, Krzysztof Kozlowski, Conor Dooley, Heiko Stuebner; Cc devicetree, LKML, linux-arm-kernel, linux-rockchip. **No extra Cc** (user: not Sebastian, not Mixtile). Single To/Cc block (no duplicate).
 - Checks (2026-11-28): CHECK_DTBS W=1 clean for board nodes (SoC-level vop resets + dfi clocks warnings only, on every rk3588 board of this mmind tip), dt_binding_check rockchip.yaml + vendor-prefixes clean, dt-check-style strict only the documented exceptions, &label order natural (pwm8 before pwm14; pcie30phy before pcie3x4 as all upstream), checkpatch --strict / `b4 prep --check` only MAINTAINERS + missing SoB.
@@ -51,7 +59,7 @@
 ## Changes vs the Armbian DT
 
 - DP alt mode graph on both ports (Sebastian's layout): dp0→usbdp_phy0 port@2/3→USB-C0 SBU, dp1→usbdp_phy1→USB-C1; xhci SS via usbdp `ports` 0/1; vdo 0xffffffff → 0x00001c46. Fixes the Armbian DT's dw-dp "failed to get follow-up bridge", which kept rockchip-drm from binding at all (no HDMI, and hdmi0-sound "parse error").
-- `&pd_gpu`/`&pd_npu` domain-supply; always-on dropped on vdd_npu_s0 and vcc3v3_minipcie.
+- `&pd_gpu`/`&pd_npu` domain-supply; always-on dropped on vdd_npu_s0. vcc3v3_minipcie keeps always-on + boot-on (restored 2026-12-01 after the PR 11607 feedback: without boot-on, the off/on dip at regulator probe keeps an AX200 from linking, "Device found, but not active"; mSATA via the generic sata2 overlay has no consumer for the rail).
 - GPIO4_B1 hog → `frl-enable-gpios` ACTIVE_LOW + `hdmi0_tx_on_h` pinctrl (13 upstream boards use that pin so).
 - pinctrl for every GPIO: pcie2_0/2_1/30x4 resets, usbc0/1 sbu-dc.
 - Fan: 2 trips Rock 5B style (55/65°C); the vendor 5-step curve is Armbian-only.
