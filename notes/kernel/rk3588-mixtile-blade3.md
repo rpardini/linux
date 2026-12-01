@@ -6,8 +6,9 @@
 
 ## Resume here
 
+- **2026-12-01: v1 ready again; the user sends.** Cover reworded by the user (intro "notable": two FUSB302, U.2 + breakout allows PCIe EP mode; NIC paragraph shortened; "Tested … v7.4-rc5" kept although most items were tested on rc4; EP mode mentioned without an overlay in the series: user's call); trailing space/articles/regulator sentence fixed (backup `backup/rk3588-mixtile-blade3-20261201-pre-cover-fixes`). `b4 prep --check` only MAINTAINERS; `b4 send -o` = 4 messages, signed, SoB on 1–3, To/Cc unchanged; `b4 send --dry-run` OK; CHECK_DTBS W=1 same output as 11-28 (SoC-level vop resets + dfi clocks only). armbian-build needs nothing more (DT commit byte-identical to K12). After sending: `scripts/20-lore.sh all K12`, lore link into the Armbian DT commit.
 - **2026-12-01: Armbian PR 11607 feedback addressed (local, not pushed).**
-  - evtest-hash: AX200 in mini-PCIe didn't link ("Device found, but not active") → `vcc3v3_minipcie` always-on + boot-on restored. K12 DT commit amended (backup `backup/rk3588-mixtile-blade3-20261201-pre-minipcie`); **rerun `b4 send -o`/dry-run before sending**.
+  - evtest-hash: AX200 in mini-PCIe didn't link ("Device found, but not active") → `vcc3v3_minipcie` always-on + boot-on restored. K12 DT commit amended (backup `backup/rk3588-mixtile-blade3-20261201-pre-minipcie`).
   - Cover letter: one sentence on vcc3v3_minipcie always-on/boot-on (AX200, mSATA) after the NIC paragraph; no `&sata2` in the DT (already disabled in rk3588-base.dtsi; user) (backup `backup/rk3588-mixtile-blade3-20261201-pre-cover-regulator`).
   - iav: udev rule + helper moved to `post_family_tweaks_bsp__` (BSP-owned; plain files, Armbian's BSP conffiles are an allow-list), PREBOOT quoting comment fixed, helper exits quietly on EINVAL (non-PD charger). CodeRabbit: `LC_ALL=C` in the helper.
   - Amended in armbian-build `extensions` (backup `backup/extensions-20261201-pre-pr11607-feedback`).
