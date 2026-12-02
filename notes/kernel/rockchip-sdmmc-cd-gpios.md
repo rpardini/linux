@@ -34,9 +34,24 @@
 | Topic | Board | State |
 |---|---|---|
 | K11 | reComputer RK3576 | v2 local: cd-gpios GPIO0_A7, function mux kept; GPIO vmmc already there. Armbian commit added. Hot-plug test pending (user) |
-| K12 | Mixtile Blade 3 | cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux). Schematic p.24: SDMMC_DET_L has an external 100K (R298) pull-up to VCC1V8_PMU_DDR_S3 + ESD ED42, socket CD to GND (active low). `pcfg_pull_none` (user, given the external pull-up), cover mentions it. Untested |
+| K12 | Mixtile Blade 3 | cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux). Schematic p.24: SDMMC_DET_L has an external 100K (R298) pull-up to VCC1V8_PMU_DDR_S3 + ESD ED42, socket CD to GND (active low). `pcfg_pull_none` (user, given the external pull-up), cover mentions it. 2026-12-02: cd-gpios confirmed working by evtest-hash on their unit. On our blade3a/blade3c the socket CD switch never closes (pin stays high, 3 cards); the kernel path works when the pin is forced low. Our units are PCB v1.1.1. Cause open (revision / socket?) |
 | K30 | Meko R58X-Pro | v3 local (2026-12-02): cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux, pull_up, no schematic), card power GPIO0_D5 as `vmmc-supply`, no UHS. Armbian commit added. Untested (user) |
 | K10 | reComputer RK3588 | check before sending |
+
+## Forcing card detect (debug, 2026-12-02)
+
+To use a card in a slot whose CD switch doesn't work, without a reboot (RK3588 GPIO0_A4 = bit 4 of GPIO0 at 0xfd8a0000; Rockchip GPIO v2 registers take a write-mask in the upper 16 bits):
+
+```sh
+B=0xfd8a0000
+busybox devmem $B 32 0x00100000          # SWPORT_DR_L bit4 = 0
+busybox devmem $((B+8)) 32 0x00100010    # SWPORT_DDR_L bit4 = output: pad low, but no IRQ (GPIO IRQs only fire on inputs)
+busybox devmem $((B+8)) 32 0x00100000    # back to input (edge IRQ fires)...
+busybox devmem $((B+8)) 32 0x00100010    # ...and output-low again before the 200 ms debounced rescan reads the pin
+# release: busybox devmem $((B+8)) 32 0x00100000  -> "card removed"
+```
+
+`busybox devmem $((B+0x70)) 32` (EXT_PORT) reads the pad level. Alternative: a test dtb with `broken-cd` (polling).
 
 ## Checklist for a new Rockchip board DT
 
