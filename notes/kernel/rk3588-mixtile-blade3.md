@@ -1,11 +1,12 @@
 # K12: Mixtile Blade 3 (RK3588) upstream DT
 
-- Branch `b4/rk3588-mixtile-blade3` (b4 prep, cover strategy commit), worktree `kernel-rk3588-mixtile-blade3`, base `kernel-mmind/v7.5-armsoc/dts64` (b4f857a1d2ca5 at creation, 2026-11-28).
+- Branch `b4/rk3588-mixtile-blade3` (b4 prep, cover strategy commit), worktree `kernel-rk3588-mixtile-blade3`, base `v7.4-rc5` since 2026-12-02 (was `kernel-mmind/v7.5-armsoc/dts64` b4f857a1d2ca5 from 2026-11-28; backup `b4/rk3588-mixtile-blade3-bak-mmind-20261202`).
 - Not upstream at all before this series: no `mixtile` vendor prefix, no rockchip.yaml entry, no DTS; no earlier submission on lore (`lore/research/rk3588-mixtile`).
 - Plan: `~/.claude/plans/tender-beaming-yeti-of-eff2b3e9-f340-40d1-8ec3-a12d987a9752.md`.
 
 ## Resume here
 
+- **2026-12-02 (rebase, user): base now `v7.4-rc5`** (was mmind `v7.5-armsoc/dts64` b4f857a1d2ca; backup `b4/rk3588-mixtile-blade3-bak-mmind-20261202`). range-diff: all 5 identical. Checks on rc5: dt_binding_check rockchip.yaml:vendor-prefixes.yaml clean; CHECK_DTBS only the known EP `vpcie3v3-supply` warning on the overlay dtb (SoC vop/dfi warnings gone, they came from mmind); dt-check-style output unchanged (same tool, same file). Fork branch needs a force push now (user).
 - **2026-12-02 (later): decision (user): keep cd-gpios in v1, "confirmed" by evtest-hash (assumed newer PCB revision).** Cover reworded by the user: the paragraph only gained "([1], page 24)" (no Kevin / v1.1.1 sentence; backup `backup/b4-blade3-pre-cover-sd-confirmed-20261202`, tree identical). Rechecked 2026-12-02: `b4 prep --check` only MAINTAINERS (3/4, 4/4), `b4 send -o` = 5 messages, all signed, SoB on 1–4, no AI trailers, To/Cc unchanged; `--dry-run` OK. **Done 2026-12-02 (user):** 3/4 spec list "30-pin GPIO header" (was 40-pin; Armbian commits never had it) and `Co-developed-by:` + `Signed-off-by: Kevin Zhuang <kevin.zhuang@focalcrest.com>` before the user's SoB on 3/4 (Co-developed-by added after discussion: a lone extra SoB means "transported" per submitting-patches.rst; precedent MNT Reform 2 5324af2d029d, Anbernic RG-DS 9e3f8ae04000, Axelera 111c 4cfbc536b872); backups `backup/b4-blade3-pre-30pin-kevin-sob-20261202`, `backup/b4-blade3-pre-codevelopedby-20261202`, tree identical. `b4 prep --check` only MAINTAINERS; `b4 send -o` 5 messages signed, Kevin auto-Cc'd on 0/4 and 3/4; dry-run OK. Cover intro reworded by the user: "The DT was Co-developed-by Kevin Zhuang (Focalcrest/Mixtile) and was checked against the public schematic [1]." (backup `backup/b4-blade3-pre-cover-zhuang-20261202`); checks rerun OK. **Ready; the user sends.**
   - armbian-build `extensions`: "rockchip64-7.4: mixtile-blade3: `sd-broken-cd` overlay" (7.4 only, user; `mixtile-blade3-sd-broken-cd.dtso`, only adds `broken-cd`: overlays can't delete `cd-gpios`, and dw_mmc get_cd() checks NEEDS_POLL first) + "rpardini: conf: mixtile-blade3: `sd-broken-cd` overlay by default (current, *edge)" in `common-rpardini.conf`. bleedingedge (7.5) has no rockchip64-7.5 patch dir yet, so the overlay name there is a no-op until it exists.
   - blade3a + blade3c: extlinux label `sdbcd` (= u2ep + `/boot/dtb-sdtest/mixtile-blade3-sd-broken-cd.dtbo`) is the default now (blade3c backup `extlinux.conf.bak-20261202-sdbcd`). blade3a: card found at boot, SDR104. blade3c: hot insert, removal and re-insert all caught by polling within ~1 s (SanDisk SN64G, SDR104), GPIO0_A4 still 1. blade3c card wiped after (it held an ext4 `kernel` + `rootfs` image); 512 MiB direct write 55.7 MB/s, read 63.0 MB/s, cmp OK, SDR104.
@@ -59,7 +60,7 @@
 
 ## Decisions (user, 2026-11-28)
 
-- Base mmind `v7.5-armsoc/dts64`.
+- Base `v7.4-rc5` (2026-12-02; was mmind `v7.5-armsoc/dts64`). Nothing in the series needs mmind; 3-way merges cleanly on rc5, torvalds/master and next-20261201.
 - Copyright lines: "Mixtile Limited" + "Ricardo Pardini"; user is the author.
 - USB-C as Armbian: C0 (fusb302 i2c6) dual-role, try-sink, 5V/1A; C1 (fusb302 i2c1, the only power input) sink-only.
 - Upstream: DP alt mode on both ports, HDMI-RX, sata0 (if the schematic confirms U.2), fan (pwm8 + tach + vcc5v0_fan + trips; on-board 4-pin header).
