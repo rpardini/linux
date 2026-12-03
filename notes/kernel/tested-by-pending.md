@@ -8,7 +8,48 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ## Pending
 
-(none)
+### Alexey Charkov: net: Derive stable MAC addresses from a unique device ID v5 (K6)
+
+- Reply to 3/5 only (the of_net change; 1/5 and 2/5 are its bindings, 4/5 and 5/5 are RK3576 DT, not tested), like Ryan Leung did:
+  `<20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>`
+- Tested 2026-12-04 on blade3c, Armbian edge 7.4.0-rc5 + v5 + our RK3588 dtsi/Blade 3 patches + local DEBUG:
+  - normal boot: U-Boot (mainline v2026.10) `local-mac-address` wins; the derived addresses match it for ethernet0/1 (`…:45:db` / `…:45:da`)
+  - `of_net.force_unique_id=1`: both RTL8125B take the unique-id path, same addresses
+  - the userspace sha256 of the OTP id@7 hex agrees with both
+  - RTL8125B carry their own LAA addresses in MAC0_BKP; r8169 asks the DT first, so unique-id overrides them
+
+Draft (user's voice; not sent):
+
+```
+Hi Alexey,
+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # RK3588 Mixtile Blade 3, 2x RTL8125B over PCIe
+
+Tested on v7.4-rc5 on a Mixtile Blade 3 (RK3588). The two RTL8125B NICs sit
+behind a PCIe switch, are described in the DT with ethernet0/1 aliases, and
+each references the RK3588 CPU ID cell as "unique-id". The RK3588 OTP cells
+were moved into a fixed layout and the CPU ID cell got "rockchip,cpuid", the
+same as you did for RK3576.
+
+On a normal boot, U-Boot's local-mac-address still wins. With a local debug
+hack that skips the other sources, both NICs got exactly the addresses
+mainline U-Boot fixes up (index 0 and 1). Those are also the addresses I get
+by hashing the OTP CPU ID in userspace.
+
+One thing to keep in mind for PCIe NICs: r8169 calls of_get_mac_address()
+before it reads the NIC's own address, so a unique-id reference overrides an
+address stored in the NIC. The Blade 3 RTL8125Bs do have (locally
+administered) addresses of their own, but U-Boot overrides them anyway, so
+that's what I want there. It would matter on boards where the NIC has a
+real OUI address.
+
+I can send the RK3588 and RK356x DT counterparts once this lands, unless
+you'd rather carry them.
+
+Thanks,
+Ricardo
+```
+
 
 ## Sent
 
