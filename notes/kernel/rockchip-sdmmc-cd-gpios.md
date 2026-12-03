@@ -34,7 +34,7 @@
 | Topic | Board | State |
 |---|---|---|
 | K11 | reComputer RK3576 | v2 local: cd-gpios GPIO0_A7, function mux kept; GPIO vmmc already there. Armbian commit added. Hot-plug test pending (user) |
-| K12 | Mixtile Blade 3 | cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux). Schematic p.24: SDMMC_DET_L has an external 100K (R298) pull-up to VCC1V8_PMU_DDR_S3 + ESD ED42, socket CD to GND (active low). `pcfg_pull_none` (user, given the external pull-up), cover mentions it. 2026-12-02: cd-gpios confirmed working by evtest-hash on their unit. On our blade3a/blade3c the socket CD switch never closes (pin stays high, 3 cards); the kernel path works when the pin is forced low. Our units are PCB v1.1.1. Cause open (revision / socket?) |
+| K12 | Mixtile Blade 3 | **Exception (2026-12-03): `broken-cd` only, no cd-gpios.** Socket CD is a separate spring contact: never closes on our two v1.1.1 units, intermittent (wear) on evtest-hash's. Wiring: SDMMC_DET_L GPIO0_A4, external 100K (R298) pull-up, active low (p.24). Explained in the v1 cover |
 | K30 | Meko R58X-Pro | v3 local (2026-12-02): cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux, pull_up, no schematic), card power GPIO0_D5 as `vmmc-supply`, no UHS. Armbian commit added. Untested (user) |
 | K10 | reComputer RK3588 | check before sending |
 
@@ -61,4 +61,4 @@ busybox devmem $((B+8)) 32 0x00100010    # ...and output-low again before the 20
 
 ## broken-cd together with cd-gpios (2026-12-03, K12)
 
-- `broken-cd` (MMC_CAP_NEEDS_POLL) wins: `mmc_gpiod_request_cd_irq()` requests no IRQ and dw_mmc `get_cd()` returns 1, so the GPIO is never used; detection is 1 s polling. Used on the Blade 3 (unreliable socket CD contact), with cd-gpios kept to describe the wiring.
+- `broken-cd` (MMC_CAP_NEEDS_POLL) wins: `mmc_gpiod_request_cd_irq()` requests no IRQ and dw_mmc `get_cd()` returns 1, so the GPIO is never used; detection is 1 s polling. So the Blade 3 dropped cd-gpios and uses `broken-cd` alone (2026-12-03).
