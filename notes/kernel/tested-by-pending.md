@@ -8,7 +8,20 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ## Pending
 
-(none)
+### Alexey Charkov: net: Derive stable MAC addresses from a unique device ID v5 (K6)
+
+- Reply to 3/5 only (the of_net change; 1/5 and 2/5 are its bindings, 4/5 and 5/5 are RK3576 DT, not tested), like Ryan Leung did:
+  `<20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>`
+- Tested 2026-12-04 on blade3c, Armbian edge 7.4.0-rc5 + v5 + our RK3588 dtsi/Blade 3 patches + local DEBUG:
+  - normal boot: U-Boot (mainline v2026.10) `local-mac-address` wins; the derived addresses match it for ethernet0/1 (`…:45:db` / `…:45:da`)
+  - `of_net.force_unique_id=1`: both RTL8125B take the unique-id path, same addresses
+  - the userspace sha256 of the OTP id@7 hex agrees with both
+  - RTL8125B carry their own LAA addresses in MAC0_BKP; r8169 asks the DT first, so unique-id overrides them
+
+Draft (user's voice; not sent):
+
+(draft text removed)
+
 
 ## Sent
 

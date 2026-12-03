@@ -7,7 +7,7 @@ K2	kernel	b4/arm64-dts-amlogic-radxa-zero2-additions	-	keep	-	-	kernel-rpardini-
 K3	kernel	b4/rk3588-dts-rockchip-nanopct6-fix-schematic-names	-	keep	-	-	kernel-rpardini-linux	y	-
 K4	kernel	b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4	-	keep	-	-	kernel-rpardini-linux	y	rk3588-rtl-eth
 K4b	kernel	b4/dt-bindings-net-realtek-rtl8125	-	keep	-	-	kernel-rpardini-linux	y	rtl8125-binding
-K6	kernel	mainline/rk35xx-mac-from-otp	v7.3-rcX-rk35xx-MAC-from-OTP-plus-RTL-DT	copy	-	-	kernel-rpardini-linux	-	-
+K6	kernel	mainline/rk35xx-otp-nvmem	-	keep	-	-	kernel-rpardini-linux	-	rk35xx-otp-nvmem
 K7	kernel	b4/nio-12l-add-i2c-40-pin	-	keep	-	-	kernel-rpardini-linux	y	-
 K8	kernel	b4/nio-12l-fixes	-	keep	-	-	kernel-rpardini-linux	y	nio-12l-fixes
 K9	kernel	b4/rk3588-combphy-sata2-6g	-	keep	-	-	kernel-rpardini-linux	y	rk3588-combphy-sata2-6g
