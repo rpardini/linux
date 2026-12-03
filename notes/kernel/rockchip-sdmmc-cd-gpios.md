@@ -58,3 +58,7 @@ busybox devmem $((B+8)) 32 0x00100010    # ...and output-low again before the 20
 1. Is `&sdmmc` removable? Then `cd-gpios` (style per the subarch precedent above).
 2. RK3576: `vmmc-supply` must be the GPIO-switched SD regulator (SDMMC_PWREN), not an always-on rail.
 3. Test hot-plug after boot, with the controller idle for a while (insert, `dmesg`, remove, reinsert).
+
+## broken-cd together with cd-gpios (2026-12-03, K12)
+
+- `broken-cd` (MMC_CAP_NEEDS_POLL) wins: `mmc_gpiod_request_cd_irq()` requests no IRQ and dw_mmc `get_cd()` returns 1, so the GPIO is never used; detection is 1 s polling. Used on the Blade 3 (unreliable socket CD contact), with cd-gpios kept to describe the wiring.
