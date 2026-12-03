@@ -22,6 +22,10 @@ Draft (user's voice; not sent):
 
 (draft text removed)
 
+Draft B (alternative, broader "works on RK35xx" angle; user's voice; not sent). Same reply target (3/5):
+
+(draft text removed)
+
 
 ## Sent
 
