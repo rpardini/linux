@@ -8,6 +8,16 @@
 - Board-tested on blade3c (see "Test results"). Tested-by draft for 3/5 in [`tested-by-pending.md`](tested-by-pending.md): the user reviews and sends.
 - Next: the user sends the Tested-by; later, after v5 lands, decide whether to send RK3588/RK356x DT (b4 branch) and drop the DEBUG patch from Armbian.
 
+## Next bench: GMACs (prepared 2026-12-04, waiting for the user)
+
+- Boards: Mekotronics R58X-Pro (RK3588; ethernet0 = gmac0 in rk3588-extra, ethernet1 = gmac1 in rk3588-base) and Mixtile Edge2 (RK3568; ethernet0 = gmac1 in rk356x-base). Not covered: the RK3568 gmac0 ref (rk3568.dtsi).
+- Kernel: the same Armbian P150d debs (`linux-image`/`linux-dtb-edge-rockchip64_…-P150d-…`). Edge2 (rk35xx family) and Meko both use LINUXFAMILY rockchip64. Both board dtbs in the deb carry `unique-id` on their GMACs. Install **only** the exact P150d files (a glob caught older rc5 debs once).
+- Per board:
+  1. Read-only check with the old kernel: `otp-mac-check.sh <ip> <rk3588|rk3568>` (session scratchpad), plus how it boots (extlinux vs boot.scr/armbianEnv).
+  2. Back up the kernel/dtb and boot config; install; fix any pinned paths.
+  3. Normal reboot → `unique-id would give … (match)` per GMAC; link up + ping.
+  4. Forced run (`of_net.force_unique_id=1` via an extlinux label or armbianEnv `extraargs`) → `from unique-id (forced)`, same MACs, link up; then restore the boot config.
+
 ## Test results (blade3c, 2026-12-04)
 
 - U-Boot: mainline v2026.10 (Armbian). OTP id@7 (RK3588 CPU ID) = `41323446560000000000000000170c1e`.
