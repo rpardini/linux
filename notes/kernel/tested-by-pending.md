@@ -50,6 +50,42 @@ Thanks,
 Ricardo
 ```
 
+Draft B (alternative, broader "works on RK35xx" angle; user's voice; not sent). Same reply target (3/5):
+
+```
+Hi Alexey,
+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # RK3588 Mixtile Blade 3, 2x RTL8125B over PCIe
+
+I tried carrying this approach over to the other RK35xx SoCs on top of
+v7.4-rc5, and it fits them well:
+
+- the RK3588 OTP cells move into a fixed layout without trouble, the same
+  as your RK3576 patch (labels and node names unchanged, existing users
+  keep working); RK356x already had one
+- the "rockchip,cpuid" compatible goes onto the RK3588 (id@7) and RK356x
+  (id@a) CPU ID cells as is
+- the GMAC "unique-id" references apply the same way (RK3588 gmac0/gmac1,
+  RK356x gmac0/gmac1), and CHECK_DTBS is clean
+- it even works for PCIe NICs: on the Blade 3, the two RTL8125B behind
+  the PCIe switch get ethernet0/1 aliases and a "unique-id" reference
+  each, and r8169 picks the derived addresses up through
+  of_get_mac_address() with no driver changes
+
+On the Blade 3, both NICs got exactly the addresses mainline U-Boot fixes
+up into the DT (index 0 and 1), also with the other sources skipped by a
+local debug hack, and those match what I compute in userspace from the
+OTP CPU ID. RK356x was only build- and dtbs_check-tested, and the GMACs
+weren't board-tested, as the Blade 3 doesn't use them.
+
+So all in all, the approach works and carries over nicely to RK35xx. I
+can send the RK3588 and RK356x DT patches once this lands, unless you'd
+rather carry them.
+
+Thanks,
+Ricardo
+```
+
 
 ## Sent
 
