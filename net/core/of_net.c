@@ -99,6 +99,13 @@ int of_get_mac_address_nvmem(struct device_node *np, u8 *addr)
 }
 EXPORT_SYMBOL(of_get_mac_address_nvmem);
 
+/* DEBUG (local, not for upstream) */
+#include <linux/moduleparam.h>
+static bool force_unique_id;
+module_param(force_unique_id, bool, 0444);
+MODULE_PARM_DESC(force_unique_id,
+		 "DEBUG: skip DT/nvmem MAC sources if a unique-id cell exists");
+
 #define ROCKCHIP_CPUID_LEN	16
 
 /*
@@ -117,6 +124,8 @@ static int of_mac_from_rockchip_cpuid(const u8 *id, size_t len, int index,
 
 	bin2hex(hex, id, ROCKCHIP_CPUID_LEN);
 	sha256(hex, sizeof(hex), digest);
+	pr_info("of_net: DEBUG rockchip cpuid %*phN index %d\n",
+		ROCKCHIP_CPUID_LEN, id, index);
 
 	memcpy(addr, digest, ETH_ALEN);
 	addr[0] &= 0xfe;	/* clear the multicast bit */
@@ -192,6 +201,44 @@ static int of_get_mac_address_unique_id(struct device_node *np, u8 *addr)
 	return is_valid_ether_addr(addr) ? 0 : -EINVAL;
 }
 
+static int of_get_mac_address_src(struct device_node *np, u8 *addr,
+				  const char **src)
+{
+	int ret;
+
+	if (!np)
+		return -ENODEV;
+
+	if (force_unique_id &&
+	    of_property_match_string(np, "nvmem-cell-names", "unique-id") >= 0) {
+		*src = "unique-id (forced)";
+		return of_get_mac_address_unique_id(np, addr);
+	}
+
+	*src = "mac-address";
+	ret = of_get_mac_addr(np, "mac-address", addr);
+	if (!ret)
+		return 0;
+
+	*src = "local-mac-address";
+	ret = of_get_mac_addr(np, "local-mac-address", addr);
+	if (!ret)
+		return 0;
+
+	*src = "address";
+	ret = of_get_mac_addr(np, "address", addr);
+	if (!ret)
+		return 0;
+
+	*src = "nvmem mac-address";
+	ret = of_get_mac_address_nvmem(np, addr);
+	if (!ret || ret == -EPROBE_DEFER)
+		return ret;
+
+	*src = "unique-id";
+	return of_get_mac_address_unique_id(np, addr);
+}
+
 /**
  * of_get_mac_address()
  * @np:		Caller's Device Node
@@ -222,28 +269,36 @@ static int of_get_mac_address_unique_id(struct device_node *np, u8 *addr)
 */
 int of_get_mac_address(struct device_node *np, u8 *addr)
 {
-	int ret;
+	const char *src = "none";
+	u8 derived[ETH_ALEN];
+	int ret, dret;
 
+	ret = of_get_mac_address_src(np, addr, &src);
 	if (!np)
-		return -ENODEV;
-
-	ret = of_get_mac_addr(np, "mac-address", addr);
-	if (!ret)
-		return 0;
-
-	ret = of_get_mac_addr(np, "local-mac-address", addr);
-	if (!ret)
-		return 0;
-
-	ret = of_get_mac_addr(np, "address", addr);
-	if (!ret)
-		return 0;
-
-	ret = of_get_mac_address_nvmem(np, addr);
-	if (!ret || ret == -EPROBE_DEFER)
 		return ret;
 
-	return of_get_mac_address_unique_id(np, addr);
+	if (ret) {
+		pr_info("of_net: DEBUG %pOF: no MAC, last tried %s: %d\n",
+			np, src, ret);
+		return ret;
+	}
+
+	pr_info("of_net: DEBUG %pOF: MAC %pM from %s\n", np, addr, src);
+
+	/* Compare with the derived address even when another source won */
+	if (strncmp(src, "unique-id", 9) &&
+	    of_property_match_string(np, "nvmem-cell-names", "unique-id") >= 0) {
+		dret = of_get_mac_address_unique_id(np, derived);
+		if (dret)
+			pr_info("of_net: DEBUG %pOF: unique-id derivation: %d\n",
+				np, dret);
+		else
+			pr_info("of_net: DEBUG %pOF: unique-id would give %pM (%s)\n",
+				np, derived,
+				ether_addr_equal(addr, derived) ? "match" : "DIFFERS");
+	}
+
+	return 0;
 }
 EXPORT_SYMBOL(of_get_mac_address);
 
