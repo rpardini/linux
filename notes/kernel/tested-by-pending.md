@@ -86,6 +86,49 @@ Thanks,
 Ricardo
 ```
 
+Draft C (preferred after the 2026-12-04 GMAC bench; user's voice; not sent). Reply to the **cover letter**
+`<20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>`: the reComputer ran the whole series as is, including
+the RK3576 DT patches 4/5 and 5/5.
+
+```
+Hi Alexey,
+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # RK3576 Seeed reComputer RK3576 Dev Kit
+
+Tested the whole series on v7.4-rc5 on a Seeed reComputer RK3576 Dev Kit
+(both GMACs, ethernet0/1). With U-Boot (mainline v2026.07) the fixed-up
+local-mac-address still wins, as intended. I had a local debug hack that
+also derives from the unique-id cell and compares, and it gave the same
+addresses. Forcing the unique-id path by skipping the other sources gives
+both GMACs exactly the addresses U-Boot assigns, and both links come up.
+The addresses also match what I compute in userspace from the OTP CPU ID.
+
+I also carried the approach over to RK3588 and RK356x, and it fits them
+well:
+
+- the RK3588 OTP cells move into a fixed layout without trouble, the same
+  as your RK3576 patch; RK356x already had one
+- the "rockchip,cpuid" compatible goes onto the RK3588 (id@7) and RK356x
+  (id@a) CPU ID cells as is
+- the GMAC "unique-id" references apply the same way. On a Mekotronics
+  R58X-Pro (RK3588, gmac0 + gmac1) both GMACs got exactly U-Boot's
+  addresses, also with the other sources skipped
+- it even works for PCIe NICs: on a Mixtile Blade 3 (RK3588), the two
+  RTL8125B behind the PCIe switch get ethernet0/1 aliases and a
+  "unique-id" reference each, and r8169 picks the derived addresses up
+  through of_get_mac_address() with no driver changes. The RTL8125Bs have
+  (locally administered) addresses of their own, which this overrides,
+  just like U-Boot does
+
+RK356x was only build- and dtbs_check-tested.
+
+So all in all, the approach works and carries over nicely to RK35xx. I
+can send the RK3588 and RK356x DT patches once this lands, unless you'd
+rather carry them.
+
+Thanks,
+Ricardo
+```
 
 ## Sent
 
