@@ -8,33 +8,22 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ## Pending
 
-### Alexey Charkov: net: Derive stable MAC addresses from a unique device ID v5 (K6)
-
-- Reply to 3/5 only (the of_net change; 1/5 and 2/5 are its bindings, 4/5 and 5/5 are RK3576 DT, not tested), like Ryan Leung did:
-  `<20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>`
-- Tested 2026-12-04 on blade3c, Armbian edge 7.4.0-rc5 + v5 + our RK3588 dtsi/Blade 3 patches + local DEBUG:
-  - normal boot: U-Boot (mainline v2026.10) `local-mac-address` wins; the derived addresses match it for ethernet0/1 (`…:45:db` / `…:45:da`)
-  - `of_net.force_unique_id=1`: both RTL8125B take the unique-id path, same addresses
-  - the userspace sha256 of the OTP id@7 hex agrees with both
-  - RTL8125B carry their own LAA addresses in MAC0_BKP; r8169 asks the DT first, so unique-id overrides them
-
-Draft (user's voice; not sent):
-
-(draft text removed)
-
-Draft B (alternative, broader "works on RK35xx" angle; user's voice; not sent). Same reply target (3/5):
-
-(draft text removed)
-
-Draft C (preferred after the 2026-12-04 GMAC bench; user's voice; not sent). Reply to the **cover letter**
-`<20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>`: the reComputer ran the whole series as is, including
-the RK3576 DT patches 4/5 and 5/5.
-
-(draft text removed)
-
 ## Sent
 
-All five sent by the user on 2026-11-21 (to the cover letters, or to the single patch for the OOB cache one), drafts in
+### Alexey Charkov: net: Derive stable MAC addresses from a unique device ID v5 (K6)
+
+- **Sent by the user 2026-12-04 03:18 +0100**, reply to the cover letter: https://lore.kernel.org/all/7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net/
+  - Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Seeed reComputer RK3576 Dev Kit`
+  - Based on Draft C, reworded by the user. Differences from the draft:
+    - says the reComputer DT comes with the upcoming v2 (K11), and describes the forced test as "without u-boot proper" (no mention of the debug hack or the userspace check)
+    - Blade 3 marked "not submitted yet"; the RTL8125B own-LAA remark was dropped
+    - lists the DT patches we'd send: "Derive GMAC MAC addresses from OTP on RK356x", "... on RK3588", "Move RK3588 OTP cells into a fixed layout", plus per-board "Derive RTL8125 MAC addresses from OTP on Foo"
+    - offers to send them once the series lands, "unless you'd rather carry them, just let me know"
+- No answer yet (checked 2026-12-04). Thread state then: Andrew Lunn R-b on 3/5 (after an EPROBE_DEFER question), Rob Herring R-b on 1/5 and 2/5, Ryan Leung Tested-by on 3/5 (RK3528 NanoPi R28S).
+- Thread mbox: `lore/topics/K6/mbox/charkov-v5.mbx` (fetched by hand; K6 isn't a b4 branch).
+- Drafts A/B/C dropped from here once sent; they're in git history (linuxdev-status `d4874bf`).
+
+Sebastian Reichel's five below: all sent by the user on 2026-11-21 (to the cover letters, or to the single patch for the OOB cache one), drafts in
 [`tested-by-replies-2026-11-20.md`](tested-by-replies-2026-11-20.md). The inno-usb2 entry is obsolete (v5 already applied); kept for the record.
 
 ### Sebastian Reichel: usb: dwc3: introduce Rockchip glue driver v19
