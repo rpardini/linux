@@ -70,13 +70,15 @@ Charkov v2 is based on usb-next without the cleanup, so patches 2/6 and 4/6 don'
 - 6/6: fuzz put the `u8 i` of 1249's block-write loop into the new `fusb302_pd_pack_message()`; moved back to `fusb302_pd_send_message()`.
 - W=1 clean.
 
-armbian-build `extensions`, local WIP commit "rockchip64-7.4: fusb302: Charkov v2 PD 3.0 series (TEST: ported onto the probe cleanup)":
-- rk35xx-1248 removed
-- rk35xx-1261 irq-read-error v2 (b4 dump)
-- rk35xx-1262 the ported series (format-patch --zero-commit, no SoB from the user)
-- **keep or drop: undecided**
+**Not in armbian-build any more** (user, 2026-12-04): the local WIP commit "rockchip64-7.4: fusb302: Charkov v2 PD 3.0 series (TEST: ported onto the probe cleanup)" was dropped from `extensions`; backup branch `backup/extensions-pre-drop-charkov-port-20261204`. The patch files are kept here for later, in [`fusb302-charkov-v2-port/`](fusb302-charkov-v2-port/), as they were in the commit:
+- `rk35xx-1261-usb-typec-fusb302-irq-read-error-v2.patch`: b4 dump (30-armbian-b4.sh ext, with the user's SoB).
+- `rk35xx-1262-usb-typec-fusb302-pd3-getsourcecap-v2.patch`: the ported series, format-patch --zero-commit, no SoB from the user.
+- To use them: drop rk35xx-1248 (drain v1), add both files to `patch/kernel/archive/rockchip64-7.4/`.
+- Port sources: branch `test/charkov-fusb302-v2-port` in `kernel/` (its worktree was in a session scratchpad).
 
-On the board since 2026-12-04 (edge, PD 3.0): no regressions seen with the Mac. RTL8156 and DP alt mode (A2119) are not retested with it.
+The board still runs a kernel built with the port (2026-12-04): no regressions seen with the Mac. RTL8156 and DP alt mode (A2119) were not retested with it. Going back means reinstalling a kernel built without it.
+
+Report draft for Alexey / Sebastian (not sent): [`fusb302-charkov-v2-report-draft.md`](fusb302-charkov-v2-report-draft.md).
 
 The upstream DT (v3) and the K11 cover don't change: device mode stays unclaimed.
 
@@ -85,4 +87,4 @@ The upstream DT (v3) and the K11 cover don't change: device mode stays unclaimed
 - Bind the gadget at boot, then replug several times: is the detach after the swap gone for good?
 - Look into tcpm's data-role-mismatch handling for a Soft_Reset right after DR_Swap (PD spec + lore).
 - Reproduce the wedges, then report them to the list or Alexey with logs.
-- Before keeping the port in Armbian: retest RTL8156 (T-TC3/4) and DP alt mode with the A2119 on this kernel.
+- Before putting the port back into Armbian: retest RTL8156 (T-TC3/4) and DP alt mode with the A2119.
