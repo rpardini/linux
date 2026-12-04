@@ -112,7 +112,8 @@ well:
   (id@a) CPU ID cells as is
 - the GMAC "unique-id" references apply the same way. On a Mekotronics
   R58X-Pro (RK3588, gmac0 + gmac1) both GMACs got exactly U-Boot's
-  addresses, also with the other sources skipped
+  addresses, also with the other sources skipped, and so did the single
+  GMAC (gmac1) on a Mixtile Edge 2 (RK3568)
 - it even works for PCIe NICs: on a Mixtile Blade 3 (RK3588), the two
   RTL8125B behind the PCIe switch get ethernet0/1 aliases and a
   "unique-id" reference each, and r8169 picks the derived addresses up
@@ -120,7 +121,8 @@ well:
   (locally administered) addresses of their own, which this overrides,
   just like U-Boot does
 
-RK356x was only build- and dtbs_check-tested.
+RK3568 gmac0 was only build- and dtbs_check-tested, as the Edge 2 doesn't
+use it.
 
 So all in all, the approach works and carries over nicely to RK35xx. I
 can send the RK3588 and RK356x DT patches once this lands, unless you'd
