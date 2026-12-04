@@ -52,6 +52,14 @@
 - **U.2 PCIe endpoint (board to board, 2026-11-29):** separate note [`rk3588-mixtile-blade3-pcie-ep.md`](rk3588-mixtile-blade3-pcie-ep.md).
 - Not done/possible later: mSATA `.dtso` (user: not in v1; test on blade3a first), microSD / HDMI-in / mini-PCIe / U.2 SATA tests, auto data-role in the kernel (tcpm has no sink-prefers-host policy; Armbian uses the udev rule).
 
+## Possible follow-up: PD DRD bits (from K11 Sashiko v2, 2026-12-04)
+
+- Not in v1 (user: send without it). Consider for v2 or a follow-up.
+- tcpm sends the PDOs verbatim. Without `PDO_FIXED_DATA_SWAP` in PDO0, partners see Dual-Role Data = 0 and won't do DR_Swap, so `data-role = "dual"` can't reach device mode via PD.
+- USB-C0 (`power-role = "dual"`): `PDO_FIXED_DUAL_ROLE | PDO_FIXED_DATA_SWAP` on both source and sink PDO0.
+- USB-C1 (sink-only power input): `PDO_FIXED_DATA_SWAP` on sink PDO0, if device mode on C1 matters.
+- Board-test DR_Swap (gadget) after.
+
 ## Sources
 
 - Armbian DT: `armbian-build/patch/kernel/archive/rockchip64-7.4/dt/rk3588-mixtile-blade3.dts`.
