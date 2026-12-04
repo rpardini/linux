@@ -100,6 +100,9 @@ b4_tracking() {
 	fi
 	has_branch "$repo" "$branch" || die "$id: branch $branch not present in $(repo_dir "$repo"); run 11-vm-checkout.sh $id first"
 	TOPIC_ID="$id" TOPIC_REPO="$repo" TOPIC_BRANCH="$branch"
+	# git log --grep also walks the base: on a plain branch it would find a b4 cover merged upstream
+	g "$repo" config --get "branch.$branch.b4-prep-cover-strategy" > /dev/null ||
+		die "$id: $branch has no b4 prep config; not a b4 prep branch?"
 	TOPIC_JSON="$(g "$repo" log -1 --format=%B --grep='^--- b4-submit-tracking ---$' "$branch" |
 		sed -n '/^--- b4-submit-tracking ---$/,$p' | sed '1,/^# /d')"
 	[[ -n "$TOPIC_JSON" ]] || die "$id: no b4 tracking (cover commit) on $branch; not a b4 prep branch?"

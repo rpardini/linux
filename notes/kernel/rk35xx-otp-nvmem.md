@@ -2,7 +2,8 @@
 
 ## Resume here
 
-- **2026-12-04: RK3568 tested on the Mixtile Edge 2** (see "RK3568 bench"); Draft C updated with it. All boards done: next step is the user picking/sending Draft C. Not covered: RK3568 gmac0 (rk3568.dtsi; the Edge 2 only uses gmac1).
+- **2026-12-04: RK3568 tested on the Mixtile Edge 2** (see "RK3568 bench"); Draft C updated with it. All boards done. Not covered: RK3568 gmac0 (rk3568.dtsi; the Edge 2 only uses gmac1).
+- **2026-12-04 03:18: the user sent the Tested-by** (Draft C, reworded) to the v5 cover: https://lore.kernel.org/all/7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net/. It offers our RK3588/RK356x DT patches (+ per-board RTL8125) once v5 lands, unless Alexey wants to carry them. Next: watch for Alexey's answer and v6 / merge; then turn this into a b4 branch (DT patches only) and drop the DEBUG patch from Armbian.
 - 2026-12-04: worktree `kernel-rk35xx-otp-nvmem`, branch `mainline/rk35xx-otp-nvmem` (plain branch, not b4), base `v7.4-rc5`; backup `mainline/rk35xx-otp-nvmem-bak-20261204` (before the Blade 3 message reword).
 - Checks: defconfig `of_net.o` W=1 clean; CHECK_DTBS clean (Blade 3, ROCK 5B, ROCK 5A, R5S, Quartz64-A, Sige5); dt-check-style: no new findings.
 - Armbian `extensions`: 3 commits (rk35xx-6600 Charkov v5 dump + rk35xx-6601 RK3588/RK356x; Blade 3 dt; rk35xx-6602 DEBUG, to drop later). The user picked the 66xx range. Kernel build P150d OK (469/469; ours show up in the needs_rebase table, cosmetic).
