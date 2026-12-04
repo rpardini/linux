@@ -1,5 +1,7 @@
 # K11 v1: draft reply to Shawn Lin (2/2, &sdmmc cd-gpios)
 
+**Sent by the user 2026-12-04 (edited from this draft):** <https://lore.kernel.org/all/fc865afc-8813-4127-a512-7f20d1b7ca23@pardini.net/>
+
 DRAFT, not sent. The user sends it (e.g. `b4 mbox <msgid>` + their mail client), plain text, inline reply.
 
 - In-Reply-To: `<8e4cd322-a3f3-40ac-8c4e-3531f0851251@rock-chips.com>`
@@ -27,7 +29,7 @@ On 01/12/2026 15:11, Shawn Lin wrote:
 
 Hi Shawn,
 
-Thanks for the review. Done for v2: &sdmmc now has
+Thanks for the review. I'll add
 
 	cd-gpios = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>;
 
@@ -35,7 +37,7 @@ the same way as on the RK3576 EVB1 and the NanoPi R76S: sdmmc0_det
 stays in pinctrl-0, and vmmc-supply was already the GPIO-switched
 regulator (SDMMC_PWREN, GPIO0_B6).
 
-Tested on the board: with the controller runtime-suspended (idle for
+With the cd-gpios, with the controller runtime-suspended (idle for
 several minutes), card removal and insertion are both detected through
 the GPIO interrupt, and the card comes up at UHS-I SDR104 (198 MHz)
 with clean reads, also when reinserted after another idle period.
