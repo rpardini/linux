@@ -26,6 +26,11 @@ Draft B (alternative, broader "works on RK35xx" angle; user's voice; not sent). 
 
 (draft text removed)
 
+Draft C (preferred after the 2026-12-04 GMAC bench; user's voice; not sent). Reply to the **cover letter**
+`<20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>`: the reComputer ran the whole series as is, including
+the RK3576 DT patches 4/5 and 5/5.
+
+(draft text removed)
 
 ## Sent
 

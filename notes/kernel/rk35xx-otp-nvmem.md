@@ -6,17 +6,19 @@
 - Checks: defconfig `of_net.o` W=1 clean; CHECK_DTBS clean (Blade 3, ROCK 5B, ROCK 5A, R5S, Quartz64-A, Sige5); dt-check-style: no new findings.
 - Armbian `extensions`: 3 commits (rk35xx-6600 Charkov v5 dump + rk35xx-6601 RK3588/RK356x; Blade 3 dt; rk35xx-6602 DEBUG, to drop later). The user picked the 66xx range. Kernel build P150d OK (469/469; ours show up in the needs_rebase table, cosmetic).
 - Board-tested on blade3c (see "Test results"). Tested-by draft for 3/5 in [`tested-by-pending.md`](tested-by-pending.md): the user reviews and sends.
+- 2026-12-04 later: GMACs tested on Meko R58X-Pro (RK3588) + reComputer RK3576 (see "GMAC bench"); Draft C is the one to send.
 - Next: the user sends the Tested-by; later, after v5 lands, decide whether to send RK3588/RK356x DT (b4 branch) and drop the DEBUG patch from Armbian.
 
-## Next bench: GMACs (prepared 2026-12-04, waiting for the user)
+## GMAC bench (2026-12-04): Meko R58X-Pro (RK3588) + reComputer RK3576 Dev Kit
 
-- Boards: Mekotronics R58X-Pro (RK3588; ethernet0 = gmac0 in rk3588-extra, ethernet1 = gmac1 in rk3588-base) and Mixtile Edge2 (RK3568; ethernet0 = gmac1 in rk356x-base). Not covered: the RK3568 gmac0 ref (rk3568.dtsi).
-- Kernel: the same Armbian P150d debs (`linux-image`/`linux-dtb-edge-rockchip64_…-P150d-…`). Edge2 (rk35xx family) and Meko both use LINUXFAMILY rockchip64. Both board dtbs in the deb carry `unique-id` on their GMACs. Install **only** the exact P150d files (a glob caught older rc5 debs once).
-- Per board:
-  1. Read-only check with the old kernel: `otp-mac-check.sh <ip> <rk3588|rk3568>` (session scratchpad), plus how it boots (extlinux vs boot.scr/armbianEnv).
-  2. Back up the kernel/dtb and boot config; install; fix any pinned paths.
-  3. Normal reboot → `unique-id would give … (match)` per GMAC; link up + ping.
-  4. Forced run (`of_net.force_unique_id=1` via an extlinux label or armbianEnv `extraargs`) → `from unique-id (forced)`, same MACs, link up; then restore the boot config.
+- The user swapped the Edge2 (RK3568) for the reComputer RK3576, to give a proper Tested-by on Alexey's own RK3576 patches. RK356x stays build-only.
+- Same Armbian P150d debs, installed with scratchpad `otp-install.sh` (rc4 → rc5). extlinux on both: `edge` now rc5, `otpforce` (+`of_net.force_unique_id=1`), `pre-otp` = rc4 from `/boot/bak-pre-otp-20261204/` (conf backup `extlinux.conf.bak-20261204-pre-otp`). Default is back to `edge`.
+- Meko 192.168.66.174 (end1/gmac1) / .175 (end0/gmac0), U-Boot mainline v2026.10, CPU ID `413238564b00000000000000000b0417`: ethernet0 `0e:04:b6:19:df:47`, ethernet1 `…:46`.
+- reComputer 192.168.66.176 (end0/gmac0) / .177 (end1/gmac1), U-Boot mainline v2026.07, CPU ID `4e593634370000000000000000120e20`: ethernet0 `66:48:47:3e:83:52`, ethernet1 `…:53`.
+- Both boards, all 4 GMACs: userspace derivation == U-Boot; normal boot `(match)`; forced boot `from unique-id (forced)`, same MACs, 1 Gbps link up, gateway reachable (arping on Meko, ping on reComputer).
+- The Meko's `ping -I end1` fails with two default routes on one subnet. arping on end1 works, so it's routing, not the NIC.
+- The debug patch also logs `no MAC … -2` for nodes without a unique-id cell (e.g. the Meko's wifi@0,0): harmless.
+- Tested-by Draft C (cover letter, # RK3576 reComputer) in [`tested-by-pending.md`](tested-by-pending.md).
 
 ## Test results (blade3c, 2026-12-04)
 
