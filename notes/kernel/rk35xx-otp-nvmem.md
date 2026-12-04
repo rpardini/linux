@@ -2,13 +2,21 @@
 
 ## Resume here
 
-- **PARKED 2026-12-04 (user):** resume when the RK3568 board arrives. Then: install the P150d debs (or a rebuild on the then-current Armbian), run `otp-mac-check.sh <ip> rk3568` (kept in `notes/kernel/rk35xx-otp-nvmem/`, with `otp-install.sh`), normal + forced boot, and update Draft C (RK356x line) before the user sends. Not yet covered: RK3568 gmac0 (rk3568.dtsi) unless the board uses it.
+- **2026-12-04: RK3568 tested on the Mixtile Edge 2** (see "RK3568 bench"); Draft C updated with it. All boards done: next step is the user picking/sending Draft C. Not covered: RK3568 gmac0 (rk3568.dtsi; the Edge 2 only uses gmac1).
 - 2026-12-04: worktree `kernel-rk35xx-otp-nvmem`, branch `mainline/rk35xx-otp-nvmem` (plain branch, not b4), base `v7.4-rc5`; backup `mainline/rk35xx-otp-nvmem-bak-20261204` (before the Blade 3 message reword).
 - Checks: defconfig `of_net.o` W=1 clean; CHECK_DTBS clean (Blade 3, ROCK 5B, ROCK 5A, R5S, Quartz64-A, Sige5); dt-check-style: no new findings.
 - Armbian `extensions`: 3 commits (rk35xx-6600 Charkov v5 dump + rk35xx-6601 RK3588/RK356x; Blade 3 dt; rk35xx-6602 DEBUG, to drop later). The user picked the 66xx range. Kernel build P150d OK (469/469; ours show up in the needs_rebase table, cosmetic).
 - Board-tested on blade3c (see "Test results"). Tested-by draft for 3/5 in [`tested-by-pending.md`](tested-by-pending.md): the user reviews and sends.
 - 2026-12-04 later: GMACs tested on Meko R58X-Pro (RK3588) + reComputer RK3576 (see "GMAC bench"); Draft C is the one to send.
 - Next: the user sends the Tested-by; later, after v5 lands, decide whether to send RK3588/RK356x DT (b4 branch) and drop the DEBUG patch from Armbian.
+
+## RK3568 bench (2026-12-04): Mixtile Edge 2
+
+- 192.168.66.14 (end0 = gmac1 `fe010000`, alias ethernet0, the only GbE) / .15 (wlan0). eMMC, boots `boot.scr` + `armbianEnv.txt` (no extlinux), U-Boot mainline v2026.10 (Armbian).
+- Was on 7.3.1 edge. Installed the P150d image + dtb debs by hand (`otp-install.sh` is extlinux-only). 7.3.1 backup in `/boot/bak-pre-otp-20261204/`, env backup `/boot/armbianEnv.txt.bak-20261204-pre-otp`. Rollback: repoint `/boot/{Image,uInitrd,dtb}` at the backup files.
+- CPU ID (otp id@a) `54463756303100000000000000111113` → ethernet0 `ee:76:24:ac:78:a2`, same as U-Boot's `local-mac-address`.
+- Normal boot: `from local-mac-address`, `unique-id would give … (match)`. Forced (`extraargs=of_net.force_unique_id=1` in armbianEnv, removed again afterwards): `from unique-id (forced)`, same MAC, 1 Gbps link, gateway ping OK. OTP and dwmac are both built in; no -EPROBE_DEFER.
+- The wifi node (`/mmc@fe000000/wifi@1`) logs the harmless `no MAC … -2`.
 
 ## GMAC bench (2026-12-04): Meko R58X-Pro (RK3588) + reComputer RK3576 Dev Kit
 
