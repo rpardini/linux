@@ -33,7 +33,7 @@
 
 | Topic | Board | State |
 |---|---|---|
-| K11 | reComputer RK3576 | v2 local: cd-gpios GPIO0_A7, function mux kept; GPIO vmmc already there. Armbian commit added. Hot-plug test pending (user) |
+| K11 | reComputer RK3576 | v2 local: cd-gpios GPIO0_A7, function mux kept; GPIO vmmc already there. Armbian commit added. Hot-plug tested OK 2026-12-04 (remove/insert detected while runtime-suspended) |
 | K12 | Mixtile Blade 3 | **Exception (2026-12-03): `broken-cd` only, no cd-gpios.** Socket CD is a separate spring contact: never closes on our two v1.1.1 units, intermittent (wear) on evtest-hash's. Wiring: SDMMC_DET_L GPIO0_A4, external 100K (R298) pull-up, active low (p.24). Explained in the v1 cover |
 | K30 | Meko R58X-Pro | v3 local (2026-12-02): cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux, pull_up, no schematic), card power GPIO0_D5 as `vmmc-supply`, no UHS. Armbian commit added. Untested (user) |
 | K10 | reComputer RK3588 | check before sending |
