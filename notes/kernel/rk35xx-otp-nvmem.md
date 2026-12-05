@@ -2,6 +2,7 @@
 
 ## Resume here
 
+- **2026-12-04 12:50: Alexey answered:** "I believe it would be better if you send them directly, given that you have the hardware for tests, while I don't :)" (<https://lore.kernel.org/all/CAKTNdwELt+WfahUyM9sc6CsAdynvC+wfVWciS877e=d5HQcGaQ@mail.gmail.com/>). So the RK3588/RK356x DT patches are ours to send once v5 (or v6) lands. Same thread: David Laight objects to the derivation (SHA-256 overkill, locally administered bit doesn't help uniqueness); Alexey keeps U-Boot's derivation so the addresses match. If that changes, the derived MACs change too, our DT doesn't. b4 branch not made yet (to ask the user when).
 - **2026-12-04: RK3568 tested on the Mixtile Edge 2** (see "RK3568 bench"); Draft C updated with it. All boards done. Not covered: RK3568 gmac0 (rk3568.dtsi; the Edge 2 only uses gmac1).
 - **2026-12-04 03:18: the user sent the Tested-by** (Draft C, reworded) to the v5 cover: https://lore.kernel.org/all/7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net/. It offers our RK3588/RK356x DT patches (+ per-board RTL8125) once v5 lands, unless Alexey wants to carry them. Next: watch for Alexey's answer and v6 / merge; then turn this into a b4 branch (DT patches only) and drop the DEBUG patch from Armbian.
 - 2026-12-04: worktree `kernel-rk35xx-otp-nvmem`, branch `mainline/rk35xx-otp-nvmem` (plain branch, not b4), base `v7.4-rc5`; backup `mainline/rk35xx-otp-nvmem-bak-20261204` (before the Blade 3 message reword).
