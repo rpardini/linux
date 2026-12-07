@@ -95,3 +95,15 @@ RK3576 is also revision 1; vendor uses 7 there (Armbian `rk3576-0013`, "fix eMMC
   `[0a]` → TXCLK 0x2900000A, writes fail (24 recoveries); `[05]` → 0x29000005, 2 passes OK 231 MB/s.
 - blade3c labels `edge-hs400-tap0a`, `edge-hs400-tap05` added; default back to `edge-hs200` (a stock edge kernel
   would bring back 0xA). The debug patches moved from userpatches to [`rk3588-emmc-hs400/debug-patches/`](rk3588-emmc-hs400/debug-patches/).
+
+## K36 clean re-test + follow-ups (2026-12-07, later)
+
+- K36 cover: Shawn Lin added as To (user). No binding patch: the text says nothing about HS200 (user rule).
+- armbian-build: debug + test userpatches removed; only `userpatches/kernel/archive/rockchip64-7.4/zzz-local-k36-rk3588-emmc-hs400-txtap.patch`
+  (= branch `k36-armbian-test`, K36 port onto rk3576-0013/0014, uncommitted) for the board kernel (user chose this over pure v7.4-rc6 + K36).
+- Clean edge build P79f7 on blade3c: stock DTB without `mmc-hs200-1_8v` → "new HS200 MMC card" (Shawn's point confirmed).
+  HS400 ES DTB: TXCLK 0x29000009; read 3x4 GiB identical 235 MB/s; writes 2+1, 3+1, 5+1 passes of 2 GiB (26 GiB) all OK
+  ~238 MB/s, **1 CQE recovery** (at 174 s, first pass, recovered silently, no I/O error) and none in the last 12 GiB
+  (cqhci "error IRQ" dyndbg on: nothing logged). Vendor had 1 in ~14 GB too. Margin question for Shawn stands (9 is the
+  last good tap here; 5 also clean over 4 GiB).
+- blade3c: extlinux labels `vendor`, `edge-hs200` (default), `edge-hs400`; the dtb package wiped the extra test DTBs.
