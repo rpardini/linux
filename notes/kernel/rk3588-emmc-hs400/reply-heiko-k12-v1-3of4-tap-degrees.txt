@@ -9,7 +9,7 @@ On 07/12/2026 17:24, Heiko Stübner wrote:
 > interesting - i.e. what number of degrees is each value-step.
 
 Yeah, I had a bad feeling when I saw that 90_DEGREES, as it reminded me
-of a clock phase issue [1] we had with Amlogic five+ years ago, unresolved
+of a clock phase issue [1] we had with Amlogic four years ago, unresolved
 to this day; we carry Vyacheslav's series in Armbian to get many boards
 actually working.
 
@@ -18,11 +18,11 @@ way and that until it convinced me. Here's what we found; take with a
 grain of salt, as I'm not an expert. Hopefully Shawn et al at Rockchip
 can confirm.
 
-Going by the TRM (RK3588 TRM V1.0 Part 2, pages 696-700, mostly 697):
-EMMC_DLL_TXCLK.TX_TAP_NUM: "Every clock is divided into 32 taps equably.
-The selected tap number is TX_TAP_NUM+1", each tap is 360/32 = 11.25
-degrees, and 0xa selects tap 11.
-I first read that as 11 * 11.25 = 123.75 degrees.
+Going by the TRM (RK3588 TRM V1.0 Part 2, pages 696-700, mostly 697),
+EMMC_DLL_TXCLK.TX_TAP_NUM says "Every clock is divided into 32 taps
+equably. The selected tap number is TX_TAP_NUM+1". So each tap is
+360/32 = 11.25 degrees, and 0xa selects tap 11, which I first read as
+11 * 11.25 = 123.75 degrees.
 
 But by reading back EMMC_DLL_STATUS1 (the delay element count actually
 in use) on my Blade 3 in HS400, I can see that tap k sits at (k-1)/32
@@ -42,8 +42,15 @@ If I'm correct, DLL_TXCLK_TAPNUM_90_DEGREES (0xa) really means 112.5
 degrees, and only has that name due to a confusion with
 DLL_CMDOUT_TAPNUM_90_DEGREES (0x8), where that really is 90 degrees.
 
-Either way, I think the unit of measure in the DT would be either
-degrees, or "taps".
+On Blade 3, TX taps 0x0..0x9 (0..101.25 degrees) write fine in HS400,
+0xa..0xc (112.5..135 degrees) all fail with data CRC errors. Mainline
+U-Boot already uses 0x9 for RK3588 (a3cab289f6f, Jonas, 2023), as does
+the vendor kernel since 2022.
+
+Either way, if a DT knob is needed at all, the mmc core already has a
+generic one in degrees: clk-phase-mmc-hs400 = <in out>
+(mmc-controller-common.yaml), which sdhci-of-arasan converts the same
+way (degrees * taps / 360). Here that would be N = degrees * 32 / 360.
 
 Regards,
 Ricardo
