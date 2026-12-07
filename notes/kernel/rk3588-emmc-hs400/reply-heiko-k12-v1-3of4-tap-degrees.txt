@@ -11,12 +11,12 @@ On 07/12/2026 17:24, Heiko Stübner wrote:
 Yeah, I had a bad feeling when I saw that 90_DEGREES, as it reminded me
 of a clock phase issue [1] we had with Amlogic many years ago,
 unresolved to this day; we carry Vyacheslav's series in Armbian to get
-many boards actually working. (It's also in Home Assistant OS...)
+many boards actually working.
 
 Either way I dug in, assisted by Claude Opus 5.5, which I prodded this
 way and that until it convinced me. Here's what we found; take with a
-grain of salt, as I'm not an expert. Hopefully Shawn and folks at
-Rockchip can confirm.
+grain of salt, as I'm not qualified on my own. Hopefully Shawn and folks
+at Rockchip can confirm.
 
 Going by the TRM (RK3588 TRM V1.0 Part 2, pages 696-700, mostly 697),
 EMMC_DLL_TXCLK.TX_TAP_NUM says "Every clock is divided into 32 taps
