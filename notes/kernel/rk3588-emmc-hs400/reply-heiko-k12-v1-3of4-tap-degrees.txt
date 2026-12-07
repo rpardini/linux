@@ -9,14 +9,14 @@ On 07/12/2026 17:24, Heiko Stübner wrote:
 > interesting - i.e. what number of degrees is each value-step.
 
 Yeah, I had a bad feeling when I saw that 90_DEGREES, as it reminded me
-of a clock phase issue [1] we had with Amlogic four years ago, unresolved
+of a clock phase issue [1] we had with Amlogic many years ago, unresolved
 to this day; we carry Vyacheslav's series in Armbian to get many boards
-actually working.
+actually working. (It's also in Home Assistant OS...)
 
-Either way I dug in, assisted-by Claude Opus 5.5, which I prodded this
+Either way I dug in, assisted by Claude Opus 5.5, which I prodded this
 way and that until it convinced me. Here's what we found; take with a
-grain of salt, as I'm not an expert. Hopefully Shawn et al at Rockchip
-can confirm.
+grain of salt, as I'm not an expert. Hopefully Shawn and folks at
+Rockchip can confirm.
 
 Going by the TRM (RK3588 TRM V1.0 Part 2, pages 696-700, mostly 697),
 EMMC_DLL_TXCLK.TX_TAP_NUM says "Every clock is divided into 32 taps
@@ -39,7 +39,7 @@ number equals to tap value * tap number", with the tap number taken
 straight from XX_TAP_NUM), once the /32 it leaves out is added.
 
 If I'm correct, DLL_TXCLK_TAPNUM_90_DEGREES (0xa) really means 112.5
-degrees, and only has that name due to a confusion with
+degrees, and (I guess!) only has that name due to a confusion with
 DLL_CMDOUT_TAPNUM_90_DEGREES (0x8), where that really is 90 degrees.
 
 On Blade 3, TX taps 0x0..0x9 (0..101.25 degrees) write fine in HS400,
@@ -47,8 +47,9 @@ On Blade 3, TX taps 0x0..0x9 (0..101.25 degrees) write fine in HS400,
 U-Boot already uses 0x9 for RK3588 (a3cab289f6f, Jonas, 2023), as does
 the vendor kernel since 2022.
 
-Either way, if a DT knob is needed at all, the mmc core already has a
-generic one in degrees: clk-phase-mmc-hs400 = <in out>
+Either way, if a DT knob is needed at all (eg if we want to keep 0xa for
+the known-to-work boards, while allowing 0x9 for the affected boards),
+the mmc core already has a generic one in degrees: clk-phase-mmc-hs400 = <in out>
 (mmc-controller-common.yaml), which sdhci-of-arasan converts the same
 way (degrees * taps / 360). Here that would be N = degrees * 32 / 360.
 
