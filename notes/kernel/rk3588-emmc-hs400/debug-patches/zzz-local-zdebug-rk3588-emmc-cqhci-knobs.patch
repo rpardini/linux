@@ -1,0 +1,59 @@
+From d2963a7bafd64a59a001a60a60d2bfc5af54d16b Mon Sep 17 00:00:00 2001
+From: Ricardo Pardini <ricardo@pardini.net>
+Date: Mon, 7 Dec 2026 14:57:04 +0100
+Subject: [PATCH] DEBUG: mmc: cqhci: vendor RK CQE recovery experiment knobs
+ (DO NOT UPSTREAM)
+
+- dbg_ctl_clear_before_doorbell: write 0 to CQHCI_CTL before the doorbell
+  (rockchip-linux 4b7ea0500a1a)
+- dbg_hw_reset_after_recovery: mmc_hw_reset() after CQE recovery
+  (rk-6.1 4d970531648b)
+---
+ drivers/mmc/host/cqhci-core.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/drivers/mmc/host/cqhci-core.c b/drivers/mmc/host/cqhci-core.c
+index 0b2e2a0cf764..c90af5a4b91d 100644
+--- a/drivers/mmc/host/cqhci-core.c
++++ b/drivers/mmc/host/cqhci-core.c
+@@ -20,6 +20,19 @@
+ #include "cqhci.h"
+ #include "cqhci-crypto.h"
+ 
++/*
++ * DEBUG (not for upstream): RK3588 CQE experiments on blade3c, porting two
++ * vendor rk-6.1 behaviours behind switches:
++ * - dbg_ctl_clear_before_doorbell: write 0 to CQHCI_CTL right before the
++ *   doorbell (rockchip-linux 4b7ea0500a1a)
++ * - dbg_hw_reset_after_recovery: mmc_hw_reset() after CQE recovery
++ *   (rk-6.1 4d970531648b "mmc: cqhci: add emmc hardware reset after cqe recovery")
++ */
++static bool dbg_ctl_clear_before_doorbell;
++module_param(dbg_ctl_clear_before_doorbell, bool, 0644);
++static bool dbg_hw_reset_after_recovery;
++module_param(dbg_hw_reset_after_recovery, bool, 0644);
++
+ #define DCMD_SLOT 31
+ #define NUM_SLOTS 32
+ 
+@@ -654,6 +667,8 @@ static int cqhci_request(struct mmc_host *mmc, struct mmc_request *mrq)
+ 	cq_host->slot[tag].flags = 0;
+ 
+ 	cq_host->qcnt += 1;
++	if (dbg_ctl_clear_before_doorbell)
++		cqhci_writel(cq_host, 0, CQHCI_CTL);
+ 	/* Make sure descriptors are ready before ringing the doorbell */
+ 	wmb();
+ 	cqhci_writel(cq_host, 1 << tag, CQHCI_TDBR);
+@@ -1119,6 +1134,11 @@ static void cqhci_recovery_finish(struct mmc_host *mmc)
+ 
+ 	cqhci_set_irqs(cq_host, CQHCI_IS_MASK);
+ 
++	if (dbg_hw_reset_after_recovery) {
++		pr_info("%s: cqhci: dbg: hw reset after recovery\n", mmc_hostname(mmc));
++		mmc_hw_reset(mmc->card);
++	}
++
+ 	pr_debug("%s: cqhci: recovery done\n", mmc_hostname(mmc));
+ }
+ 

@@ -53,3 +53,4 @@ U6	u-boot	mainline/genio-mt8195-nio-12l	work-genio-mt8195-final	copy	-	-	uboot-r
 UA3	u-boot	armbian-tree/blade3-vendor-20261022-pd-debug	armbian-armsurvivors-mixtile-blade3-vendor-20261022	copy	-	-	uboot-rpardini-armbian	-	-
 K34	kernel	mainline/pcie-ep-ntb-fixes	-	keep	-	-	kernel-rpardini-linux	-	pcie-ep-ntb
 K35	kernel	b4/rk3588-cm3588-nas-hdmi-audio	-	keep	-	-	kernel-rpardini-linux	y	rk3588-cm3588-hdmi-audio
+K36	kernel	b4/rk3588-emmc-hs400-txtap	-	keep	-	-	kernel-rpardini-linux	y	rk3588-emmc-hs400-txtap

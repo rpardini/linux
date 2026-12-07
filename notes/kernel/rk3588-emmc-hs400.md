@@ -79,3 +79,19 @@ RK3576 is also revision 1; vendor uses 7 there (Armbian `rk3576-0013`, "fix eMMC
 - Other boards: rock-5b (Armbian `rk3588-1010-...Slow-down-emmc-to-hs200`), Rock 5 ITX (b36402e4a077), NanoPC-T6
   A3A444 reports may be the same tap issue.
 - Not tested: HS400 without enhanced strobe; long soak at TX 9 and at a centred tap.
+
+## K36: the fix (2026-12-07)
+
+- `b4/rk3588-emmc-hs400-txtap` (worktree `kernel-rk3588-emmc-hs400-txtap`, base v7.4-rc6, driver identical on
+  torvalds master), 2 patches + cover; `b4 prep --check` clean, auto-to-cc: Ulf, Adrian, Heiko, Yifeng, Sebastian,
+  linux-mmc/arm/rockchip. Shawn Lin not picked up automatically.
+  1. "mmc: sdhci-of-dwcmshc: Fix RK3588 HS400 TX DLL tap": per-SoC `hs400_txclk_tapnum` in `rockchip_pltfm_data`,
+     RK3588 0x9, RK3576 0xA (unchanged). Fixes c6f361cba51c, Cc stable.
+  2. "mmc: sdhci-of-dwcmshc: Honour rockchip,txclk-tapnum in HS400": DT value wins in HS400 when present (no
+     in-tree users of the property; binding text unchanged).
+- Board test (Armbian edge port on top of rk3576-0013/0014: `userpatches/.../zzz-local-k36-rk3588-emmc-hs400-txtap-test.patch`,
+  branch `k36-armbian-test` in the debug worktree): regs = mainline except TXCLK 0x29000009. Read 3x4 GiB identical
+  244 MB/s; writes 5 passes + 2 (14 GiB) at 239 MB/s, 0 CQE recoveries / I/O / CRC errors. DT override:
+  `[0a]` → TXCLK 0x2900000A, writes fail (24 recoveries); `[05]` → 0x29000005, 2 passes OK 231 MB/s.
+- blade3c labels `edge-hs400-tap0a`, `edge-hs400-tap05` added; default back to `edge-hs200` (a stock edge kernel
+  would bring back 0xA). The debug patches moved from userpatches to [`rk3588-emmc-hs400/debug-patches/`](rk3588-emmc-hs400/debug-patches/).
