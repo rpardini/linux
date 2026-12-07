@@ -107,3 +107,16 @@ RK3576 is also revision 1; vendor uses 7 there (Armbian `rk3576-0013`, "fix eMMC
   (cqhci "error IRQ" dyndbg on: nothing logged). Vendor had 1 in ~14 GB too. Margin question for Shawn stands (9 is the
   last good tap here; 5 also clean over 4 GiB).
 - blade3c: extlinux labels `vendor`, `edge-hs200` (default), `edge-hs400`; the dtb package wiped the extra test DTBs.
+
+## Armbian commits (2026-12-07, user: now, lore link to follow)
+
+- armbian-build `extensions` (local, not pushed):
+  - "rockchip64-7.4: sdhci-of-dwcmshc: fix RK3588 HS400 eMMC writes (TX DLL tap 0x9)": `patch/kernel/archive/rockchip64-7.4/rk3588-0020-mmc-dwcmshc-hs400-txtap.patch`
+    (user's name), 2 patches = K36 1/2 + 2/2 ported onto rk3576-0013/0014 (branch `k36-armbian-port` in the debug worktree,
+    tree == tested `k36-armbian-test`). No SoB in the file yet: regenerate from K36 after the user's SoB, and add the lore link
+    to the commit bullets after sending. Patcher flags it `needs_rebase` (cosmetic).
+  - "rockchip64-7.4: mixtile-blade3: eMMC: HS400 with enhanced strobe" (`mmc-hs400-1_8v` + `mmc-hs400-enhanced-strobe`).
+  - Earlier: "... eMMC: drop redundant mmc-hs200-1_8v" (K12 v2 sync).
+- Userpatches: none left for eMMC.
+- Build from the committed state (no userpatches) on blade3c: stock DTB → "new HS400 Enhanced strobe", TXCLK 0x29000009,
+  read 242 MB/s, 2 write passes + 1 OK 236 MB/s, 0 recoveries. extlinux now `vendor` + `edge` (stock DT, default).
