@@ -358,3 +358,10 @@ alone (mentioned in the cover).
 - First 3 GiB of the eMMC unchanged after every write run (bootloader safe).
 - Cover TODO line replaced with these results. Note: the cover says "v7.4-rc6", but all board tests ran on Armbian's
   edge 7.4-rc6 with the series ported (as before).
+
+## Why the TX constant is called 90_DEGREES (2026-12-08)
+
+Diagrams: [`rk3588-emmc-hs400/tx-tap-90-degrees.md`](rk3588-emmc-hs400/tx-tap-90-degrees.md). Vendor history: TX and
+CMDOUT 90-degree constants were both born as 0x8 (c15a5d1c916da, 2021-07, correct), the TX *value* was retuned to
+0xA (bed242ece6e08, 2021-12) and 0x9 (ed08d01ec6a94, 2022-03) without a rename, mainline ported the 0xA snapshot
+(c6f361cba51c, 2022-05). So it's a stale name, not a "confusion with CMDOUT" (the Heiko draft's guess).
