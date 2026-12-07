@@ -333,3 +333,28 @@ alone (mentioned in the cover).
 - TODO before sending: board test 3/3 on blade3c (e.g. `clk-phase-mmc-hs400 = <45 101>` → STRBIN 4/TX 9 like the
   default, `<45 112>` → TX 10 must fail, maybe `<56 90>`), check with dllregs.sh; regenerate the Armbian
   `rk3588-0020-mmc-dwcmshc-hs400-txtap.patch` from the new branch; SoB on 2/3 and 3/3.
+
+## K36 3-patch board test (2026-12-08, blade3c)
+
+- User added SoB to all 3 (cover none). Backup of that state: `backup/b4-rk3588-emmc-hs400-txtap-3patch-sob-20261208`.
+- Armbian port: branch `k36-armbian-port-v2` in the debug worktree (rk3576-0013/0014 base; 1/3 = old port resolution,
+  2/3 context conflict with `needs_hs400_dll_calibration`, 3/3 strobe chain: clk-phase wins first via
+  `strbin_from_phase`, TX phase block already after all per-SoC overrides). W=1 build clean.
+  `rk3588-0020-mmc-dwcmshc-hs400-txtap.patch` regenerated (3 patches) and amended into the armbian-build commit
+  "rockchip64-7.4: sdhci-of-dwcmshc: fix RK3588 HS400 eMMC writes (TX DLL tap 0x9)" (backup
+  `backup/extensions-pre-k36-3patch-20261208`). Patcher applied all 3.
+- blade3c: edge kernel P0bcb, DTB variants in `/boot/dtb-k36test/`, extlinux labels `k36-p45-101`, `k36-p56-90`,
+  `k36-p45-112` (default back to `edge`; extlinux backup `.bak-20261208-pre-k36v2`). Script
+  [`k36-boot-test.sh`](rk3588-emmc-hs400/k36-boot-test.sh).
+
+| DT | TXCLK | STRBIN | STATUS1 (TX / STRBIN elements) | writes |
+|---|---|---|---|---|
+| stock (no property) | 0x29000009 | 0x09000004 | 24 / 11 | 2x2 GiB + 2 GiB OK, 239 MB/s |
+| `<45 101>` | 0x29000009 | 0x09000004 | 24 / 11 | 2x2 GiB + 2 GiB OK, 240 MB/s |
+| `<56 90>` | 0x29000008 | 0x09000005 | 22 / 13 | 2x2 GiB + 2 GiB OK, 239 MB/s |
+| `<45 112>` | 0x2900000A | 0x09000004 | 27 / 11 | 4 MiB: I/O error, 33 CQE recoveries |
+
+- STATUS1 again matches N/32 rounded (86·8/32 = 21.5 → 22, 86·5/32 = 13.4 → 13, 86·10/32 = 26.9 → 27).
+- First 3 GiB of the eMMC unchanged after every write run (bootloader safe).
+- Cover TODO line replaced with these results. Note: the cover says "v7.4-rc6", but all board tests ran on Armbian's
+  edge 7.4-rc6 with the series ported (as before).
