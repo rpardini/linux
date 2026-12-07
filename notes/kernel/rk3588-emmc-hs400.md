@@ -247,3 +247,52 @@ Of 41 RK3588/RK3588S DTs with an enabled `&sdhci`:
 - reComputer RK3588 devkit (ours, HS200).
 - Rock 5B / Rock 5 ITX if available: would justify reverting the 150 MHz caps.
 - NanoPC-T6 LTS: **hands off** (production).
+
+## Prior art: clock phase in DT (Amlogic, generic mmc, 2026-12-07)
+
+lei results in `lore/research/aml-*.mbx`, `clk-phase-generic.mbx`.
+
+### Generic mmc binding already has degrees (answer to Heiko's unit question)
+
+- `mmc-controller-common.yaml`: `clk-phase-{legacy,sd-hs,mmc-hs,mmc-ddr52,mmc-hs200,mmc-hs400,uhs-*}` = uint32 pair
+  `<in out>`, 0-359, "Set the clock (phase) delays ... in pair of degrees" (pattern last touched by Neil
+  Armstrong, 3aee3eec6d2a1). Parser: `mmc_of_parse_clk_phase()` (core/host.c) → `struct mmc_clk_phase_map`
+  (`in_deg`/`out_deg` per timing).
+- Users:
+  - `sdhci-of-aspeed` (`aspeed_sdhci_phase_to_tap()`, many IBM BMC DTs).
+  - `sdhci-of-arasan`: Xilinx ZynqMP/Versal convert with `tap_delay = (degrees * tap_max) / 360`, the same shape
+    we'd need (tap = deg·32/360).
+  - `dw_mmc` (SoCFPGA): **Shawn Lin** converted it to `phase_map` himself (3f1628baa51e, 2026-03), and a
+    follow-up fix was on the list 2026-11 ("Read clk-phase DT settings earlier", Ulf, Shawn).
+- So a K36 2/2 rewrite could drop `rockchip,txclk-tapnum` in HS400 and use `clk-phase-mmc-hs400 = <in out>`:
+  out → TXCLK tap = round(out·32/360), maybe in → STRBIN. No new binding: the property is generic, and
+  `snps,dwcmshc-sdhci.yaml` already pulls in mmc-controller-common.
+- Rockchip precedent in degrees: dw_mmc `rockchip,default-sample-phase` (0-360).
+
+### Amlogic meson-gx: per-board phase in DT got NAKed (twice)
+
+- 2022-11, Vyacheslav Bocharov (JetHome), `amlogic,mmc-phases` = 3 register codes for core/tx/rx (0..3 = 0/90/180/270),
+  AXG core 270 (JetHub J100/J110):
+  - Martin Blumenstingl: no register values in bindings, use human-readable degrees; if it's per-SoC, put it in
+    `struct meson_mmc_data`, not DT.
+  - Krzysztof: convert the binding to schema first.
+  - **Jerome Brunet: NAK the idea.** "Trying to solve the instabilities of this IP/driver by tweaking the phase has
+    proven to be dead-end": per eMMC vendor, multi-sourcing, SDIO modules, SD cards → "Make one DT per PCB/eMMC
+    chip combination? It is wrong and does not scale." The setting is about the mode, not the board. Amlogic HW
+    designers said keep core/TX 180° apart, leave RX alone. "Blindly poking these value until you get something
+    stablish for 1 particular use case is a recipe for disaster."
+  - Never merged. Armbian/HAOS carry core-270 patches (Neil's).
+- 2019-04, Jerome, "mmc: meson-gx: disable HS400": never reliable on Amlogic. Resampling granularity collapses at
+  HS400; data strobe should handle RX.
+- 2023-09, Jerome (U-Boot RFT): core 270 only during identification, then 180. Mixed results on reboot.
+- 2026-10, Christian Kövér-Draxl, `amlogic,core-phase-degrees` (S905W2 SD CRC at 50 MHz at 180°, 270° OK as vendor):
+  Krzysztof: **"Is this the same as clk-phase- properties from mmc schema?"** No follow-up on lore yet.
+
+### Takeaways for K36
+
+- 1/2 (per-SoC default 0x9, like U-Boot's per-SoC table, like Martin's `meson_mmc_data` advice) fits what
+  maintainers accept. A plain board→value fudge is what Jerome NAKed.
+- 2/2 as-is (raw tap in a Rockchip property) hits Heiko's and Martin's objection. If an override is wanted, use the
+  generic `clk-phase-mmc-hs400` in degrees (what Krzysztof would ask). It still meets Jerome's "per eMMC chip"
+  objection, so keep it as a separate optional patch, or drop it. **Recommend: send 1/2 alone (+ rename), offer
+  clk-phase-mmc-hs400 as a follow-up if Tiger/ITX-like boards need it.**
