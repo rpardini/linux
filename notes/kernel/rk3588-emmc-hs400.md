@@ -288,6 +288,19 @@ lei results in `lore/research/aml-*.mbx`, `clk-phase-generic.mbx`.
 - 2026-10, Christian Kövér-Draxl, `amlogic,core-phase-degrees` (S905W2 SD CRC at 50 MHz at 180°, 270° OK as vendor):
   Krzysztof: **"Is this the same as clk-phase- properties from mmc schema?"** No follow-up on lore yet.
 
+Links:
+- 2022 `amlogic,mmc-phases`: [cover](https://lore.kernel.org/all/20221110150035.2824580-1-adeep@lexina.in/),
+  [Jerome NAK](https://lore.kernel.org/all/1jk03y37vs.fsf@starbuckisacylon.baylibre.com/),
+  [Vyacheslav reply](https://lore.kernel.org/all/c31cc8a3-8adc-3e93-f6fe-73cd7482429d@lexina.in/),
+  [Jerome 2nd](https://lore.kernel.org/all/1j7czj2s8r.fsf@starbuckisacylon.baylibre.com/),
+  [Martin 1/4 per-SoC data](https://lore.kernel.org/all/CAFBinCAQb1BXUp_Tou-UoS5AHFFE76cwv6mynoDUZp0ySwPeeQ@mail.gmail.com/),
+  [Martin 2/4 degrees](https://lore.kernel.org/all/CAFBinCA1a_ZaG0Pb7z=oBgrvfYJ4oJ_uJ3SY-ddjAmzCSbGmVw@mail.gmail.com/),
+  [Krzysztof 4/4](https://lore.kernel.org/all/a7ee14ae-3bbb-bc8a-a118-9721336d72ff@kernel.org/)
+- 2019 disable HS400: [Jerome](https://lore.kernel.org/all/936229765eac2bcdacf9a53925bb17c38ea18e3a.camel@baylibre.com/)
+- 2023 U-Boot core 270 during identification: [RFT](https://lore.kernel.org/all/20230915160130.352099-3-jbrunet@baylibre.com/)
+- 2026 `amlogic,core-phase-degrees`: [cover](https://lore.kernel.org/all/20261025192059.208792-1-christian.koever-draxl@student.uibk.ac.at/),
+  [Krzysztof](https://lore.kernel.org/all/20261030-sarcastic-sophisticated-tortoise-a7a8ea@quoll/)
+
 ### Takeaways for K36
 
 - 1/2 (per-SoC default 0x9, like U-Boot's per-SoC table, like Martin's `meson_mmc_data` advice) fits what
