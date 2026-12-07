@@ -120,3 +120,120 @@ RK3576 is also revision 1; vendor uses 7 there (Armbian `rk3576-0013`, "fix eMMC
 - Userpatches: none left for eMMC.
 - Build from the committed state (no userpatches) on blade3c: stock DTB → "new HS400 Enhanced strobe", TXCLK 0x29000009,
   read 242 MB/s, 2 write passes + 1 OK 236 MB/s, 0 recoveries. extlinux now `vendor` + `edge` (stock DT, default).
+
+## Research (2026-12-07, evening): lore, TRM, K12 replies, board survey
+
+### K12 v1 3/4 thread (lore, `20-lore.sh all K12`)
+
+- User replied to Shawn (16:42): found the 0xA → 0x9 vendor change, asked whether to send a separate mmc series (0x9
+  default + DT override), Cc Sebastian. **Shawn has not answered yet.**
+- Heiko (17:01): the hard part is not bleeding controller internals into DT. Like the gmac `tx_delay`/`rx_delay`
+  values (which get flak), a "tap" is a delay element number with no unit. A DT value needs a unit the driver converts;
+  "random settings of 0xa or 0x9 in the DT won't fly".
+- Heiko (17:24, after reading the code): 0xa is `DLL_TXCLK_TAPNUM_90_DEGREES`, so the unit may be degrees, "though
+  finding the degree -> register value might get interesting - i.e. what number of degrees is each value-step".
+- Impact on K36: 1/2 (per-SoC default, no DT) is unaffected. **2/2 (honour `rockchip,txclk-tapnum` in HS400) goes
+  against Heiko's point.** The property exists already (binding: "Specify the number of delay for tx sampling", uint8,
+  no unit, no in-tree DT users), but 2/2 extends its reach.
+
+### RK3588 TRM (`reference-material/Rockchip RK3588 TRM V1.0 Part2.pdf`, PDF page = printed footer page)
+
+Checked by hand with `pdftotext -layout -f N -l N`:
+- **p.697**, Chapter 4 eMMC, `EMMC_DLL_TXCLK` (0x0808, the table starts at the bottom of p.696):
+  - bit 24 `TX_TAP_NUM_SEL`: "1'b0: Tap number is 8 / 1'b1: Tap number comes from software (TX_TAP_NUM)".
+  - [15:8] `TX_TAP_VALUE`: "Tap value for transmit clock. It denotes delay element number for transmit clock cycle."
+  - **[4:0] `TX_TAP_NUM`: "Every clock is divided into 32 taps equably. The selected tap number is TX_TAP_NUM+1."**
+  - The same sentence appears for RXCLK (p.696), STRBIN (p.698) and CMDOUT (p.699).
+- **p.699**, `EMMC_DLL_STATUS0` (0x0840) [7:0] `DLL_LOCK_VALUE`: "Delay line lock value for half card clock cycle. It
+  denotes the delay element number needed for delay line locked." `EMMC_DLL_STATUS1` (0x0844) is read-only and holds
+  the delay element counts in use: [7:0] TXCLK, [15:8] RXCLK, [23:16] STRBIN.
+- **p.700**, §4.6.1 Clock Adjustment:
+  - "tap value equals to (DLL_LOCK_VALUE*2)%256" (when `XX_TAP_VALUE_SEL`=0)
+  - "delay element number equals to tap value* tap number"
+  - "The delay time of every element is in the range of 36ps~68ps".
+  - (p.635 has the same 36-68 ps sentence, but that's §3.6.7 of the SD/MMC chapter, a different controller.)
+
+Calculation (an interpretation: the TRM gives no "N degrees" figure):
+- Tap value = LOCK·2 = delay elements in one full cycle. On blade3c LOCK = 0x2A = 42 → 84 elements. At 187.5 MHz
+  (5.33 ns) that's ~63 ps per element, inside the 36-68 ps range, so "full cycle" checks out.
+- 32 taps per cycle → one tap = 84/32 ≈ 2.6 elements ≈ 167 ps = 360°/32 = **11.25°**.
+- The §4.6.1 formula "tap value * tap number" can't be literal: 84·10 = 840 elements, more than the 8-bit
+  `*_DELAY_NUM` field and ~10 cycles. It must mean tap value·tap number/32.
+- Off-by-one ambiguity: is "tap number N+1" a delay of (N+1)/32 or N/32 of a cycle?
+
+| field | (N+1)/32 reading | N/32 reading |
+|---|---|---|
+| TX 0x7 (U-Boot RK3576) | 90° | 78.75° |
+| TX 0x9 (vendor/U-Boot RK3588, K36) | 112.5° | 101.25° |
+| TX 0xA (mainline, "90_DEGREES") | 123.75° | 112.5° |
+| CMDOUT 0x8 (mainline "90_DEGREES") | 101.25° | **90°** |
+| STRBIN 0x4 | 56.25° | 45° |
+
+- Either way **TX 0xA is not 90°**. Under the N/32 reading, CMDOUT 0x8 is exactly 90°, so the TX name was
+  probably copied from CMDOUT.
+- **Settle it on the board:** read `EMMC_DLL_STATUS1` [7:0] (0xfe2e0844) in HS400 with TX 0x9. 84·10/32 ≈ 26
+  (0x1A) means (N+1)/32, 84·9/32 ≈ 24 (0x18) means N/32. Mainline 0xA would read ≈ 29 or 26. `dllregs.sh` doesn't
+  dump 0x844 yet.
+- `TAP_VALUE_SEL`: vendor writes 0x54 = 84, the same value the HW computes, so it's a no-op (matches the bisect).
+- CMDOUT [30:29] `CMDOEN_SRC_SEL`: vendor 10 = both edges, mainline 01 = falling edge.
+- No recommended HS400/HS200 values, no "90 degrees" text, no HS400 max frequency in the TRM.
+- For Heiko: the TRM defines the unit (1/32 of the card clock cycle). A DT property in degrees could map to it,
+  once the off-by-one is settled.
+
+### U-Boot mainline already uses 0x9 (since 2023)
+
+- `drivers/mmc/rockchip_sdhci.c`: per-SoC `hs400_txclk_tapnum`: **rk3588 0x9** (Jonas, a3cab289f6f, 2023-04, "based
+  on the mainline linux and vendor kernel driver"), rk3568 0x8 (Jonas, 5c053f3adc6, 2024-02, "Fix HS400 mode write
+  on RK3568": writes errored), rk3576 **0x7** (Heiko, 0384ee988d4, 2025-04, "taken from the vendor-u-boot"),
+  rk3528 0x6.
+- So Linux is the odd one out on RK3588 (0xA) **and on RK3576** (0xA; U-Boot and vendor use 7, Armbian `rk3576-0013`
+  "fix eMMC HS400 timeouts"). Worth a RK3576 0x7 patch too (needs a RK3576 board: reComputer K11?).
+- Jonas, 2023-11-23, "eMMC errors on RK3588 (rock5b)" (u-boot list): "rk3568: change txclk tapnum to fix write at hs400
+  speed / rk3588: drop hs400 mode to fix write". This is the same write-side symptom in U-Boot.
+
+### Other lore reports (lei results in `lore/research/hs400-*.mbx`, `emmc-rk3588-crc.mbx`)
+
+| When | Board | Symptom | Fix taken | Fits TX tap? |
+|---|---|---|---|---|
+| 2023-12 | Rock 5B (Armbian, amazingfate 02ef17a3a0) | unstable eMMC | Armbian `max-frequency` 150 MHz (`rk3588-1010-…Slow-down-emmc-to-hs200`, still HS400) | likely |
+| 2025-02 | Rock 5 ITX (b36402e4a077, Jianfeng Liu) | "heavy write there will be I/O Error", fio randwrite | mainline 150 MHz | **yes: writes** |
+| 2025-10 | NanoPC-T6, Foresee A3A444 (Tianling Shen) | I/O errors, corruption in HS400 | Shawn's a28352cf2d2f STRBIN 0x8 → 0x4 ("not stable after massive test"), fixed it per 50x dd; DT downgrade dropped | read side (strobe) |
+| 2025-11 | Cherry Tiger (Quentin, baa18d577cd4, Cc stable) | random eMMC errors on some units; a28352cf2d2f "made things worse"; HW: long traces, marginal SI; 150 MHz also worked | HS400 removed (kernel + U-Boot defconfig, Kever R-b) | possibly (margin) |
+| 2025-11 | Rock 5B (Anand Moon) | ENH_STROBE bit patch, NAK by Shawn (HS400ES works since c6f361cba51c) | - | - |
+| 2026-05 | barebox HS400(ES) for rk3568/rk3588 (Sascha Hauer), tested on Rock 5T | - | - | check its TX tap |
+
+- Dragan (2025-11-01) wanted Rock 5 ITX tested at 200 MHz HS400 after a28352cf2d2f, to revert b36402e4a077. No
+  follow-up on lore.
+- The 150 MHz "fixes" fit a TX phase problem. The tap stays at 123.75° (the DLL scales to the cycle), but the
+  cycle and the card's setup/hold slack grow in ns, so a late launch can fall back inside the window.
+
+### Mainline RK3588 boards without HS400 (torvalds master 693c2e04e3f1)
+
+Of 41 RK3588/RK3588S DTs with an enabled `&sdhci`:
+- **HS200 only:**
+  - `rk3588-tiger.dtsi`: justified (Quentin: SI / long traces, field reports).
+  - `rk3588-armsom-sige7.dts`: `mmc-hs200-1_8v` since the board was added (81c828a67c78, Jianfeng Liu 2024-04), no
+    reason given.
+  - `rk3588s-nanopi.dtsi` (R6S/R6C/M6): `mmc-hs200-1_8v` since R6S (f1b11f43b3e9, 2023-12), no reason given.
+    FriendlyELEC's vendor `rk3588-nanopi6-common.dtsi` runs HS400 + ES on all of them.
+- **HS400 capped at 150 MHz:**
+  - `rk3588-rock-5-itx.dts`: write I/O errors.
+  - `rk3588-quartzpro64.dts`: since the board was added (8152d3d070a9, 2023), no reason given.
+  - `rk3588-firefly-icore-3588q.dtsi` (MNT Reform): since added (5324af2d029d), no reason given.
+- Orange Pi 5 Pro / 5B only set `status`; they inherit HS400 ES from `rk3588s-orangepi-5.dtsi`.
+- Everyone else: HS400 + ES, max 200 MHz (from `rk3588-base.dtsi`).
+
+### Armbian (rockchip64-7.4)
+
+- Removes speed: `rk3588-1010-arm64-dts-rock-5b-Slow-down-emmc-to-hs200.patch` (150 MHz on Rock 5B/5B+/5T, 2023-12).
+- Armbian-only DTs at HS200: `rk3588-mekotronics-r58x-pro` (K30, ours; Armbian said HS400 "causes immediate
+  trouble"), `rk3588-mixtile-core3588e` (evtest-hash), `rk3588-recomputer-devkit` (ours), `rk3588s-nanopi-m6`.
+- HS400 at 200 MHz: blade3 (now, with K36), blueberry ×2, cyber-aib, easepi-r2, hinlink-h88k, youyeetoo-r1.
+- Adds speed: blade3 (our K36 Armbian commits) only.
+
+### Candidates to test K36 on (more Tested-by, stronger case)
+
+- Meko R58X-Pro (K30): "immediate trouble" sounds like the TX tap.
+- reComputer RK3588 devkit (ours, HS200).
+- Rock 5B / Rock 5 ITX if available: would justify reverting the 150 MHz caps.
+- NanoPC-T6 LTS: **hands off** (production).
