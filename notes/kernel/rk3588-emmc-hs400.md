@@ -309,3 +309,27 @@ Links:
   generic `clk-phase-mmc-hs400` in degrees (what Krzysztof would ask). It still meets Jerome's "per eMMC chip"
   objection, so keep it as a separate optional patch, or drop it. **Recommend: send 1/2 alone (+ rename), offer
   clk-phase-mmc-hs400 as a follow-up if Tiger/ITX-like boards need it.**
+
+## K36 reworked (2026-12-08): 3 patches, clk-phase-mmc-hs400
+
+User decisions: 0x9 default for all RK3588 (Fixes/stable), the rename in a separate cleanup patch, old 2/2
+(`rockchip,txclk-tapnum` in HS400) replaced by the generic `clk-phase-mmc-hs400` with in + out, RK3576 left
+alone (mentioned in the cover).
+
+- Backup of the old 2-patch layout: `backup/b4-rk3588-emmc-hs400-txtap-pre-degrees-20261207` (d61a81aacda6).
+- `b4/rk3588-emmc-hs400-txtap` (v7.4-rc6 + cover + 3):
+  1. "Fix RK3588 HS400 TX DLL tap": code unchanged; message adds U-Boot 0x9 and 112.5 vs 101.25 degrees.
+     Has the user's SoB (re-check the reworded message).
+  2. "Rename the RK3576 HS400 TX DLL tap": `DLL_TXCLK_TAPNUM_90_DEGREES` → `DLL_TXCLK_TAPNUM_RK3576_HS400` (0xA),
+     comment on the tap unit (N/32 of a cycle); TRM quote + STATUS1 numbers in the message. No functional change.
+  3. "Support clk-phase-mmc-hs400 on Rockchip": `mmc_of_parse_clk_phase()` in `dwcmshc_rk35xx_init()`; in HS400,
+     in → STRBIN tap, out → TXCLK tap, `DIV_ROUND_CLOSEST(deg*32, 360) % 32` (360 wraps to 0; all 32 taps reachable
+     from integer degrees, max error 5.6°; 101/102 → 0x9). All revisions (also RK3568, untested). No binding patch:
+     `snps,dwcmshc-sdhci.yaml` → mmc-controller.yaml → mmc-controller-common.yaml already allows it.
+- Cover: 3 patches explained, RK3576 0xA vs vendor/U-Boot 0x7 note, Heiko link [2]; **test list has a TODO line
+  for the clk-phase board test**.
+- Checks: W=1 build of sdhci-of-dwcmshc.o clean (O=.build, defconfig); `b4 prep --check` 0/0; checkpatch --strict
+  clean except missing SoB on 2/3 and 3/3 (user).
+- TODO before sending: board test 3/3 on blade3c (e.g. `clk-phase-mmc-hs400 = <45 101>` → STRBIN 4/TX 9 like the
+  default, `<45 112>` → TX 10 must fail, maybe `<56 90>`), check with dllregs.sh; regenerate the Armbian
+  `rk3588-0020-mmc-dwcmshc-hs400-txtap.patch` from the new branch; SoB on 2/3 and 3/3.
