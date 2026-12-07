@@ -106,6 +106,7 @@
 #define DWCMSHC_EMMC_DLL_BYPASS		BIT(24)
 #define DWCMSHC_EMMC_DLL_DLYENA		BIT(27)
 /* DLL tap number N delays the signal by N/32 of the card clock cycle */
+#define DLL_TAPS_PER_CYCLE		32
 #define DLL_TXCLK_TAPNUM_DEFAULT	0x10
 #define DLL_TXCLK_TAPNUM_RK3576_HS400	0xA
 #define DLL_TXCLK_TAPNUM_RK3588_HS400	0x9
@@ -293,6 +294,7 @@
 struct rk35xx_priv {
 	struct reset_control *reset;
 	u8 txclk_tapnum;
+	struct mmc_clk_phase_map phase_map;
 };
 
 struct eic7700_priv {
@@ -780,6 +782,13 @@ static void rk35xx_sdhci_cqe_post_disable(struct mmc_host *mmc)
 	sdhci_writel(host, ctrl, dwc_priv->vendor_specific_area2 + CQHCI_CFG);
 }
 
+/* Convert a clock phase in degrees to the nearest DLL tap number */
+static u8 dwcmshc_rk35xx_phase_to_tap(int degrees)
+{
+	/* 360 degrees wraps around to tap 0 */
+	return DIV_ROUND_CLOSEST(degrees * DLL_TAPS_PER_CYCLE, 360) % DLL_TAPS_PER_CYCLE;
+}
+
 static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock)
 {
 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
@@ -787,6 +796,7 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
 	struct rk35xx_priv *priv = dwc_priv->priv;
 	const struct rockchip_pltfm_data *rockchip_pdata = to_pltfm_data(dwc_priv, rockchip);
 	u8 txclk_tapnum = DLL_TXCLK_TAPNUM_DEFAULT;
+	u8 strbin_tapnum = DLL_STRBIN_TAPNUM_DEFAULT;
 	u32 extra, reg;
 	int err;
 
@@ -893,6 +903,17 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
 		sdhci_writel(host, extra, DECMSHC_EMMC_DLL_CMDOUT);
 	}
 
+	if (host->mmc->ios.timing == MMC_TIMING_MMC_HS400) {
+		const struct mmc_clk_phase *phase =
+			&priv->phase_map.phase[MMC_TIMING_MMC_HS400];
+
+		/* clk-phase-mmc-hs400 = <in out>: in is the strobe input, out is TX */
+		if (phase->valid) {
+			strbin_tapnum = dwcmshc_rk35xx_phase_to_tap(phase->in_deg);
+			txclk_tapnum = dwcmshc_rk35xx_phase_to_tap(phase->out_deg);
+		}
+	}
+
 	extra = DWCMSHC_EMMC_DLL_DLYENA |
 		DLL_TXCLK_TAPNUM_FROM_SW |
 		DLL_RXCLK_NO_INVERTER << DWCMSHC_EMMC_DLL_RXCLK_SRCSEL |
@@ -900,7 +921,7 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
 	sdhci_writel(host, extra, DWCMSHC_EMMC_DLL_TXCLK);
 
 	extra = DWCMSHC_EMMC_DLL_DLYENA |
-		DLL_STRBIN_TAPNUM_DEFAULT |
+		strbin_tapnum |
 		DLL_STRBIN_TAPNUM_FROM_SW;
 	sdhci_writel(host, extra, DWCMSHC_EMMC_DLL_STRBIN);
 
@@ -961,6 +982,8 @@ static int dwcmshc_rk35xx_init(struct device *dev, struct sdhci_host *host,
 	if (of_property_read_u8(mmc_dev(host->mmc)->of_node, "rockchip,txclk-tapnum",
 				&priv->txclk_tapnum))
 		priv->txclk_tapnum = DLL_TXCLK_TAPNUM_DEFAULT;
+
+	mmc_of_parse_clk_phase(mmc_dev(host->mmc), &priv->phase_map);
 
 	/* Disable cmd conflict check */
 	sdhci_writel(host, 0x0, dwc_priv->vendor_specific_area1 + DWCMSHC_HOST_CTRL3);
