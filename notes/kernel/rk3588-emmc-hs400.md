@@ -159,26 +159,36 @@ Calculation (an interpretation: the TRM gives no "N degrees" figure):
 - 32 taps per cycle → one tap = 84/32 ≈ 2.6 elements ≈ 167 ps = 360°/32 = **11.25°**.
 - The §4.6.1 formula "tap value * tap number" can't be literal: 84·10 = 840 elements, more than the 8-bit
   `*_DELAY_NUM` field and ~10 cycles. It must mean tap value·tap number/32.
-- Off-by-one ambiguity: is "tap number N+1" a delay of (N+1)/32 or N/32 of a cycle?
+- Off-by-one: is "tap number N+1" a delay of (N+1)/32 or N/32 of a cycle? **Settled on the board (below): N/32.**
 
-| field | (N+1)/32 reading | N/32 reading |
+**Measured 2026-12-07** (blade3c, Armbian edge 7.4.0-rc6 + K36 port, HS400 ES, actual 187.5 MHz, `dllregs.sh`):
+- STATUS0 0x0016012B: LOCK=1, LOCK_VALUE 0x2B = 43 → tap value 86; CMDOUT delay [23:16] 0x16 = 22.
+- STATUS1 0x000B0118: TXCLK [7:0] 0x18 = 24, RXCLK [15:8] 0x01, STRBIN [23:16] 0x0B = 11.
+
+| line | field N | 86·N/32 | 86·(N+1)/32 | HW reports |
+|---|---|---|---|---|
+| TXCLK | 0x9 | 24.2 | 26.9 | **24** |
+| CMDOUT | 0x8 | 21.5 | 24.2 | **22** |
+| STRBIN | 0x4 | 10.75 | 13.4 | **11** |
+
+All three match N/32 (rounded to nearest), none match (N+1)/32. So **delay = N/32 of the card clock cycle, one step
+= 11.25°**, and "tap number N+1" just counts taps from 1 (tap 1 = zero delay). One element ≈ 2.667 ns / 43 ≈ 62 ps.
+
+| field | phase | delay at 200 MHz |
 |---|---|---|
-| TX 0x7 (U-Boot RK3576) | 90° | 78.75° |
-| TX 0x9 (vendor/U-Boot RK3588, K36) | 112.5° | 101.25° |
-| TX 0xA (mainline, "90_DEGREES") | 123.75° | 112.5° |
-| CMDOUT 0x8 (mainline "90_DEGREES") | 101.25° | **90°** |
-| STRBIN 0x4 | 56.25° | 45° |
+| TX 0x7 (U-Boot RK3576, vendor RK3576) | 78.75° | 1.09 ns |
+| TX 0x8 (U-Boot RK3568, HW default "Tap number is 8") | **90°** | 1.25 ns |
+| TX 0x9 (vendor/U-Boot RK3588, K36) | 101.25° | 1.41 ns |
+| TX 0xA (mainline `DLL_TXCLK_TAPNUM_90_DEGREES`) | **112.5°** | 1.56 ns |
+| CMDOUT 0x8 (mainline `DLL_CMDOUT_TAPNUM_90_DEGREES`) | **90°** (name correct) | |
+| STRBIN 0x4 (a28352cf2d2f) / old 0x8 | 45° / 90° | |
 
-- Either way **TX 0xA is not 90°**. Under the N/32 reading, CMDOUT 0x8 is exactly 90°, so the TX name was
-  probably copied from CMDOUT.
-- **Settle it on the board:** read `EMMC_DLL_STATUS1` [7:0] (0xfe2e0844) in HS400 with TX 0x9. 84·10/32 ≈ 26
-  (0x1A) means (N+1)/32, 84·9/32 ≈ 24 (0x18) means N/32. Mainline 0xA would read ≈ 29 or 26. `dllregs.sh` doesn't
-  dump 0x844 yet.
+- Mainline's TX name is wrong: 0xA is 112.5°. Likely copied from the CMDOUT constant.
+- blade3c TX window 0..9 = 0°..101.25° works, 0xA..0xC = 112.5°..135° fails, so 0x9 is at the edge (one 156 ps step).
+- For Heiko: the TRM unit is 1/32 of the card clock cycle (11.25°); a degrees property maps as N = deg/11.25.
 - `TAP_VALUE_SEL`: vendor writes 0x54 = 84, the same value the HW computes, so it's a no-op (matches the bisect).
 - CMDOUT [30:29] `CMDOEN_SRC_SEL`: vendor 10 = both edges, mainline 01 = falling edge.
 - No recommended HS400/HS200 values, no "90 degrees" text, no HS400 max frequency in the TRM.
-- For Heiko: the TRM defines the unit (1/32 of the card clock cycle). A DT property in degrees could map to it,
-  once the off-by-one is settled.
 
 ### U-Boot mainline already uses 0x9 (since 2023)
 
