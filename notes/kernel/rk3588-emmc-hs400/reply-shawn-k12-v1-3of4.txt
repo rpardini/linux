@@ -1,0 +1,22 @@
+In-Reply-To: <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
+Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
+
+Hi Shawn,
+
+On 07/12/2026 10:41, Shawn Lin wrote:
+>> +	mmc-hs200-1_8v;
+>
+> This is redundant, as the sdhci driver already reads the supported bus
+> speeds from the capability register, except for HS400.
+
+Right, I'll drop it in v2. It was there to keep the board off HS400:
+with mmc-hs400-1_8v, every eMMC write fails with a data CRC error on
+mainline, while the vendor kernel works.
+
+The cause is the RK3588 HS400 TX DLL tap: upstream uses 0xA, while the
+vendor kernel moved to 0x9 in March 2022. On this board, taps 0x0 to
+0x9 work and 0xA and above fail. I'll send a fix to linux-mmc shortly
+and Cc you.
+
+Thanks,
+Ricardo
