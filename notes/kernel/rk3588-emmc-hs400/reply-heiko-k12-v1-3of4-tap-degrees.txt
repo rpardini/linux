@@ -43,13 +43,13 @@ degrees, and (I guess!) only has that name due to a confusion with
 DLL_CMDOUT_TAPNUM_90_DEGREES (0x8), where that really is 90 degrees.
 
 On Blade 3, TX taps 0x0..0x9 (0..101.25 degrees) write fine in HS400,
-0xa..0xc (112.5..135 degrees) all fail with data CRC errors. Mainline
-U-Boot already uses 0x9 for RK3588 (a3cab289f6f, Jonas, 2023), as does
-the vendor kernel since 2022.
+0xa..0xc (112.5..135 degrees) all fail on writes. Mainline U-Boot
+already uses 0x9 for RK3588 (a3cab289f6f, Jonas, 2023), as does the
+vendor kernel since 2022.
 
-Either way, if a DT knob is needed at all (eg if we want to keep 0xa for
-the known-to-work boards, while allowing 0x9 for the affected boards),
-the mmc core already has a generic one in degrees:
+Either way, if a DT knob is needed at all (e.g. if we want to keep 0xa
+for the known-to-work boards, while allowing 0x9 for the affected
+boards), the mmc core already has a generic one in degrees:
 clk-phase-mmc-hs400 = <in out> (mmc-controller-common.yaml), which
 sdhci-of-arasan converts the same way (degrees * taps / 360). Here that
 would be N = degrees * 32 / 360.
