@@ -85,6 +85,7 @@
 - Mini-PCIe defaults to PCIe; an mSATA `.dtso` overlay may go in the series if appropriate (precedent `rk3568-ok3568-c-fit-pcie-sata.dtso`). blade3a has the mSATA (U1), not available this session. Later the same day: **not in v1** (untested here; Armbian keeps its sata2 overlay).
 - Header i2c/pwm: keep enabled after the schematic check (user has an OLED on header i2c, seen at 0x3c on i2c5). After the check: keep i2c5/pwm14/pwm15 (header), drop i2c3 (camera FPC) and i2c4 (U.2 SMBus). Fan: 2 trips Rock 5B style upstream, vendor 5-step curve Armbian-only. No adc-keys (Recovery is only test pad TP18). No extra Cc (user).
 - eMMC: exactly as Armbian has it (`mmc-hs200-1_8v`); no HS400, don't mention it.
+  - Shawn Lin, v1 3/4 (2026-12-07): `mmc-hs200-1_8v` is redundant (sdhci sets HS200 from caps1 SDR104, see `sdhci_setup_host()`; only HS400 needs DT). History: vendor 6.1 DT has HS400 + enhanced strobe; Armbian (user, 2024-06) switched to HS200 because "hs400 causes immediate trouble, hs200 works at around 150mb/s". In-tree rk3588 (2026-12): 36 boards with hs400, 6 with hs200 (sige7, tiger, jaguar, nanopi, radxa-cm5, blade3), 2 with neither (orangepi-5b, -5-pro).
 - Board: extlinux.conf + free reboots OK; ask before risky USB-C1 power tests. Test gear: Apple A2119 adapter.
 - Armbian: after the series, sync the rockchip64-7.4 DT in `extensions` (byte-identical + Armbian-only commits); the U-Boot DT copy stays.
 
