@@ -9,9 +9,9 @@ On 07/12/2026 17:24, Heiko Stübner wrote:
 > interesting - i.e. what number of degrees is each value-step.
 
 Yeah, I had a bad feeling when I saw that 90_DEGREES, as it reminded me
-of a clock phase issue [1] we had with Amlogic many years ago, unresolved
-to this day; we carry Vyacheslav's series in Armbian to get many boards
-actually working. (It's also in Home Assistant OS...)
+of a clock phase issue [1] we had with Amlogic many years ago,
+unresolved to this day; we carry Vyacheslav's series in Armbian to get
+many boards actually working. (It's also in Home Assistant OS...)
 
 Either way I dug in, assisted by Claude Opus 5.5, which I prodded this
 way and that until it convinced me. Here's what we found; take with a
@@ -49,9 +49,10 @@ the vendor kernel since 2022.
 
 Either way, if a DT knob is needed at all (eg if we want to keep 0xa for
 the known-to-work boards, while allowing 0x9 for the affected boards),
-the mmc core already has a generic one in degrees: clk-phase-mmc-hs400 = <in out>
-(mmc-controller-common.yaml), which sdhci-of-arasan converts the same
-way (degrees * taps / 360). Here that would be N = degrees * 32 / 360.
+the mmc core already has a generic one in degrees:
+clk-phase-mmc-hs400 = <in out> (mmc-controller-common.yaml), which
+sdhci-of-arasan converts the same way (degrees * taps / 360). Here that
+would be N = degrees * 32 / 360.
 
 Regards,
 Ricardo
