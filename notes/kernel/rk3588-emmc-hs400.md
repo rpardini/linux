@@ -440,3 +440,20 @@ TX tap windows (mainline DLL path, 4 MiB O_DIRECT write at 8 GiB per value, 187.
   0xA; didn't work before → check, else try other phases eg `<45 22>`), per-board tests, Blade 3 review link [5], RK3576
   note at the end (no board with eMMC). `b4 prep --check` clean, SoB on both patches.
 - Armbian `rk3588-0020` = both patches with the final messages (in sync with K36).
+
+## RK16: vendor 6.1 on the Meko (2026-12-08)
+
+- Vendor DT `rk3588-blueberry-edge-v12-maizhuo-linux.dts` (Meko R58X-Pro only; `rk3588-blueberry-edge-v12.dtsi`) runs
+  HS400 ES at 200 MHz (cclk 198 MHz; vendor `ios` "actual clock 200" is also just the request). Vendor DLL: TX 9,
+  TAP_VALUE_SEL, CMDOUT both edges.
+- Stock vendor 6.1.172 (fork 13d072474436): first 4 MiB write → CQE recovery loop, "Failed to halt", I/O errors. So
+  vendor HS400 writes on the Meko were always broken (unnoticed: it boots from NVMe).
+- RK16 = 2 commits on fork branch `nyanmisaka-rk-6.1-rkr7.2-fixes` (worktree `kernel-rk61-fixes`): driver port of
+  K36 2/2 (parse `clk-phase-mmc-hs400`, HS400 overrides drv_data TX/STRBIN taps) + maizhuo DTS `&sdhci <45 22>`.
+  Tested via temporary vendor userpatches (removed): TXCLK 0x2B005602, 3×2 GiB + 2 GiB raw writes, 3×4 GiB reads OK,
+  0 errors, 191/314 MB/s.
+- U-Boot (Armbian mainline v2026.10, `mekotronics-r58x-pro-rk3588_defconfig`): no MMC_HS200/HS400 support → plain HS
+  52 MHz, so it works. U-Boot already uses 0x9 for RK3588 (`rockchip_sdhci.c`); no clk-phase support (zynq_sdhci
+  parses its own). Skipped (user): small gain, env lives on eMMC boot0/boot1.
+- Meko now boots vendor (`armbianEnv.txt` fdtfile = maizhuo dtb, overlays line commented; backup
+  `armbianEnv.txt.bak-20261208-pre-vendor` = edge setup).
