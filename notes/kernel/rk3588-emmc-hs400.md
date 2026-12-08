@@ -466,3 +466,10 @@ TX tap windows (mainline DLL path, 4 MiB O_DIRECT write at 8 GiB per value, 187.
 - armbian-build `extensions`: commit "rock-5b: eMMC: HS400 at 200 MHz again (drop the 150 MHz cap)" deletes that patch,
   assuming 0x9 works (user). **Untested** (no Rock 5B here); commit asks Armbian testers, fallback clk-phase-mmc-hs400.
 - The user sends Blade 3 + Meko + K36 + Rock 5B to Armbian as one PR.
+- More boards (user picks, 2026-12-08, all **untested**, one armbian-build commit each): Rock 5 ITX (drop upstream
+  150 MHz cap, `board-rock-5-itx-emmc-hs400-200mhz.patch`), Sige7 (`board-armsom-sige7-emmc-hs400es.patch`; Sige7S
+  already HS400 ES via coolpi-4b), NanoPi R6S/R6C (`board-nanopi-r6-emmc-hs400es.patch`, shared rk3588s-nanopi.dtsi),
+  NanoPi M6 and reComputer RK3588 (Armbian-only DTs, HS200 → HS400 ES; reComputer RK3588 is in production, can't test).
+  Patches written on branch `armbian-rk3588-emmc-dts` (debug worktree); Armbian build applies all (board-* before
+  rk3588-1220). Not changed (user): Meko siblings r58x-4g / r58-4x4 (HS400 at tap 9, likely broken too), Core3588E,
+  NanoPC-T6 150 MHz opt-in overlay.
