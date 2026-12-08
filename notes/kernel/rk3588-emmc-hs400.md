@@ -374,3 +374,69 @@ CMDOUT 90-degree constants were both born as 0x8 (c15a5d1c916da, 2021-07, correc
 - Its "(I guess!) ... confusion with DLL_CMDOUT_TAPNUM_90_DEGREES" is wrong: the name is stale (TX was 0x8 = 90 degrees
   at birth, 2021-07; retuned to 0xA/0x9 without a rename). See [`tx-tap-90-degrees.md`](rk3588-emmc-hs400/tx-tap-90-degrees.md).
   Correct it in the K36 cover letter or a follow-up mail. No replies as of 2026-12-08.
+
+## K36 simplified to a single patch (2026-12-08, user)
+
+- Backup of the 3-patch state: `backup/b4-rk3588-emmc-hs400-txtap-pre-single-20261208`.
+- Now cover + 1: "Fix RK3588 HS400 TX DLL tap" = old 1/3 + 2/3 squashed: per-SoC `hs400_txclk_tapnum`,
+  RK3588 `DLL_TXCLK_TAPNUM_RK3588_HS400` 0x9, RK3576 `DLL_TXCLK_TAPNUM_RK3576_HS400` 0xA (unchanged), one-line
+  tap-unit comment. Fixes c6f361cba51c, Cc stable. **No DT knob** (clk-phase-mmc-hs400 dropped, user).
+- Cover: vendor history with GitHub links (0x8 → 0xA → 0x9, then per-SoC), mainline took the 0xA snapshot, TRM +
+  STATUS1 tap math, tests, one link to the Blade 3 review. No U-Boot/RK3576/clk-phase/[3]-correction text (user).
+- W=1 build clean, `b4 prep --check` clean; needs the user's SoB (removed by the rewrite).
+- User SoB added (K36 2604a05b1f9b). Armbian: branch `k36-armbian-port-v3` in the debug worktree (1 patch on rk3576-0013/0014 base, W=1 clean); `rk3588-0020-mmc-dwcmshc-hs400-txtap.patch` regenerated and amended into the armbian-build commit (backup `backup/extensions-pre-k36-single-20261208`). Not re-tested on the board (same TX 0x9 as tested). Lore link still to add after sending.
+
+## Meko R58X-Pro: 0x9 is NOT enough (2026-12-08)
+
+- Meko eMMC: Samsung CJTD4R 58.2 GiB (manfid 0x15, 09/2022), CARD_TYPE 0x57, STROBE_SUPPORT 1. U-Boot on the eMMC
+  (RKNS @64, FIT @16384); first 16 MiB backed up: `/opt/linuxdev/runs/meko-emmc-first16M-20261208.img` + Meko
+  `/root/` (sha256 58b47eb5…). The old Armbian 7.3.5 install on mmcblk0p1 was **sacrificed** (user) for raw writes at 8 GiB.
+- Armbian: Meko DT HS200 → HS400 + ES in the armbian-build **working tree only** (uncommitted, pending the tap decision).
+- K36 single-patch kernel (TX 0x9) on the Meko: reads fine (308 MB/s), first writes (ext4 mount/journal) → CQE
+  recovery loop, "Failed to halt", spurious TCN, write I/O errors. First attempt ended in an **SError panic** in
+  `cqhci_request` (serial log from the user, not kept; trace: SError in `cqhci_request` via `mmc_cqe_start_req`), i.e. the same bad-TX
+  failure, escalated.
+- blade3c: K36 single-patch kernel passes (4×2 GiB raw + 3×4 GiB reads + 8×512 MiB file-based on its 2.8 GiB ext4).
+- Debug kernel: branch `k36-meko-debug` (debug worktree) = `k36-armbian-port-v3` + old DEBUG knobs + mainline-path
+  `dbg_hs400_{tx,cmd,strbin}_tap` overrides; Armbian userpatches `zzz-local-zdebug-k36-meko-{1,2,3}-*.patch`
+  (uncommitted, local; build Pea48). Both boards run it now. `blade3c-knobs.sh` works for the Meko with `B=root@192.168.66.175`.
+
+TX tap windows (mainline DLL path, 4 MiB O_DIRECT write at 8 GiB per value, 187.5 MHz actual):
+
+| TX | 0x1C | 0x1D-0x1F | 0x0-0x7 | 0x8 | 0x9 | 0xA |
+|---|---|---|---|---|---|---|
+| blade3c (SanDisk DA4128) | | fail at 0x1F (2 recoveries) | OK | OK | OK | fail |
+| Meko (Samsung CJTD4R) | fail | OK | OK | fail | fail | fail |
+
+- Meko with the vendor DLL set (`dbg_rk3588_vendor_dll=1`, TX 9, TAP_VALUE_SEL, CMDOUT both edges): fails too.
+- Common window 0x0-0x7; 0x4 = 45°: blade3c margin 4 below/5 above, Meko 7 below/3 above.
+- Soak TX 0x4, both boards in parallel: 3×2 GiB + 2 GiB raw at 8 GiB, read back OK, 0 recoveries, 0 I/O errors,
+  first 3 GiB unchanged; Meko 200 MB/s, blade3c 238 MB/s.
+- Open: K36 default 0x9 → 0x4? (needs a rationale beyond vendor/U-Boot 0x9); more boards; 0x3 soak.
+
+## K36 = 0x9 + clk-phase knob (2026-12-08, user decision)
+
+- User: keep 0x9 as the default; boards need a knob → old `clk-phase-mmc-hs400` patch back as K36 2/2. **No RK3576 patch**
+  (no board; vendor/U-Boot/Armbian rk3576-0013 use TX 7, CMDOUT 7 both edges, STRBIN 5). Clock: both kernels run
+  `cclk_emmc` at 198 MHz (gpll 1188/6); mainline's "actual clock 187.5" is sdhci_calc_clk fiction, not a real difference.
+- K36 branch (backup `backup/b4-rk3588-emmc-hs400-txtap-pre-knob-20261208`): cover + 1/2 (0x9 + rename) + 2/2
+  clk-phase (message: board dependence = traces/edges/eMMC setup-hold, both windows). User SoB on both. Cover: per-board
+  tests incl. Meko `<45 22>` result. `b4 prep --check` clean. **Ready for the user to send.**
+- Armbian: port branch `k36-armbian-port-v4` (debug worktree); `rk3588-0020` = 2 patches; commits on `extensions`
+  (backup `backup/extensions-pre-k36-knob-20261208`): K36 commit amended (knob bullet) + new "mekotronics-r58x-pro: eMMC:
+  HS400 with enhanced strobe" (`clk-phase-mmc-hs400 = <45 22>`). K30 itself unchanged (user).
+- Final test (build P1c3f, no debug patches, stock packaged DTBs): Meko TXCLK 0x29000002 (STATUS1 TX 5 elements),
+  blade3c 0x29000009; both 3×2 GiB + 2 GiB raw writes + 3×4 GiB reads OK, 0 recoveries/I/O errors, loader area unchanged.
+  Meko 200/306 MB/s, blade3c 240/234 MB/s.
+- Meko boots `fdtfile=rockchip/rk3588-mekotronics-r58x-pro.dtb` (packaged, HS400 + <45 22>); test DTBs wiped by the dtb package.
+
+## K36 final wording (2026-12-08, ready to send)
+
+- Patch 1: "On some RK3588 boards, eMMC writes fail in HS400 mode, while reads work" (no "data CRC": the Meko shows
+  CQE errors); HS200/vendor-kernel sentence scoped to the Blade 3. Patch 2: default stated as `<45 101>` (= STRBIN 0x4,
+  TX 0x9). Backup before rewording: `backup/b4-rk3588-emmc-hs400-txtap-pre-wording-20261208`.
+- Cover (last edited by the user): patch 1/2 paragraphs, vendor history [1]-[4], short TRM paragraph ("so 0x8 is 90 degrees,
+  the value the constant had when it got its name in [1]"), testing guide (worked before → check, else `<45 112>` = old
+  0xA; didn't work before → check, else try other phases eg `<45 22>`), per-board tests, Blade 3 review link [5], RK3576
+  note at the end (no board with eMMC). `b4 prep --check` clean, SoB on both patches.
+- Armbian `rk3588-0020` = both patches with the final messages (in sync with K36).

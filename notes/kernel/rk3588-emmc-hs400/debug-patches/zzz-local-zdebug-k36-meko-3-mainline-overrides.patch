@@ -1,0 +1,44 @@
+From 6d33f9647027c3562ba39d20527ab206a6b63d6e Mon Sep 17 00:00:00 2001
+From: Ricardo Pardini <ricardo@pardini.net>
+Date: Tue, 8 Dec 2026 13:42:18 +0100
+Subject: [PATCH 3/3] DEBUG: mmc: sdhci-of-dwcmshc: mainline-path HS400 tap
+ overrides (DO NOT UPSTREAM)
+
+- dbg_hs400_{tx,cmd,strbin}_tap also apply with dbg_rk3588_vendor_dll=0
+---
+ drivers/mmc/host/sdhci-of-dwcmshc.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
+index a0000081f44a..6046bfa5e710 100644
+--- a/drivers/mmc/host/sdhci-of-dwcmshc.c
++++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
+@@ -1002,11 +1002,15 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
+ 		} else {
+ 			/* rk3588 and other revision-1 SoCs: original fixed taps */
+ 			txclk_tapnum = rockchip_pdata->hs400_txclk_tapnum;
++			/* DEBUG: mainline-path overrides (vendor_dll=0) */
++			if (dbg_hs400_tx_tap >= 0)
++				txclk_tapnum = dbg_hs400_tx_tap;
+ 
+ 			extra = DLL_CMDOUT_SRC_CLK_NEG |
+ 				DLL_CMDOUT_EN_SRC_CLK_NEG |
+ 				DWCMSHC_EMMC_DLL_DLYENA |
+-				DLL_CMDOUT_TAPNUM_90_DEGREES |
++				(dbg_hs400_cmd_tap >= 0 ? dbg_hs400_cmd_tap :
++				 DLL_CMDOUT_TAPNUM_90_DEGREES) |
+ 				DLL_CMDOUT_TAPNUM_FROM_SW;
+ 		}
+ 		sdhci_writel(host, extra, DECMSHC_EMMC_DLL_CMDOUT);
+@@ -1036,7 +1040,7 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
+ 			 DLL_TAP_VALUE_SEL |
+ 			 dll_lock_value << DLL_TAP_VALUE_OFFSET;
+ 	} else {
+-		extra |= DLL_STRBIN_TAPNUM_DEFAULT;
++		extra |= dbg_hs400_strbin_tap >= 0 ? dbg_hs400_strbin_tap : DLL_STRBIN_TAPNUM_DEFAULT;
+ 	}
+ 	sdhci_writel(host, extra, DWCMSHC_EMMC_DLL_STRBIN);
+ 
+-- 
+2.47.3
+
