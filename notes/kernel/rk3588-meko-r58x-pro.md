@@ -147,7 +147,7 @@ Works on edge 7.4-rc3 (Armbian, dw-dp v12) on **both** DP outputs, with a test o
   - **DP**: dp1 (VP2) → full-size `dp-connector`, with `usbdp_phy1` lane mux `<0 1 2 3>`. `usb_host1_xhci` is therefore USB 2.0 only (`maximum-speed`, u2phy only).
   - ~~SD~~: dropped from v1, see "SD tests".
   - **USB3 host2**: `usb_host2_xhci` on `combphy2_psu`.
-- eMMC stays at HS200. Armbian says HS400 "causes immediate trouble"; retest later.
+- eMMC stays at HS200 in K30. HS400 was tested with K36 (2026-12-08): the RK3588 default TX tap 0x9 fails every write on this board (Samsung CJTD4R; window 0x1D-0x7), `clk-phase-mmc-hs400 = <45 22>` (TX 0x2) works. Armbian DT runs HS400 ES + `<45 22>` (commit "mekotronics-r58x-pro: eMMC: HS400 with enhanced strobe"); K30 unchanged (user). The old Armbian 7.3.5 install on the eMMC was overwritten by tests; U-Boot is intact, first 16 MiB backed up in `/opt/linuxdev/runs/meko-emmc-first16M-20261208.img`. See [`rk3588-emmc-hs400.md`](rk3588-emmc-hs400.md).
 
 ## Decisions (user, 2026-11-18)
 
