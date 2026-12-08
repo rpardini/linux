@@ -143,6 +143,7 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 | RK1 | Blade 3 fusb302 PD console tracing | `rk61/blade3-fusb302-pd-debug` | debug | keep | DO NOT UPSTREAM |
 | RK2 | bcmdhd: build SDIO and PCIe as two modules | `rk61/bcmdhd-pcie-sdio` | PR draft open | someone else picking it up | |
 | RK15 | reComputer RK3576 Dev Kit: adc keys (recovery press threshold, maskrom key) | `nyanmisaka-rk-6.1-rkr7.2-fixes` (on top of RK1's DEBUG commit) | wip | board-tested 2026-11-23 on vendor 6.1.172; PR to armbian/linux-rockchip (user) | DT fixes V1/V2 from K11 board tests; worktree `kernel-rk61-fixes`; notes [`notes/kernel/rk3576-recomputer-devkit.md`](notes/kernel/rk3576-recomputer-devkit.md) |
+| RK16 | Meko R58X-Pro eMMC HS400 on vendor 6.1: port of K36 2/2 (`clk-phase-mmc-hs400` in the vendor sdhci-of-dwcmshc) + Meko vendor DT `<45 22>` (TX tap 0x2; vendor tap 9 fails every write, as on mainline) | `nyanmisaka-rk-6.1-rkr7.2-fixes` (on top of RK15; commits 0cb42b4c8e92, 2c67cfa2cb6a) | prepared | board-tested 2026-12-08 on vendor 6.1.172 (Meko: 8 GiB written/read back, 191/314 MB/s, 0 errors); not pushed yet, user's OK; add the K36 lore link to the driver commit message | worktree `kernel-rk61-fixes`; notes [`notes/kernel/rk3588-emmc-hs400.md`](notes/kernel/rk3588-emmc-hs400.md) |
 
 ### Landed in armbian/linux-rockchip (checked 2026-11-06; not migrated)
 
