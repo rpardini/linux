@@ -457,3 +457,12 @@ TX tap windows (mainline DLL path, 4 MiB O_DIRECT write at 8 GiB per value, 187.
   parses its own). Skipped (user): small gain, env lives on eMMC boot0/boot1.
 - Meko was switched back to edge (P1c3f, `<45 22>`, TX 0x2) after the vendor test; the vendor setup was: fdtfile = maizhuo dtb, overlays line commented; backup
   `armbianEnv.txt.bak-20261208-pre-vendor` = edge setup).
+
+## Rock 5B (2026-12-08)
+
+- Armbian 7.4 had `rk3588-1010-arm64-dts-rock-5b-Slow-down-emmc-to-hs200.patch` (amazingfate, 2023-12): despite the
+  name it only added `max-frequency = <150000000>` to `rk3588-rock-5b-5bp-5t.dtsi` (5B/5B+/5T), HS400 ES stayed on.
+  Upstream dtsi: HS400 + ES at 200 MHz. Vendor 6.1 `rk3588-rock-5b.dts`: HS400 + ES + HS200 at 200 MHz, tap 9.
+- armbian-build `extensions`: commit "rock-5b: eMMC: HS400 at 200 MHz again (drop the 150 MHz cap)" deletes that patch,
+  assuming 0x9 works (user). **Untested** (no Rock 5B here); commit asks Armbian testers, fallback clk-phase-mmc-hs400.
+- The user sends Blade 3 + Meko + K36 + Rock 5B to Armbian as one PR.
