@@ -455,5 +455,5 @@ TX tap windows (mainline DLL path, 4 MiB O_DIRECT write at 8 GiB per value, 187.
 - U-Boot (Armbian mainline v2026.10, `mekotronics-r58x-pro-rk3588_defconfig`): no MMC_HS200/HS400 support → plain HS
   52 MHz, so it works. U-Boot already uses 0x9 for RK3588 (`rockchip_sdhci.c`); no clk-phase support (zynq_sdhci
   parses its own). Skipped (user): small gain, env lives on eMMC boot0/boot1.
-- Meko now boots vendor (`armbianEnv.txt` fdtfile = maizhuo dtb, overlays line commented; backup
+- Meko was switched back to edge (P1c3f, `<45 22>`, TX 0x2) after the vendor test; the vendor setup was: fdtfile = maizhuo dtb, overlays line commented; backup
   `armbianEnv.txt.bak-20261208-pre-vendor` = edge setup).
