@@ -365,3 +365,12 @@ Diagrams: [`rk3588-emmc-hs400/tx-tap-90-degrees.md`](rk3588-emmc-hs400/tx-tap-90
 CMDOUT 90-degree constants were both born as 0x8 (c15a5d1c916da, 2021-07, correct), the TX *value* was retuned to
 0xA (bed242ece6e08, 2021-12) and 0x9 (ed08d01ec6a94, 2022-03) without a rename, mainline ported the 0xA snapshot
 (c6f361cba51c, 2022-05). So it's a stale name, not a "confusion with CMDOUT" (the Heiko draft's guess).
+
+## Reply to Heiko: sent (2026-12-07 23:40, by the user)
+
+- https://lore.kernel.org/all/7879086d-64e4-4369-b41d-b7666151cc4c@pardini.net/ (sent before the TX-name history was
+  checked). Text as sent ≈ [`reply-heiko-k12-v1-3of4-tap-degrees.txt`](rk3588-emmc-hs400/reply-heiko-k12-v1-3of4-tap-degrees.txt)
+  (last committed state; the user may have edited further before sending).
+- Its "(I guess!) ... confusion with DLL_CMDOUT_TAPNUM_90_DEGREES" is wrong: the name is stale (TX was 0x8 = 90 degrees
+  at birth, 2021-07; retuned to 0xA/0x9 without a rename). See [`tx-tap-90-degrees.md`](rk3588-emmc-hs400/tx-tap-90-degrees.md).
+  Correct it in the K36 cover letter or a follow-up mail. No replies as of 2026-12-08.
