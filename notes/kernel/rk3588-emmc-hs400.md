@@ -473,3 +473,24 @@ TX tap windows (mainline DLL path, 4 MiB O_DIRECT write at 8 GiB per value, 187.
   Patches written on branch `armbian-rk3588-emmc-dts` (debug worktree); Armbian build applies all (board-* before
   rk3588-1220). Not changed (user): Meko siblings r58x-4g / r58-4x4 (HS400 at tap 9, likely broken too), Core3588E,
   NanoPC-T6 150 MHz opt-in overlay.
+
+## eMMC datasheets: Meko vs Blade 3 (2026-12-08)
+
+Question: does anything in the eMMC parts explain why the Meko needs a different HS400 TX phase? **No.**
+
+- From the boards (read-only CID/EXT_CSD): both EXT_CSD_REV 8, DEVICE_TYPE 0x57, STROBE_SUPPORT 1, DRIVER_STRENGTH 0x1f,
+  driver type B in use, 187.5 MHz. Only non-timing fields differ (power class, GENERIC_CMD6_TIME, CMDQ depth 16 vs 32).
+- Parts (inferred from the CID name and capacity; no public CID→part mapping found):
+  - Meko "CJTD4R" = Samsung **KLMCG4JETD-B041** (64 GB, 4 dies; not KLMBG2JETD = 32 GB). Family datasheet Rev 1.1
+    (2016): https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/Samsung-eMMC_2D00_2611204514.pdf
+  - Blade 3 "DA4128" = SanDisk **SDINBDA4-128G** (iNAND 7550). Only a product brief is public (no AC timing):
+    https://static.chipdip.ru/lib/695/DOC028695520.pdf ; sibling iNAND 7232 datasheet:
+    https://atta.szlcsc.com/upload/public/pdf/source/20210520/C2835347_CCDA7A666AE34FDBFF495A55B3C15234.pdf
+- Samsung HS400 input timing = JEDEC: tISUddr/tIHddr 0.4/0.4 ns, slew ≥ 1.125 V/ns, tCKDCD ≤ 0.3 ns, CDEVICE ≤ 6 pF.
+  No internal input delay or skew, no recommended host phase, no errata. SanDisk publishes nothing write-side for 7550.
+  The 7232 sibling asks the board for ≤ ±1 mm CLK/DAT/CMD/DS length mismatch and 50 Ω traces.
+- A few pF of difference would move timing by tens of ps, not ~330 ps (2 taps). Each card can sit anywhere in JEDEC's
+  ±1 ns window, so the shift is most likely the card's (undocumented) internal delay plus the board's CLK vs DAT routing.
+  The datasheets don't justify a per-chip value. They support "board + eMMC dependent", which is what K36 2/2 says.
+- User (2026-12-08): that's the point. Per-board differences (traces) are what the DT knob is for. A per-eMMC-part
+  value would be the nightmare Jerome Brunet NAKed for Amlogic. Use this when reviewers ask "why a DT property".
