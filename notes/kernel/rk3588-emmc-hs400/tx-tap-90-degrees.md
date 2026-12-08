@@ -6,6 +6,13 @@ K36 (RK3588 eMMC HS400 TX DLL tap), 2026-12-08. Sources:
 - vendor kernel history (rk-6.1 tree): c15a5d1c916da, bed242ece6e08, ed08d01ec6a94, 69325a369b8ea
 - mainline port c6f361cba51c
 
+Commit links:
+- vendor c15a5d1c916da (2021-07-29), TX and CMDOUT both 0x8: https://github.com/rockchip-linux/kernel/commit/c15a5d1c916da49f4957630f4eaa2d9194901371
+- vendor bed242ece6e08 (2021-12-07), TX 0x8 → 0xA: https://github.com/rockchip-linux/kernel/commit/bed242ece6e0875a6fd3752649c1e0ebe415e6ca
+- vendor ed08d01ec6a94 (2022-03-15), TX 0xA → 0x9: https://github.com/rockchip-linux/kernel/commit/ed08d01ec6a94664eed98db7d82c030f2eafce47
+- vendor 69325a369b8ea (2022-11-22), per-SoC `hs400_tx_tap`: https://github.com/rockchip-linux/kernel/commit/69325a369b8ea37110e677a5a4810188a011c591
+- mainline c6f361cba51c (2022-05-04), port with 0xA: https://github.com/torvalds/linux/commit/c6f361cba51c536e7a6af31973c6a4e5d7e4e2e4
+
 ## 1. What a tap number means
 
 The TRM says "Every clock is divided into 32 taps equably. The selected tap number is TX_TAP_NUM+1". Read
