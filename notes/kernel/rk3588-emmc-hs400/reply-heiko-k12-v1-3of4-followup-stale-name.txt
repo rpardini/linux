@@ -1,0 +1,21 @@
+In-Reply-To: <7879086d-64e4-4369-b41d-b7666151cc4c@pardini.net>
+Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
+
+On 07/12/2026 23:40, Ricardo Pardini wrote:
+> If I'm correct, DLL_TXCLK_TAPNUM_90_DEGREES (0xa) really means 112.5
+> degrees, and (I guess!) only has that name due to a confusion with
+> DLL_CMDOUT_TAPNUM_90_DEGREES (0x8), where that really is 90 degrees.
+
+Correcting my own guess: it's not a mix-up, the name is stale. In the
+vendor kernel the TX constant started out as 0x8 (really 90 degrees,
+like the CMDOUT one) [1], then its value was changed to 0xa [2] and
+later 0x9 [3] without a rename, and the mainline port [4] took the 0xa
+snapshot.
+
+[1] https://github.com/rockchip-linux/kernel/commit/c15a5d1c916da49f4957630f4eaa2d9194901371
+[2] https://github.com/rockchip-linux/kernel/commit/bed242ece6e0875a6fd3752649c1e0ebe415e6ca
+[3] https://github.com/rockchip-linux/kernel/commit/ed08d01ec6a94664eed98db7d82c030f2eafce47
+[4] https://github.com/torvalds/linux/commit/c6f361cba51c536e7a6af31973c6a4e5d7e4e2e4
+
+Regards,
+Ricardo
