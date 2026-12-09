@@ -494,3 +494,17 @@ Question: does anything in the eMMC parts explain why the Meko needs a different
   The datasheets don't justify a per-chip value. They support "board + eMMC dependent", which is what K36 2/2 says.
 - User (2026-12-08): that's the point. Per-board differences (traces) are what the DT knob is for. A per-eMMC-part
   value would be the nightmare Jerome Brunet NAKed for Amlogic. Use this when reviewers ask "why a DT property".
+
+## Armbian PR 11777: iav on STRBIN TAP_VALUE_SEL (2026-12-09)
+
+- iav (https://github.com/armbian/build/pull/11777): "With `clk-phase-mmc-hs400` on RK3576/RK3562, STRBIN is written
+  without `DLL_TAP_VALUE_SEL` while TXCLK keeps it. Is that intended?"
+- **Correct, and only in the Armbian port** (`k36-armbian-port-v4`, in `rk3588-0020`). The Armbian-only `rk3576-0013`
+  (RK3576 calibration) and `rk3576-0014` (RK3562 `emmc_data`) set `TAP_VALUE_SEL | lock*2` on every DLL line. In the
+  port, the `strbin_from_phase` branch comes first in the STRBIN if/else and skips them; on TXCLK the phase only changes
+  the tap number, so the `TAP_VALUE_SEL` condition still applies.
+- Mainline K36 has no `TAP_VALUE_SEL` / `emmc_data` code: not affected.
+- Impact: none today (every `clk-phase-mmc-hs400` DT is RK3588, where neither line uses `TAP_VALUE_SEL`). Likely a no-op
+  anyway (RK3588 TRM: with SEL=0 the HW uses `(LOCK*2)%256`, the value the driver writes), but RK3576/RK3562 TRMs were not checked.
+- Fix if ever wanted: one `tap_value_sel` bool shared by TXCLK and STRBIN, including the phase path.
+- **User: won't fix in Armbian.** The series is for upstream; Armbian only carries it for testing.
