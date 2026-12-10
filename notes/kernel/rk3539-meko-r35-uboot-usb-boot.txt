@@ -1,0 +1,26 @@
+# Mekotronics R35: boot Armbian from USB through the factory (vendor) U-Boot on eMMC.
+# Hold Ctrl+C on the UART (1500000 8N1) while powering on (bootdelay is 0), until the "=>" prompt.
+# No env storage on this U-Boot ("Loading Environment from nowhere"): this is needed on every boot.
+# Paste one variant, line by line.
+
+# --- Variant A: the Armbian boot.scr (uses armbianEnv.txt: rootdev, fdtfile, serialcon, overlays, extraargs) ---
+# Script at 0x0a000000, not ${scriptaddr} (0x00500000 is inside the Image, at kernel_addr_r 0x00400000).
+usb start
+setenv devtype usb; setenv devnum 0; setenv distro_bootpart 1; setenv prefix /boot/
+load usb 0:1 0x0a000000 /boot/boot.scr
+source 0x0a000000
+
+# --- Variant B: direct booti, bypassing boot.scr (for debugging) ---
+# Addresses from the vendor env: kernel_addr_r 0x00400000, fdt_addr_r 0x08300000, ramdisk_addr_r 0x0a200000.
+# OP-TEE sits at 0x08400000-0x08c00000, so the DTB must stay below 1 MiB at 0x08300000.
+usb start
+load usb 0:1 0x00400000 /boot/Image
+load usb 0:1 0x0a200000 /boot/uInitrd
+load usb 0:1 0x08300000 /boot/dtb/rockchip/rk3539-mekotronics-r35.dtb
+setenv bootargs "root=LABEL=armbi_root rootwait rootfstype=ext4 earlycon=uart8250,mmio32,0xfdc50000 console=tty1 console=ttyS0,1500000 loglevel=7 consoleblank=0"
+booti 0x00400000 0x0a200000 0x08300000
+
+# Notes
+# - "usb 0:1": first USB storage device, first partition. Check with "usb storage" and "part list usb 0".
+# - If the vendor U-Boot's bootstd finds it by itself, "bootflow scan -l usb" then "bootflow boot" may also work
+#   (untested; the script bootmeth would load boot.scr at ${scriptaddr}, see above).
