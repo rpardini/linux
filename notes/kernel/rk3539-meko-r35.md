@@ -151,7 +151,7 @@ Board differences, Android vs EVB1:
    "drm/panthor: rk3538: soft-reset the GPU on suspend ..."; if the fork differs, it needs a force-push with lease
    (ask the user first), then `PREFER_DOCKER=no ./compile.sh rpardini-generic kernel BOARD=mekotronics-r35
    BRANCH=vendor RELEASE=trixie KERNEL_GIT_CACHE_TTL=1` via `40-tmux-run.sh`, install image+dtb+headers debs in
-   place on the R35 (`ssh root@192.168.66.234`), user reboots (Ctrl+C, `bootflow scan -lb`).
+   place on the R35 (`ssh root@192.168.66.246`), user reboots (Ctrl+C, `bootflow scan -lb`).
 2. Until then the board runs the fixed panthor as an out-of-tree module (`insmod /root/panthor-fix/panthor.ko`, kernel
    tainted); a reboot falls back to the packaged panthor without the flush (font corruption can come back).
 3. Board state: Kodi container `kodi` running (Direct To Plane, audio on analog, Shadertoy screensaver selected);
