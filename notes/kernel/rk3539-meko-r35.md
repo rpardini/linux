@@ -299,3 +299,20 @@ Board differences, Android vs EVB1:
   plays smooth (user); GPU load 66% at 500 MHz for 1080p30 GLES render. Try direct-to-plane later. Board helper
   `/root/kj.py <method> [json]` for JSON-RPC on :8080. The partial guisettings.xml gets rejected ("doesn't contain
   <resolutions>"), Kodi runs on defaults but the webserver answers.
+
+## Runtime-resume debugging (2026-12-10, cont.)
+
+- Kernel S4ff5 (fork 4ff556fbacb0, `ROCKCHIP_DMA`): **audio OK**: cards rockchip,hdmi / rockchip,rk3538-acodec /
+  ROCKCHIP,SPDIF. Analog jack: `DAC LEFT/RIGHT LINEOUT` (0-30, default 26 = 0 dB), `speaker-test -D plughw:1,0 -c 2
+  -t sine -f 440` plays with no errors (SAI2 fdb40000).
+- **The SCMI rate park/restore does NOT fix resume**: still `Failed to boot MCU (status=fatal)` on every runtime
+  resume (12 in 6 cycles). The park works (scmi_clk_gpu = 198 MHz while suspended). CRU: clk_gpu_pll_src →
+  clk_gpu_core (CRU gate, our "coregroup") 198 MHz; pclk_gpu_root 100 MHz. `pd_gpu` stays on (always-on), so unlike
+  rk3588/imx95 the GPU never gets power-cycled; panthor's fast suspend only powers L2 off (no soft reset).
+- Module-only iteration on the board: headers deb (S4ff5) + deps (bison flex libssl-dev libelf-dev pahole) installed;
+  `/root/panthor-src` = fork panthor + debug knob `rkdbg` (1 = keep clocks on in suspend, 2 = soft reset on suspend,
+  4 = no rate park) + `pm_runtime_set_suspended()` before `devm_pm_runtime_enable()` (a failed resume leaves
+  runtime_error set across rmmod, next probe fails -EINVAL). `/root/gpu-pm-test.sh <rkdbg>` reloads and cycles 4x.
+  Build: `make -C /lib/modules/$(uname -r)/build M=$PWD CONFIG_DRM_PANTHOR=m modules` (~20 s).
+- **rkdbg=1 (clocks kept on through runtime suspend) hung the board** (no ping/ssh). Not loaded at boot (the debug
+  .ko is only in /root/panthor-src).
