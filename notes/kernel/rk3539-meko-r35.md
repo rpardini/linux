@@ -224,3 +224,14 @@ Board differences, Android vs EVB1:
 - **Decision (user, 2026-12-10): manual boot for now** (Ctrl+C, then `bootflow scan -lb`), Android `boot` stays
   untouched. Later: mainline U-Boot (Kwiboo's tree), clean eMMC, boot from RAMBOOT/USB or SD. Rejected for now:
   Armbian kernel in an Android boot.img in `boot`, chainloading a v5 U-Boot from `boot`, flashing the `uboot` FIT.
+
+## MPP decode test (2026-12-10, board, headless)
+
+- Board: Docker from trixie = `docker.io` (daemon) **+ `docker-cli`** (trixie split the client out). Image
+  `ghcr.io/armsurvivors/kodi-rockchip-deb:trixie-rkmpp-latest` (7bfd8711b423, 1.22 GB). Clips in `/root/clips`
+  (from `le-media-kodi-vdec/clips` + `real/jf-av1-10-*`), helper `/root/clips/dec.sh <decoder> <file>`
+  (ffmpeg → null; its fps awk line is broken, use frames / `bench: rtime`).
+- `av1_rkmpp` works, so MPP picked the rk3538 caps via the `rockchip,rk3538` compatible:
+  AV1 8-bit 1080p30 ~256 fps, 2160p30 ~76 fps; AV1 10-bit 1080p60 ~241 fps, 2160p60 40 Mb/s ~70 fps (nv15).
+  HEVC 1080p ~304, HEVC 10-bit ~238 (nv15), VP9 1080p ~292, H.264 1080p ~277. libdav1d 1080p30 ~68 fps (26 s CPU).
+  No decode errors. CPU time in the rkmpp runs is mostly the frame copy into system memory for `-f null`.
