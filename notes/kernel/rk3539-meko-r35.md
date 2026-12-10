@@ -244,6 +244,19 @@ Pending:
   3/4 hunks conflict), 0006-0012 (already in the new tree).
 - DTS (fork, local commit "mekotronics-r35: Seekwave SV6160LITE WiFi/BT"): GPIO3_B2 as sdio-pwrseq `reset-gpios`
   (active low), bare `seekwave,sv6160lite` node, uart2 disabled.
+- **wifi_en polarity (2026-12-11):** with the aed71bf kernel the SDIO scan at boot (13 s) found no card. The Android
+  DT's `wifi_en` regulator is active-low, but the module is powered with GPIO0_D0 **high** (Android rfkill drives it
+  high; debugfs/gpio shows raw levels: "hi" right after "wifi_en: disabling" at 44 s). The earlier tests only worked
+  because they ran after the unused regulator had been turned off (= GPIO high). Fix (fork commit "wifi_en is
+  active-high, as the SDIO vmmc"): active-high + `vmmc-supply = <&wifi_en>` on `&sdio`. DTB installed by hand on
+  the board (old one in `/root/rk3539-mekotronics-r35.dtb.aed7`), plus the BSP's modules-load.d/modprobe.d.
+- **Packaging (2026-12-11):** Armbian upstream already had `extensions/swt6621s-dkms.sh` (KickPi K2B v2/K3B) pulling
+  Novice-PG/swt6621s release debs; retro98boy/swt6621s is a fork of Novice-PG's, `main` identical. On armbian-build
+  `extensions` (local, user's call to push): the extension now builds the debs from rpardini/armbian-drivers
+  `swt6621s` at a pinned SHA1 (cache/swt6621s-debs/<sha1>), and the R35 board enables it + modules-load.d/softdeps
+  (as kickpi-k3b). armbian-drivers `swt6621s` (pushed) also carries the R35 factory DRAM/IRAM/NV/R00001 as
+  `*.mekotronics,r35.*` (driver looks them up before the generic names). Board test: DKMS build OK, firmware via
+  board names, ported modules (txba_stale_sec), wlan0 associates via netplan, hci0 powers on.
 - TODO: DT node `seekwave,sv6160lite` with `chip-en-gpios = <&gpio3 RK_PB2 GPIO_ACTIVE_HIGH>`, drop uart2 (pin
   conflict) and the ap6275s rfkill/bt-platdata nodes; MAC from vendor storage (26:3c:66:7e:ab:4d); packaging
   (Armbian extension building the modules vs DKMS); firmware under `*.mekotronics,r35.*` names; boot-time load race
