@@ -208,7 +208,7 @@ Pending:
 - Then `ALERT! LABEL=armbi_root does not exist`: the stick was on the DWC3 port (`usb@fc000000`), which U-Boot runs
   as xHCI host, but Linux left the dwc3 in OTG mode (no ID detection) and never started xHCI. Android forces host with
   `persist.vendor.otg.mode=host`. Fix: `&usb_drd_dwc3 { dr_mode = "host"; /delete-property/ extcon; }`, commit
-  51b7ee5226ec on the fork (not pushed yet). Workarounds without a rebuild: stick in the EHCI port (`fc100000`), or in
+  51b7ee5226ec on the fork. Workarounds without a rebuild: stick in the EHCI port (`fc100000`), or in
   U-Boot `fdt addr 0x08300000; fdt resize 4096; fdt set /soc/usb@fc000000 dr_mode host; fdt rm /soc/usb@fc000000 extcon`.
 
 ## Boot via extlinux (2026-12-10, board-tested)
