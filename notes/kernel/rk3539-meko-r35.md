@@ -316,3 +316,13 @@ Board differences, Android vs EVB1:
   Build: `make -C /lib/modules/$(uname -r)/build M=$PWD CONFIG_DRM_PANTHOR=m modules` (~20 s).
 - **rkdbg=1 (clocks kept on through runtime suspend) hung the board** (no ping/ssh). Not loaded at boot (the debug
   .ko is only in /root/panthor-src).
+- The rkdbg=1 hang was my knob's bug: it skipped the clock enables on probe's first resume too (registers touched
+  with clocks off → bus hang). Fixed in the debug copy, not needed anymore.
+- **Root cause found: no GPU reset on suspend.** rkdbg=2 (force `reset.fast = false` after `panthor_fw_suspend()`,
+  which itself sets fast=true after a graceful halt) → 0 MCU failures; rkdbg=6 (same, without the rate park) → 0
+  too, so the park is not needed. glmark2-es2-drm off-screen after each resume: build ~740 fps, texture ~460,
+  score ~600, no faults.
+- Fork rewritten (backup `backup/rkr7.2-fixes-pre-panthor-softreset-20261210`): the rate-park commit replaced by
+  "drm/panthor: rk3538: soft-reset the GPU on suspend (power domain is always-on)" (`pm.soft_reset_on_suspend` via
+  `rockchip,rk3538-mali`), DTS compat commit re-applied with a fixed comment. Validated as an out-of-tree module
+  on the board (`/root/panthor-fix`): 0 failures. Not in a built kernel yet.
