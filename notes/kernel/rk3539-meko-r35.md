@@ -144,25 +144,46 @@ Board differences, Android vs EVB1:
   Moving to eMMC (overwrite Android, so `distro_bootcmd` finds it on mmc0) is for later.
 - Console: **ttyS0 at 1500000, fiq-debugger disabled** in the board DTS.
 
-## Resume here (2026-12-10)
+## Resume here: status (2026-12-10, evening)
 
-- Kernel: `kernel-rk61-fixes` (`nyanmisaka-rk-6.1-rkr7.2-fixes`) commit 06d09d560b56 "arm64: dts: rockchip: add
-  Mekotronics R35 (RK3539)": `rk3539-mekotronics-r35.dts` = rk3539.dtsi + rk3538-evb.dtsi + rk3538-linux.dtsi + the
-  Android board bits (above). Built with `O=.build`; normalized diff vs Android = only intentional changes (console,
-  LED node names, GPU off, no HT1628, no PDM mic/sdmmc1 leftovers).
-  Config check: `O=.build-r35` = Armbian `linux-rk35xx-vendor.config` + `CPU_RK3538` → `CLK_RK3538` and
-  `CRYPTO_DEV_ROCKCHIP_CE` default y; all `#ifdef CONFIG_CPU_RK3538` driver bits covered.
-- Armbian `extensions`: "rk35xx-vendor: enable CONFIG_CPU_RK3538 (RK3538/RK3539)" and "mekotronics-r35: new RK3539 TV
-  box, vendor kernel, no U-Boot" (`config/boards/mekotronics-r35.csc`). `config-dump-json` OK (fork kernel, BOOTCONFIG
-  none, SERIALCON ttyS0:1500000, OVERLAY_PREFIX rk3539).
-- Armbian builds the kernel from the GitHub fork, so the fork branch must be pushed (user) before the image build.
-- Manual boot: [`rk3539-meko-r35-uboot-usb-boot.txt`](rk3539-meko-r35-uboot-usb-boot.txt) (Ctrl+C; boot.scr at
-  0x0a000000 because `scriptaddr` 0x00500000 is inside the Image at 0x00400000; or direct `booti`).
-- Next: build `PREFER_DOCKER=no ./compile.sh rpardini-generic build BOARD=mekotronics-r35 BRANCH=vendor
-  RELEASE=trixie` (via `40-tmux-run.sh`), write to USB, boot by hand, check: ttyS0 console, eMMC/HS200, FEPHY link
-  speed (100M?), HDMI console, `/dev/mpp_service`, `/proc/device-tree/compatible` has rk3538, then kodi-rockchip-deb
-  rkmpp. Open: GPU path (kbase+libmali vs panthor G310), eMMC HS400 (U-Boot does HS400), SD card (fails in Android too),
-  HT1628 front panel, Seekwave WiFi.
+Works (board-tested on Armbian trixie, vendor 6.1.172, rootfs + /boot on the SanDisk USB stick):
+- Boot: factory U-Boot → Ctrl+C → `bootflow scan -lb` → extlinux on USB (plain `initrd.img`). Manual every boot;
+  never touch Android `boot` or the factory U-Boot (user). DWC3 port host-only, both USB ports work.
+- Console ttyS0 1500000, 100M FEPHY Ethernet (`eth0`, `net.ifnames=0`), HDMI 1080p, eMMC HS200.
+- MPP (`/dev/mpp_service`): AV1/HEVC/VP9/H.264 in hardware, AV1 10-bit up to 2160p60 (nv15), via the
+  `rockchip,rk3538` board compatible.
+- GPU: Mali-G310 MC1 on panthor (mainline G310 backports + "drm/panthor: rk3538: soft-reset the GPU on suspend
+  (power domain is always-on)" + `rk3538-panthor.dtsi`); runtime PM `auto` OK; mesa **>= 25.2 required** (board
+  host has trixie-backports 26.1.6, installed by hand). kmscube, glmark2 (~600) OK.
+- Kodi (container `ghcr.io/armsurvivors/kodi-rockchip-deb:trixie-rkmpp-latest`, has mesa 26.1.6): AV1 1080p via
+  av1_rkmpp + DRMPRIME, GLES renderer, smooth (user).
+- Audio: HDMI (card 0) and analog (card 1, `DAC LEFT/RIGHT LINEOUT`) L/R OK; S/PDIF card 2 registers (not
+  listened to). Analog jack seems to be 4-pole AV (3-pole plug works halfway in).
+
+Where things live:
+- Kernel: fork `nyanmisaka-rk-6.1-rkr7.2-fixes` (rebased onto armbian `rk-6.1-rkr7.2`, includes armbian PR 638),
+  worktree `kernel-rk61-fixes`. R35 commits: "add Mekotronics R35 (RK3539)", "mekotronics-r35: dwc3 port is
+  host-only", the 3 panthor G310 backports, the rk3538 panthor soft-reset fix, "rk3538: add rk3538-panthor.dtsi",
+  "mekotronics-r35: Mali-G310 on panthor".
+- Armbian `extensions`: "rk35xx-vendor: enable CONFIG_CPU_RK3538", "rk35xx-vendor: enable CONFIG_ROCKCHIP_DMA",
+  "mekotronics-r35: new RK3539 TV box ...", "mekotronics-r35: boot via extlinux ...", "mekotronics-r35: manual boot is
+  just 'bootflow scan -lb'", "rpardini: conf: let a cmdline KERNEL_GIT_CACHE_TTL override ..." (use
+  `KERNEL_GIT_CACHE_TTL=1` right after a fork push).
+- Board extras: docker.io + docker-cli, kmscube/glmark2/mesa-utils/alsa-utils, mesa from trixie-backports, kernel
+  headers (+ bison flex libssl-dev libelf-dev pahole), `/root/clips` (+ `dec.sh`), `/root/kj.py` (Kodi JSON-RPC
+  :8080), `/root/gpu-pm-test.sh`, `/root/panthor-src` (debug copy with `rkdbg`), `/root/panthor-fix`, `/srv/kodi`.
+
+Pending:
+1. Kodi: direct-to-plane (DRM PRIME renderer) vs GLES (66% GPU at 500 MHz for 1080p30); 4K + 10-bit AV1 in Kodi;
+   a complete guisettings.xml (the partial one is rejected); audio in Kodi (HDMI/analog/passthrough).
+2. Armbian image: mesa >= 25.2 for the host (trixie-backports pin in the board/BSP or an extension), otherwise the
+   host GPU falls back to llvmpipe.
+3. Hardware: eMMC HS400 (U-Boot runs it), microSD (fails in Android too), HT1628 front panel (vendor
+   `skykirin-ht1628`), WiFi (DT says ap6275s, chip is Seekwave SV6160LITE?), `mtd_vendor_storage` stuck in deferred
+   probe, IR remote keymap check, S/PDIF listening test, suspend.
+4. Later (user): mainline U-Boot (Kwiboo's tree: AGENTS.md says the u-boot kwiboo remotes were dropped on purpose,
+   ask how to get it), clean eMMC, boot from RAMBOOT/USB or SD.
+5. STATUS RK17 row: refresh when things settle.
 
 ## First boot (2026-12-10, `dumps/meko-r35/uart-log-armbian-vendor-001.txt`)
 
