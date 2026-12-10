@@ -221,3 +221,6 @@ Board differences, Android vs EVB1:
 - rkbin (Armbian `cache/sources/rkbin-tools`) has `RKBOOT/RK3538MINIALL.ini`, `rk3538_usbplug_v1.00.bin`,
   `rk3538_ddr_1184MHz_v1.03.bin`, bl31 v1.04, bl32 v1.05, spl v1.02: a MaskROM loader can be built. But the box has
   no MaskROM button (its button is the U-Boot ADC "recovery" key) and no obvious eMMC CLK pad (user).
+- **Decision (user, 2026-12-10): manual boot for now** (Ctrl+C, then `bootflow scan -lb`), Android `boot` stays
+  untouched. Later: mainline U-Boot (Kwiboo's tree), clean eMMC, boot from RAMBOOT/USB or SD. Rejected for now:
+  Armbian kernel in an Android boot.img in `boot`, chainloading a v5 U-Boot from `boot`, flashing the `uboot` FIT.
