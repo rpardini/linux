@@ -192,3 +192,26 @@ Board differences, Android vs EVB1:
 - Armbian commit "mekotronics-r35: boot via extlinux (vendor U-Boot bootstd), plain initrd": `SRC_EXTLINUX=yes`,
   `NAME_INITRD=initrd.img` + BSP hook `/etc/initramfs/post-update.d/98-initrd-img-symlink`; second image built with
   fork 51b7ee5226ec (dwc3 host), verified extlinux.conf + symlink + DTB `dr_mode = "host"`.
+
+## Factory U-Boot vs rockchip-linux `v5` (2026-12-10)
+
+- Worktree `u-boot-vendor-rk-v5` (branch `vendor-rk-v5` from `uboot-rockchip-linux/v5`, HEAD 18e35f2e75d, 2026-08-27;
+  also in `uboot-radxa/rk-v5-2026.09`).
+- Factory: `U-Boot v5-g2a89708167ab-260122-dirty #blueberry (Nov 30 2026)` = v5 commit 2a89708167a (2026-01-27,
+  669 commits behind v5 HEAD) + local changes ("-dirty", built by the box vendor "blueberry", as on the Meko R58).
+  SPL "U-Boot SPL v5 (Sep 23 2026)". BL31 v2.12.0-116-g200dbc0b1 (Rockchip v1.0, fwver v1.02, Jan 15 2026),
+  OP-TEE 4.8.0-158-g58d92346f (Jan 22 2026), DDR a6c7176952 v1.02, rboot 1.00.
+- Defconfig: **`rk3538_defconfig`** (`DEFAULT_DEVICE_TREE="rockchip/rk3538-evb"`, `dts/upstream/src/arm64/rockchip/
+  rk3538-evb.dts`, board `evb_rk3538`); RK3539 is detected at runtime (`SoC: rk3539`). Factory env matches it
+  (`board=evb_rk3538`, `fdtfile=rockchip/rk3538-evb.dtb`, `soc=rk3538`).
+- `uboot` partition = 2 identical FIT copies (0x0 and 0x300000): uboot (0x168828 B), atf-1, atf-2, optee, fdt
+  "U-Boot dtb" `rk3538-evb` (0x1c6d B) → `extract/uboot-fdt.{dtb,dts}`: minimal (pinctrl, cru, grfs, rng, crypto,
+  otp, usb2phy, saradc, eMMC, fspi, nand, adc recovery key, dmc; `u-boot,spl-boot-order` eMMC first). No DTB is
+  appended to the U-Boot payload.
+- **U-Boot proper runs on the kernel DTB**: it loads `rk-kernel.dtb` from the resource image in `boot` (`RESC: 'boot'`,
+  `DTB: rk-kernel.dtb`, `ANDROID: fdt overlay OK`), then probes everything from it ("596 devices", model switches to
+  "RK3539 EVB1 DDR4 V10"). So the DTB in `boot` also drives U-Boot's USB/HDMI/MMC.
+- Factory `bootcmd=boot_android ${devtype} ${devnum};boot_fit;run distro_bootcmd;`, but there is no `distro_bootcmd`
+  string in the binary (maybe undefined: check `printenv distro_bootcmd`). v5 HEAD bootcmd is
+  `boot_gbl; boot_android; boot_fit; bootflow scan -bl;`, and its `boot_android` exits early if an `android_esp`
+  partition exists (`boot_gbl` support, not in the factory build).
