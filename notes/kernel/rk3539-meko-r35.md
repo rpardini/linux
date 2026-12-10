@@ -259,3 +259,23 @@ Board differences, Android vs EVB1:
   <&cru CLK_GPU_CORE>` (`clk_gpu`); `RK3538_PD_GPU`; supply = **vdd_logic, shared with DMC `center-supply`**.
   Vendor OPPs 400/500 MHz with pvtm bins L0–L7; this chip is **L3** (`pvtm=638 pvtm-volt-sel=3`): 500 MHz
   900 mV, 400 MHz 850 mV (L0 worst case: 937.5 / 887.5 mV). Max 950 mV.
+
+## Panthor on the board (2026-12-10)
+
+- Fork 72bf6d7ee1da (pushed): mainline 94332524b5ccf, c012663b178c4, 2c0d0a81c0ad5 cherry-picked clean with `-x`
+  (50eefdbdfaae, 2e873c89622a, 67fc1fe400a0) + R35 DTS `gpu_panthor` (72bf6d7ee1da). Backup branch
+  `backup/rkr7.2-fixes-pre-panthor-g310-20261210`. Kernel debs S72bf installed in place.
+- Probe OK: `Mali-G310 id 0xacb4 major 0x1 minor 0x0`, shader_present 0x1 (MC1), arch10.12 FW, CSF interface
+  v1.5.0, devfreq 400/500 MHz simple_ondemand, EM perf domain; vdd_logic 887.8 mV at 400 MHz (DMC 928 MHz).
+  "Firmware protected mode entry not be supported" is expected.
+- **BUG: GPU dies after runtime suspend.** First use after autosuspend: `Failed to boot MCU (status=fatal)`,
+  `FW fast reset failed`, slow reset failed; userspace sees `DRM_IOCTL_PANTHOR_DEV_QUERY failed (err=110)`.
+  Workaround until fixed: unbind, `echo on > /sys/bus/platform/devices/fb000000.gpu-panthor/power/control`, bind
+  (gone on reboot). Suspect: `pd_gpu` power-off loses state the vendor kbase platform code restores (GPU PVTPLL
+  via TF-A/SCMI, or QoS/shaping), so the MCU can't boot after power-up.
+- **Mesa: trixie's 25.0.7 doesn't work**: its model table matches the exact GPU ID and only knows G310 as 0xac74
+  (this chip is 0xacb4) → `DRI2: failed to create screen` → llvmpipe. Mesa >= 25.2 masks the revision
+  (`gpu_prod_id_mask`, 0xac04). trixie-backports 26.1.6 (which the kodi-rockchip-deb image already pins) →
+  renderer **"Mali-G310v1 MC1 (Panfrost)"**, OpenGL ES 3.1. Board host mesa upgraded with `-t trixie-backports`.
+- kmscube: polls stdin, and EOF counts as a keypress ("user interrupted!"); run it as
+  `setsid bash -c "sleep infinity | kmscube -D /dev/dri/card0 > /root/kmscube.log 2>&1" &`.
