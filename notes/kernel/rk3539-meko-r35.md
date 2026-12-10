@@ -176,3 +176,19 @@ Board differences, Android vs EVB1:
   `persist.vendor.otg.mode=host`. Fix: `&usb_drd_dwc3 { dr_mode = "host"; /delete-property/ extcon; }`, commit
   51b7ee5226ec on the fork (not pushed yet). Workarounds without a rebuild: stick in the EHCI port (`fc100000`), or in
   U-Boot `fdt addr 0x08300000; fdt resize 4096; fdt set /soc/usb@fc000000 dr_mode host; fdt rm /soc/usb@fc000000 extcon`.
+
+## Boot via extlinux (2026-12-10, board-tested)
+
+- Vendor U-Boot bootstd finds `/boot/extlinux/extlinux.conf` on USB: `usb start; bootflow scan -l usb;
+  bootflow select 0; bootflow boot` (`bootflow scan` doesn't select one by itself; `bootflow scan -lb usb` should
+  scan + boot). A raw `initrd.img-<ver>` works (initramfs unpacks, root by UUID); `uInitrd` untested (extlinux passes
+  the initrd as raw addr:size, so the mkimage header would break it).
+- The vendor U-Boot rewrites `console=` in the cmdline: `console=tty1` got dropped, the DT chosen
+  `console=ttyS0,1500000n8` merged in, plus `rw androidboot.fwver=...` appended.
+- Board-tested on the first image (booti, stick in the EHCI port): DT compatible has rk3538, FEPHY **100 Mb/s** full
+  duplex (so the box only has 100M), HDMI connected 1080p, eMMC HS200 (actual 100 MHz), `/dev/mpp_service`,
+  `/dev/rga`, `/dev/dri/card0` + `renderD128`, 1.9 GiB RAM, 41 °C. Noise: `rockchip-spdif ... Could not register
+  PCM` (repeats), rkvdec2 clk/reset "not found" (also in Android).
+- Armbian commit "mekotronics-r35: boot via extlinux (vendor U-Boot bootstd), plain initrd": `SRC_EXTLINUX=yes`,
+  `NAME_INITRD=initrd.img` + BSP hook `/etc/initramfs/post-update.d/98-initrd-img-symlink`; second image built with
+  fork 51b7ee5226ec (dwc3 host), verified extlinux.conf + symlink + DTB `dr_mode = "host"`.
