@@ -198,6 +198,57 @@ Pending:
    ask how to get it), clean eMMC, boot from RAMBOOT/USB or SD.
 5. STATUS RK17 row: refresh when things settle.
 
+## WiFi/BT: Seekwave SWT6621S (2026-12-10)
+
+- Android stack (from `super` in the eMMC dump, extracted to `dumps/meko-r35/extract/seekwave/`):
+  - `vendor_dlkm`: `skw_sdio_lite.ko`, `swt6621s_wifi.ko`, `skw.ko`, `skw_sdio.ko`, `skw_bootcoms.ko`, all GPL, built for
+    a **32-bit ARMv7** 6.1.157 kernel (Android here is arm32), so reference only.
+  - `vendor/etc/firmware`: `SWT6621S_{DRAM,IRAM}_SDIO.bin`, `SWT6621S_NV_SDIO.bin` (= `_SHARE`, BT/WiFi shared
+    antenna; `_ALONE` differs), `SWT6621S_NV_SDIO.ini`, `SWT6621S_SEEKWAVE_R0*.{bin,ini}`, plus EA6x21Q variants.
+  - BT HAL `libbt-vendor-seekwave.so`, WiFi HAL `libwifi-hal-skw.so`.
+- SDIO host `mmc@fdd00000` (mmc1) DT is fine (from `rk3538-evb.dtsi`), but the card only answers once the Seekwave
+  **chip-enable GPIO3_B2 (gpio 106) is high**: the vendor driver drives it, then rescans. In our DT that pin is
+  uart2m0 CTS (uart2 enabled for the never-used BT UART).
+- Board test: `gpioset -c gpiochip3 10=1` + unbind/bind `fdd00000.mmc` → `mmc1: new ultra high speed SDR104 SDIO card`,
+  `1ffe:6621`, tuned phase 135.
+- Driver base: **retro98boy/swt6621s** (GPL-2.0, DKMS, "6.1 through 7.3", HEAD e49829a 1.1.0, vendor 2.0.250824),
+  successor of the archived `swt6621s-archived` (sormy/tvbian pins b1b1501 there + 16 patches, mostly already in the
+  new repo; still useful: 0002 TX BA re-arm, 0005 `skwbt.skip_codec_reads`, 0013 recovery NULL guard). No platform
+  hooks needed: binds `compatible = "seekwave,sv6160lite"` (or pdev name `sv6160lite`), optional `chip-en-gpios`,
+  `host-wake-gpios`, `chip-wake-gpios` (none → polling, sleep off), `bt_antenna`, module param `firmware_dir`.
+  tvbian's H96 Max 3518 (RK3528) uses the same GPIO3_B2 as chip-en.
+- Firmware lookup: `<dir>/<name>.<root-compatible>.<ext>` first, then `<dir>/<name>`. `armbian-firmware` ships only
+  `seekwave/*.kickpi,k3b.*`. Factory vs repo: NV_SDIO (= SHARE), R00000/R04xxx identical; **DRAM/IRAM/R00001
+  differ** (factory = 20250611 build). Factory `vendor/etc/bluetooth/sv6160lite.nvbin` is 37 B (prefix of the repo's,
+  likely Android-HAL format), so the repo's nvbin is used.
+- **Board test 2026-12-10 (no reboot):** modules built on the board (`/root/swt6621s`, headers 6.1.172, clean);
+  factory fw + repo nvbin in `/lib/firmware/seekwave/` (generic names); chip-en held by `gpioset -c gpiochip3 10=1`
+  (pid in `/root/chipen.pid`); helper `/root/skw-pdev/skw_pdev.ko` registers a bare `sv6160lite` pdev (no DT node);
+  `insmod skw_sdio_lite/swt6621s_wifi/skwbt firmware_dir=seekwave` → CP boots (`trunk_W23.20.2 20250611`),
+  `wlan0` (MAC `fe:fd:fc:...` from SoC serial, not the vendor-storage one), scan OK 2.4 + 5 GHz (43 channels,
+  managed/AP/P2P), `hci0` registered (chip 0x5302, NV loaded). Not yet: association/throughput, BT (no bluez on board).
+- **Association + throughput 2026-12-10** (netplan `/etc/netplan/wifi.yaml`, networkd + wpa_supplicant): 5 GHz
+  VHT40 NSS1, -62 dBm; iperf3 board RX ~43 Mbit/s, board TX ~97 Mbit/s. Careful: eth0 and wlan0 share the subnet,
+  so a plain iperf3 goes over eth0; needs `ip rule from <wlan ip> table X` + `arp_ignore=1` (check wlan0 counters).
+  `skw_ndo_set_mac_address` returns -EBUSY (netplan `macaddress:` is ignored).
+- **BT 2026-12-10:** bluez installed; `hci0` comes up soft-blocked (`bt_default` rfkill from the ap6275s
+  bluetooth-platdata + hci0), `rfkill unblock bluetooth` + `bluetoothctl power on` → scan finds devices.
+- **Warm reload does not work:** after rmmod/insmod the CP never reports ready (`skw_check_cp_ready: CP-ready
+  timeout`, probe -62), even after holding GPIO3_B2 low 5 s + host rebind, and with the unmodified upstream modules
+  too. A full power cycle (maybe wifi_en GPIO0_D0 as well) is needed; plain chip-en isn't a full reset.
+- Driver repo: `armbian-drivers` (fork of armbian/drivers, remotes `drivers-rpardini`/`drivers-armbian`), worktree
+  `armbian-drivers-swt6621s` branch `swt6621s`: filter-repo import of retro98boy/swt6621s main e49829a into
+  `swt6621s/` (Original-commit trailers, README row), plus tvbian ports 0013 (recovery guard), 0005
+  (`skwbt.skip_codec_reads`), 0014 (MAC from DT `serial-number`), 0002 (TX BA re-arm, `txba_stale_sec`; hand-ported).
+  Builds on the board (6.1.172). Not ported: 0003 (log levels), 0015 (already covered), 0016 (short GET_STA reply,
+  3/4 hunks conflict), 0006-0012 (already in the new tree).
+- DTS (fork, local commit "mekotronics-r35: Seekwave SV6160LITE WiFi/BT"): GPIO3_B2 as sdio-pwrseq `reset-gpios`
+  (active low), bare `seekwave,sv6160lite` node, uart2 disabled.
+- TODO: DT node `seekwave,sv6160lite` with `chip-en-gpios = <&gpio3 RK_PB2 GPIO_ACTIVE_HIGH>`, drop uart2 (pin
+  conflict) and the ap6275s rfkill/bt-platdata nodes; MAC from vendor storage (26:3c:66:7e:ab:4d); packaging
+  (Armbian extension building the modules vs DKMS); firmware under `*.mekotronics,r35.*` names; boot-time load race
+  (repo contrib/boot-load-order).
+
 ## First boot (2026-12-10, `dumps/meko-r35/uart-log-armbian-vendor-001.txt`)
 
 - Vendor U-Boot `source`: the Armbian legacy `boot.scr` runs garbage (`Unknown command '����'`), and plain-text

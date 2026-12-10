@@ -1,0 +1,64 @@
+# Armbian kernel rebuilds: why a 6.1 vendor rebuild is slow (2026-12-11)
+
+Measured on `mekotronics-r35` `BRANCH=vendor` (rk35xx, 6.1.172, fork `nyanmisaka-rk-6.1-rkr7.2-fixes`), logs in
+`runs/mekotronics-r35-vendor-*.log`. `kernel-preserve-mtimes` was on and did its job in every run ("restore: 6280
+unchanged files got their mtime back; 0 changed, 0 new"). The cost comes from deleted build state, not from mtimes.
+
+| Run | Drivers patch | CC | LD [M] | BTF [M] | Wall |
+|---|---|---|---|---|---|
+| fork SHA changed (00:05, 20:17, 19:46, 19:23, 18:36) | cache miss, harness reruns | ~1290 | 2775 (all) | 2303 (all) | ~3.5 min |
+| same SHA (19:41) | cache hit | 72 | 2775 (all) | 2303 (all) | 2m16s |
+
+Compare: Blade 3 rockchip64-edge 7.4 with no change is ~35 s (see the kernel-preserve-mtimes memory).
+
+## Cause 1, every build: `git clean` deletes kbuild's `.cmd` files (6.1 .gitignore)
+
+- 6.1's top-level `.gitignore` ignores `*.o.*` (so `.foo.o.cmd`), but not the other dot-files kbuild writes:
+  `.foo.ko.cmd`, `.foo.mod.cmd`, `.modules.order.cmd`, `.built-in.a.cmd`, host tools (`scripts/basic/.fixdep.cmd`),
+  generated headers. In the R35 worktree: **6524 untracked `.cmd` files**, among them 2303 `.ko.cmd` + 2303 `.mod.cmd`
+  (= the 2303 `BTF [M]`). `git check-ignore` confirms they're not ignored.
+- Mainline's `.gitignore` has a plain `.*` rule (line 13 on torvalds/master, with `!.clang-format` etc. exceptions),
+  so 7.x trees aren't affected. That's why mainline rebuilds are fast and 6.1 vendor ones aren't.
+- `fetch_from_repo` (`lib/functions/general/git.sh` ~l.460) does `git checkout -f` + `git clean -q -d -f` on **every**
+  build ("Does not remove .gitignore'd files"), so all those `.cmd` files go.
+- kbuild's `if_changed` treats a missing `.cmd` as "command changed": every module gets relinked (`LD [M]`) and gets
+  BTF again (`BTF [M]`, the slow part with `DEBUG_INFO_BTF_MODULES=y`); all host tools (fixdep, kconfig, dtc,
+  genheaders, modpost...) rebuild, so their generated headers change (`security/selinux/flask.h`,
+  `av_permissions.h`, `include/generated/vdso-offsets.h`), and their dependents recompile (selinux, `signal.o`,
+  vdso...): the ~72 CC of a no-change build.
+- The mtime snapshot can't help: it snapshots the untracked `.cmd` files but only restores mtimes of files that
+  exist after patching.
+
+## Cause 2, only when the kernel SHA changes: the driver harness runs in the build worktree
+
+- The drivers patch cache key is `sha1_${KERNEL_GIT_SHA1}_${LINUXFAMILY}_${BRANCH}_...`
+  (`lib/functions/compilation/patch/drivers-harness.sh`), so any new fork commit is a cache miss ("Creating patches for
+  kernel drivers", the old `sha1_<old>...patch` gets removed).
+- `kernel_drivers_prepare_harness` then works in the **same** worktree: `git reset --hard`, `git clean -fd`, and each
+  driver in `drivers_network.sh` does `rm -rf drivers/net/wireless/<driver>` + `cp -R` of the sources. The `rm -rf`
+  takes the ignored `*.o` with it, so every injected driver recompiles from scratch: ~900 CC (rtl8812au 146,
+  rtl8189es 136, rtl8811cu 131, rtl8192eu 129, rtl88x2bu 128, realtek/rtl8852bs 119, uwe5622 58...).
+- The sources themselves come back with old mtimes (identical bytes, restored by kernel-preserve-mtimes), so this
+  is purely lost objects.
+
+## Not a cause
+
+- `KBUILD_BUILD_TIMESTAMP` is the base commit's date (`kernel-make.sh`), so it changes with the SHA, but it only feeds
+  `include/generated/compile.h` → `init/version.o`.
+- No `include/config/*` symbol stamp changed (only `auto.conf` was rewritten), so no CONFIG-driven recompiles.
+- The patcher (`prepare_clean_git_tree_for_patching`) only resets (`head.reset(index, working_tree)`), no clean.
+- The fetch itself is small (a few seconds with `KERNEL_GIT_CACHE_TTL=1`).
+
+## Possible fixes (not done; ask the user)
+
+1. **Make git ignore the kbuild dot-files in the kernel worktree**, as mainline does: append `.*.cmd` (or mainline's
+   `.*` plus its `!` exceptions) to the worktree's git `info/exclude` before `fetch_from_repo`, e.g. in the
+   `kernel_pre_prepare_git` hook of `extensions/kernel-preserve-mtimes`. `git clean -d -f` (no `-x`) then keeps
+   them. Should take 6.1 no-change rebuilds from ~2m16s to the ~35 s of mainline, and drop the 2303 BTF [M].
+   Check: the harness's `export_changes_as_patch_via_git_format_patch` does `git add .`; ignored `.cmd` files then
+   stay out of the drivers patch (good: today they're only absent because fetch_from_repo just deleted them).
+2. **Run the driver harness in a scratch worktree** (`git worktree add --detach <tmp> <sha>`, removed afterwards)
+   instead of the build worktree, so its `rm -rf drivers/net/wireless/*` can't eat objects. Only costs anything on a
+   drivers-cache miss. Saves the ~900 driver CC after each fork push. Alternatively key the drivers patch on the
+   kernel version instead of the SHA, but that changes upstream behaviour (stale patches on tree changes).
+3. With both: a fork push should cost about the changed files + their dependents + vmlinux relink + vmlinux BTF.
