@@ -340,3 +340,4 @@ Board differences, Android vs EVB1:
   Only "error" line is the harmless `sram-supply` lookup.
 - Analog audio: `speaker-test -D plughw:1,0 -c 2 -t wav`: left/right correct (user). The jack seems to be a 4-pole
   AV (TRRS) jack (stereo + composite from `tve`, probably): a 3-pole plug only works pushed in halfway. No DT change.
+- HDMI audio (card 0, SAI3 → dw-hdmi-qp): `speaker-test -D plughw:0,0 -c 2 -t wav` OK, L/R correct (user).
