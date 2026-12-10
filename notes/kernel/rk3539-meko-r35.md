@@ -279,3 +279,23 @@ Board differences, Android vs EVB1:
   renderer **"Mali-G310v1 MC1 (Panfrost)"**, OpenGL ES 3.1. Board host mesa upgraded with `-t trixie-backports`.
 - kmscube: polls stdin, and EOF counts as a keypress ("user interrupted!"); run it as
   `setsid bash -c "sleep infinity | kmscube -D /dev/dri/card0 > /root/kmscube.log 2>&1" &`.
+
+## Runtime-resume fix + rebase (2026-12-10)
+
+- Cause (vendor kbase rk platform, `mali_kbase_config_rk.c`): on runtime off it `clk_set_rate(scmi, 200 MHz)`, on
+  runtime on it enables the clocks and sets `current_nominal_freq` again, so TF-A reprograms the GPU PVTPLL. Panthor
+  only gates/ungates the clocks (same rate = no-op in CCF), so TF-A never re-sets the PVTPLL and the MCU can't boot.
+  `pd_gpu` is `rockchip,always-on` (never powered off). RK3538 uses the generic Rockchip GPU OPP data (no read margin).
+- Fork commit "drm/panthor: rk3538: restore the SCMI core clock rate on runtime resume": `pm.scmi_rate_restore` via
+  compatible `rockchip,rk3538-mali` (added to dt_match); park at 200 MHz after suspend, `clk_set_rate(core,
+  current_frequency)` on resume before `panthor_devfreq_resume()`. R35 DTS gets `"rockchip,rk3538-mali",
+  "arm,mali-valhall-csf"`.
+- Fork rebased onto `kernel-armbian-linux-rockchip/rk-6.1-rkr7.2` db570128c21f (brings armbian PR 638
+  8723721b1157 "drm/shmem-helper: take the reservation lock in drm_gem_shmem_mmap()", a fix for the squashed panthor
+  backport); backup `backup/rkr7.2-fixes-pre-rebase-armbian-20261210`; force-pushed with lease (user OK).
+- Armbian: `CONFIG_ROCKCHIP_DMA=y` (commit "rk35xx-vendor: enable CONFIG_ROCKCHIP_DMA"): RK3538 SAI/S-PDIF use
+  `rockchip,rk3538-dma`; without it all SAIs/S-PDIF defer and there are no sound cards.
+- Kodi (container) superficial test: AV1 1080p via `CDVDVideoCodecDRMPRIME` + av1_rkmpp, `RendererDRMPRIMEGLES`,
+  plays smooth (user); GPU load 66% at 500 MHz for 1080p30 GLES render. Try direct-to-plane later. Board helper
+  `/root/kj.py <method> [json]` for JSON-RPC on :8080. The partial guisettings.xml gets rejected ("doesn't contain
+  <resolutions>"), Kodi runs on defaults but the webserver answers.
