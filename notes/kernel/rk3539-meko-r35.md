@@ -174,7 +174,7 @@ Where things live:
   :8080), `/root/gpu-pm-test.sh`, `/root/panthor-src` (debug copy with `rkdbg`), `/root/panthor-fix`, `/srv/kodi`.
 
 Pending:
-1. Kodi: direct-to-plane (DRM PRIME renderer) vs GLES (66% GPU at 500 MHz for 1080p30); 4K + 10-bit AV1 in Kodi;
+1. Kodi: ~~direct-to-plane, 4K + 10-bit AV1~~ (done, smooth);
    a complete guisettings.xml (the partial one is rejected); audio in Kodi (HDMI/analog/passthrough).
 2. Armbian image: mesa >= 25.2 for the host (trixie-backports pin in the board/BSP or an extension), otherwise the
    host GPU falls back to llvmpipe.
@@ -362,3 +362,15 @@ Pending:
 - Analog audio: `speaker-test -D plughw:1,0 -c 2 -t wav`: left/right correct (user). The jack seems to be a 4-pole
   AV (TRRS) jack (stereo + composite from `tve`, probably): a 3-pole plug only works pushed in halfway. No DT change.
 - HDMI audio (card 0, SAI3 → dw-hdmi-qp): `speaker-test -D plughw:0,0 -c 2 -t wav` OK, L/R correct (user).
+
+## Kodi direct to plane (2026-12-10, board, user: all smooth)
+
+- `videoplayer.useprimerenderer` 0 = "Direct To Plane", 1 = "EGL" (default 1); set via
+  `/root/kj.py Settings.SetSettingValue '{"setting":"videoplayer.useprimerenderer","value":0}'`.
+- Kodi: GUI plane id 142 (1920x1080 AR24, AFBC `ARM_BLOCK_SIZE=32x8,MODE=SPLIT|SPARSE`), video plane id 59 on
+  crtc 94, LINEAR. All via av1_rkmpp + DRMPRIME, smooth on the 1080p60 TV (user):
+  - AV1 8-bit 1080p30: NV12 plane, GPU 20–26% at 400 MHz (GUI only; was 66% at 500 MHz with EGL).
+  - AV1 8-bit 2160p30: NV12 3840x2160 plane scaled to 1080p by VOP2, GPU ~0%. One burst of 10
+    `vop3_vp_isr POST_BUF_EMPTY_INTR` at plane setup, none afterwards (DMC at 928 MHz).
+  - AV1 10-bit 1080p60: **NV15 on the plane** works, GPU ~0%, no underruns.
+  - AV1 10-bit 2160p60 40 Mb/s: plays in real time, no underruns, SoC 47 °C.
