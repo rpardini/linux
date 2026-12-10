@@ -215,3 +215,9 @@ Board differences, Android vs EVB1:
   string in the binary (maybe undefined: check `printenv distro_bootcmd`). v5 HEAD bootcmd is
   `boot_gbl; boot_android; boot_fit; bootflow scan -bl;`, and its `boot_android` exits early if an `android_esp`
   partition exists (`boot_gbl` support, not in the factory build).
+- Probe (2026-12-10): `printenv distro_bootcmd` → not defined, so the factory `bootcmd` has no fallback after
+  `boot_android`/`boot_fit` (it'd stop at the prompt). `bootflow scan -lb` alone (no `usb start`) scans
+  mmc@fdd00000 (SDIO, no card), mmc@fde10000 (eMMC, nothing), then USB, and boots the USB extlinux.
+- rkbin (Armbian `cache/sources/rkbin-tools`) has `RKBOOT/RK3538MINIALL.ini`, `rk3538_usbplug_v1.00.bin`,
+  `rk3538_ddr_1184MHz_v1.03.bin`, bl31 v1.04, bl32 v1.05, spl v1.02: a MaskROM loader can be built. But the box has
+  no MaskROM button (its button is the U-Boot ADC "recovery" key) and no obvious eMMC CLK pad (user).
