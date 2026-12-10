@@ -389,3 +389,9 @@ Pending:
 - Shadertoy screensaver (`screensaver.shadertoy`, ships in the image; `Settings.SetSettingValue screensaver.mode` +
   `GUI.ActivateScreensaver`): renders fine on the TV (user), GPU 99% at 500 MHz, vdd_logic 936 mV (500 MHz L0 floor),
   SoC ~46 °C after a minute, no panthor faults/timeouts/resets.
+- **Font corruption after repeated Shadertoy start/stop** (user): the soft reset on suspend dropped dirty GPU L2
+  lines (Kodi's GUI lets the GPU runtime-suspend between bursts). Fix: `panthor_gpu_flush_caches(CACHE_CLEAN |
+  CACHE_INV, CACHE_CLEAN | CACHE_INV, 0)` before forcing the slow reset (must be before `panthor_gpu_suspend()`, which
+  masks the IRQs the flush waits on). Tested as a module (`/root/panthor-fix`): no corruption (user), 0 MCU failures.
+  Folded into "drm/panthor: rk3538: soft-reset the GPU on suspend ..." (backup
+  `backup/rkr7.2-fixes-pre-panthor-flush-20261210`); not pushed/built yet.
