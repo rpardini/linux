@@ -175,7 +175,7 @@ Where things live:
 
 Pending:
 1. Kodi: ~~direct-to-plane, 4K + 10-bit AV1~~ (done, smooth);
-   a complete guisettings.xml (the partial one is rejected); audio in Kodi (HDMI/analog/passthrough).
+   a complete guisettings.xml (the partial one is rejected); ~~audio in Kodi HDMI/analog~~ (done); passthrough, multichannel, S/PDIF.
 2. Armbian image: mesa >= 25.2 for the host (trixie-backports pin in the board/BSP or an extension), otherwise the
    host GPU falls back to llvmpipe.
 3. Hardware: eMMC HS400 (U-Boot runs it), microSD (fails in Android too), HT1628 front panel (vendor
@@ -374,3 +374,15 @@ Pending:
     `vop3_vp_isr POST_BUF_EMPTY_INTR` at plane setup, none afterwards (DMC at 928 MHz).
   - AV1 10-bit 1080p60: **NV15 on the plane** works, GPU ~0%, no underruns.
   - AV1 10-bit 2160p60 40 Mb/s: plays in real time, no underruns, SoC 47 °C.
+
+## Kodi audio (2026-12-10, board, user: OK)
+
+- Kodi sees `ALSA:@|Default (rockchip,hdmi ...)` (default), `sysdefault:CARD=rockchiphdmi`,
+  `sysdefault:CARD=rockchiprk3538a` (analog), `sysdefault:CARD=ROCKCHIPSPDIF`; speakers 2.0 (`audiooutput.channels` 1).
+- Big Buck Bunny (`/root/clips/bbb-1080p24-h264.mov`, from `clips/real`; H.264 via h264_rkmpp, direct to plane; AAC-LC
+  5.1 48 kHz, downmixed to 2.0): HDMI audio OK and in sync (user); switched live to analog
+  (`Settings.SetSettingValue audiooutput.audiodevice = ALSA:sysdefault:CARD=rockchiprk3538a`) OK (user). Both open as
+  S24_LE 2ch 48 kHz (no FLOAT support). None of the other test clips has an audio track.
+- Gotcha: a file copied into `/clips` after Kodi listed the directory gets "Invalid params" from `Player.Open` /
+  `Files.GetFileDetails` (Kodi's directory cache). `Files.GetDirectory {"directory":"/clips/"}` first fixes it.
+- Not tested yet: S/PDIF, passthrough (AC3/DTS/E-AC3 over HDMI), multichannel PCM over HDMI.
