@@ -257,6 +257,13 @@ Pending:
   (as kickpi-k3b). armbian-drivers `swt6621s` (pushed) also carries the R35 factory DRAM/IRAM/NV/R00001 as
   `*.mekotronics,r35.*` (driver looks them up before the generic names). Board test: DKMS build OK, firmware via
   board names, ported modules (txba_stale_sec), wlan0 associates via netplan, hci0 powers on.
+- **Boot test 2026-12-11 (kernel 6a528c7 + alias DTB by hand):** SDIO card at 15 s (wifi_en now on), stack loads from
+  modules-load.d at ~21 s (early load is fine here, unlike the K2B), wlan0 associates via netplan, hci0 unblocked and
+  powered (bt_default rfkill gone with the ap6275s nodes). WiFi MAC from the SoC serial: `fe:fd:fc:3f:c2:44`, stable.
+- **Predictable names:** `ethernet0 = &mac` (+ delete ethernet1) in the board DT, `net.ifnames=0` dropped (board hook
+  strips it from MAIN_CMDLINE): FEPHY is `end0`, WiFi stays `wlan0` (only a MAC-based name, not in the default policy).
+  Side effect: the vendor U-Boot fixes the MAC up per alias; as `ethernet1` the FEPHY got eth1addr `26:3c:66:fe:ab:4d`
+  (the Android one), as `ethernet0` it gets ethaddr `22:3c:66:fe:ab:4d` (same base, bit 2 of byte 0). New DHCP lease.
 - TODO: DT node `seekwave,sv6160lite` with `chip-en-gpios = <&gpio3 RK_PB2 GPIO_ACTIVE_HIGH>`, drop uart2 (pin
   conflict) and the ap6275s rfkill/bt-platdata nodes; MAC from vendor storage (26:3c:66:7e:ab:4d); packaging
   (Armbian extension building the modules vs DKMS); firmware under `*.mekotronics,r35.*` names; boot-time load race
