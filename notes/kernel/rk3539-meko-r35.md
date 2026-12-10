@@ -386,3 +386,6 @@ Pending:
 - Gotcha: a file copied into `/clips` after Kodi listed the directory gets "Invalid params" from `Player.Open` /
   `Files.GetFileDetails` (Kodi's directory cache). `Files.GetDirectory {"directory":"/clips/"}` first fixes it.
 - Not tested yet: S/PDIF, passthrough (AC3/DTS/E-AC3 over HDMI), multichannel PCM over HDMI.
+- Shadertoy screensaver (`screensaver.shadertoy`, ships in the image; `Settings.SetSettingValue screensaver.mode` +
+  `GUI.ActivateScreensaver`): renders fine on the TV (user), GPU 99% at 500 MHz, vdd_logic 936 mV (500 MHz L0 floor),
+  SoC ~46 °C after a minute, no panthor faults/timeouts/resets.
