@@ -326,3 +326,9 @@ Board differences, Android vs EVB1:
   "drm/panthor: rk3538: soft-reset the GPU on suspend (power domain is always-on)" (`pm.soft_reset_on_suspend` via
   `rockchip,rk3538-mali`), DTS compat commit re-applied with a fixed comment. Validated as an out-of-tree module
   on the board (`/root/panthor-fix`): 0 failures. Not in a built kernel yet.
+- Split (user, 2026-12-10): new `arch/arm64/boot/dts/rockchip/rk3538-panthor.dtsi` (kbase gpu disabled,
+  gpu_panthor node + OPPs, thermal map2); boards `#include "rk3538-panthor.dtsi"` and set
+  `&gpu_panthor { mali-supply = <&vdd_logic>; };`. Fork stack now: G310 backports, "drm/panthor: rk3538: soft-reset
+  the GPU on suspend ...", "rk3538: add rk3538-panthor.dtsi ...", "mekotronics-r35: Mali-G310 on panthor". Compiled
+  R35 DTB identical to the pre-split one apart from phandle numbers. Backup
+  `backup/rkr7.2-fixes-pre-panthor-dtsi-20261210`.
