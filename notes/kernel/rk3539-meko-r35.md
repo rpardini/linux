@@ -146,6 +146,19 @@ Board differences, Android vs EVB1:
 
 ## Resume here: status (2026-12-10, evening)
 
+**Next steps when resuming (user stopped here 2026-12-10):**
+1. `kernel-rk61-fixes`: `git status -sb` / `scripts/03-verify.sh`. The last local rewrite folded the L2 flush into
+   "drm/panthor: rk3538: soft-reset the GPU on suspend ..."; if the fork differs, it needs a force-push with lease
+   (ask the user first), then `PREFER_DOCKER=no ./compile.sh rpardini-generic kernel BOARD=mekotronics-r35
+   BRANCH=vendor RELEASE=trixie KERNEL_GIT_CACHE_TTL=1` via `40-tmux-run.sh`, install image+dtb+headers debs in
+   place on the R35 (`ssh root@192.168.66.234`), user reboots (Ctrl+C, `bootflow scan -lb`).
+2. Until then the board runs the fixed panthor as an out-of-tree module (`insmod /root/panthor-fix/panthor.ko`, kernel
+   tainted); a reboot falls back to the packaged panthor without the flush (font corruption can come back).
+3. Board state: Kodi container `kodi` running (Direct To Plane, audio on analog, Shadertoy screensaver selected);
+   stop with `docker stop kodi` before swapping panthor modules.
+4. Then the Pending list below.
+
+
 Works (board-tested on Armbian trixie, vendor 6.1.172, rootfs + /boot on the SanDisk USB stick):
 - Boot: factory U-Boot → Ctrl+C → `bootflow scan -lb` → extlinux on USB (plain `initrd.img`). Manual every boot;
   never touch Android `boot` or the factory U-Boot (user). DWC3 port host-only, both USB ports work.
@@ -174,7 +187,7 @@ Where things live:
   :8080), `/root/gpu-pm-test.sh`, `/root/panthor-src` (debug copy with `rkdbg`), `/root/panthor-fix`, `/srv/kodi`.
 
 Pending:
-1. Kodi: ~~direct-to-plane, 4K + 10-bit AV1~~ (done, smooth);
+1. Kodi: ~~direct-to-plane, 4K + 10-bit AV1~~, ~~Shadertoy/GPU stress~~ (done);
    a complete guisettings.xml (the partial one is rejected); ~~audio in Kodi HDMI/analog~~ (done); passthrough, multichannel, S/PDIF.
 2. Armbian image: mesa >= 25.2 for the host (trixie-backports pin in the board/BSP or an extension), otherwise the
    host GPU falls back to llvmpipe.
@@ -394,4 +407,4 @@ Pending:
   CACHE_INV, CACHE_CLEAN | CACHE_INV, 0)` before forcing the slow reset (must be before `panthor_gpu_suspend()`, which
   masks the IRQs the flush waits on). Tested as a module (`/root/panthor-fix`): no corruption (user), 0 MCU failures.
   Folded into "drm/panthor: rk3538: soft-reset the GPU on suspend ..." (backup
-  `backup/rkr7.2-fixes-pre-panthor-flush-20261210`); not pushed/built yet.
+  `backup/rkr7.2-fixes-pre-panthor-flush-20261210`).
