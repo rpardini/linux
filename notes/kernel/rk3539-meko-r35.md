@@ -332,3 +332,11 @@ Board differences, Android vs EVB1:
   the GPU on suspend ...", "rk3538: add rk3538-panthor.dtsi ...", "mekotronics-r35: Mali-G310 on panthor". Compiled
   R35 DTB identical to the pre-split one apart from phandle numbers. Backup
   `backup/rkr7.2-fixes-pre-panthor-dtsi-20261210`.
+
+## Kernel Sdc52 on the board (2026-12-10)
+
+- Fork dc52664dfb63 (force-pushed with lease; built with `KERNEL_GIT_CACHE_TTL=1`): panthor runtime PM `auto`, no
+  workaround: 4 eglinfo wake-ups + 2 glmark2 runs from suspend, 0 MCU failures (build ~670, texture ~470 fps).
+  Only "error" line is the harmless `sram-supply` lookup.
+- Analog audio: `speaker-test -D plughw:1,0 -c 2 -t wav`: left/right correct (user). The jack seems to be a 4-pole
+  AV (TRRS) jack (stereo + composite from `tve`, probably): a 3-pole plug only works pushed in halfway. No DT change.
