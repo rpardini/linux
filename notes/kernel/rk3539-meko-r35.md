@@ -163,3 +163,16 @@ Board differences, Android vs EVB1:
   speed (100M?), HDMI console, `/dev/mpp_service`, `/proc/device-tree/compatible` has rk3538, then kodi-rockchip-deb
   rkmpp. Open: GPU path (kbase+libmali vs panthor G310), eMMC HS400 (U-Boot does HS400), SD card (fails in Android too),
   HT1628 front panel, Seekwave WiFi.
+
+## First boot (2026-12-10, `dumps/meko-r35/uart-log-armbian-vendor-001.txt`)
+
+- Vendor U-Boot `source`: the Armbian legacy `boot.scr` runs garbage (`Unknown command '����'`), and plain-text
+  `boot.cmd` gives `Wrong image format for "source" command`. So no boot scripts. It has `bootmeth_extlinux`
+  (bootstd), so the plan is Armbian `SRC_EXTLINUX=yes` + `bootflow scan -l usb` / `bootflow boot`.
+- Direct `booti` (variant B) works: 6.1.172-vendor-rk35xx boots, `Machine model: Mekotronics R35`, HDMI/VOP, FEPHY MAC,
+  mpp probe. U-Boot appends `rw androidboot.fwver=...` to bootargs.
+- Then `ALERT! LABEL=armbi_root does not exist`: the stick was on the DWC3 port (`usb@fc000000`), which U-Boot runs
+  as xHCI host, but Linux left the dwc3 in OTG mode (no ID detection) and never started xHCI. Android forces host with
+  `persist.vendor.otg.mode=host`. Fix: `&usb_drd_dwc3 { dr_mode = "host"; /delete-property/ extcon; }`, commit
+  51b7ee5226ec on the fork (not pushed yet). Workarounds without a rebuild: stick in the EHCI port (`fc100000`), or in
+  U-Boot `fdt addr 0x08300000; fdt resize 4096; fdt set /soc/usb@fc000000 dr_mode host; fdt rm /soc/usb@fc000000 extcon`.
