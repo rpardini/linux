@@ -235,3 +235,27 @@ Board differences, Android vs EVB1:
   AV1 8-bit 1080p30 ~256 fps, 2160p30 ~76 fps; AV1 10-bit 1080p60 ~241 fps, 2160p60 40 Mb/s ~70 fps (nv15).
   HEVC 1080p ~304, HEVC 10-bit ~238 (nv15), VP9 1080p ~292, H.264 1080p ~277. libdav1d 1080p30 ~68 fps (26 s CPU).
   No decode errors. CPU time in the rkmpp runs is mostly the frame copy into system memory for `-f null`.
+
+## Panthor for the G310 (research, 2026-12-10)
+
+- 6.1-rkr7.2 panthor provenance (git): 82 commits, all committed by **nyanmisaka** (2026-08-06, rebased as a block)
+  on `nyanmisaka-rk-6.1-rkr7.2-fixes` and on armbian `rk-6.1-rkr7.2`. Content = Boris Brezillon's squashed
+  "Sync Panthor with drm-misc-next" / "Sync Panthor with 6.10-rc1" + Ivan Podogov's drm-tip sync + individual
+  mainline fixes (newest 2026-08: coherency, IRQ mask, shmem flush). In armbian `rk-6.1-rkr5.1` the same base was
+  committed by Mecid Urganci (2025-04-15), then Jianfeng Liu (amazingfate) and Igor. "boogie" doesn't appear in git
+  metadata (can't confirm from git alone).
+- 6.1 backport model table (`panthor_gpu.c`): only `GPU_MODEL(g610, 10, 7)`; an unknown model just logs
+  `mali-unknown`, probe continues. Firmware path is generic `arm/mali/arch%d.%d/mali_csffw.bin`.
+- Mainline G310 = **2c0d0a81c0ad5** "drm/panthor: Add support for Mali-G710, Mali-G510 and Mali-G310" (Karunika Choo,
+  2025-08-07, 3rd of a series after 94332524b5ccf "Add panthor_hw..." and c012663b178c4 "Simplify getting the GPU
+  model name"): only model names `GPU_PROD_ID_MAKE(10, 4)` + `MODULE_FIRMWARE` arch10.10/arch10.12. In the 6.1 table
+  form that's `GPU_MODEL(g310, 10, 4)` + the MODULE_FIRMWARE line.
+- Mainline G310 platform: **NXP i.MX95** (`nxp,imx95-mali`, binding 6918b7e8230f1, power domains 858a7e416b515).
+  imx95.dtsi node: `clocks core, coregroup`; `interrupts job, mmu, gpu`; OPP table; one power domain; no driver quirks.
+- Mesa: G310 since d778df1a607 "panfrost: Advertize G310 support" (Boris, 2024-01-18); `PAN_PROD_ID(10, 12, 4)`,
+  variants v1–v4 by core count (036ec36cba1, 2025-12). Trixie mesa is new enough.
+- Board has `/lib/firmware/arm/mali/arch10.12/` (armbian-firmware).
+- RK3538 GPU node (vendor kbase): IRQs 147 "GPU", 149 "MMU", 148 "JOB"; clocks `<&scmi_clk CLK_GPU_CORE>,
+  <&cru CLK_GPU_CORE>` (`clk_gpu`); `RK3538_PD_GPU`; supply = **vdd_logic, shared with DMC `center-supply`**.
+  Vendor OPPs 400/500 MHz with pvtm bins L0–L7; this chip is **L3** (`pvtm=638 pvtm-volt-sel=3`): 500 MHz
+  900 mV, 400 MHz 850 mV (L0 worst case: 937.5 / 887.5 mV). Max 950 mV.
