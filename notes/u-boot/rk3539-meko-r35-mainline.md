@@ -214,3 +214,8 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   → BootROM boots the SD card. `0xfd181000` = PMU_GRF os_reg[0] (same reg as BOOT_BROM_DOWNLOAD 0xef08a53c → MaskROM).
   RK3576-style magic `0xEF085A3x` (x = mode), but RK3538 numbering differs: x=a and x=9 → MaskROM (blank eMMC), **x=8 → SD**.
   Cold power-on still follows the SARADC ch0 strap (full scale, no SD). Linux reboot overwrites the reg (0x5242c3xx).
+- **Full SD boot chain works** (log `dumps/meko-r35/uart-logs-from-sd.txt`): `rboot start … boot dev id:0x5` (SD;
+  factory eMMC = 0x2), `idb addr: 0x40`, DDR v1.03 → `rboot out` → mainline SPL (load addr 0xffffffff is fine) →
+  `Trying to boot from MMC2`, FIT hashes OK → BL31 v1.04 → U-Boot proper → extlinux from mmc1 → Linux (vendor 6.1).
+  So the Armbian rboot idblock (Kwiboo's ini) is validated from storage; same block goes to eMMC.
+  Noise: EFI boot manager `Boot0000 'mmc 1'`/`Boot0001 'mmc 0'` failed (err=-14) before bootstd scan; harmless.
