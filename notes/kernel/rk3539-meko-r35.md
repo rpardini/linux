@@ -277,6 +277,18 @@ the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild
 - **Boot test 2026-12-11 (kernel 6a528c7 + alias DTB by hand):** SDIO card at 15 s (wifi_en now on), stack loads from
   modules-load.d at ~21 s (early load is fine here, unlike the K2B), wlan0 associates via netplan, hci0 unblocked and
   powered (bt_default rfkill gone with the ap6275s nodes). WiFi MAC from the SoC serial: `fe:fd:fc:3f:c2:44`, stable.
+- **Slipstream (2026-12-11, board-tested): DKMS replaced.** The vendor kernel now builds the driver in-tree:
+  armbian-build `drivers_network.sh` `driver_swt6621s` (rk35xx + `BRANCH=vendor` only) copies `swt6621s/src` from
+  rpardini/armbian-drivers at a pinned SHA to `drivers/net/wireless/swt6621s`, `CONFIG_SWT6621S=m` in
+  `linux-rk35xx-vendor.config`. Driver side: one `SWT6621S` Kconfig symbol (vendor sub-Kconfigs not sourced, their
+  symbols are fixed in `swt6621s-config.h`), plus a `-Waddress` fix in `skw_recovery_del_peer()` (vendor config
+  has `CONFIG_WERROR=y`). Firmware moved to armbian-firmware `seekwave/*.mekotronics,r35.*` (fork
+  rpardini/armbian-firmware branch `seekwave-mekotronics-r35`, worktree `armbian-firmware-seekwave-r35`, used via the
+  `common-rpardini.conf` override until upstream). R35 board: swt6621s-dkms extension dropped; modprobe.d needs
+  `firmware_dir=seekwave` on **all three** modules (`swt6621s_wifi` loads R00001 itself; without it WiFi fails -2 and
+  boot waits ~70 s for wlan0). Board: swt6621s-dkms/-firmware purged; boot 36 s, wlan0 5 GHz, hci0 powered.
+  Open (asked the user): driver searching `seekwave/` by itself, and modalias autoload (no MODULE_DEVICE_TABLE today)
+  so modprobe.d/modules-load.d can go.
 - **Predictable names:** `ethernet0 = &mac` (+ delete ethernet1) in the board DT, `net.ifnames=0` dropped (board hook
   strips it from MAIN_CMDLINE): FEPHY is `end0`, WiFi stays `wlan0` (only a MAC-based name, not in the default policy).
   Side effect: the vendor U-Boot fixes the MAC up per alias; as `ethernet1` the FEPHY got eth1addr `26:3c:66:fe:ab:4d`
