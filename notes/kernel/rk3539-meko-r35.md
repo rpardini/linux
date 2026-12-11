@@ -144,54 +144,63 @@ Board differences, Android vs EVB1:
   Moving to eMMC (overwrite Android, so `distro_bootcmd` finds it on mmc0) is for later.
 - Console: **ttyS0 at 1500000, fiq-debugger disabled** in the board DTS.
 
-## Resume here: status (2026-12-10, evening)
+## Resume here: status (2026-12-11)
 
-**Next steps when resuming (2026-12-11):**
-1. `kernel-rk61-fixes`: newest R35 commit is "mekotronics-r35: add the 0x212 IR remote" (vendor keymap, not yet in a
-   built kernel). Check `scripts/03-verify.sh` (ONLY='^RK17$'), then kernel build with `KERNEL_GIT_CACHE_TTL=1`.
-2. Board runs the packaged kernel with DKMS swt6621s; WiFi/BT come up at boot.
-3. Kodi container `kodi` (Direct To Plane, analog audio); `docker stop kodi` before swapping GPU modules.
+**Next steps when resuming:**
+1. Check the forks with `scripts/03-verify.sh` / `git status -sb` in `kernel-rk61-fixes`, `armbian-drivers-swt6621s`,
+   `armbian-firmware-seekwave-r35`, and the armbian-build `extensions` branch (today's R35/swt6621s commits there).
+2. armbian-firmware: the R35 Seekwave firmware is only on the fork branch `seekwave-mekotronics-r35` (used through the
+   `common-rpardini.conf` override); PR to armbian/firmware is the user's call, then drop the override.
+3. Vendor reply to Mike (draft in the 2026-12-11 session): MaskROM pads/button (the button behind the audio jack is
+   only the U-Boot ADC recovery key), U-Boot source, eMMC HS400, schematics, which remote ships.
 4. Then the Pending list below.
 
-
-Works (board-tested on Armbian trixie, vendor 6.1.172, rootfs + /boot on the SanDisk USB stick):
+Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on the SanDisk USB stick):
 - Boot: factory U-Boot → Ctrl+C → `bootflow scan -lb` → extlinux on USB (plain `initrd.img`). Manual every boot;
-  never touch Android `boot` or the factory U-Boot (user). DWC3 port host-only, both USB ports work.
-- Console ttyS0 1500000, 100M FEPHY Ethernet (`eth0`, `net.ifnames=0`), HDMI 1080p, eMMC HS200.
+  never touch Android `boot` or the factory U-Boot (user). DWC3 port host-only, both USB ports work. Boot ~36 s.
+- Console ttyS0 1500000, 100M FEPHY Ethernet (`end0`, `ethernet0` alias), HDMI 1080p, eMMC HS200.
 - MPP (`/dev/mpp_service`): AV1/HEVC/VP9/H.264 in hardware, AV1 10-bit up to 2160p60 (nv15), via the
   `rockchip,rk3538` board compatible.
 - GPU: Mali-G310 MC1 on panthor (mainline G310 backports + "drm/panthor: rk3538: soft-reset the GPU on suspend
-  (power domain is always-on)" + `rk3538-panthor.dtsi`); runtime PM `auto` OK; mesa **>= 25.2 required** (board
-  host has trixie-backports 26.1.6, installed by hand). kmscube, glmark2 (~600) OK.
-- Kodi (container `ghcr.io/armsurvivors/kodi-rockchip-deb:trixie-rkmpp-latest`, has mesa 26.1.6): AV1 1080p via
-  av1_rkmpp + DRMPRIME, GLES renderer, smooth (user).
+  (power domain is always-on)" incl. the L2 flush + `rk3538-panthor.dtsi`); runtime PM `auto` OK; mesa **>= 25.2
+  required** (board host has trixie-backports 26.1.6, installed by hand). kmscube, glmark2 (~600) OK.
+- Kodi (container `ghcr.io/armsurvivors/kodi-rockchip-deb:trixie-rkmpp-latest`): rkmpp + Direct To Plane smooth
+  (1080p/2160p, 8/10-bit), GLES GUI, Shadertoy; audio HDMI + analog.
 - Audio: HDMI (card 0) and analog (card 1, `DAC LEFT/RIGHT LINEOUT`) L/R OK; S/PDIF card 2 registers (not
   listened to). Analog jack seems to be 4-pole AV (3-pole plug works halfway in).
+- WiFi/BT (Seekwave SV6160LITE): driver slipstreamed into the vendor kernel (`driver_swt6621s`), autoloads by alias,
+  firmware from armbian-firmware `seekwave/*.mekotronics,r35.*` without module parameters; wlan0 5 GHz, hci0 powered.
+  No DKMS, no modprobe.d/modules-load.d.
+- microSD: read/write/ext4/hot-plug at 50 MHz HS (see "microSD").
+- IR: 4 remotes in the DT (0xf709, 0xfe01, 0xdf00, 0x212 from the vendor keymap); none tested.
 
 Where things live:
 - Kernel: fork `nyanmisaka-rk-6.1-rkr7.2-fixes` (rebased onto armbian `rk-6.1-rkr7.2`, includes armbian PR 638),
-  worktree `kernel-rk61-fixes`. R35 commits: "add Mekotronics R35 (RK3539)", "mekotronics-r35: dwc3 port is
-  host-only", the 3 panthor G310 backports, the rk3538 panthor soft-reset fix, "rk3538: add rk3538-panthor.dtsi",
-  "mekotronics-r35: Mali-G310 on panthor".
-- Armbian `extensions`: "rk35xx-vendor: enable CONFIG_CPU_RK3538", "rk35xx-vendor: enable CONFIG_ROCKCHIP_DMA",
-  "mekotronics-r35: new RK3539 TV box ...", "mekotronics-r35: boot via extlinux ...", "mekotronics-r35: manual boot is
-  just 'bootflow scan -lb'", "rpardini: conf: let a cmdline KERNEL_GIT_CACHE_TTL override ..." (use
-  `KERNEL_GIT_CACHE_TTL=1` right after a fork push).
+  worktree `kernel-rk61-fixes`. R35 commits: "add Mekotronics R35 (RK3539)", "dwc3 port is host-only", the 3 panthor
+  G310 backports, the rk3538 panthor soft-reset fix, "rk3538: add rk3538-panthor.dtsi", "Mali-G310 on panthor",
+  Seekwave WiFi/BT + "wifi_en is active-high" + "drop the AP6275S rfkill nodes", "ethernet0 is the FEPHY MAC",
+  "add the 0x212 IR remote".
+- Driver: `armbian-drivers` (fork rpardini/armbian-drivers), worktree `armbian-drivers-swt6621s`, branch `swt6621s`
+  (import + tvbian ports + R35 firmware + in-tree Kconfig + -Waddress fix + alias autoload / seekwave/ lookup).
+- Firmware: `armbian-firmware` (remotes `firmware-armbian`, `firmware-rpardini`), worktree
+  `armbian-firmware-seekwave-r35`, branch `seekwave-mekotronics-r35`.
+- Armbian `extensions`: rk35xx-vendor `CPU_RK3538`, `ROCKCHIP_DMA`, `SWT6621S`; `mekotronics-r35` board (extlinux,
+  manual boot, predictable ifnames, Seekwave from the kernel); `drivers_network: add Seekwave SWT6621S` (+ bumps);
+  rpardini conf: `KERNEL_GIT_CACHE_TTL` override, armbian-firmware fork override.
 - Board extras: docker.io + docker-cli, kmscube/glmark2/mesa-utils/alsa-utils, mesa from trixie-backports, kernel
   headers (+ bison flex libssl-dev libelf-dev pahole), `/root/clips` (+ `dec.sh`), `/root/kj.py` (Kodi JSON-RPC
-  :8080), `/root/gpu-pm-test.sh`, `/root/panthor-src` (debug copy with `rkdbg`), `/root/panthor-fix`, `/srv/kodi`.
+  :8080), `/root/gpu-pm-test.sh`, `/root/panthor-src`, `/root/panthor-fix` (both obsolete), `/srv/kodi`,
+  `/root/swt6621s-conf-old/` (old modprobe/modules-load files, can go).
 
 Pending:
-1. Kodi: ~~direct-to-plane, 4K + 10-bit AV1~~, ~~Shadertoy/GPU stress~~ (done);
-   a complete guisettings.xml (the partial one is rejected); ~~audio in Kodi HDMI/analog~~ (done); passthrough, multichannel, S/PDIF.
+1. Kodi: a complete guisettings.xml (the partial one is rejected); passthrough, multichannel, S/PDIF.
 2. Armbian image: mesa >= 25.2 for the host (trixie-backports pin in the board/BSP or an extension), otherwise the
    host GPU falls back to llvmpipe.
-3. Hardware: eMMC HS400 (U-Boot runs it), microSD (fails in Android too), HT1628 front panel (vendor
-   `skykirin-ht1628`), WiFi (DT says ap6275s, chip is Seekwave SV6160LITE?), `mtd_vendor_storage` stuck in deferred
-   probe, IR remote keymap check, S/PDIF listening test, suspend.
-4. Later (user): mainline U-Boot (Kwiboo's tree: AGENTS.md says the u-boot kwiboo remotes were dropped on purpose,
-   ask how to get it), clean eMMC, boot from RAMBOOT/USB or SD.
-5. STATUS RK17 row: refresh when things settle.
+3. Hardware: eMMC HS400 (U-Boot runs it), `mtd_vendor_storage` stuck in deferred probe (WiFi MAC from vendor
+   storage), IR remote test, S/PDIF listening test, suspend. No front panel on this unit (HT1628 node dropped).
+4. Later (user): mainline U-Boot (needs MaskROM access, asked the vendor), clean eMMC, boot from RAMBOOT/USB or SD.
+5. swt6621s: K3B/K2B still on DKMS (pin bump would give them autoload + seekwave/ lookup); upstreaming the driver
+   changes to retro98boy/swt6621s is open.
 
 ## Vendor files (2026-12-11)
 
@@ -308,10 +317,8 @@ the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild
   strips it from MAIN_CMDLINE): FEPHY is `end0`, WiFi stays `wlan0` (only a MAC-based name, not in the default policy).
   Side effect: the vendor U-Boot fixes the MAC up per alias; as `ethernet1` the FEPHY got eth1addr `26:3c:66:fe:ab:4d`
   (the Android one), as `ethernet0` it gets ethaddr `22:3c:66:fe:ab:4d` (same base, bit 2 of byte 0). New DHCP lease.
-- TODO: DT node `seekwave,sv6160lite` with `chip-en-gpios = <&gpio3 RK_PB2 GPIO_ACTIVE_HIGH>`, drop uart2 (pin
-  conflict) and the ap6275s rfkill/bt-platdata nodes; MAC from vendor storage (26:3c:66:7e:ab:4d); packaging
-  (Armbian extension building the modules vs DKMS); firmware under `*.mekotronics,r35.*` names; boot-time load race
-  (repo contrib/boot-load-order).
+- Remaining: WiFi MAC from vendor storage (26:3c:66:7e:ab:4d; today from the SoC serial, stable); DT
+  `chip-en-gpios` instead of the sdio-pwrseq reset (works as is).
 
 ## First boot (2026-12-10, `dumps/meko-r35/uart-log-armbian-vendor-001.txt`)
 
