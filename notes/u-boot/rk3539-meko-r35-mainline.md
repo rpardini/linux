@@ -219,3 +219,10 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   `Trying to boot from MMC2`, FIT hashes OK → BL31 v1.04 → U-Boot proper → extlinux from mmc1 → Linux (vendor 6.1).
   So the Armbian rboot idblock (Kwiboo's ini) is validated from storage; same block goes to eMMC.
   Noise: EFI boot manager `Boot0000 'mmc 1'`/`Boot0001 'mmc 0'` failed (err=-14) before bootstd scan; harmless.
+- RK3528 SARADC ch0 strap table (`notes/u-boot/rk3528/rk3528_saradc_pulls.png`, 10-bit ADC, Rup/Rdown):
+  L1 DNP/100K=0 USB(MaskROM); L3 100K/27K=228 FSPI-USB; L6 100K/120K=570 eMMC-USB; L7 100K/200K=683 eMMC-SD-USB;
+  L8 100K/330K=796 SD-USB; L10 100K/DNP=1023 FSPI-eMMC-SD-USB; L2/4/5/9 blank.
+  RK3538 override: mode 8 = SD (matches L8), mode 9 no (blank, matches), mode a no SD (≠ RK3528 L10, and the
+  full-scale strap doesn't try SD either) → hypothesis: RK3538 = RK3528 levels except L10 without SD.
+  If so, mode 7 (100K/200K ≈ 1.2 V) = eMMC-SD-USB is the resistor mod to aim for; L1 (pull to GND) = MaskROM.
+  Cheap checks: override 0x…5a37 (expect SD boot), 0x…5a31 (expect MaskROM even with SD).
