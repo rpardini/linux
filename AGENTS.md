@@ -8,7 +8,7 @@ Instructions for AI agents working under `~/linuxdev` (= `/opt/linuxdev`). This 
 
 | Path | What |
 |---|---|
-| `kernel/`, `u-boot/` | main trees (all blobs fetched here; `10-vm-clone-main.sh --blobless` remains for new hosts). Remotes are listed in `linuxdev-status/remotes.tsv` |
+| `kernel/`, `u-boot/` | main trees (all blobs present: the `kernel/` partial clone was fixed 2026-12-11, see `notes/git-performance.md`; `10-vm-clone-main.sh --blobless` remains for new hosts). Remotes are listed in `linuxdev-status/remotes.tsv` |
 | `kernel-<slug>/`, `u-boot-<slug>/` | per-topic git worktrees of the main trees (eg. `kernel-rk3588-rtl-eth`, `kernel-cec`) |
 | `kernel-collabora-rockchip-devel/` | read-only reference worktree, detached at `kernel-collabora-rk3588/rockchip-devel` (Sebastian Reichel / Collabora RK3588 integration tree). Use it for all mainline Rockchip work to see which pending series exist, their order, and rebased versions of them. Refresh: `git fetch kernel-collabora-rk3588 && git checkout --detach kernel-collabora-rk3588/rockchip-devel` |
 | `linuxdev-status/` | this repo: `STATUS.md` (human tracker), `topics.tsv` (machine data per topic), `remotes.tsv`, `armbian.tsv`, `notes/`, `scripts/` |
@@ -45,6 +45,8 @@ All of them default to **dry-run** (they print commands). `DRY_RUN=0` executes. 
 - `40-tmux-run.sh <name> [-C <dir>] -- <cmd...>`: run a long command in a window of a tmux session: the current one, else the most recently attached one, else a new one named after the VM (eg. `armbian-trixie-linuxdev`, as the iTerm2 tmux profiles do). It prints `WINDOW=`, `LOG=` and `RC=`. Runs get `nice -n 19 ionice -c3` by default (`NICE=0` to disable); renice a run that predates this.
 - `50-media-ffmpeg-build.sh [--reconfigure] [--ship]`: incremental FFmpeg build (le-media-kodi-vdec) in a trixie container; `--ship` copies it to the NIO-12L.
 - `51-media-image.sh <name>`: builds `scripts/media/<name>.Dockerfile` here and loads it into the board's containerd (`nerdctl load`).
+- `12-git-build.sh <tag>`: upstream git into `/usr/local` (Debian's is too old for the maintenance below).
+- `60-git-maint.sh status|maint|full|backfill|unpartial|missing [repo]`: object-store upkeep of kernel/ and u-boot/ (why: `notes/git-performance.md`). The user runs `maint` by hand; long runs go through tmux.
 - `scripts/media/vdec/`: the vdec/Kodi board test harness (Kodi runs + HDMI-RX capture, conformance, watcher, dumper), symlinked into `le-media-kodi-vdec/`; see its README.
 
 Prefer extending these scripts (they share `lib.sh`: `run`, `each_topic`, `topic_row`, ...) over one-off commands.
@@ -52,6 +54,7 @@ Prefer extending these scripts (they share `lib.sh`: `run`, `each_topic`, `topic
 ### Long-running commands
 
 - Run anything long through `DRY_RUN=0 scripts/40-tmux-run.sh`, not as a Bash background task. That covers Armbian `compile.sh`, kernel/u-boot `make`, `make dt_binding_check` and `CHECK_DTBS=y` builds. The user watches the runs from iTerm2 (see `notes/tmux-iterm2.md`). Claude itself may run in a window of the same session; never kill windows you didn't create.
+- `40-tmux-run.sh` drops `DRY_RUN` from the window: to run one of these scripts for real, put `env DRY_RUN=0` inside the command too.
 - Window names: `<board>-<branch>` for Armbian, `<worktree-slug>-<target>` for kernel/u-boot.
 - To get notified when a run ends, wait for the `RC` file with a background `until [ -f <rc> ]; do sleep 5; done` (Bash `run_in_background`). Then read the exit code and the end of the `LOG` with ANSI codes stripped.
 - Never kill a window that's still running unless the user asks. A finished window is replaced automatically when a new run uses its name.
