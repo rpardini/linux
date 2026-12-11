@@ -183,3 +183,15 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
 - rkusbboot fork: reverted the comma-list commit (2dc681e), added `rkusbboot loader.bin` mode (bc1670d), dry-run with
   a stubbed libusb transfer = same bytes as rkdeveloptool. Armbian: `RKUSBBOOT_LOADER_BLOB=u-boot-rockchip-loader.bin`
   (extension + board commits), replacing RKUSBBOOT_TPL_PREFIX_BLOBS.
+
+## rkusbboot loader mode on the board (2026-12-11): dboot starts, then stalls → boot_merger 1.35
+
+- Serial: `dboot start ... boot dev id:0x81`, then nothing (no "dboot out", no DDR).
+- rkusbboot sends the same bytes/timing as rkdeveloptool (delay field = ms in both: RKDevice.cpp DownloadBoot usleep(dwDelay*1000)).
+- Cause: armbian/rkbin `tools/boot_merger` is **v1.35**; it writes 0xffffffff into the RKNS UsbHead image table for
+  dboot (DOWNLOADBOOT1_PARAM ignored). Rockchip v1.38 writes 0xfafe4000 (my working loaders were built with 1.38).
+  The SD/eMMC idblock had the right rboot/DDR addresses even with 1.35. Parser: scratchpad `rkns.py`.
+- Fix: rkbin `rk3538-blobs` commit "tools: boot_merger: update to v1.38" (1e21605). Local Armbian build with it: UsbHead
+  img0 0xfafe4000.
+- Gotcha: the u-boot artifact hash does not cover the rkbin revision: a rkbin-only change reuses the cached deb (no rkbin
+  fetch either). Rebuild with `ARTIFACT_IGNORE_CACHE=yes`.
