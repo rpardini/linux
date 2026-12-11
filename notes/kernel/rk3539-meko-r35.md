@@ -546,3 +546,14 @@ the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild
   masks the IRQs the flush waits on). Tested as a module (`/root/panthor-fix`): no corruption (user), 0 MCU failures.
   Folded into "drm/panthor: rk3538: soft-reset the GPU on suspend ..." (backup
   `backup/rkr7.2-fixes-pre-panthor-flush-20261210`).
+
+## eMMC HS400 + mmc aliases (2026-12-11)
+
+- eMMC Q2J96R: EXT_CSD card type 0x57 (HS400 1.8 V ok), STROBE_SUPPORT[184] = 0 (no enhanced strobe).
+- Tested on the wiped eMMC (Linux on SD, test DTB via dtc/fdtput on the SD, original kept as `.dtb.orig`):
+  HS200 seq R/W 125.6/37.6 MB/s, rand 4k R/W 3918/4201 IOPS → HS400 156.2/40.2 MB/s, 3907/4452 IOPS
+  (writes card-bound); fio crc32c write+verify 3G seq + 512M rand 4k clean, no mmc errors, 44.6 °C.
+  Debugfs "actual clock 100000000" in both modes looks wrong (126 MB/s seq in HS200 > 100 MHz × 8 bit).
+- Board DT commit "rk3539-mekotronics-r35: mmc aliases, eMMC HS400": mmc0 = sdhci, mmc1 = sdmmc0, mmc2 = sdio
+  (mmcblkN was swapping between boots); `mmc-hs400-1_8v`, still deletes enhanced strobe (from rk3538-evb.dtsi).
+- Bench script: scratchpad `emmc-bench.sh` (resolves the eMMC via by-path platform-fde10000.mmc).
