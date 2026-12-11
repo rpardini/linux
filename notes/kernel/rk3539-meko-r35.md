@@ -345,18 +345,19 @@ subagent, key facts spot-checked against `pdftotext -layout`.
   the RK801 PMIC option.
 - Not on the board: fan, GPIO header, MIPI/LCD, PCIe.
 
-### DTS follow-ups (not done; check on hardware first)
+### DTS follow-ups (2026-12-11, user's choices; not yet board-tested)
 
-1. `vccio_sd0_s0` (regulator-gpio 1.8/3.3 V on GPIO6_A7) models the wrong thing: GPIO6_A7 is the card **power**
-   switch, not an IO-voltage select.
-   - The faithful description is a `regulator-fixed` with `gpio = <&gpio6 RK_PA7 GPIO_ACTIVE_LOW>` used as
-     `vmmc-supply`. It would let the kernel power-cycle the card.
-   - The `sdmmc0_pwren` pinmux (GPIO6_A1) points at an NC pin and can go.
-2. `vcc_ddr` 1.2 V: the schematic says 1.25 V (cosmetic).
-3. `sdio_pwrseq` uses `clk_32km0`, but no 32 kHz clock is wired to the WiFi part.
-4. The pwrseq `reset-gpios` on GPIO3_B2 has no Seekwave meaning on the reference. The notes say the module only
-   answers on SDIO once that pin is high, so the R35 may differ. Test before touching it.
-5. Optional: VBUS regulators for GPIO6_A2/A3.
+- Fork commit "rk3539-mekotronics-r35: fixes from the schematic" (separate, on top of the board commit):
+  - `vcc3v3_sd0` fixed regulator on GPIO6_A7 (active low) as sdmmc0 `vmmc-supply`, replacing the `vccio_sd0_s0`
+    regulator-gpio. The `sdmmc0_pwren` pinmux (GPIO6_A1, NC) is gone.
+  - `cd-gpios` GPIO2_A6 with a GPIO-muxed `sdmmc0_det_pin` (pull_up: the schematic shows no external pull-up).
+  - `vcc_ddr` 1.25 V, plus comments.
+- Kept: `clk_32km0_pins` in sdio-pwrseq (user), GPIO3_B2 as chip enable (proven on the board). The USB VBUS switches
+  are already in `rk3538-evb.dtsi` (GPIO6_A2/A3).
+- To test on the board: microSD probe + hot-plug, WiFi unchanged.
+- MCE remote: armbian-build `userpatches/kernel/rk35xx-vendor-6.1/dt/rk3539-mekotronics-r35-mce-ir.dts`
+  (`gpio-ir-receiver` + `rc-rc6-mce` on GPIO0_A3, vendor NEC `remotectl` on pwm0_4ch_0 disabled, so no IR wake).
+  Not the default dtb (user): set the extlinux `fdt` by hand. Untested.
 
 ## microSD (2026-12-11, board-tested: works)
 
