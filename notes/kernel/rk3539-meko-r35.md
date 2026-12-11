@@ -107,7 +107,12 @@ Board differences, Android vs EVB1:
 - USB: EHCI/OHCI host at fc100000/fc180000 (1 port), DWC3 OTG at fc000000 (USB2 only, `persist.vendor.otg.mode=host`
   in Android). No USB3.
 - IR: `pwm@fca00000` remotectl v4 on pwm0m1_ch0, usercodes **0xf709, 0xfe01, 0xdf00** (EVB has 9 others).
-- LEDs: `gpio-leds` `pwr-green` GPIO0_B2 (default on), `net-red` GPIO0_B3, `pwr-red` GPIO0_A5.
+- LEDs: `gpio-leds` `pwr-green` GPIO0_B2 (default on), `net-red` GPIO0_B3, `pwr-red` GPIO0_A5. Only `pwr-red` is
+  populated on the board (user, 2026-12-11): our DTS keeps the other two nodes `disabled` (wired, no LED) and gives
+  `pwr-red` the `heartbeat` trigger.
+- Button behind the audio jack = U-Boot's ADC "recovery" key (saradc ch1, KEY_VOLUMEUP). Not in any vendor kernel DTB
+  (saradc disabled there); our DTS enables `&saradc` (vref `vcc_1v8`, 13-bit, idle 8191 = 1.8 V) + `adc-keys` with
+  U-Boot's thresholds (press < 17 mV). evtest OK on the board (user, 2026-12-11).
 - Front panel: `skykirin_led` = **HT1628** VFD/LED controller, bit-banged on GPIO6_A4 (data) / A5 (clk) / A6 (cs)
   (vendor `led_HT1628` driver; not in our trees).
 - GPU: Mali, `GPU identified as 0x4 arch 10.12.11 r1p0` = **Mali-G310** (CSF, kbase g29p1 in Android). DT node in
@@ -164,6 +169,8 @@ Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on t
 - Boot: factory U-Boot → Ctrl+C → `bootflow scan -lb` → extlinux on USB (plain `initrd.img`). Manual every boot;
   never touch Android `boot` or the factory U-Boot (user). DWC3 port host-only, both USB ports work. Boot ~36 s.
 - Console ttyS0 1500000, 100M FEPHY Ethernet (`end0`, `ethernet0` alias), HDMI 1080p, eMMC HS200.
+- LEDs: only `pwr-red` (heartbeat); `net-red`/`pwr-green` nodes kept `disabled` (not populated). Recovery button
+  behind the audio jack: `adc-keys` on saradc ch1, KEY_VOLUMEUP, evtest OK (2026-12-11, in the board commit).
 - MPP (`/dev/mpp_service`): AV1/HEVC/VP9/H.264 in hardware, AV1 10-bit up to 2160p60 (nv15), via the
   `rockchip,rk3538` board compatible.
 - GPU: Mali-G310 MC1 on panthor (mainline G310 backports + "drm/panthor: rk3538: soft-reset the GPU on suspend
