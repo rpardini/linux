@@ -210,3 +210,7 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   full scale (1.708-1.800 V) = mode 11 = "eMMC, USB" (no SD); SD only in modes 8/9/10 (1.165-1.708 V);
   0-0.091 V = USB only. Also forced modes via PMU GRF OS_REG (warm reboot) and OTP.
 - Hypothesis (unconfirmed for RK3538): same scheme, R35 straps ch0 to 1.8 V = eMMC then USB; SD never tried.
+- **Warm-reset boot-media override works** (2026-12-11): from (RAMBOOT) U-Boot `mw.l 0xfd181000 0xef085a38; reset`
+  → BootROM boots the SD card. `0xfd181000` = PMU_GRF os_reg[0] (same reg as BOOT_BROM_DOWNLOAD 0xef08a53c → MaskROM).
+  RK3576-style magic `0xEF085A3x` (x = mode), but RK3538 numbering differs: x=a and x=9 → MaskROM (blank eMMC), **x=8 → SD**.
+  Cold power-on still follows the SARADC ch0 strap (full scale, no SD). Linux reboot overwrites the reg (0x5242c3xx).
