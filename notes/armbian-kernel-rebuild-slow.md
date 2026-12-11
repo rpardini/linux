@@ -49,16 +49,22 @@ Compare: Blade 3 rockchip64-edge 7.4 with no change is ~35 s (see the kernel-pre
 - The patcher (`prepare_clean_git_tree_for_patching`) only resets (`head.reset(index, working_tree)`), no clean.
 - The fetch itself is small (a few seconds with `KERNEL_GIT_CACHE_TTL=1`).
 
-## Possible fixes (not done; ask the user)
+## Fixes (2026-12-11, not measured yet)
 
-1. **Make git ignore the kbuild dot-files in the kernel worktree**, as mainline does: append `.*.cmd` (or mainline's
-   `.*` plus its `!` exceptions) to the worktree's git `info/exclude` before `fetch_from_repo`, e.g. in the
-   `kernel_pre_prepare_git` hook of `extensions/kernel-preserve-mtimes`. `git clean -d -f` (no `-x`) then keeps
-   them. Should take 6.1 no-change rebuilds from ~2m16s to the ~35 s of mainline, and drop the 2303 BTF [M].
-   Check: the harness's `export_changes_as_patch_via_git_format_patch` does `git add .`; ignored `.cmd` files then
-   stay out of the drivers patch (good: today they're only absent because fetch_from_repo just deleted them).
-2. **Run the driver harness in a scratch worktree** (`git worktree add --detach <tmp> <sha>`, removed afterwards)
-   instead of the build worktree, so its `rm -rf drivers/net/wireless/*` can't eat objects. Only costs anything on a
-   drivers-cache miss. Saves the ~900 driver CC after each fork push. Alternatively key the drivers patch on the
-   kernel version instead of the SHA, but that changes upstream behaviour (stale patches on tree changes).
-3. With both: a fork push should cost about the changed files + their dependents + vmlinux relink + vmlinux BTF.
+1. **Fork .gitignore**: the fork branch `nyanmisaka-rk-6.1-rkr7.2-fixes` got mainline's top-level `.gitignore` as is
+   (commit ".gitignore: use mainline's top-level .gitignore"). Its `.*` rule ignores the kbuild dot-files, so
+   `git clean -d -f` keeps them. The 6.1-only `*.lds` pattern is still covered by per-directory .gitignore files
+   (checked on the R35 build tree). Armbian fetches the fork from GitHub, so local fork commits only count once pushed.
+2. **Driver harness keeps objects in the build tree** (armbian-build `extensions`, "drivers-harness: keep the build
+   products the drivers' rm -rf deletes"): before the drivers run, all git-ignored files are hardlinked into the
+   worktree's git dir (`armbian-drivers-harness-ignored`); afterwards the deleted ones are put back with their mtimes.
+   No scratch worktree; drivers_network.sh untouched.
+3. Expected: no-change 6.1 rebuild ~35 s, fork push = changed files + dependents + vmlinux relink/BTF.
+
+## Verify (next R35 vendor build)
+
+- First build after the .gitignore commit: new fork SHA, so a drivers cache miss; the harness runs (fix 2). Expect
+  "Drivers harness: stashed/restored ignored files" in the log, and no ~900 driver CC.
+  The .cmd files deleted by earlier builds are gone, so this one still relinks all modules + BTF once.
+- Second build, no change: fix 1; expect ~35 s, near-zero CC, no LD [M] / BTF [M] for all modules.
+- Compare against the table above.
