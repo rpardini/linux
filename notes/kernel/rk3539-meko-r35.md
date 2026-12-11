@@ -298,8 +298,12 @@ the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild
   `common-rpardini.conf` override until upstream). R35 board: swt6621s-dkms extension dropped; modprobe.d needs
   `firmware_dir=seekwave` on **all three** modules (`swt6621s_wifi` loads R00001 itself; without it WiFi fails -2 and
   boot waits ~70 s for wlan0). Board: swt6621s-dkms/-firmware purged; boot 36 s, wlan0 5 GHz, hci0 powered.
-  Open (asked the user): driver searching `seekwave/` by itself, and modalias autoload (no MODULE_DEVICE_TABLE today)
-  so modprobe.d/modules-load.d can go.
+- **Autoload + firmware lookup (driver 9426562, board-tested 2026-12-11):** `skw_sdio_lite` exports its SDIO IDs and
+  `seekwave,sv6160lite` OF match; `swt6621s_wifi`/`skwbt` alias `platform:sv6621s_wireless1`/`platform:btseekwave`
+  (devices skw_sdio_lite creates after CP boot). Empty `firmware_dir` searches root, then `seekwave/`, board names
+  first. R35 BSP has **no** modprobe.d/modules-load.d anymore (old files on the board in `/root/swt6621s-conf-old/`).
+  Boot 36.5 s, all firmware from `seekwave/*.mekotronics,r35.*`, wlan0 5 GHz, hci0 powered. K3B/K2B (DKMS) untouched;
+  K2B's contrib blacklist already targets alias autoload.
 - **Predictable names:** `ethernet0 = &mac` (+ delete ethernet1) in the board DT, `net.ifnames=0` dropped (board hook
   strips it from MAIN_CMDLINE): FEPHY is `end0`, WiFi stays `wlan0` (only a MAC-based name, not in the default policy).
   Side effect: the vendor U-Boot fixes the MAC up per alias; as `ethernet1` the FEPHY got eth1addr `26:3c:66:fe:ab:4d`
