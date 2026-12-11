@@ -215,6 +215,17 @@ the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild
   `wifi_en` regulator still says active-low). Still nothing about Seekwave, microSD `cd-gpios`/vqmmc, HS400, or the
   `skykirin-ht1628` driver source.
 
+## microSD (2026-12-11, board-tested: works)
+
+- Same DT as Android (no `cd-gpios`, no vqmmc, 50 MHz, `sdmmc0_detn`). Silicon Power SP32G SDHC 29.7 GiB, high speed
+  50 MHz, 3.3 V, 4-bit, hot-inserted after boot.
+- Raw read 256 MiB 23.8 MB/s (two passes, same md5); raw write+verify 512 MiB random 22 MB/s; GPT + ext4, 4x512 MiB
+  files, fsck clean, md5s match after drop_caches. 0 errors in dmesg. (Card wiped, user OK.)
+- Remove / reinsert at runtime detected by the native card detect. `fde00000.mmc` runtime PM is `unsupported` in vendor
+  6.1 (runtime_suspended_time 0), so the controller is never powered off and native CD keeps working. A mainline DT
+  will still want `cd-gpios` (see `rockchip-sdmmc-cd-gpios.md`); the detect pin is sdmmc0_detn.
+- The Android I/O errors stay unexplained (different card? Android kernel?).
+
 ## WiFi/BT: Seekwave SWT6621S (2026-12-10)
 
 - Android stack (from `super` in the eMMC dump, extracted to `dumps/meko-r35/extract/seekwave/`):
