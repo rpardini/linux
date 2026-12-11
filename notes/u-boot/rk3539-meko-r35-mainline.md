@@ -172,3 +172,14 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
 - U7 `mainline/rk3539-mekotronics-r35` on `uboot-kwiboo-contrib/rk3562` (worktree `u-boot-rk3539-meko-r35-kwiboo`): the 2 fixes
   + board (MAINTAINERS + rockchip.rst entry), detailed messages with test logs, no SoB. For the user to send to Kwiboo.
 - User: no crc=0 USB speedup; keep mainline MAC; no OP-TEE for now (maybe later); eMMC wipe + SD/eMMC boot tests: wait.
+
+## rkusbboot attempt (2026-12-11): raw dboot + usb471 = no output; loader mode
+
+- `EXT=rkusbboot` with dboot,usb471 as two raw usb471 stages: nothing on serial (not even "dboot start").
+- boot_merger's loader (parsed, scratchpad `rkloader.py`) has **3** usb471 entries: `UsbHead` (2048 bytes, an RKNS
+  idblock-v2 header describing the images), dboot padded to 22528, DDR padded to 61440; then usb472. So the RK3538 BootROM
+  wants the RKNS header first, even over USB. Header: LDR_HDR 0x66, 471 num/off/esize at 0x19/0x1a/0x1e, 472 at
+  0x1f/0x20/0x24, rc4Flag at 0x2c; entry 57 bytes: name UTF-16 @5, data off/size/delay(ms) @45/49/53.
+- rkusbboot fork: reverted the comma-list commit (2dc681e), added `rkusbboot loader.bin` mode (bc1670d), dry-run with
+  a stubbed libusb transfer = same bytes as rkdeveloptool. Armbian: `RKUSBBOOT_LOADER_BLOB=u-boot-rockchip-loader.bin`
+  (extension + board commits), replacing RKUSBBOOT_TPL_PREFIX_BLOBS.
