@@ -153,7 +153,12 @@ Board differences, Android vs EVB1:
    `common-rpardini.conf` override); PR to armbian/firmware is the user's call, then drop the override.
 3. Vendor reply to Mike (draft in the 2026-12-11 session): MaskROM pads/button (the button behind the audio jack is
    only the U-Boot ADC recovery key), U-Boot source, eMMC HS400, schematics, which remote ships.
-4. Then the Pending list below.
+4. armbian/linux-rockchip PRs (rk-6.1-rkr7.2, cut by the user with prtool on 2026-12-11):
+   [#645](https://github.com/armbian/linux-rockchip/pull/645) panthor (3 `[BACKPORT]` G310 commits + rk3538
+   soft-reset-on-suspend fix + `rk3538-panthor.dtsi`) and [#646](https://github.com/armbian/linux-rockchip/pull/646)
+   `.gitignore`. Follow review; the board PR ("add Mekotronics R35 (RK3539)", needs #645 for the dtsi include) is
+   not sent yet: the user's call. When they merge, rebase the fork onto armbian and drop the merged commits.
+5. Then the Pending list below.
 
 Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on the SanDisk USB stick):
 - Boot: factory U-Boot → Ctrl+C → `bootflow scan -lb` → extlinux on USB (plain `initrd.img`). Manual every boot;
@@ -176,10 +181,14 @@ Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on t
 
 Where things live:
 - Kernel: fork `nyanmisaka-rk-6.1-rkr7.2-fixes` (rebased onto armbian `rk-6.1-rkr7.2`, includes armbian PR 638),
-  worktree `kernel-rk61-fixes`. R35 commits: "add Mekotronics R35 (RK3539)", "dwc3 port is host-only", the 3 panthor
-  G310 backports, the rk3538 panthor soft-reset fix, "rk3538: add rk3538-panthor.dtsi", "Mali-G310 on panthor",
-  Seekwave WiFi/BT + "wifi_en is active-high" + "drop the AP6275S rfkill nodes", "ethernet0 is the FEPHY MAC",
-  "add the 0x212 IR remote".
+  worktree `kernel-rk61-fixes`. Reordered into PR blocks on 2026-12-11 (backup branches
+  `nyanmisaka-rk-6.1-rkr7.2-fixes-bak-20261211` = old order, `-bak2-20261211` = before the `[BACKPORT]` prefixes):
+  1. on the base, not R35: fusb302 DEBUG, recomputer adc keys, dwcmshc clk-phase-mmc-hs400, meko-r58x-pro HS400;
+  2. panthor block (PR #645): `[BACKPORT]` x3 G310 backports, "drm/panthor: rk3538: soft-reset the GPU on suspend
+     (power domain is always-on)", "rk3538: add rk3538-panthor.dtsi";
+  3. "arm64: dts: rockchip: add Mekotronics R35 (RK3539)": all 8 board commits squashed (dwc3 host, panthor, Seekwave,
+     wifi_en, rfkill drop, ethernet0, 0x212 remote), detailed bullet body;
+  4. ".gitignore: use mainline's top-level .gitignore" (PR #646).
 - Driver: `armbian-drivers` (fork rpardini/armbian-drivers), worktree `armbian-drivers-swt6621s`, branch `swt6621s`
   (import + tvbian ports + R35 firmware + in-tree Kconfig + -Waddress fix + alias autoload / seekwave/ lookup).
 - Firmware: `armbian-firmware` (remotes `firmware-armbian`, `firmware-rpardini`), worktree
