@@ -1,5 +1,5 @@
 # repo	remote	url	fetch (y = fetched by 10-vm-clone-main.sh; n = added only, fetch on demand)
-# remote names are prefixed per repo: kernel-* in kernel/, uboot-* in u-boot/ (also armbian-* in armbian-build/, linuxdev-status-* here; those two are not managed by the scripts). Dropped remotes (u-boot kwiboo, kwiboo-denx) are gone on purpose: do not re-add.
+# remote names are prefixed per repo: kernel-* in kernel/, uboot-* in u-boot/ (also armbian-* in armbian-build/, linuxdev-status-* here; those two are not managed by the scripts). Dropped remotes (u-boot kwiboo, kwiboo-denx) are gone on purpose: do not re-add. uboot-kwiboo-contrib (Kwiboo's U-Boot contributor fork, RK3538/RK3562 WIP) is a different, wanted remote (user, 2026-12-11).
 # repo = dir under LINUXDEV_ROOT, so nested repos work (le-media-kodi-vdec/*: MediaTek vdec / Kodi / LibreELEC userspace). Their first fetch=y remote's default branch is the initial checkout.
 kernel	kernel-rpardini-linux	git@github.com:rpardini/linux.git	y
 kernel	kernel-rpardini-armbian-linux-rockchip-rk3588	git@github.com:rpardini/armbian-linux-rockchip-rk3588.git	y
@@ -24,6 +24,7 @@ kernel	kernel-friendlyarm-rk	https://github.com/friendlyarm/kernel-rockchip.git	
 kernel	kernel-mixtile	https://github.com/mixtile/linux.git	n
 u-boot	uboot-rpardini-armbian	git@github.com:rpardini/armbian-patched-u-boot.git	y
 u-boot	uboot-upstream	https://github.com/u-boot/u-boot.git	y
+u-boot	uboot-kwiboo-contrib	https://git.u-boot-project.org/u-boot/contributors/kwiboo/u-boot.git	y
 u-boot	uboot-rockchip-linux	git@github.com:rockchip-linux/u-boot.git	n
 u-boot	uboot-radxa	https://github.com/radxa/u-boot.git	n
 u-boot	uboot-kernel-devicetree-rebasing	https://git.kernel.org/pub/scm/linux/kernel/git/devicetree/devicetree-rebasing.git	n

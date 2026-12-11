@@ -1,0 +1,174 @@
+# UA4 / U7: mainline U-Boot for the Mekotronics R35 (RK3539)
+
+Goal: replace the factory (Android, blueberry "v5") U-Boot on the R35 eMMC with mainline v2026.10 + Kwiboo's
+RK3538/RK3539 support, as Armbian board patches. RAMBOOT (usb471/472 via `EXT=rkusbboot`), SD and eMMC boot.
+Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
+
+## Recovery path (proven 2026-12-11)
+
+- Factory U-Boot `rbrom` → host (x13s, USB-A↔A cable to the same port used for `ums`) sees `2207:351b` (RK3538 MaskROM).
+- Backups: `dumps/meko-r35/meko_rk3539_full_emmc_dump.img` (full 14.7 GiB), `extract/idblock-0-8192.img`, `uboot.img`.
+- With no valid idblock on eMMC the BootROM should try SD, then wait in MaskROM (user plan: wipe the whole eMMC).
+
+## Sources
+
+- Kwiboo: remote `uboot-kwiboo-contrib`, branch `rk3562` (linear, 316 commits on upstream `v2026.10-957`), reference
+  worktree `u-boot-kwiboo-rk3562` (detached). RK3538 block: `0e71722e3df..b08a2bad556` (14 commits, ends with
+  `generic-rk3538`). His GMAC test (HACK `79b72d61f45`) ran on an RK3539 TV box: `gmac1` + integrated FEPHY at addr 2.
+- UART0 M0 = `0xfdc50000` (mainline numbering) = our console.
+
+## UA4 stack (worktree `u-boot-rk3538-meko-r35`, branch `armbian-tree/v2026.10-rk3538-meko-r35`)
+
+- Base: v2026.10 + one commit with all of Armbian's common `patch/u-boot/v2026.10/*.patch` (branch
+  `base/armbian-v2026.10`). Needed: Armbian's `general-rk3588-always-initialize-clocks-in-spl.patch` = Kwiboo's
+  `f9260ad69d4`, which shifts the context of his rk3588 sysreset-bind commit.
+- Kwiboo, 108 commits, `cherry-pick -x`, **no hand edits** (user: take the full set, minimize our changes): the
+  sysreset-bind series `496266ef145..6a9ffb108f2` (20), the whole contiguous RK3562 → RV1106 → RV1126B → RV1103B →
+  RK3538 range `6b0fceb7db1~1..b08a2bad556` (71), plus 17 prerequisites found by conflict closure (RK3506 DT/OF_UPSTREAM/
+  OP-TEE/FIELD_PREP_WM16/variants, part of the TPL series, `ROCKCHIP_SPL_RESERVE_IRAM` on ARMv7). Script:
+  `scripts/62-pick-closure.sh` (pick in Kwiboo order; on conflict add his earlier commits touching the conflicted files).
+- On top: `board: rockchip: Add Mekotronics R35` (dts, -u-boot.dtsi, `mekotronics-r35-rk3539_defconfig`).
+- Backups of earlier tries: `backup/rk3538-try{1,2,3}`.
+
+## Board files (Kwiboo patterns: `rk3539-mekotronics-r35.dts` on his `rk3538.dtsi`)
+
+- aliases mmc0 sdhci (HS200, 150 MHz), mmc1 sdmmc0 (50 MHz, + `sdmmc0_pwren` GPIO6_A1 in pinctrl, as the kernel;
+  maybe why the factory U-Boot never saw the SD), ethernet0 gmac1 (FEPHY addr 2), serial0 uart0.
+- dwc3 left at dtsi `dr_mode = "otg"` = peripheral in U-Boot (rockusb/ums); EHCI/OHCI on usb2phy_host = USB host.
+- Button: mainline `rockchip_dnl_key_pressed()` reads saradc ch1 (0..30) at boot → MaskROM. Needs ADC +
+  `SARADC_ROCKCHIP` (the b08 generic defconfig has `# CONFIG_ADC is not set`).
+- defconfig vs generic: MASKROM_IMAGE, ADC/SARADC, BUTTON_ADC, LED_GPIO, GMAC, EHCI/OHCI, XHCI (dwc3-generic host
+  half links xhci), CMD_USB/ADC/LED/BUTTON. Extras in Armbian `post_config_uboot_target` (EFI dbg, btrfs, lzo/bzip2/
+  zstd, lwIP + wget https, NFS/DNS, ACM), like the R58X-Pro.
+- binman warnings `_binman_payload_prop_*` in simple-bin: expected with MASKROM_IMAGE (SPL_RAM_DEVICE payload only
+  exists in usb472); `tee-os` missing: BL31-only.
+
+## Armbian (branch `extensions`: "mekotronics-r35: mainline U-Boot v2026.10 with Kwiboo's RK3538/RK3539 support" + "rpardini: conf: rkbin from my fork, branch rk3538-blobs")
+
+- `patch/u-boot/v2026.10/board_mekotronics-r35/kwiboo-rk3538-rk3539.patch` (108-patch mbox, base = Armbian common
+  patches; sorts after `general-*`, before mtd/pxe/sata, no file overlap with those), `dt_uboot/rk3539-mekotronics-r35*`,
+  `defconfig/mekotronics-r35-rk3539_defconfig`.
+- `mekotronics-r35.csc`: BOOTCONFIG, BOOT_SCENARIO=binman, DDR/BL31/ROCKUSB blobs, mainline BOOTSOURCE v2026.10,
+  target map incl. usb471/472, `write_uboot_platform` dd at 32 KiB.
+- `common-rpardini.conf`: RKBIN_GIT_URL/BRANCH = rpardini/armbian-rkbin `rk3538-blobs` (overridable; local test with
+  `RKBIN_GIT_URL=file:///opt/linuxdev/armbian-rkbin`).
+- `./compile.sh rpardini-generic uboot BOARD=mekotronics-r35 BRANCH=vendor`: 124/124 patches, deb has
+  u-boot-rockchip.bin + usb471/472 (2026-12-11).
+
+## Test plan (user decisions 2026-12-11)
+
+1. RAMBOOT first (`EXT=rkusbboot`, MaskROM via factory `rbrom`), rkbin DDR v1.03 defaults (1056 MHz LPDDR3). If DRAM
+   init fails: v1.03 + vendor's `lp3_freq=933`, `lp3_odten_freq_mhz=1056` via ddrbin_tool.
+2. Only after RAMBOOT works: the user wipes the eMMC themselves (ask). Then SD, then eMMC boot.
+3. U7 (board on top of Kwiboo's own branch, to contribute) after the board works.
+
+## rkbin (clone `armbian-rkbin/`: remotes `rkbin-rpardini`, `rkbin-armbian`, `rkbin-rockchip`)
+
+- armbian/rkbin has no RK3538 files; rpardini fork `master` is from 2022 (84 behind armbian).
+- Fork branch `rk3538-blobs` (from armbian/rkbin master; used via RKBIN_GIT_URL in common-rpardini.conf): ddr v1.03, bl31 v1.04, usbplug v1.00,
+  `rk3538_spl_loader_v1.03.102.bin` (boot_merger 1.38 under qemu, upstream MINIALL.ini), patch-notes/RK3538_EN.md.
+- Rockchip rkbin: `rk3538_ddr_1184MHz_v1.03.bin`, `rk3538_bl31_v1.04.elf`, `rk3538_bl32_v1.05.bin` (not used:
+  BL31-only), `rk3538_{rboot,dboot}_v1.00`, `rk3538_spl_v1.02`, `rk3538_usbplug_v1.00`, `RKBOOT/RK3538MINIALL.ini`.
+- Factory idblock (`RKNS` v2): rboot @0xfafe4000, DDR @0xfafd1000, vendor SPL @0x03d00000. Mainline skips rboot
+  (BootROM → DDR blob as `ROCKCHIP_TPL` → SPL), per Kwiboo's doc.
+- Factory DDR = `a6c7176952` v1.02 built 26/04/10 (custom, not in rkbin; rkbin v1.02 is the same commit).
+  `ddrbin_tool.py -g` diff vs rkbin v1.02: only **`lp3_freq=933`** (rkbin 1056) and **`lp3_odten_freq_mhz=1056`**
+  (rkbin 333, i.e. LPDDR3 ODT never on). Rockchip v1.02→v1.03 only changes DDR3/DDR4 params (not LPDDR3).
+- DDR blob UART defaults (v1.03): uart0 m0, 1500000, `0xfdc50000`: no change needed.
+- Factory BL31 v1.02 (rkbin now v1.04: CPU/GPU freq tables, PMUMCU bus idle).
+
+## RAMBOOT attempt 1 (2026-12-11): no serial output
+
+- `EXT=rkusbboot` sent usb471 (= bare DDR blob) + usb472: nothing on UART, not even the DDR blob.
+- Cause: RK3538 BootROM needs Rockchip's `rk3538_dboot_v1.00.bin` as the first 471 stage (loaded at 0xfafe4000), which
+  then takes the DDR blob (linked at 0xfafd1000) as a second 471 stage. `RK3538MINIALL.ini`: CODE471 NUM=2. All other
+  RK35xx/RV11xx loaders send only the DDR blob. rkusbboot only does one 471 + one 472.
+- Lore (`lore/search/rk3538.mbx`, `rboot.mbx`):
+  - Kwiboo, 2026-07-13, "fix boot from SDMMC on RK3576" <b09297f9-f22d-493a-974f-47749955e532@kwiboo.se>: "For e.g.
+    RK3572 and RK3538 there may be dboot/rboot blobs needed prior to ddr-init, along with choosing to load SPL to a
+    different DRAM address"; maybe a future binman rkimage etype.
+  - Kwiboo, 2026-10-22, "RK3572 / OK3572-C support on top of your rk3562 branch"
+    <eb5ff808-d165-44f4-8620-48d68028ff71@kwiboo.se>: he uses boot_merger with `RK3572MINIALL-ramboot.ini` in his
+    build/test workflow: https://github.com/Kwiboo/scripts/blob/main/u-boot/RK3538MINIALL-ramboot.ini (exists for RK3538:
+    471 = dboot + usb471, 472 = usb472; also `CREATE_IDB` → `u-boot-rockchip-idblock.bin` = rboot + DDR + SPL, which his
+    u-boot.sh dd's at 32 KiB *over* u-boot-rockchip.bin; i.e. SD/eMMC boot also wants rboot).
+  - Cunhao Lu has RBOOT + DDR + SPL three-stage support for mkimage/binman (RK3572), not posted.
+  - Kwiboo/Alexey, 2026-07-24 <e4bcf339-6ced-4f4d-88dd-b033abc431b6@kwiboo.se>: usb472 BootROM CRC is slow; crc=0
+    skips it (tested rk3506/rk3528/rk3576/rv1106, "likely" RK3538 2207:351b too).
+  - Kwiboo's plan (2026-11-20): rk3538/rk3572 upstream held back pending upstream Linux dt-bindings.
+- Test loader (same as Kwiboo's ini; usb471 == rkbin ddr v1.03): `dumps/meko-r35/ramboot/r35-ramboot-loader.bin`,
+  `rkdeveloptool db`; Rockchip's own `rk3538_loader_v1.03.102.bin` as a control.
+
+## RAMBOOT attempt 2 (2026-12-11): works (`dumps/meko-r35/uart-log-rkdeveloptool-1.txt`)
+
+- `rkdeveloptool db r35-ramboot-loader.bin`: dboot 1.00 → DDR v1.03: LPDDR3, 2 CS, 32-bit, 2048 MB, trained at
+  324/528/780 → **1056 MHz final** (factory ran 933 MHz) → SPL from RAM (FIT hashes OK) → BL31 v1.04 (OP-TEE absent
+  warning, expected) → U-Boot: `Model: Mekotronics R35`, SoC RK3539, 2 GiB, MMC 0 = eMMC, 1 = SD, `eth0: ethernet@fdb50000`.
+- bootstd: efi_mgr, SD ("Card did not respond to voltage select! : -110"), eMMC (Android, nothing), USB EHCI → extlinux
+  on the Armbian USB stick → vendor 6.1 kernel starts. Log ends at kernel start.
+- ethaddr `d6:37:11:f5:6f:b1` (mainline, from cpuid hash; factory/vendor storage gave 22:3c:66:fe:ab:4d).
+
+## U-Boot prompt tests (2026-12-11, `dumps/meko-r35/uart-logs-rkdevtool-commands-2.txt`)
+
+- OK: SD (`mmc info`: SP32G 29.7 GiB, SD HS 50 MHz, 4-bit; the -110 in log 1 was an empty slot), `usb start`/`usb tree`
+  (EHCI + SanDisk stick), `led list` (pwr-red on), `ums 0 mmc 1` (host sees it).
+- FAIL `dhcp`: "Could not get PHY for ethernet@fdb50000: addr 2". Kwiboo's RK3538 GMAC work sits on upstream next
+  (v2026.10-957), which has `58cf22423a0` "net: dwc_eth_qos_rockchip: Do not keep reset controls asserted" (MDIO dead
+  while resets asserted), `82d06a3e723` (relax reset deps), `b1b75b67624` (PHY up before DMA SWR; our RMII ref clock
+  comes from the integrated PHY), `2aae070fbca` (phy lookup). Picked onto the base as `base/armbian-v2026.10-net`
+  (clean); Kwiboo's 108 re-closed on it unchanged (113 commits). Test loader: `dumps/meko-r35/ramboot/r35-ramboot-loader-net.bin`.
+- FAIL `adc single saradc 1` (-19): the device is `adc@fdda0000`. Same bug in mainline `rockchip_dnl_key_pressed()`
+  (boot_mode.c matches `dev->name` prefix "saradc"; Kwiboo's rk3538.dtsi and upstream rk3399 use `adc@`; rk3588/rk356x
+  use `saradc@`). So the button→MaskROM download key does not work as built.
+- Kconfig: the Armbian base adds CMD_FILEENV (NEW): run `make olddefconfig` after a defconfig in the worktree build.
+
+## Round 3 (2026-12-11, `uart-logs-rkdevtool-net-commands-3.txt`, loader with the 4 upstream net commits)
+
+- `mii info`: all 32 addresses read 0 → the FEPHY doesn't answer MDIO at all; `dhcp` same "Could not get PHY".
+- Linux (vendor 6.1, working end0) register dump: VOCRU (0xfd060000) GATE_CON1 0x73F, SOFTRST_CON1 0x0 (SRST_MACPHY
+  bit 10, SRST_P_MACPHY bit 9 released); VO_GRF 0x44=0x8028, 0x4c=0x0400D002, 0x50=0x80000050, 0x54=0 = exactly what
+  U-Boot's rk3538_set_clock_selection() writes. clk_summary: clk_in_macphy (mux of xin24m, no gate) owned by
+  ethernet-phy@2; pclk_macphy gated even in Linux. Suspect: SRST_MACPHY (PHY node `resets`) asserted in U-Boot, which
+  nothing releases (Linux's mdio core does).
+- Button: `adc single adc@fdda0000 1` → 8190 (1.80 V) released, 91 (20 mV) pressed: 13-bit SARADC.
+  Fix commit "rockchip: boot_mode: Fix download key on newer SARADC" (match rockchip_saradc driver + scale the 10-bit
+  KEY_DOWN_MAX_VAL 30 to the ADC resolution → 240). Separate Armbian .patch (user). Loader: `ramboot/r35-ramboot-loader-dnl.bin`.
+- Linux under mainline U-Boot: fine. new MAC d6:37:11:f5:6f:b1 (stable across 2 boots), optee probe fails (no OP-TEE,
+  harmless). Boot time same as factory U-Boot boots (userspace ~40 s, 22 s of it time-wait-sync); the felt delay is
+  pre-Linux (usb472 BootROM CRC, bootstd scanning efi_mgr/SD/eMMC before USB).
+- DDR at 1056 MHz (rkbin v1.03 defaults): `stressapptest -M 1200 -s 180 -W` in Linux: PASS, 0 errors, 5.5 GB/s, SoC
+  70 °C at the end (2026-12-11).
+
+## Round 4 (2026-12-11, `uart-logs-rkdevtool-net-commands-4.txt`): Ethernet root cause
+
+- At U-Boot prompt VOCRU SOFTRST_CON1 = 0x400 → **SRST_MACPHY asserted** (Linux: 0). After
+  `mw.l 0xfd060a04 0x06000000`: `dhcp` bound in 6 ms, `mii info` → PHY 0x02 OUI 0x1A020 model 0x10 rev 1.
+- Fix commit "net: dwc_eth_qos_rockchip: Deassert resets of integrated PHY" (probe: reset_get_by_index_nodev on the
+  phy-handle node when phy-is-integrated, deassert + free). Loader: `ramboot/r35-ramboot-loader-phyrst.bin`
+  (also has the dnl key fix). Still to check: whether the 4 upstream net backports are needed at all.
+
+## Round 5 (2026-12-11, `uart-logs-rkdevtool-net-commands-5-works.txt`): Ethernet + button work
+
+- Loader `r35-ramboot-loader-phyrst.bin` (U-Boot 2026.10-00116-g61d7977d9cf0): `dhcp` bound in 6 ms with no manual
+  reset poke; `ping 192.168.66.1` alive. `wget` missing only because worktree builds lack Armbian's
+  post_config_uboot_target extras (CMD_WGET, lwIP, https).
+- Button held through RAMBOOT: "download key pressed, entering download mode...resetting" → MaskROM (user confirmed).
+- Board-tested so far (RAMBOOT): DDR 1056 MHz + stressapptest, SPL/BL31/U-Boot, SD (mmc info, ums), USB host (stick,
+  extlinux boot of the vendor 6.1 Armbian), OTG ums, LED, ADC button/download key, Ethernet. Not yet: eMMC/SD boot
+  (needs rboot idblock), rockusb, eMMC access in U-Boot beyond bootstd's scan.
+
+## State 2026-12-11 evening (user decisions)
+
+- Armbian (`extensions`): `board_mekotronics-r35/` = `kwiboo-rk3538-rk3539.patch` (108) → `net-dwc-eth-qos-backports-v2027.01.patch`
+  (4 upstream, kept) → `net-dwc_eth_qos_rockchip-deassert-integrated-phy-resets.patch` → `rockchip-boot_mode-dnl-key-newer-saradc.patch`
+  (patcher applies by filename; UA4 worktree branch is that exact order + board commit). 130/130 patches apply.
+- Board file: boot_merger postprocess (Kwiboo's RK3538MINIALL-ramboot.ini with RKBIN paths) → `u-boot-rockchip-loader.bin`
+  + `u-boot-rockchip-idblock.bin` (rboot + DDR + SPL, 194 KiB), `write_uboot_platform` dd's u-boot-rockchip.bin then the idblock
+  at 32 KiB; `RKUSBBOOT_TPL_PREFIX_BLOBS=rk3538_dboot`; BOOT_TARGETS `mmc1 usb mmc0 pxe dhcp` (user: USB before eMMC).
+- wget/lwIP/https: Armbian extras only (user), not in the defconfig.
+- rkusbboot: clone `rkusbboot/` (remotes rkusbboot-rpardini, rkusbboot-radxanaoki); commit "Support several usb471 stages"
+  (comma-separated tpl list, 100 ms apart); Armbian extension fetches the fork, always rebuilds.
+- rkbin `rk3538-blobs` (+ dboot/rboot v1.00): ready for the user's PR to armbian/rkbin.
+- U7 `mainline/rk3539-mekotronics-r35` on `uboot-kwiboo-contrib/rk3562` (worktree `u-boot-rk3539-meko-r35-kwiboo`): the 2 fixes
+  + board (MAINTAINERS + rockchip.rst entry), detailed messages with test logs, no SoB. For the user to send to Kwiboo.
+- User: no crc=0 USB speedup; keep mainline MAC; no OP-TEE for now (maybe later); eMMC wipe + SD/eMMC boot tests: wait.
