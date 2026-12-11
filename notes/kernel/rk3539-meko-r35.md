@@ -557,3 +557,5 @@ the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild
 - Board DT commit "rk3539-mekotronics-r35: mmc aliases, eMMC HS400": mmc0 = sdhci, mmc1 = sdmmc0, mmc2 = sdio
   (mmcblkN was swapping between boots); `mmc-hs400-1_8v`, still deletes enhanced strobe (from rk3538-evb.dtsi).
 - Bench script: scratchpad `emmc-bench.sh` (resolves the eMMC via by-path platform-fde10000.mmc).
+- Squashed into the board commit ("arm64: dts: rockchip: add Mekotronics R35 (RK3539)", Storage bullet updated);
+  backup branch `backup/r35-pre-hs400-squash`. Boots from eMMC at HS400 under mainline U-Boot (UA4 notes).

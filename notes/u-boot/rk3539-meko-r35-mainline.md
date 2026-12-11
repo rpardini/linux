@@ -226,3 +226,13 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   full-scale strap doesn't try SD either) → hypothesis: RK3538 = RK3528 levels except L10 without SD.
   If so, mode 7 (100K/200K ≈ 1.2 V) = eMMC-SD-USB is the resistor mod to aim for; L1 (pull to GND) = MaskROM.
   Cheap checks: override 0x…5a37 (expect SD boot), 0x…5a31 (expect MaskROM even with SD).
+
+## eMMC boot (2026-12-11): works
+
+- User wrote a fresh Armbian image (U-Boot inside, kernel DT with HS400 + mmc aliases) to the eMMC via `ums 0 mmc 0`.
+- Cold power-on, no SD (log `dumps/meko-r35/uart-logs-emmc-mainline.txt`): `rboot start … boot dev id:0x2` →
+  DDR v1.03 → SPL `Trying to boot from MMC1` (SPL HS200 eMMC read ok) → BL31 v1.04 → U-Boot → EFI mgr noise →
+  extlinux from `mmc@fde10000` part 1 → Linux, `mmc0: new HS400 MMC card` → login.
+- Factory Android/U-Boot is gone from the board; recovery = download key (U-Boot) or `mw.l 0xfd181000 0xef08a53c; reset`,
+  then RAMBOOT. Untested hard recovery: eMMC pads (Mike's photo) or SARADC ch0 → GND (if RK3528-like level 1).
+- Open: EFI boot manager Boot0000/0001 failing before bootstd (cosmetic); rockusb; HS400 in U-Boot (stays HS200).
