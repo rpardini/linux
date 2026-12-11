@@ -197,3 +197,16 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   fetch either). Rebuild with `ARTIFACT_IGNORE_CACHE=yes`.
 - **2026-12-11: `EXT=rkusbboot` RAMBOOT works** (user) with rkbin boot_merger 1.38 + rkusbboot loader mode +
   `ARTIFACT_IGNORE_CACHE=yes`. Next (user's call): eMMC wipe (user does it), then SD boot, then eMMC boot (idblock with rboot).
+
+## SD boot attempt (2026-12-11): BootROM skips SD
+
+- eMMC fully wiped (user area + boot0/boot1: all zero). SD has a valid Armbian image (RKNS at sector 64, all
+  SHA-256 hashes ok, `sha256 2439f83b…` of sectors 64..2111 = image). Power-on: **nothing on UART** (rboot prints
+  `rboot start` first on the factory eMMC boot), host sees MaskROM `2207:351b`. Same with no SD.
+- SARADC (Linux, 13-bit, scale 0.2197 mV): **ch0 = 8191 (full scale, 1.8 V)**, ch1 = 8191 (download key released),
+  ch2..7 ~1056-1577.
+- Quentin Schulz on the list (rboot.mbx, 2026-08-20, "rockchip: doc: add back to ROM section"): some RK35xx ROMs read
+  SARADC ch0 at boot to pick boot media. RK3576 table (https://docs.flipper.net/one/hardware/rk3576/boot-rom):
+  full scale (1.708-1.800 V) = mode 11 = "eMMC, USB" (no SD); SD only in modes 8/9/10 (1.165-1.708 V);
+  0-0.091 V = USB only. Also forced modes via PMU GRF OS_REG (warm reboot) and OTP.
+- Hypothesis (unconfirmed for RK3538): same scheme, R35 straps ch0 to 1.8 V = eMMC then USB; SD never tried.
