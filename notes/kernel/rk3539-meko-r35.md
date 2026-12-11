@@ -146,16 +146,11 @@ Board differences, Android vs EVB1:
 
 ## Resume here: status (2026-12-10, evening)
 
-**Next steps when resuming (user stopped here 2026-12-10):**
-1. `kernel-rk61-fixes`: `git status -sb` / `scripts/03-verify.sh`. The last local rewrite folded the L2 flush into
-   "drm/panthor: rk3538: soft-reset the GPU on suspend ..."; if the fork differs, it needs a force-push with lease
-   (ask the user first), then `PREFER_DOCKER=no ./compile.sh rpardini-generic kernel BOARD=mekotronics-r35
-   BRANCH=vendor RELEASE=trixie KERNEL_GIT_CACHE_TTL=1` via `40-tmux-run.sh`, install image+dtb+headers debs in
-   place on the R35 (`ssh root@192.168.66.246`), user reboots (Ctrl+C, `bootflow scan -lb`).
-2. Until then the board runs the fixed panthor as an out-of-tree module (`insmod /root/panthor-fix/panthor.ko`, kernel
-   tainted); a reboot falls back to the packaged panthor without the flush (font corruption can come back).
-3. Board state: Kodi container `kodi` running (Direct To Plane, audio on analog, Shadertoy screensaver selected);
-   stop with `docker stop kodi` before swapping panthor modules.
+**Next steps when resuming (2026-12-11):**
+1. `kernel-rk61-fixes`: newest R35 commit is "mekotronics-r35: add the 0x212 IR remote" (vendor keymap, not yet in a
+   built kernel). Check `scripts/03-verify.sh` (ONLY='^RK17$'), then kernel build with `KERNEL_GIT_CACHE_TTL=1`.
+2. Board runs the packaged kernel with DKMS swt6621s; WiFi/BT come up at boot.
+3. Kodi container `kodi` (Direct To Plane, analog audio); `docker stop kodi` before swapping GPU modules.
 4. Then the Pending list below.
 
 
@@ -197,6 +192,28 @@ Pending:
 4. Later (user): mainline U-Boot (Kwiboo's tree: AGENTS.md says the u-boot kwiboo remotes were dropped on purpose,
    ask how to get it), clean eMMC, boot from RAMBOOT/USB or SD.
 5. STATUS RK17 row: refresh when things settle.
+
+## Vendor files (2026-12-11)
+
+Two batches from the board vendor (Mike), `~/linuxdev/dumps/meko-r35/from_vendor_{original,new}/`. Nothing new for
+the hardware; compiled DTBs + diffs were in the session scratchpad only (rebuild: cpp with the fork's include paths,
+`dtc -@`, `dtc -s`, `tools/dtnorm.py`, sort, diff vs `extract/boot-dtb.sorted.dts`).
+
+- `original/`: `rk3539-evb1-test-v10.dts(i)` = plain Rockchip EVB1 (RK730 codec, 12 V DC, pwrseq reset on GPIO0_D0),
+  not the box. `rk3538-evb.dtsi`/keymap = rkr7.2 (8 lines / identical).
+- `rk3538.dtsi`/`rk3539.dtsi` (same in both batches): an **older** Rockchip drop than rkr7.2 (no mbist-vmin, older
+  OPP/pvtm tables, no thermal cooling maps, no HDMI phy-table, no CEC wakeup) = what the Android kernel was built from.
+- `original/uboot/`: `rk3538.dtsi`/`rk3538-evb.dts` = v5 (dtsi older, no SCMI node); `rk3538_defconfig` ~ v5.
+  `mekotronics-r35-rk3539_defconfig` is unusable: Radxa Zero 3 (RK3566) based, nonexistent
+  `TARGET_RADXA_ZERO_3_RK3538`, debug UART 0xFE660000 (RK356x; R35 is 0xfdc50000). Mainline U-Boot v2026.07 has no
+  RK3538.
+- `new/`: **`rk3539-blueberry-HS86-PRO_V2.0-ddr4-v10.dts(i)` + `rk3538-blueberry.dtsi` + keymap = the factory
+  board DTS source.** Compiled, it equals the Android DTB except: compatible `blueberry-HS86-PRO_V2.0` (DTB says
+  `hugsun-HS89-PRO`), logo `center`, CMA 4 MiB, ir_key1 `0xb5` = 388 (KEY_TEXT) instead of KEY_F5, and a 4th remote
+  usercode **0x212** (added as `ir_key4`, fork commit "mekotronics-r35: add the 0x212 IR remote").
+- Confirms our wifi_en fix: `wireless-wlan` has `WIFI,poweren_gpio = <&gpio0 RK_PD0 GPIO_ACTIVE_HIGH>` (their
+  `wifi_en` regulator still says active-low). Still nothing about Seekwave, microSD `cd-gpios`/vqmmc, HS400, or the
+  `skykirin-ht1628` driver source.
 
 ## WiFi/BT: Seekwave SWT6621S (2026-12-10)
 
