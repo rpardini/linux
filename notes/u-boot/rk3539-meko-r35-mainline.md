@@ -195,3 +195,5 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   img0 0xfafe4000.
 - Gotcha: the u-boot artifact hash does not cover the rkbin revision: a rkbin-only change reuses the cached deb (no rkbin
   fetch either). Rebuild with `ARTIFACT_IGNORE_CACHE=yes`.
+- **2026-12-11: `EXT=rkusbboot` RAMBOOT works** (user) with rkbin boot_merger 1.38 + rkusbboot loader mode +
+  `ARTIFACT_IGNORE_CACHE=yes`. Next (user's call): eMMC wipe (user does it), then SD boot, then eMMC boot (idblock with rboot).
