@@ -38,6 +38,19 @@
 | K30 | Meko R58X-Pro | v3 local (2026-12-02): cd-gpios GPIO0_A4 + `sdmmc_det_pin` (GPIO mux, pull_up, no schematic), card power GPIO0_D5 as `vmmc-supply`, no UHS. Armbian commit added. Untested (user) |
 | K10 | reComputer RK3588 | check before sending |
 
+## RK3538 exception (RK17 Meko R35, 2026-12-11)
+
+- **Don't use `cd-gpios` on RK3538 sdmmc0.**
+  - With GPIO2_A6 as GPIO, the controller's own detect says "no card" and D2/D3 (GPIO2_A2/A3) switch to `jtag_cpu` m0.
+  - The card still identifies, but every data read fails.
+  - `grf.c` has no RK3538 entry to turn that switching off.
+- "Keep the function mux" doesn't help either: the Rockchip GPIO driver remuxes the pin as GPIO when cd-gpios sets
+  it to input, whatever `pinctrl-0` says. Check `GPIOx_IOMUX_SEL` with devmem, not debugfs `pinmux-pins` (which
+  still showed the function group).
+- RK3576/RK3588 boards here are fine: grf.c turns off their jtag switching.
+- Mainline RK3538 support would need a grf.c entry (PMUIO IOC `grf_jtag_con0/1`, 0xa04/0xa08, bits unknown) before
+  cd-gpios.
+
 ## Forcing card detect (debug, 2026-12-02)
 
 To use a card in a slot whose CD switch doesn't work, without a reboot (RK3588 GPIO0_A4 = bit 4 of GPIO0 at 0xfd8a0000; Rockchip GPIO v2 registers take a write-mask in the upper 16 bits):

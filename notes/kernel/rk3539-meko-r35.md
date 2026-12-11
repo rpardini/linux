@@ -345,19 +345,45 @@ subagent, key facts spot-checked against `pdftotext -layout`.
   the RK801 PMIC option.
 - Not on the board: fan, GPIO header, MIPI/LCD, PCIe.
 
-### DTS follow-ups (2026-12-11, user's choices; not yet board-tested)
+### DTS follow-ups (2026-12-11, board-tested)
 
-- Fork commit "rk3539-mekotronics-r35: fixes from the schematic" (separate, on top of the board commit):
-  - `vcc3v3_sd0` fixed regulator on GPIO6_A7 (active low) as sdmmc0 `vmmc-supply`, replacing the `vccio_sd0_s0`
-    regulator-gpio. The `sdmmc0_pwren` pinmux (GPIO6_A1, NC) is gone.
-  - `cd-gpios` GPIO2_A6 with a GPIO-muxed `sdmmc0_det_pin` (pull_up: the schematic shows no external pull-up).
-  - `vcc_ddr` 1.25 V, plus comments.
+Three fork commits on top of the board commit (separate, user's choice):
+1. "fixes from the schematic":
+   - `vcc3v3_sd0` fixed regulator on GPIO6_A7 (active low) as sdmmc0 `vmmc-supply`, replacing the `vccio_sd0_s0`
+     regulator-gpio. The `sdmmc0_pwren` pinmux (GPIO6_A1, NC) is gone.
+   - `vcc_ddr` 1.25 V, plus comments.
+   - It also added `cd-gpios`; that broke SD reads (see 3).
+2. "fix microSD reads and WiFi boot":
+   - `wifi_en` lost `regulator-boot-on`, so GPIO0_D0 goes low at regulator probe (~5.4 s) until the SDIO host
+     powers it (~7.5 s).
+   - Before this, under mainline U-Boot the module failed on every boot: cold `-110` (no SDIO answer), or after a
+     warm reboot SDIO OK but `skw_check_cp_ready: CP-ready timeout`, `ret=-62`.
+   - Manual recovery, before the fix: `rmmod skwbt skw_sdio_lite`, unbind/bind `fdd00000.mmc` on `dwmmc_rockchip`
+     (wifi_en off 3 s), then modprobe `skw_sdio_lite swt6621s_wifi skwbt`.
+   - Its SD part (keep `sdmmc0_detn` in pinctrl-0 with `cd-gpios`) did not work; superseded by 3.
+3. "native microSD card detect": drop `cd-gpios`, back to `sdmmc0_detn`, as in Android.
+   - **RK3538: no `cd-gpios` for sdmmc0.** With GPIO2_A6 as GPIO, the controller's own detect says "no card",
+     and the SoC switches sdmmc0 D2/D3 (GPIO2_A2/A3) to `jtag_cpu` m0. The card identifies (CMD/CLK fine), but
+     every data read gets an I/O error.
+   - The Rockchip GPIO driver remuxes the pin as GPIO on `direction_input`, whatever `pinctrl-0` says, so
+     "keep the function mux" isn't possible.
+   - `grf.c` has no RK3538 "jtag switching" entry. PMUIO IOC has `grf_jtag_con0/1` (0xa04/0xa08), bits unknown.
+   - Live proof: writing `0x0f000100` to GPIO2A_IOMUX_SEL_1 (0xFD1E0044) made reads work at once.
+   - Native detect is enough: the vendor 6.1 sdmmc never runtime-suspends.
 - Kept: `clk_32km0_pins` in sdio-pwrseq (user), GPIO3_B2 as chip enable (proven on the board). The USB VBUS switches
   are already in `rk3538-evb.dtsi` (GPIO6_A2/A3).
-- To test on the board: microSD probe + hot-plug, WiFi unchanged.
-- MCE remote: armbian-build `userpatches/kernel/rk35xx-vendor-6.1/dt/rk3539-mekotronics-r35-mce-ir.dts`
-  (`gpio-ir-receiver` + `rc-rc6-mce` on GPIO0_A3, vendor NEC `remotectl` on pwm0_4ch_0 disabled, so no IR wake).
-  Not the default dtb (user): set the extlinux `fdt` by hand. Untested.
+- Board test (eMMC boot, mainline U-Boot, locally built dtbs copied to `/boot/dtb/rockchip/`):
+  - WiFi + BT come up on cold and warm reboot.
+  - microSD hot-plug insert/remove: SP32G read 256 MiB at 23.9 MB/s, 0 errors; `vcc3v3_sd0` off after removal.
+  - The installed kernel package (fork 8a10042) still has the old dtbs: rebuild after the push.
+- **The SP32G microSD has an Armbian root, and mainline U-Boot boots it before the eMMC: pull it before rebooting.**
+- MCE remote: armbian-build `userpatches/kernel/rk35xx-vendor-6.1/dt/rk3539-mekotronics-r35-mce-ir.dts`.
+  - `gpio-ir-receiver` + `rc-rc6-mce` on GPIO0_A3. The vendor NEC `remotectl` on pwm0_4ch_0 is disabled, so no IR wake.
+  - Not the default dtb (user): the board's extlinux `fdt` points to it (`extlinux.conf.bak-pre-mce`).
+  - Rosewill remote tested: scancodes `0x800f041e`-`0x800f0421` give the arrow keys, `0x800f0410` gives VOLUMEUP.
+  - It needed `userpatches/kernel/rk35xx-vendor-6.1/0000.patching_config.yaml`: core `rk35xx-vendor-6.1` has no
+    patching config, so `dt/` was silently ignored (the cm3588 pwm-fan vendor dtb had never been built either).
+- Board SSH: `root@192.168.66.24` (end0, DHCP reservation; eMMC host key `SHA256:Pet3wq…`).
 
 ## microSD (2026-12-11, board-tested: works)
 
