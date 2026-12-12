@@ -737,6 +737,11 @@ Three fork commits on top of the board commit (separate, user's choice):
   - Kodi language stays English (Kodi ignores system locale; language = add-on from the Kodi repo). User's choice.
   - Version string = `${VENDOR} ${REVISION}` (`/etc/issue`, `PRETTY_NAME`): for Kodi images pass
     `REVISION=26.12.12 VENDOR=Armbian-Kodi` on the command line (user's choice; changes filenames too).
+- 2026-12-12: image 26.12.12 (other build host) showed only the line, no wordmark: its initramfs had `armbian-line`.
+  Cause: the initrd cache hash (`lib/functions/image/initrd.sh`) ignored Plymouth, so a cached initrd from before
+  kodi-gbm's `plymouth-set-default-theme armbian-line-logo` was reused. Fix on `extensions`: "initrd: cache hash
+  covers the Plymouth theme" (hashes `/etc/plymouth`, `/usr/share/plymouth`, the Ubuntu `default.plymouth` alternative).
+  Upstream PR material. Board fixed by hand with `update-initramfs -u` (reboot to confirm).
 - **Open, separate:** `BUG: Bad page state ... pfn:13932` at ~2.9 s on every eMMC boot via mainline U-Boot (not via
   factory U-Boot from USB, not via mainline U-Boot from microSD). One boot then Oopsed in `__kernfs_remove`
   (armbian-hardware-optimize, I/O scheduler) and hung. Log: `dumps/meko-r35/uart-logs-panic-1.txt`. See UA4 notes.
