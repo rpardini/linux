@@ -287,3 +287,17 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
     deb Pf584, written to the R35 eMMC 2026-12-12 (readback verified); reboot, no SD (USB hunter runs): U-Boot
     Pf584 per /chosen/u-boot,version, **no Bad page, taint 0**. Cold boot too (serial: U-Boot started USB OHCI): clean.
     **Closed.**
+
+## U-Boot env in eMMC boot0/boot1 (2026-12-12)
+
+- armbian-build `extensions`: "mekotronics-r35: u-boot env in eMMC boot0/boot1" = `enable_extension
+  "uboot-mainline-mmc-env-storage"` in the board .csc (rk35xx → hwpart mode: ENV_IS_IN_MMC, ENV_REDUNDANT, offsets 0x0/0x0,
+  size 0x20000, ENV_MMC_EMMC_HW_PARTITION=1, device index 0 = sdhci). boot0/boot1 are 4 MiB each and were empty.
+- deb Ha27b written to the R35 eMMC from Linux (`write_uboot_platform`, readback cmp OK). Backup of the first 16 MiB +
+  boot0/boot1 before: `dumps/meko-r35/uboot-backup-20261212-env/`.
+- First boot: "bad CRC, using default environment" (expected); user `saveenv` on UART → copy 0 in boot0 (flag 1);
+  reset → "Loading Environment from MMC... OK".
+- Round trip OK: U-Boot `printenv raios` showed the value set by `fw_setenv` (2026-12-12).
+- Board by hand (the image gets it from the extension): `libubootenv-tool` + `/etc/fw_env.config` (boot0/boot1, 0x0,
+  0x20000). `fw_printenv` OK (28 vars); `fw_setenv` → copy 1 in boot1 (flag 2); force_ro restored.
+- **Never `fw_setenv` on an empty env**: it would save an env with only that variable (no bootcmd). First save from U-Boot.
