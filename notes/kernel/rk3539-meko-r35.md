@@ -158,8 +158,11 @@ Board differences, Android vs EVB1:
 **Next steps when resuming:**
 1. Check the forks with `scripts/03-verify.sh` / `git status -sb` in `kernel-rk61-fixes`, `armbian-drivers-swt6621s`,
    `armbian-firmware-seekwave-r35`, and the armbian-build `extensions` branch (today's R35/swt6621s commits there).
-2. armbian-firmware: the R35 Seekwave firmware is only on the fork branch `seekwave-mekotronics-r35` (used through the
-   `common-rpardini.conf` override); PR to armbian/firmware is the user's call, then drop the override.
+2. Seekwave PRs sent 2026-12-12: driver [armbian/drivers#1](https://github.com/armbian/drivers/pull/1) (branch
+   `swt6621s`), firmware [armbian/firmware#166](https://github.com/armbian/firmware/pull/166) (retro98boy's generic set +
+   R35, branch `seekwave-mekotronics-r35`). Follow review. Once #166 is merged, drop the armbian-firmware override in
+   `common-rpardini.conf`. Once #1 is merged, switch `driver_swt6621s` to armbian/drivers and repin. See "Firmware out of
+   the driver history" below for the 2026-12-12 rewrite.
 3. Vendor reply to Mike (draft in the 2026-12-11 session; schematics arrived = Rockchip reference, see "Schematics"
    below; the user knows where the eMMC pads are, no need to ask): MaskROM pads/button (the button behind the audio jack is
    only the U-Boot ADC recovery key), U-Boot source, eMMC HS400, schematics, which remote ships.
@@ -207,7 +210,8 @@ Where things live:
      (Seekwave chip enable, wifi_en, sdmmc0 no cd-gpios); the details are in the commit message.
      Backup branch `backup/rk61-fixes-pre-r35-squash-20261212`. Not pushed: the fork needs a force push (user).
 - Driver: `armbian-drivers` (fork rpardini/armbian-drivers), worktree `armbian-drivers-swt6621s`, branch `swt6621s`
-  (import + tvbian ports + R35 firmware + in-tree Kconfig + -Waddress fix + alias autoload / seekwave/ lookup).
+  (import + tvbian ports + in-tree Kconfig + -Waddress fix + alias autoload / seekwave/ lookup + firmware dropped).
+  **No firmware anywhere in its history** (user, 2026-12-12): all Seekwave blobs go to armbian-firmware `seekwave/`.
 - Firmware: `armbian-firmware` (remotes `firmware-armbian`, `firmware-rpardini`), worktree
   `armbian-firmware-seekwave-r35`, branch `seekwave-mekotronics-r35`.
 - Armbian `extensions`: rk35xx-vendor `CPU_RK3538`, `ROCKCHIP_DMA`, `SWT6621S`; `mekotronics-r35` board (extlinux,
@@ -225,8 +229,10 @@ Pending:
 3. Hardware: eMMC HS400 (U-Boot runs it), `mtd_vendor_storage` stuck in deferred probe (WiFi MAC from vendor
    storage), IR remote test, S/PDIF listening test, suspend. No front panel on this unit (HT1628 node dropped).
 4. Later (user): mainline U-Boot (needs MaskROM access, asked the vendor), clean eMMC, boot from RAMBOOT/USB or SD.
-5. swt6621s: K3B/K2B still on DKMS (pin bump would give them autoload + seekwave/ lookup); upstreaming the driver
-   changes to retro98boy/swt6621s is open.
+5. swt6621s: K3B/K2B moved off DKMS (2026-12-12): slipstream widened to rockchip64 edge + sunxi64 current/edge,
+   `CONFIG_SWT6621S=m` there, extension `swt6621s-dkms` + K3B/K2B module-loading BSP files dropped (armbian-build
+   `extensions`, local). Driver fix for 7.4 key ops (pin 1bf33515e70c, incl. README note on the firmware filtering). Driver-only out-of-tree builds OK on 6.18.65,
+   7.3.6, 7.4; no board tests (not our boards). K2B V2 needs the generic firmware from armbian/firmware#166. Upstreaming the driver changes to retro98boy/swt6621s is open.
 
 ## Vendor files (2026-12-11)
 
@@ -483,6 +489,18 @@ Three fork commits on top of the board commit (separate at first; squashed into 
   first. R35 BSP has **no** modprobe.d/modules-load.d anymore (old files on the board in `/root/swt6621s-conf-old/`).
   Boot 36.5 s, all firmware from `seekwave/*.mekotronics,r35.*`, wlan0 5 GHz, hci0 powered. K3B/K2B (DKMS) untouched;
   K2B's contrib blacklist already targets alias autoload.
+- **Firmware out of the driver history (2026-12-12, user: "not ever, not even in history"):**
+  - Backups: branches `swt6621s-backup-20261212` (armbian-drivers) and `seekwave-mekotronics-r35-backup-20261212`
+    (armbian-firmware), bundles in `dumps/backups-20261212-seekwave/`.
+  - Driver: `git filter-repo --path swt6621s/firmware/ --invert-paths` in a scratch clone (main unchanged), the
+    README-only leftover of "add the Mekotronics R35 factory firmware" dropped, plus a tip commit "firmware lives in
+    armbian-firmware, not here" (build-debs.sh builds only swt6621s-dkms; release.yml, RELEASE-NOTES, README). `src/`
+    is byte-identical to the old tip.
+  - Firmware branch: `seekwave: add generic SWT6621S firmware` (author retro98boy; runtime set only: IRAM/DRAM,
+    R00000/R00001/R04000/R04001 .bin, sv6160lite.nvbin; no .ini, no NV test/ALONE/SHARE, which the driver doesn't load
+    by those names), then the R35 commit (message reworded: no driver-repo link, no firmware_dir).
+  - Force-pushed both fork branches (user OK, 2026-12-12); armbian-build `extensions` "drivers_network: bump Seekwave
+    SWT6621S driver pin" pins 6c98e084fef2. Old SHAs stay fetchable on GitHub until GitHub GCs them (or support purges).
 - **Predictable names:** `ethernet0 = &mac` (+ delete ethernet1) in the board DT, `net.ifnames=0` dropped (board hook
   strips it from MAIN_CMDLINE): FEPHY is `end0`, WiFi stays `wlan0` (only a MAC-based name, not in the default policy).
   Side effect: the vendor U-Boot fixes the MAC up per alias; as `ethernet1` the FEPHY got eth1addr `26:3c:66:fe:ab:4d`
