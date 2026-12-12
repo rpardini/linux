@@ -96,9 +96,13 @@ Test media: HEVC (Kodi log: `DRMPRIME::Open - using decoder ... HEVC decoder`, h
   Esmart0 NV15 3840x2160 1:1 (no scaling), HDR10 ST2084/BT.2020, YUV444 8-bit; rkvdec 23.8 fps, load 52-86 %,
   utilization 26-30 %; CPU ~94 % idle, kodi-gbm ~8 %; GPU 16 % at 400 MHz; SoC 48-51 °C; no underruns in 70 s+, no
   MPP/IOMMU errors.
+- AV1 4K 10-bit HDR10 (short clip, ended on its own): av1_rkmpp via the MPP rk3539 entry; **3840x2160p60** (594 MHz),
+  NV15 1:1 to plane; ~59 fps decoded (real time); rkvdec load 46-63 %; CPU ~91 % idle, GPU 0-2 %, SoC 52-54 °C; no
+  underruns, no MPP/IOMMU errors. One Kodi `OutputPicture - timeout waiting for buffer` warning around the
+  HEVC→AV1 switch.
 
 ## Next
 
 1. ~~New MPP, dtbs, 4K re-test~~ done 2026-12-12 (above).
-2. AV1 / VP9 at 4K on the new MPP.
+2. VP9 at 4K on the new MPP (AV1 done).
 3. Armbian: rebuild the kernel package from the fork (dtb change), CI build of kodi-rockchip-deb 90rkmpp.
