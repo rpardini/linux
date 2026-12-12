@@ -45,7 +45,8 @@ Board: see [`rk3539-meko-r35.md`](rk3539-meko-r35.md). Image: Armbian trixie `ko
 ## Fix (2026-12-12)
 
 - Kernel fork `nyanmisaka-rk-6.1-rkr7.2-fixes` `7ef053b2fd242` "arm64: dts: rockchip: rk3539-mekotronics-r35: drop
-  the rk3538 compatible" (also drops the DTS header paragraph about it).
+  the rk3538 compatible" (also drops the DTS header paragraph about it). Squashed into the board commit
+  "arm64: dts: rockchip: add Mekotronics R35 (RK3539)" on 2026-12-12.
 - Built `O=.build`: `rk3539-mekotronics-r35.dtb` and the userpatches `rk3539-mekotronics-r35-mce-ir.dtb` (the board
   boots the MCE one, extlinux `fdt`). Decompiled, the only difference from the board's dtb is the compatible.
 - **Deploy order: MPP with rk3539 first, then the dtb.** The dtb alone loses all rkvdec decode with the current MPP.

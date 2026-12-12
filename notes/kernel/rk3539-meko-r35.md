@@ -199,9 +199,13 @@ Where things live:
   1. on the base, not R35: fusb302 DEBUG, recomputer adc keys, dwcmshc clk-phase-mmc-hs400, meko-r58x-pro HS400;
   2. panthor block (PR #645): `[BACKPORT]` x3 G310 backports, "drm/panthor: rk3538: soft-reset the GPU on suspend
      (power domain is always-on)", "rk3538: add rk3538-panthor.dtsi";
-  3. "arm64: dts: rockchip: add Mekotronics R35 (RK3539)": all 8 board commits squashed (dwc3 host, panthor, Seekwave,
-     wifi_en, rfkill drop, ethernet0, 0x212 remote), detailed bullet body;
-  4. ".gitignore: use mainline's top-level .gitignore" (PR #646).
+  3. ".gitignore: use mainline's top-level .gitignore" (PR #646);
+  4. "arm64: dts: rockchip: add Mekotronics R35 (RK3539)": one commit, detailed bullet body (lines <= 80 chars).
+     2026-12-11: 8 board commits squashed (dwc3 host, panthor, Seekwave, wifi_en, rfkill drop, ethernet0, 0x212).
+     2026-12-12: the 4 follow-ups (schematic fixes, wifi_en not boot-on, native microSD detect, no rk3538
+     compatible) squashed in too, .gitignore moved before it, DT comments cut to a 3-line header + 3 one-liners
+     (Seekwave chip enable, wifi_en, sdmmc0 no cd-gpios); the details are in the commit message.
+     Backup branch `backup/rk61-fixes-pre-r35-squash-20261212`. Not pushed: the fork needs a force push (user).
 - Driver: `armbian-drivers` (fork rpardini/armbian-drivers), worktree `armbian-drivers-swt6621s`, branch `swt6621s`
   (import + tvbian ports + R35 firmware + in-tree Kconfig + -Waddress fix + alias autoload / seekwave/ lookup).
 - Firmware: `armbian-firmware` (remotes `firmware-armbian`, `firmware-rpardini`), worktree
@@ -351,7 +355,8 @@ subagent, key facts spot-checked against `pdftotext -layout`.
 
 ### DTS follow-ups (2026-12-11, board-tested)
 
-Three fork commits on top of the board commit (separate, user's choice):
+Three fork commits on top of the board commit (separate at first; squashed into the board commit 2026-12-12, see
+"Where things live"):
 1. "fixes from the schematic":
    - `vcc3v3_sd0` fixed regulator on GPIO6_A7 (active low) as sdmmc0 `vmmc-supply`, replacing the `vccio_sd0_s0`
      regulator-gpio. The `sdmmc0_pwren` pinmux (GPIO6_A1, NC) is gone.
