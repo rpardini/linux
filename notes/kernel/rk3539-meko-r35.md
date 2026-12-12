@@ -132,6 +132,8 @@ Board differences, Android vs EVB1:
 - Fix options: add `"rockchip,rk3538"` to the board compatible (kernel only checks
   `of_machine_is_compatible("rockchip,rk3538")` in `soc_is_rk3538()`, see `include/linux/rockchip/cpu.h`, which has no
   callers in rkr7.2, so it's harmless there), or patch MPP with an rk3539 entry.
+  - **Wrong (2026-12-12):** VOP2 calls `cpu_is_rk3538()` and caps HDMI at 1080p. Compatible dropped, MPP needs the
+    upstream rk3539 entry: see [`rk3539-media-rkmpp.md`](rk3539-media-rkmpp.md).
 
 ## Armbian
 
@@ -145,7 +147,8 @@ Board differences, Android vs EVB1:
 ## Decisions (user, 2026-12-10)
 
 - GPU: **start without GPU** (headless first); kbase vs panthor (G310 needs a `GPU_MODEL` + DT node) decided later.
-- MPP detection: **add `"rockchip,rk3538"` to the board compatible** (no MPP patch).
+- MPP detection: **add `"rockchip,rk3538"` to the board compatible** (no MPP patch). Reversed 2026-12-12 (it caps
+  HDMI at 1080p): [`rk3539-media-rkmpp.md`](rk3539-media-rkmpp.md).
 - Boot media: **Armbian on USB** (stick/SSD); Ctrl+C at power-on, `usb start`, load `boot.scr` from `usb 0:1`.
   Moving to eMMC (overwrite Android, so `distro_bootcmd` finds it on mmc0) is for later.
 - Console: **ttyS0 at 1500000, fiq-debugger disabled** in the board DTS.
@@ -174,7 +177,8 @@ Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on t
 - LEDs: only `pwr-red` (heartbeat); `net-red`/`pwr-green` nodes kept `disabled` (not populated). Recovery button
   behind the audio jack: `adc-keys` on saradc ch1, KEY_VOLUMEUP, evtest OK (2026-12-11, in the board commit).
 - MPP (`/dev/mpp_service`): AV1/HEVC/VP9/H.264 in hardware, AV1 10-bit up to 2160p60 (nv15), via the
-  `rockchip,rk3538` board compatible.
+  `rockchip,rk3538` board compatible. That compatible caps HDMI at 1080p (VOP2); dropped in the fork 2026-12-12,
+  needs an MPP with rk3539 first: [`rk3539-media-rkmpp.md`](rk3539-media-rkmpp.md).
 - GPU: Mali-G310 MC1 on panthor (mainline G310 backports + "drm/panthor: rk3538: soft-reset the GPU on suspend
   (power domain is always-on)" incl. the L2 flush + `rk3538-panthor.dtsi`); runtime PM `auto` OK; mesa **>= 25.2
   required** (board host has trixie-backports 26.1.6, installed by hand). kmscube, glmark2 (~600) OK.

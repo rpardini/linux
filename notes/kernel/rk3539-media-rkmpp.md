@@ -1,0 +1,88 @@
+# RK3539 (Meko R35, RK17): HDMI output, rkmpp decode, CEC
+
+Board: see [`rk3539-meko-r35.md`](rk3539-meko-r35.md). Image: Armbian trixie `kodi-gbm` (kodi-rockchip-gbm
+`20261211-2310-kodi-Piers-ffmpeg-81rkmpp`), vendor 6.1.172, board on a 4K HDR TV (HDMI 2.x mode).
+
+## HDMI capped at 1080p (found 2026-12-12)
+
+- TV EDID (`edid-decode`): DTD 1 3840x2160@60 (preferred), VICs 93-98 (2160p24/25/30/50/60, 4096x2160@24),
+  HF-VSDB max TMDS 600 MHz + SCDC + scrambling, Y420 at 2160p50/60, HDR static metadata (ST2084, HLG), BT2020.
+  Physical address 2.0.0.0.
+- `/sys/class/drm/card0-HDMI-A-1/modes` tops out at 1920x1080.
+- DRM debug (`echo 0x06 > /sys/module/drm/parameters/debug; echo detect > .../status`):
+  every mode wider than 1920 is `BAD_HVALUE`, and 1600x1200 (162 MHz) is `CLOCK_HIGH`.
+- Neither the HDMI driver nor the PHY rejects them:
+  - `dw_hdmi_qp-rockchip.c` `dw_hdmi_rockchip_mode_valid()` allows up to 600 MHz;
+  - the inno PHY `rockchip,phy-table` goes up to 594 MHz;
+  - the VOP2 VP data for rk3538 says `dclk_max` 600 MHz, `max_output` 4096.
+- The cause is in `rockchip_drm_vop2.c` (VP init):
+  ```c
+  if (cpu_is_rk3538()) { /* RK3538 max support 1920x1080P60 */
+      vp->dclk_max = 148500000;
+      vp->max_output.width = 1920;
+  }
+  ```
+  `cpu_is_rk3538()` (`include/linux/rockchip/cpu.h`) gets no `rockchip_soc_id` (cpuinfo has no RK3538/9 entry), so it
+  falls back to `of_machine_is_compatible("rockchip,rk3538")`. The board DT had
+  `"mekotronics,r35", "rockchip,rk3539", "rockchip,rk3538"`; the last one was added only for MPP (below). The earlier
+  note that it was harmless (no callers) was wrong: VOP2 is the only caller.
+- Nothing else in the tree uses the machine compatible (`cpu_is_rk353x`, `soc_is_rk353x`, `of_machine_is_compatible`).
+
+## MPP SoC detection
+
+- MPP `osal/mpp_soc.c` joins `/proc/device-tree/compatible` and does a `strstr` per table entry. With no match it
+  uses `mpp_soc_default` (vdpu1/vdpu2/vepu only): no rkvdec, so no hardware decode for HEVC, AV1, VP9 or H.264.
+- Upstream rockchip-linux/mpp has had an `rk3539` entry (vdpu384b_no_avs2 + rkjpegd + vdpu2, "4K decoder") since
+  `6736d8a8c0a0` "feat[vdpu384b]: Enable support for RK3539." (2025-12-30). It changes `osal/mpp_soc.c`,
+  `osal/inc/mpp_soc.h`, `hal_av1d_com.c`, `hal_h265d_com.c`, `hal_vp9d_com.c`, `hal_jpegd_vpu730.c`. nyanmisaka
+  pointed to it (`mpp_soc.c` L1062 at 9b56348cc613).
+- kodi-rockchip-deb `Dockerfile.kodi` builds `nyanmisaka/mpp` branch `jellyfin-mpp` (head `848b885f9558`,
+  2026-11-03): compared with `6736d8a8c0a0` it has diverged (13 ahead, 6 behind), no rk3539. The board's
+  `/usr/local/lib/librockchip_mpp.so.0` has the string `rk3538`, no `rk3539`.
+- Handed to the `kodi-rockchip-gbm-updates-nyanmisaka` session (2026-12-12): newer MPP (or a backport of
+  `6736d8a8c0a0`), maybe newer FFmpeg and librga too.
+
+## Fix (2026-12-12)
+
+- Kernel fork `nyanmisaka-rk-6.1-rkr7.2-fixes` `7ef053b2fd242` "arm64: dts: rockchip: rk3539-mekotronics-r35: drop
+  the rk3538 compatible" (also drops the DTS header paragraph about it).
+- Built `O=.build`: `rk3539-mekotronics-r35.dtb` and the userpatches `rk3539-mekotronics-r35-mce-ir.dtb` (the board
+  boots the MCE one, extlinux `fdt`). Decompiled, the only difference from the board's dtb is the compatible.
+- **Deploy order: MPP with rk3539 first, then the dtb.** The dtb alone loses all rkvdec decode with the current MPP.
+- Not done: Armbian rebuild, fork push, board deploy.
+
+## Live playback check (2026-12-12, before the fix)
+
+Test media: HEVC (Kodi log: `DRMPRIME::Open - using decoder ... HEVC decoder`, hevc_rkmpp), 3840x2160 10-bit HDR10.
+
+- `/sys/kernel/debug/dri/0/summary`: Esmart0 **NV15 3840x2160** direct to plane, scaled by VOP2 to **1920x1080p24**
+  (dclk 74.25 MHz). Kodi's refresh-rate switching to 24p works. No GUI plane during playback.
+- Output: `hdr_type[HDR10]`, ST2084, BT.2020, YCbCr limited; HDMI `Color Format: YUV444, Color Depth: 8 bit`.
+  Connector `color_depth` = 24bit (enum Automatic/24bit/30bit), `color_format` = ycbcr444. The user says colours look
+  great (were darker on the NanoPC-T6 with v4l2requests + mainline). 10-bit output not pursued for now.
+- Decode: `/proc/mpp_service/load` (`load_interval` 1000): `fda10100.rkvdec` load 68.5 %, utilization 27.7 %;
+  `rkvdec0/task_count` +238 in 10 s = 23.8 fps (real time). `aclk_rkvdec` 297 MHz, `clk_hevc_ca_rkvdec` 594 MHz.
+- CPU 88 % idle, kodi-gbm ~17 % of a core; panthor 400 MHz, ~4 % load; DMC 1056 MHz; SoC 47.6 °C.
+- dmesg: no VOP underruns, no MPP or IOMMU errors.
+- Tools installed on the board for this: `edid-decode`, `v4l-utils` (`cec-ctl`), `libdrm-tests` (`modetest`).
+
+## CEC
+
+- `/dev/cec0`: `dw_hdmi_qp-rockchip`, caps `0x1e` (LOG_ADDRS, TRANSMIT, PASSTHROUGH, RC; **no PHYS_ADDR**: the
+  kernel sets the physical address from the EDID). Kodi's libcec claims it: LA 2 (Recording Device 2, libcec's
+  default type), vendor Pulse-Eight, CEC 1.4.
+- **Physical address 2.0.0.0 = the box is on TV input HDMI 2.**
+- TX/RX to the TV works: `cec-ctl -d0 --to 0 --give-device-power-status` → on; `--get-cec-version` → 1.4;
+  `--give-device-vendor-id` → `0x6d746b`.
+- Kodi shows "HDMI port: 1" (Settings → System → Input → CEC). In `PeripheralCecAdapter.cpp`
+  (`SetConfigurationFromLibCEC`), the port and "connected device" settings are shown only when libcec does not report
+  `bAutodetectAddress`. libcec's Linux adapter doesn't, so Kodi shows the default port 1. libcec can't set the
+  address on this adapter (no `CEC_CAP_PHYS_ADDR`), so the setting has no effect; the bus uses 2.0.0.0.
+  `peripheral_data/cec__dev_cec0.xml` has `cec_hdmi_port=1`, `physical_address=2000`.
+- Remote passthrough not tested: no CEC remote at hand (user).
+
+## Next
+
+1. New MPP (rk3539) in kodi-rockchip-deb, on the board.
+2. Deploy the dtbs (both, the board boots `-mce-ir`), reboot (pull the Armbian microSD first), check 2160p modes.
+3. Re-run the live check at 2160p24/60 with the same kind of 10-bit HDR HEVC content.
