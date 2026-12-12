@@ -44,3 +44,7 @@ le-media-kodi-vdec/mesa	mesa-upstream	https://gitlab.freedesktop.org/mesa/mesa.g
 le-media-kodi-vdec/fluster	fluster-upstream	https://github.com/fluendo/fluster.git	y
 le-media-kodi-vdec/linux-firmware	linuxfw-upstream	https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git	y
 le-media-kodi-vdec/linux-firmware	linuxfw-armbian	https://github.com/armbian/firmware.git	y
+le-media-kodi-vdec/mpp	mpp-nyanmisaka	https://github.com/nyanmisaka/mpp.git	y
+le-media-kodi-vdec/mpp	mpp-upstream	https://github.com/rockchip-linux/mpp.git	y
+le-media-kodi-vdec/mpp	mpp-armsurvivors	git@github.com:armsurvivors/mpp.git	y
+le-media-kodi-vdec/ffmpeg	ffmpeg-nyanmisaka	https://github.com/nyanmisaka/ffmpeg-rockchip.git	y
