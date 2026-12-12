@@ -284,4 +284,5 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
     `backup/rk3538-own-usb-os-prepare`; pre-fix state `backup/rk3538-pre-usb-os-prepare`).
   - Armbian: `patch/u-boot/v2026.10/usb-stop-generic-ohci-ehci-at-os-handoff.patch` = b4 dump of the v2 (`30-armbian-b4.sh
     ext`), commit "u-boot: v26.10: usb: stop generic OHCI and EHCI at OS handoff (backport)" (amended). 131/131 apply,
-    deb Pf584. The board still runs P8a76 (DM_FLAG_OS_PREPARE); same effect, Pf584 not flashed.
+    deb Pf584, written to the R35 eMMC 2026-12-12 (readback verified); reboot, no SD (USB hunter runs): U-Boot
+    Pf584 per /chosen/u-boot,version, **no Bad page, taint 0**.
