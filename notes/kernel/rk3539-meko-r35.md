@@ -725,6 +725,14 @@ Three fork commits on top of the board commit (separate, user's choice):
   Upstream fix 709f21e (2024-01), only in plymouth 26.x. `plymouth.use-legacy-input` avoids it. Script themes unaffected.
 - Pending: user wants `armbian-line-logo` on desktop images too (instead of `armbian`), separate commit, "if it works".
 - Locale nl_NL came from firstlogin geolocation (user: fine).
+- Follow-ups (2026-12-12, armbian-build `extensions`):
+  - "plymouth-theme: armbian-line-logo, wordmark reds in the line's orange": `armbian-line-logo/logo.svg` (BSP SVG,
+    reds → `#f26522`), `logo.png` = `rsvg-convert -w 1200 logo.svg` (host now has librsvg2-bin).
+  - "plymouth-theme: drop the ShowStatus=error systemd drop-in": R35 `/dev/console` = ttyS0 (last `console=`), so
+    `[ OK ]` lines come back on serial only. Reverses part of Igor's #11596: upstream PR material, cc Igor.
+  - Kodi language stays English (Kodi ignores system locale; language = add-on from the Kodi repo). User's choice.
+  - Version string = `${VENDOR} ${REVISION}` (`/etc/issue`, `PRETTY_NAME`): for Kodi images pass
+    `REVISION=26.12.12 VENDOR=Armbian-Kodi` on the command line (user's choice; changes filenames too).
 - **Open, separate:** `BUG: Bad page state ... pfn:13932` at ~2.9 s on every eMMC boot via mainline U-Boot (not via
   factory U-Boot from USB, not via mainline U-Boot from microSD). One boot then Oopsed in `__kernfs_remove`
   (armbian-hardware-optimize, I/O scheduler) and hung. Log: `dumps/meko-r35/uart-logs-panic-1.txt`. See UA4 notes.
