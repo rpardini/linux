@@ -106,7 +106,8 @@ Test media: HEVC (Kodi log: `DRMPRIME::Open - using decoder ... HEVC decoder`, h
 1. ~~New MPP, dtbs, 4K re-test~~ done 2026-12-12 (above).
 2. VP9 at 4K on the new MPP (AV1 done).
 3. Armbian: rebuild the kernel package from the fork (dtb change), CI build of kodi-rockchip-deb 90rkmpp.
-4. armbian-build `extensions/kodi-gbm.sh`: kodi-rockchip-deb .deb names are now stable (user decision, kodi-rockchip-deb
+4. ~~DONE 2026-12-12: armbian-build `extensions` 74214e5bb8 "kodi-gbm: use kodi-rockchip-deb's stable .deb names" (release
+   20261212-0430, not pushed)~~ `extensions/kodi-gbm.sh`: kodi-rockchip-deb .deb names are now stable (user decision, kodi-rockchip-deb
    `a136fc1`): `kodi-rockchip-gbm_${ARCH}_${FLAVOR}_${RELEASE}.deb` and `ffmpeg-kodi-rockchip-gbm_...` (same scheme).
    Drop `KODI_GBM_FFMPEG_ID` and `KODI_GBM_KODI_BRANCH` (docs ~12-13, defaults 40-41, `deb_file` at 103), use
    `deb_file="kodi-rockchip-gbm_${ARCH}_${KODI_GBM_FLAVOR}_${RELEASE}.deb"`; releases/latest resolution can stay (or
