@@ -704,3 +704,27 @@ Three fork commits on top of the board commit (separate, user's choice):
 - Bench script: scratchpad `emmc-bench.sh` (resolves the eMMC via by-path platform-fde10000.mmc).
 - Squashed into the board commit ("arm64: dts: rockchip: add Mekotronics R35 (RK3539)", Storage bullet updated);
   backup branch `backup/r35-pre-hs400-squash`. Boots from eMMC at HS400 under mainline U-Boot (UA4 notes).
+
+## Plymouth on the Kodi image (2026-12-12, board-tested, user: handover "perfect")
+
+- Symptom (image `cf880283f1`): coloured junk scrolling on HDMI and ttyS0 during boot. CLI image had Plymouth +
+  `ShowStatus=error` (upstream #11596) but extlinux dropped `splash` (old "desktop only" rule, `d03371a0f7`); Debian's
+  initramfs starts plymouthd anyway → text/details fallback on tty1 and serial.
+- armbian-build `extensions` commits:
+  - `a3244e3b79` image: extlinux gets `splash plymouth.ignore-serial-consoles` with `PLYMOUTH=yes` and `BOOT_LOGO`!=no
+    (same rule as GRUB/bcm2711), no `quiet` (serial keeps kernel messages); `BOOT_LOGO=no` → `plymouth.enable=0`.
+  - `42e69f789c` plymouth-theme: new `armbian-line-logo` (current wordmark from the BSP SVG over the orange line; one
+    shared script with `armbian-line`).
+  - `74ae351de0` kodi-gbm: selects `armbian-line-logo`; drop-in `plymouth-handover.conf` for kodi/kodi-pulse:
+    `plymouth deactivate` before Kodi, `plymouth quit --retain-splash` once Kodi is DRM master (debugfs, ≤20 s),
+    `Conflicts=plymouth-quit.service getty@tty1.service`.
+- Board has the same by hand: extlinux.conf edited (backup `extlinux.conf.orig-noplymouth`), theme
+  `armbian-line-logo` in initramfs, drop-ins under `/etc/systemd/system/kodi*.service.d/`. gdb installed (debugging).
+- `armbian` logo theme (two-step) segfaults in trixie plymouth 24.004.60: `get_keymap()` → `ply_input_device_get_keymap(NULL)`
+  when no keyboard has LEDs (JTTEL air-mouse dongle) and an XKB layout is set (`/etc/vconsole.conf` → `default/keyboard`).
+  Upstream fix 709f21e (2024-01), only in plymouth 26.x. `plymouth.use-legacy-input` avoids it. Script themes unaffected.
+- Pending: user wants `armbian-line-logo` on desktop images too (instead of `armbian`), separate commit, "if it works".
+- Locale nl_NL came from firstlogin geolocation (user: fine).
+- **Open, separate:** `BUG: Bad page state ... pfn:13932` at ~2.9 s on every eMMC boot via mainline U-Boot (not via
+  factory U-Boot from USB, not via mainline U-Boot from microSD). One boot then Oopsed in `__kernfs_remove`
+  (armbian-hardware-optimize, I/O scheduler) and hung. Log: `dumps/meko-r35/uart-logs-panic-1.txt`. See UA4 notes.

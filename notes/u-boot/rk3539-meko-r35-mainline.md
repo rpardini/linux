@@ -236,3 +236,14 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
 - Factory Android/U-Boot is gone from the board; recovery = download key (U-Boot) or `mw.l 0xfd181000 0xef08a53c; reset`,
   then RAMBOOT. Untested hard recovery: eMMC pads (Mike's photo) or SARADC ch0 → GND (if RK3528-like level 1).
 - Open: EFI boot manager Boot0000/0001 failing before bootstd (cosmetic); rockusb; HS400 in U-Boot (stays HS200).
+
+## Open: "Bad page state pfn:13932" on eMMC boots (2026-12-12)
+
+- Every kernel boot from eMMC via mainline U-Boot: `BUG: Bad page state in process swapper pfn:13932` in
+  `mem_init()`/`memblock_free_all()` (~2.9 s), same pfn across kernels/initramfs → fixed address, not DDR flakiness.
+- Not seen: factory U-Boot + USB (`uart-log-armbian-vendor-001.txt`), mainline U-Boot + microSD (`uart-logs-from-sd.txt`).
+  Seen: `uart-logs-emmc-mainline.txt`, `uart-logs-panic-1.txt` and all 6 journal boots of 2026-12-11/12.
+- One boot Oopsed later (`__kernfs_remove`, bad pointer) and hung: likely the same corruption.
+- Suspects (untested): DMA left running by U-Boot's eMMC (sdhci) path or eth, load addresses (FDT at 0x12000000,
+  initrd relocated to 0x7b599000), vendor `drm-logo` reserved-memory node. Next: compare U-Boot env/addresses SD vs eMMC,
+  find which physical address holds the struct page for pfn 0x13932, memtester.
