@@ -49,7 +49,7 @@ Board: see [`rk3539-meko-r35.md`](rk3539-meko-r35.md). Image: Armbian trixie `ko
 - Built `O=.build`: `rk3539-mekotronics-r35.dtb` and the userpatches `rk3539-mekotronics-r35-mce-ir.dtb` (the board
   boots the MCE one, extlinux `fdt`). Decompiled, the only difference from the board's dtb is the compatible.
 - **Deploy order: MPP with rk3539 first, then the dtb.** The dtb alone loses all rkvdec decode with the current MPP.
-- Not done: Armbian rebuild, fork push, board deploy.
+- Not done: Armbian rebuild, fork push. Board: dtbs copied by hand (see below).
 
 ## Live playback check (2026-12-12, before the fix)
 
@@ -81,8 +81,24 @@ Test media: HEVC (Kodi log: `DRMPRIME::Open - using decoder ... HEVC decoder`, h
   `peripheral_data/cec__dev_cec0.xml` has `cec_hdmi_port=1`, `physical_address=2000`.
 - Remote passthrough not tested: no CEC remote at hand (user).
 
+## Deployed and tested (2026-12-12)
+
+- kodi-rockchip-deb 90rkmpp (local build by the nyanmisaka-updates session): `20260513-kodi-Piers-ffmpeg-90rkmpp`,
+  `Kodi Piers @ada4306739, ffmpeg-rockchip 9.0 @12b8e9618e, dav1d 1.5.5, MPP @a838ef8bb5, RGA @1d330cc285`
+  (MPP = `armsurvivors/mpp` `jellyfin-mpp-develop-port`, jellyfin-mpp rebased onto rockchip-linux/mpp develop
+  9b56348c). Installed with `apt install --allow-downgrades` (local version < CI version).
+  - Its maintainer scripts stop `kodi.service` (stop timed out → SIGKILL), so installing it interrupts playback.
+- Both dtbs on the board (`/boot/dtb/rockchip/`, old ones `*.dtb.bak-rk3538compat`), rebooted: compatible
+  `mekotronics,r35 rockchip,rk3539`, modes up to 3840x2160 (also 2560x1440, 1600x1200), Kodi GUI 3840x2160p60
+  (594 MHz, AFBC AR24 on Cluster0), YUV444 8-bit.
+- One burst of 10 VOP `POST_BUF_EMPTY` at 25.6 s (Plymouth → Kodi handover at 4K60), none after.
+- HEVC Main10 4K HDR10 (same kind of media): hevc_rkmpp through the MPP rk3539 entry; **3840x2160p24** (297 MHz),
+  Esmart0 NV15 3840x2160 1:1 (no scaling), HDR10 ST2084/BT.2020, YUV444 8-bit; rkvdec 23.8 fps, load 52-86 %,
+  utilization 26-30 %; CPU ~94 % idle, kodi-gbm ~8 %; GPU 16 % at 400 MHz; SoC 48-51 °C; no underruns in 70 s+, no
+  MPP/IOMMU errors.
+
 ## Next
 
-1. New MPP (rk3539) in kodi-rockchip-deb, on the board.
-2. Deploy the dtbs (both, the board boots `-mce-ir`), reboot (pull the Armbian microSD first), check 2160p modes.
-3. Re-run the live check at 2160p24/60 with the same kind of 10-bit HDR HEVC content.
+1. ~~New MPP, dtbs, 4K re-test~~ done 2026-12-12 (above).
+2. AV1 / VP9 at 4K on the new MPP.
+3. Armbian: rebuild the kernel package from the fork (dtb change), CI build of kodi-rockchip-deb 90rkmpp.
