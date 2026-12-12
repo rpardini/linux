@@ -106,3 +106,8 @@ Test media: HEVC (Kodi log: `DRMPRIME::Open - using decoder ... HEVC decoder`, h
 1. ~~New MPP, dtbs, 4K re-test~~ done 2026-12-12 (above).
 2. VP9 at 4K on the new MPP (AV1 done).
 3. Armbian: rebuild the kernel package from the fork (dtb change), CI build of kodi-rockchip-deb 90rkmpp.
+4. armbian-build `extensions/kodi-gbm.sh` defaults (lines 12, 40-41): `81rkmpp` → `90rkmpp`,
+   `902v4l2requests` → `903v4l2requests`. **Only after** kodi-rockchip-deb main is pushed and a kodi-latest CI run
+   has published a release with `*_90rkmpp_*` / `*_903v4l2requests_*` assets (the extension downloads by exact name
+   from releases/latest: switching early, or not switching after, gives a 404). Commit bullet links the
+   kodi-rockchip-deb release/commit (no lore). Optional fallback to the old id on 404: user's call.
