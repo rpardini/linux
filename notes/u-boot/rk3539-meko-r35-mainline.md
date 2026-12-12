@@ -237,13 +237,51 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   then RAMBOOT. Untested hard recovery: eMMC pads (Mike's photo) or SARADC ch0 → GND (if RK3528-like level 1).
 - Open: EFI boot manager Boot0000/0001 failing before bootstd (cosmetic); rockusb; HS400 in U-Boot (stays HS200).
 
-## Open: "Bad page state pfn:13932" on eMMC boots (2026-12-12)
+## "Bad page state pfn:13932" on eMMC boots (2026-12-12): OHCI left running by U-Boot (FIXED 2026-12-12: DM_FLAG_OS_PREPARE on ohci-/ehci-generic)
 
 - Every kernel boot from eMMC via mainline U-Boot: `BUG: Bad page state in process swapper pfn:13932` in
-  `mem_init()`/`memblock_free_all()` (~2.9 s), same pfn across kernels/initramfs → fixed address, not DDR flakiness.
-- Not seen: factory U-Boot + USB (`uart-log-armbian-vendor-001.txt`), mainline U-Boot + microSD (`uart-logs-from-sd.txt`).
-  Seen: `uart-logs-emmc-mainline.txt`, `uart-logs-panic-1.txt` and all 6 journal boots of 2026-12-11/12.
-- One boot Oopsed later (`__kernfs_remove`, bad pointer) and hung: likely the same corruption.
-- Suspects (untested): DMA left running by U-Boot's eMMC (sdhci) path or eth, load addresses (FDT at 0x12000000,
-  initrd relocated to 0x7b599000), vendor `drm-logo` reserved-memory node. Next: compare U-Boot env/addresses SD vs eMMC,
-  find which physical address holds the struct page for pfn 0x13932, memtester.
+  `mem_init()`/`memblock_free_all()`, same pfn every boot. Not seen: factory U-Boot + USB, mainline U-Boot + microSD.
+  One boot Oopsed later (`__kernfs_remove`, bad pointer) and hung: same corruption, still being written.
+- The bad struct page is only bad in its `flags` word: `0x0000000000000c12` (`uart-logs-emmc-mainline.txt`),
+  `0x97fffd6000000598` (`uart-logs-panic-1.txt`). The lru list_head is self-linked as init left it. So the low dword is
+  a small counter, and the struct page sits at offset 0x80 in a 256-byte block (vmemmap `...4c80`).
+- That is the OHCI HCCA layout: `struct ohci_hcca` (256-aligned, memalign'd in U-Boot's malloc area at the top of
+  RAM) holds `u16 frame_no; u16 pad1 (=0)` at 0x80 and `u32 done_head` at 0x84. A running OHCI writes the frame number
+  every 1 ms. 0xc12 = 3090 frames, 0x598 = 1432 frames, roughly the ms between `usb start` and memblock_free_all. The
+  high dword (done_head) `0x97fffd60` in panic-1 is not explained (stale DoneHead writeback?).
+- Why only eMMC: BOOT_TARGETS `mmc1 usb mmc0`. With no SD, bootstd's USB hunter runs `usb start` (`USB EHCI 1.00`,
+  `USB OHCI 1.0` in the eMMC log, absent from the SD log), then boots from mmc0. The kernel's memmap is allocated at the
+  top of RAM, where U-Boot's relocated malloc area was.
+- Root cause (also upstream master): `ohci-generic` and `ehci-generic` only set `DM_FLAG_ALLOC_PRIV_DMA`. `bootm_final()`
+  (and EFI ExitBootServices) only call `dm_remove_devices_active()`, which removes only `DM_FLAG_OS_PREPARE` /
+  `DM_FLAG_ACTIVE_DMA` devices, and nothing calls `usb_stop()`. So the OHCI stays operational into Linux until the
+  kernel's ohci driver resets it. EHCI is probably harmless here (U-Boot turns off the async schedule after each
+  transfer, no periodic schedule without a USB keyboard), but it is left running too.
+- Precedent: `3a90b50a32b usb: ohci: ohci-da8xx: ... fix flags` (2019); Marek asked for it on the da8xx DM patch:
+  "Add DM_FLAG_OS_PREPARE for this to work IIRC." https://lore.kernel.org/u-boot/89390dd8-04b9-c50f-cd26-c63da32b63fb@denx.de/
+  `xhci-pci`, `cdns3-ti`/`-starfive` set it too.
+- **Already fixed upstream** (found 2026-12-12; my first check used the stale `uboot-upstream/master` = v2026.07, and lei
+  `l:u-boot.lists.denx.de`; the list is now `u-boot.lists.u-boot-project.org`, upstream branch `main`):
+  `f8ae7682494 usb: stop generic OHCI and EHCI at OS handoff` (khaliforce, `DM_FLAG_ACTIVE_DMA` on both, per Neil
+  Armstrong), in **v2027.01-rc3**. v2: https://lore.kernel.org/u-boot/20261006155833.68374-1-kforce@gmail.com/
+  Marek wanted usb_stop()-like ordering checked (cascaded hubs + sticks); the author tested it and Marek said "That
+  resolves my concern" (2026-11-01). So no own series (U8 not created); Armbian should carry the upstream backport.
+- Proposed fix (not yet made): `.flags = DM_FLAG_ALLOC_PRIV_DMA | DM_FLAG_OS_PREPARE` in ohci-generic (+ ehci-generic),
+  so `ohci_usb_remove()` → `ohci_deregister()` → `hc_reset()` runs before the jump to Linux. Upstreamable (Marek/USB),
+  plus an Armbian board patch meanwhile.
+- Cheap confirmation without a rebuild, at the U-Boot prompt (eMMC boot, no SD):
+  `setenv boot_targets mmc0; boot` → expect no Bad page; `usb start; setenv boot_targets mmc0; boot` → expect it back;
+  `usb start; usb stop; setenv boot_targets mmc0; boot` → expect no Bad page.
+- Test 1 done (2026-12-12): `setenv boot_targets mmc0; boot` → **no Bad page, kernel not tainted** (journal: the 2
+  previous default boots each had one).
+- Test 2 done (2026-12-12): `usb start; setenv boot_targets mmc0; boot` → **Bad page is back**, same pfn 0x13932,
+  flags `0x00e7d70000000599` (low dword = frame_no 0x599, pad1 0), taint 32 (TAINT_BAD_PAGE).
+- Test 3 done (2026-12-12): `usb start; usb stop; setenv boot_targets mmc0; boot` → **no Bad page, taint 0**.
+  **Confirmed**: USB host left running by U-Boot.
+- Fix (2026-12-12): first our own DM_FLAG_OS_PREPARE commit, board-tested on the R35 eMMC (deb P8a76): cold boot, no SD,
+  default order: **no Bad page, taint 0**. Then replaced (user: amend) by the upstream backport:
+  - UA4 worktree: `cherry-pick -x f8ae7682494` on top of the board commit (own commit kept as
+    `backup/rk3538-own-usb-os-prepare`; pre-fix state `backup/rk3538-pre-usb-os-prepare`).
+  - Armbian: `patch/u-boot/v2026.10/usb-stop-generic-ohci-ehci-at-os-handoff.patch` = b4 dump of the v2 (`30-armbian-b4.sh
+    ext`), commit "u-boot: v26.10: usb: stop generic OHCI and EHCI at OS handoff (backport)" (amended). 131/131 apply,
+    deb Pf584. The board still runs P8a76 (DM_FLAG_OS_PREPARE); same effect, Pf584 not flashed.
