@@ -106,8 +106,10 @@ Test media: HEVC (Kodi log: `DRMPRIME::Open - using decoder ... HEVC decoder`, h
 1. ~~New MPP, dtbs, 4K re-test~~ done 2026-12-12 (above).
 2. VP9 at 4K on the new MPP (AV1 done).
 3. Armbian: rebuild the kernel package from the fork (dtb change), CI build of kodi-rockchip-deb 90rkmpp.
-4. armbian-build `extensions/kodi-gbm.sh` defaults (lines 12, 40-41): `81rkmpp` → `90rkmpp`,
-   `902v4l2requests` → `903v4l2requests`. **Only after** kodi-rockchip-deb main is pushed and a kodi-latest CI run
-   has published a release with `*_90rkmpp_*` / `*_903v4l2requests_*` assets (the extension downloads by exact name
-   from releases/latest: switching early, or not switching after, gives a 404). Commit bullet links the
-   kodi-rockchip-deb release/commit (no lore). Optional fallback to the old id on 404: user's call.
+4. armbian-build `extensions/kodi-gbm.sh`: kodi-rockchip-deb .deb names are now stable (user decision, kodi-rockchip-deb
+   `a136fc1`): `kodi-rockchip-gbm_${ARCH}_${FLAVOR}_${RELEASE}.deb` and `ffmpeg-kodi-rockchip-gbm_...` (same scheme).
+   Drop `KODI_GBM_FFMPEG_ID` and `KODI_GBM_KODI_BRANCH` (docs ~12-13, defaults 40-41, `deb_file` at 103), use
+   `deb_file="kodi-rockchip-gbm_${ARCH}_${KODI_GBM_FLAVOR}_${RELEASE}.deb"`; releases/latest resolution can stay (or
+   `${repo_url}/releases/latest/download/${deb_file}`). **Only after** kodi-rockchip-deb is pushed and a kodi-latest
+   run has published a release with the new names (no fallback: user). Commit bullet links the kodi-rockchip-deb
+   release/commit (no lore). Last time the ordering matters.
