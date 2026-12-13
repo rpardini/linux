@@ -111,6 +111,10 @@ Current targets (2026-12-13): `some-userspace-rpardini` (rootfs/base-files/deskt
 - `SKIP_ARMBIAN_REPO` must **not** be readonly in `common-rpardini.conf`: `artifact WHAT=rootfs` forces it to `yes`, and a readonly `no` made the
   rootfs config fail, so the plan had no rootfs and the image died later with "is in DONT_BUILD_ARTIFACTS" (Mike run 49118345763, 2026-12-13).
   It was readonly as protection against upstream changing it; dropped 2026-12-13 ("rpardini: conf: SKIP_ARMBIAN_REPO no longer readonly").
+- **Desktop rootfs needs the Armbian repo** (armbian-config's desktop lists: armbian-firstrun-gui, armbian-imager, ...), but the fork builds every
+  rootfs repo-free (user's revert of upstream "stop forcing SKIP_ARMBIAN_REPO=yes": apt.armbian.com changes under the same cache key and brings
+  stuff CLI builds don't want). Fork rule since 2026-12-13 (`artifact_rootfs_uses_armbian_repo`): only a desktop with an explicit `SKIP_ARMBIAN_REPO=no`
+  uses the repo, and its rootfs is named `...-armbianrepo`. Fork-only for now. With `BETA=yes` the repo is beta.armbian.com (fine for Mike, user).
 - Failed artifact configs used to be dropped silently by `mapper-oci-uptodate.py`; now it exits 1 with the failing artifacts and their last
   log lines ("mapper-oci-uptodate: fail when an artifact config fails", on `extensions`, upstream PR by the user). Failed *image* configs are still only warnings.
 - `CLOUD_IMAGE` is also read-only there, default `yes`; set `CLOUD_IMAGE: "no"` per target.
