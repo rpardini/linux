@@ -108,7 +108,11 @@ Current targets (2026-12-13): `some-userspace-rpardini` (rootfs/base-files/deskt
 - **`SKIP_CUSTOM_REPO` from the workflow overrode the target's** (fixed 2026-12-13, see profiles). The image step appends `SKIP_CUSTOM_REPO=${{ inputs.skipCustomRepo }}` after
   the invocation, and later cmdline params win (`ARMBIAN_PARSED_CMDLINE_PARAMS[...]=` overwrite in `utils-cli.sh`). A target with
   `SKIP_CUSTOM_REPO: "yes"` gets `no` (dispatch default) or empty (scheduled → conf default `no`).
-- `SKIP_ARMBIAN_REPO` is `declare -g -r` in `common-rpardini.conf` with default `yes`; a `SKIP_ARMBIAN_REPO=no` var works (it's set before the conf).
+- `SKIP_ARMBIAN_REPO` must **not** be readonly in `common-rpardini.conf`: `artifact WHAT=rootfs` forces it to `yes`, and a readonly `no` made the
+  rootfs config fail, so the plan had no rootfs and the image died later with "is in DONT_BUILD_ARTIFACTS" (Mike run 49118345763, 2026-12-13).
+  It was readonly as protection against upstream changing it; dropped 2026-12-13 ("rpardini: conf: SKIP_ARMBIAN_REPO no longer readonly").
+- Failed artifact configs used to be dropped silently by `mapper-oci-uptodate.py`; now it exits 1 with the failing artifacts and their last
+  log lines ("mapper-oci-uptodate: fail when an artifact config fails", on `extensions`, upstream PR by the user). Failed *image* configs are still only warnings.
 - `CLOUD_IMAGE` is also read-only there, default `yes`; set `CLOUD_IMAGE: "no"` per target.
 - `TARGETS_FILTER_INCLUDE` disables the repo publish job (any non-empty value).
 - The GH Release action deletes and recreates the release with the same tag; tags are per run, so in practice one release per image run.
