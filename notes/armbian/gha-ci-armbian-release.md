@@ -113,6 +113,11 @@ Current targets (2026-12-13): `some-userspace-rpardini` (rootfs/base-files/deskt
 - `TARGETS_FILTER_INCLUDE` disables the repo publish job (any non-empty value).
 - The GH Release action deletes and recreates the release with the same tag; tags are per run, so in practice one release per image run.
 - `kodi-gbm` (core `extensions/kodi-gbm.sh`) downloads the `kodi-rockchip-deb` `.deb` at image time, `KODI_GBM_RELEASE_TAG` default `latest`: an image build isn't reproducible unless pinned.
+- **Planned vs built artifact versions must match.** The matrix prepare computes versions with `CONFIG_DEFS_ONLY=yes` (no git info); anything
+  in a version hash that differs in that mode makes CI rebuild the artifact every run, and `publish debs to repo` 404s on the planned version
+  while still reporting success. Seen 2026-12-13 for all bsp-cli (upstream 942db99e8e hashed `BUILD_REPOSITORY_URL`); fixed on `extensions`
+  by "bsp-cli: keep BUILD_REPOSITORY_URL out of the version hash" (upstream PR by the user). Check: `./compile.sh artifact-config-dump-json <vars>`
+  vs the version a real `./compile.sh artifact <vars>` logs.
 - Kernel/package names are Armbian's (eg. `linux-image-vendor-rk35xx`). An image with `SKIP_ARMBIAN_REPO=no` sees apt.armbian.com packages of the same name; ours win only while our `REVISION` (`YY.MM.DD-run`) sorts higher.
 
 ## Image profiles (implemented 2026-12-13)
