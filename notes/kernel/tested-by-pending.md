@@ -10,6 +10,20 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ## Sent
 
+### Andre Eikmeyer: drm/amd/pm: use the VBIOS trained UCLK levels on the MacBookPro16,1 (v1, single patch)
+
+- Patch: https://lore.kernel.org/all/20261024162109.307247-1-dev@deq.rocks/ (amd-gfx, Cc stable)
+- **Sent by the user 2026-12-13 13:05 +0100**: https://lore.kernel.org/all/9905e3f5-0600-4b08-90c3-cb01ea43bb9c@pardini.net/
+  - Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # MacBookPro16,1, Pro 5500M (106b:020f)`
+  - The first Tested-by on the 5500M board (106b:020f); the earlier ones, from James Skillen and Aditya Garg, were on the 5300M (106b:0210)
+  - User's words: the first time in years this machine runs Linux properly
+- What we tested: user's MacBookPro16,1 (`ssh rpardini@192.168.66.227`, Fedora 45 KDE, t2 DKMS stack), VBIOS 113-D32206U1-020, rev 0x40
+  - Stock Fedora 7.3.8-300.fc45 plus an out-of-tree amdgpu carrying the patch (`updates/kait2en-gpu-runtime-pm/amdgpu.ko.xz`)
+  - Both `UCLK level 2: 736 -> 598` / `level 3: 750 -> 736` lines at boot and after deep S3 resume; desktop use
+  - Before, on stock 7.2.11 (boot of 2026-12-13 10:13): `device lost from bus!` + AllowGfxOff bus error about a minute after boot. The user cut this from the reply.
+- Thread state at send: Alex Deucher asked to try his "defer UCLK DPM on selected Apple Navi GPUs" v5 instead ([patchwork](https://patchwork.freedesktop.org/patch/765668/?series=174386&rev=2)). James: v5 alone still hangs at UCLK level 2 and needs the trained levels too. Aditya Garg gave R-b + T-b to Andre's patch. Related issue: https://gitlab.freedesktop.org/drm/amd/-/work_items/6005
+- Not reported (user, 2026-12-13): a dGPU runtime resume hung in D state (`runtime_status=resuming`) after about 25 min on that boot, probably from the runtime-PM/T2 stack. sudo on the Mac needs a password; `journalctl -k` works through `wheel`.
+
 ### Alexey Charkov: net: Derive stable MAC addresses from a unique device ID v5 (K6)
 
 - **Sent by the user 2026-12-04 03:18 +0100**, reply to the cover letter: https://lore.kernel.org/all/7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net/
