@@ -1,0 +1,102 @@
+# U8: Rockchip download key → MaskROM (`b4/rockchip-download-key`)
+
+Worktree `u-boot-rockchip-download-key`, base v2026.10. Board story: K30 notes, "U-Boot Recovery key"
+([`../kernel/rk3588-meko-r58x-pro.md`](../kernel/rk3588-meko-r58x-pro.md)).
+
+## Series (2026-12-14)
+
+1. Jonas Karlman, "rockchip: Reset to bootrom download mode on hang" (RFC 2024-02-02, never merged,
+   <https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se>), rebased onto v2026.10
+   (`XPL_BUILD`, no `common.h`, defconfig lines via savedefconfig) + Kconfig help texts, noted as
+   `[rpardini: rebased onto v2026.10, add Kconfig help texts]`. The `#if CONFIG_IS_ENABLED(ROCKCHIP_HANG_TO_BROM)`
+   checkpatch warning stays: `show_boot_progress` is a macro when SHOW_BOOT_PROGRESS is off (`include/bootstage.h`).
+2. Our SARADC download key fix (driver-name match, resolution scaling, boot print); console quote updated to
+   Jonas's two-line output. R58X-Pro test result still to add.
+
+- Compile: generic-rk3588 + generic-rk3568 OK; `show_boot_progress`/`rockchip_reset_to_dnl_mode` in SPL and proper.
+- Armbian: R58X-Pro only, `patch/u-boot/v2026.10/board_mekotronics-r58x-pro/rockchip-boot_mode-download-key-to-maskrom.patch`
+  (format-patch of both, replaces `rockchip-boot_mode-dnl-key-newer-saradc.patch`; the R35 keeps its own copy). Build OK.
+- Backup before the checkpatch/message edits: `backup/b4-rockchip-download-key-pre-checkpatch-20261214`.
+
+## Review analysis (RFC thread + related threads)
+
+Sources:
+- RFC thread: Dragan Simic, Quentin Schulz, Jonas, Eugen Hristev, Kever Yang, Dragan again (2024-02-02..06).
+- Tianling Shen "rockchip: boot_mode: fix download key detection"
+  <https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com> (Jonas, Quentin, 2026-06/07).
+- Weihong Guan / Jonas on the BROM helper <https://lore.kernel.org/r/20261204003411.770363-1-weihong.guan@gmail.com> (2026-12).
+
+### A. Feature wanted at all?
+- Dragan: useful (development), supports polishing it. Kever: handy, no reset + key press needed.
+
+### B. Mechanism for "hang → MaskROM"
+- Quentin: simpler to add a `"bootrom"` entry to `u-boot,spl-boot-order` → `BOOT_DEVICE_BOOTROM` → `spl_return_to_bootrom()`.
+- Jonas: did that first, works for SPL, but U-Boot proper's `hang()` (failed initcall) only has the
+  `show_boot_progress()` hook, so one hook for all phases. Open question (Jonas): every `hang()`, or only at
+  controlled points (no FIT loadable)?
+- Eugen: alternative is DFU in SPL (his 2023 series, not merged).
+
+### C. Policy
+- Kever: release builds → MaskROM after N (3) failed boots (boot counter); debug builds → stack dump on hang
+  (vendor behavior).
+- Dragan: security: falling back to BROM gives low-level access; must not be default, leave it to board configs.
+  The RFC enables it in generic-rk3568/rk3588 defconfigs, which goes against this.
+
+### D. BOOT_MODE_REG lost on reset (the part that fixes our board)
+- RFC: clear SOC_CON1 before reset (RK3568 0xFDC20104 = 0x40000, RK3588 0xFD58A004 = 0xFFFF0000), magic numbers,
+  `IS_ENABLED()` chain in common code. Jonas asked: or `SYSRESET_PSCI` + TF-A that preserves the register?
+- Eugen: TF-A is open source now, fix it there.
+- Today: mainline TF-A `plat/rockchip/rk3588/drivers/soc/soc.c` `system_reset_init()` writes
+  `PMU1GRF_SOC_CON(1) = 0xffffffff`; unchanged upstream. U-Boot doesn't use PSCI reset here (CRU first global
+  reset, `rockchip_sysreset`), so a TF-A-only fix needs U-Boot to switch to `SYSRESET_PSCI` as well.
+- Mainline Linux rk3588-base.dtsi has no reboot-mode node, so no `reboot loader` user is affected today.
+
+### E. Download key detection (patch 2)
+- Jonas (Tianling thread): Jonas kept this path disabled on RK35xx on purpose: fixing the name match makes every
+  board sample SARADC ch1 at boot (side effects on boards where ch1 is something else). Wants a per-board
+  recovery button: `u-boot,config`/options node + `UCLASS_BUTTON`.
+- Tianling: prototype `recovery-key` in `/options/u-boot` → path/alias → `button_get_state()`; BUTTON isn't in SPL
+  (fine: the check runs in proper); 0-30 too strict (DshanPi A1 reads 45-47 pressed).
+- Quentin: phandle, not path; binding unclear; all boards using the old path must keep working; compromise: a
+  Kconfig symbol for the channel, or disable it at SoC level so it's opt-in once tested.
+- Weihong/Jonas: with an external TPL the DDR blob checks the flag, SPL must not (we agree: BROM-helper attempt
+  dropped). RV1106 v1.20 blob doesn't clear the flag → after a USB recovery the next warm reset may go back to
+  MaskROM unless something clears it (U-Boot proper's `setup_boot_mode()` writes BOOT_NORMAL; only SPL-stage resets
+  are exposed). Check on RK3588.
+
+### F. Nobody named the ADC resolution
+- KEY_DOWN_MAX_VAL 30 = ~3% of a 10-bit SARADC (RK3288/RK3399 era). SARADCv2 (RK3568/RK3576/RK3588) is 12-bit
+  (R58X-Pro: 4088 idle, 42 pressed), RK3538/RK3539 13-bit (8190 idle, 91 pressed).
+- Tianling's DshanPi A1 "45-47 pressed, 30 too strict" is the same thing (12-bit SoC: ~11-12 in 10-bit terms), read
+  as board variance. Jonas: "channel may not fit all boards/SoCs"; Quentin: "SARADC is SoC-specific IP": about the
+  channel, not the scale. Our patch scales with `adc_data_mask()`; a mV threshold (Kconfig) or `press-threshold-microvolt`
+  (DT button) removes raw counts altogether. Say it explicitly in the cover/commit.
+
+## Implementation options
+
+1. Split the series:
+   - a. SOC_CON1 fix alone (no new feature): the bug fix for the download key / `rbrom`-style resets on RK3568/RK3588.
+     Move it to per-SoC code (eg. a weak `rockchip_reset_to_bootrom_prepare()` in `boot_mode.c`, overridden in
+     `rk3588/rk3588.c` and `rk3568/rk3568.c` with `PMU1GRF_BASE + PMU1GRF_SOC_CON1`-style defines), or into
+     `rockchip_sysreset` (only for the download path, not every reset: SOC_CON1 = reset width, TF-A sets it on purpose).
+     Optionally a TF-A patch too (clear it in `rockchip_soc_soft_reset()` when BOOT_MODE_REG holds the flag), but
+     U-Boot needs its own fix while it uses CRU reset.
+   - b. HANG_TO_BROM as Jonas's feature: `default n`, drop the generic defconfig hunks (Dragan), board opt-in. Maybe
+     only at controlled points (SPL "failed to boot from all boot devices", Quentin's spl-boot-order `"bootrom"`),
+     with the `show_boot_progress()` hook for proper as an extra option. Kever's boot counter = later, separate.
+   - c. Download key, per board (below).
+2. Download key gating (patch 2), from least to most work:
+   - Kconfig: `ROCKCHIP_DOWNLOAD_KEY` (bool, default n), `ROCKCHIP_DOWNLOAD_KEY_ADC_CHANNEL` (int, default 1),
+     threshold in mV (`..._MAX_MV`, default ~ 30/1024 of vref) instead of raw counts. Boards opt in from defconfig
+     (our `mekotronics-r58x-pro-rk3588_defconfig`). Quentin's suggested compromise; no DT binding needed. Keeps the
+     old `saradc*` name path working for existing boards (no behavior change for them).
+   - DT: `/options/u-boot { recovery-key = <&{/adc-keys/button-recovery}>; }` in the board `-u-boot.dtsi`. A dtc
+     path reference gives a phandle without a label in the kernel DTS (answers Tianling's "no alias" problem and
+     Quentin's "phandle not path"). Threshold comes from `adc-keys` `press-threshold-microvolt` (per board, no magic
+     30/120). Needs `recovery-key` added to dtschema `schemas/options/u-boot.yaml` (it exists in dt-schema, so there
+     IS a binding home, Quentin couldn't find one), `BUTTON` + `BUTTON_ADC` in proper. Our v4 DT already has the
+     `adc-keys`/`button-recovery` node.
+   - Both: DT button if `recovery-key` is set, else legacy ADC path only for `saradc*`-named devices (today's
+     behavior), so nothing changes silently for boards that never matched.
+3. Our current SARADC patch (driver-name match for all boards) is what Jonas/Quentin objected to in Tianling's
+   thread: as-is it won't be accepted upstream. Fine for Armbian (board-scoped).
