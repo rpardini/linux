@@ -247,7 +247,8 @@ Pending board tests (the v4 DT changes more than the key):
   - 2026-12-14 (user): boot without the key prints `download key: adc@fec10000 channel 1 = 4088 (pressed if 0-120)`, boot continues. So the SARADC probes in U-Boot (fixed vdd-microvolts) and the patch is active. `adc single adc@fec10000 1`: idle 4089 (1797362 uV), pressed 42 (18461 uV), same as Linux (39-44 / ~17-19 mV).
 - [ ] PREBOOT LED sequence with the new names `green:wlan` / `green:lan` / `blue:power` (v4 DT has no `label`).
 - [ ] U-Boot Ethernet: PHY reset now `reset-gpios` on the PHY node, `rgmii-id`.
-- [ ] fusb302/TCPM now probes in U-Boot (v4 DT has the usb-c-connector): PD on the OTG port, `ums` still works.
+- [~] fusb302/TCPM now probes in U-Boot (v4 DT has the usb-c-connector): PD on the OTG port, `ums` still works.
+  - 2026-12-14: `ums` was BROKEN with the v4 DT (`rockchip_udphy phy@fed80000: cmn ana lcpll lock timeout`, `Couldn't init USB controller`): no `rockchip,dp-lane-mux` any more → usbdp driver tries full USB3 without a TCPM. Fix: `&usbdp_phy0 { maximum-speed = "high-speed"; }` in the -u-boot.dtsi (Armbian commit "mekotronics-r58x-pro: mainline u-boot: usbdp_phy0 high-speed only (fixes ums)"); board-tested OK (Recovery → `ums 0 mmc 0`, LUN 0 = eMMC 0x747c000 sectors). PD/TCPM in U-Boot not checked.
 
 ### Ethernet delay tests (2026-11-18)
 
