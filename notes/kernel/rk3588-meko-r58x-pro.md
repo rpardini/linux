@@ -237,8 +237,8 @@ Commits on `extensions`: "mekotronics-r58x-pro: mainline u-boot: Recovery key en
 
 Pending board tests (the v4 DT changes more than the key):
 - [ ] Recovery held at power-on with USB-C to a host: `download key pressed, entering download mode...`, host sees `2207:350b`.
-- [ ] Without the key: the `download key:` line reads ~4085; `adc single adc@fec10000 1` idle/pressed.
-  - 2026-12-14 (user): boot without the key prints `download key: adc@fec10000 channel 1 = 4088 (pressed if 0-120)`, boot continues. So the SARADC probes in U-Boot (fixed vdd-microvolts) and the patch is active. `adc single` idle/pressed not done yet.
+- [x] Without the key: the `download key:` line reads ~4085; `adc single adc@fec10000 1` idle/pressed.
+  - 2026-12-14 (user): boot without the key prints `download key: adc@fec10000 channel 1 = 4088 (pressed if 0-120)`, boot continues. So the SARADC probes in U-Boot (fixed vdd-microvolts) and the patch is active. `adc single adc@fec10000 1`: idle 4089 (1797362 uV), pressed 42 (18461 uV), same as Linux (39-44 / ~17-19 mV).
 - [ ] PREBOOT LED sequence with the new names `green:wlan` / `green:lan` / `blue:power` (v4 DT has no `label`).
 - [ ] U-Boot Ethernet: PHY reset now `reset-gpios` on the PHY node, `rgmii-id`.
 - [ ] fusb302/TCPM now probes in U-Boot (v4 DT has the usb-c-connector): PD on the OTG port, `ums` still works.
