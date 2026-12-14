@@ -135,3 +135,27 @@ Testing (user): eMMC kept as is (valid MaskROM test, like R35 Round 5 which ran 
 MaskROM via `mw.l 0xfd58a004 0xffff0000; mw.l 0xfd588080 0xef08a53c; reset`; user runs Armbian `compile.sh ... uboot
 EXT=rkusbboot` on the x13s from committed armbian-build (rkusbboot RAMBoots usb471/usb472). Pass = key held in the
 RAMBOOTed U-Boot → MaskROM again; fail = old eMMC U-Boot boots.
+
+## Implementation (2026-12-14)
+
+b4 branch on next, 6 patches (backups `backup/b4-rockchip-download-key-pre-{rework,fixup}-20261214`):
+1. Jonas: "rockchip: Keep boot mode register across the download mode reset" (weak `rockchip_boot_mode_prepare_dnl_reset()`,
+   rk3588.c PMU1GRF_SOC_CON1 ← 0xffff0000, rk3568.c PMUGRF_SOC_CON1 ← 0x00040000).
+2. Jonas: "rockchip: Reset to bootrom download mode on hang" (default n, no defconfigs, help incl. security note).
+3. "rockchip: boot_mode: Add download key actions" (choice BOOTROM/UMS/ROCKUSB, ROCKCHIP_RECOVERY_ACTION_ARGS "mmc 0",
+   run_command()).
+4. "rockchip: boot_mode: Add opt-in SARADC download key" (ROCKCHIP_RECOVERY_ADC/_CHANNEL/_MAX_MV; 10/12/13-bit text).
+5. "rockchip: boot_mode: Support a recovery button in /options/u-boot" (Suggested-by Jonas + Tianling, Link).
+6. "doc: rockchip: Document the download key options".
+
+- U-Boot resolutions (driver data): 10-bit rk3399/rk3568/rk3528/rk3562/rv1106/rv1103b; 12-bit rk3588/rk3576;
+  13-bit rv1126b/rk3538 (Kwiboo).
+- checkpatch: only unavoidable `#if` warnings (2: show_boot_progress macro; 4: int Kconfig symbols) + missing SoB.
+- Builds (KCFLAGS=-Werror): generic-rk3588 + rock-pi-4-rk3399 at every commit; generic-rk3568 at tip; savedefconfig
+  unchanged for all three; all-on config (ADC opt-in + mV, BUTTON_ADC, HANG_TO_BROM + SPL, UMS action) OK.
+  First run caught a `ret` redeclaration in patch 5 on ADC-enabled builds (fixed).
+- UA5: patches 1-5 on v2026.10 (doc skipped: Johan's section not in v2026.10), code identical to the b4 branch.
+- Armbian (uncommitted until user OK): patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
+  { compatible = "u-boot,config"; recovery-button = <&{/adc-keys/button-recovery}>; }`. button-adc range for the
+  board DT (press 17000 µV, keyup 1.8 V): pressed 0-908.5 mV; readings 18.5 mV pressed / 1797 mV released.
+- Cover draft: session scratchpad `u8-cover.txt` (user review pending).
