@@ -39,9 +39,10 @@ SARADC would start sampling channel 1 on boards where it was never
 read, so the existing behavior stays the default and boards opt in,
 either:
 
-- with a recovery-button in /options/u-boot, pointing at a button from
-  the board's upstream DTS (a path reference in the -u-boot.dtsi, [editor's note: "as asked by Quentin in [X]" ] so no
-  label is needed), or
+- with a recovery-button in /options/u-boot, a phandle (not a path, as
+  asked by Quentin in [3]) to a button from the board's upstream DTS;
+  a path reference in the -u-boot.dtsi gives that phandle without
+  needing a label, or
 - with Kconfig options for the SARADC channel and threshold, scaled to
   the SARADC resolution (or in mV).
 
@@ -51,16 +52,16 @@ mode, chosen in Kconfig or per board in /options/u-boot.
 Patch 6 documents it all next to the Mask ROM mode section.
 
 The new /options/u-boot properties (recovery-button, recovery-action,
-recovery-action-args) are not in dt-schema yet [editor's note: as questioned by ZZZ in [Z]]; I'll send that
-separately. A board using recovery-button (the R58X-Pro) will follow
-once its DT is in dts/upstream.
+recovery-action-args) are not in dt-schema yet (Quentin's binding
+question in [3]); they would go in dt-schema's options/u-boot.yaml,
+next to boot-led and activity-led, and I'll send that separately. A
+board using recovery-button (the R58X-Pro) will follow once its DT is
+in dts/upstream.
 
 Jonas, about your work in progress: the series applies cleanly on your
-rk3506 and ci-clk branches. On the tpl/sysreset-bind work (as carried
-by your rk3562 branch) there are only context conflicts: [editor's note: too long ] Nothing
-changes in behavior: with a U-Boot TPL as the first stage, bootrom.c
-in TPL would do the flag check instead of the DDR blob, and the
-SOC_CON1 clear is still needed for the flag to survive the reset.
+rk3506 and ci-clk branches, and only has context conflicts (rk3588.c,
+mach-rockchip/Makefile) with your tpl/sysreset-bind work. With a U-Boot
+TPL as the first stage, the SOC_CON1 clear is still needed.
 
 Tested on a Mekotronics R58X-Pro (RK3588), with the recovery-button
 in its -u-boot.dtsi and U-Boot loaded over USB (an older U-Boot on the
@@ -77,9 +78,13 @@ The ums action was tested the same way, with recovery-action = "ums":
 the eMMC shows up on the host as a USB disk (with the board's
 usbdp_phy0 fixes in its -u-boot.dtsi).
 
-[editor's note: also tested on RK3539, no? ask questions]
+An earlier version of the SARADC part (driver match and 13-bit
+scaling: 91 pressed, 8190 released) was tested on a Mekotronics R35
+(RK3539, on Jonas's RK3538 work), where the flag survives the reset
+without any SOC_CON1 clear.
 
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
+[3] https://lore.kernel.org/r/d1471aa7-dc32-45f6-93d0-e55fb278945b@cherry.de
 
 I used Claude for code review and research of related threads on lore.
