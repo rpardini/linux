@@ -55,16 +55,25 @@ Compare: Blade 3 rockchip64-edge 7.4 with no change is ~35 s (see the kernel-pre
    (commit ".gitignore: use mainline's top-level .gitignore"). Its `.*` rule ignores the kbuild dot-files, so
    `git clean -d -f` keeps them. The 6.1-only `*.lds` pattern is still covered by per-directory .gitignore files
    (checked on the R35 build tree). Armbian fetches the fork from GitHub, so local fork commits only count once pushed.
-2. **Driver harness keeps objects in the build tree** (armbian-build `extensions`, "drivers-harness: keep the build
-   products the drivers' rm -rf deletes"): before the drivers run, all git-ignored files are hardlinked into the
-   worktree's git dir (`armbian-drivers-harness-ignored`); afterwards the deleted ones are put back with their mtimes.
-   No scratch worktree; drivers_network.sh untouched.
+2. **Driver harness keeps objects in the build tree** (armbian-build `extensions`, "drivers-harness: drivers remove
+   their sources, not the build products", placed before "drivers_network: add Seekwave SWT6621S", which uses it too):
+   new `kernel_drivers_rm_sources <dir>` in `drivers-harness.sh` replaces every `rm -rf drivers/net/wireless/<x>` in
+   `drivers_network.sh`. It deletes tracked + untracked files (`git ls-files --cached --others --exclude-standard`),
+   keeps the git-ignored ones, drops empty dirs. No stash.
+   - First try (2026-12-11, hardlinked ignored files into the worktree's git dir, restored them afterwards) failed under
+     Docker: `cache/sources` (worktree) and `cache/git-bare` (its git dir) are separate mounts there, so `cp -l` gets
+     EXDEV. Dropped from history 2026-12-14 (backup branch `extensions-backup-20261214-drivers-harness`).
+   - Tested 2026-12-14 under Docker (`PREFER_DOCKER=yes ... kernel BOARD=mekotronics-r35 BRANCH=vendor`):
+     forced drivers cache miss (`KERNEL_DRIVERS_SKIP=<dummy>` changes the key, `ARTIFACT_IGNORE_CACHE=yes`): harness ran,
+     whole kernel step 39 s, 3 CC. Before (host, `rm -rf`): ~1260 CC.
+   - The 3 CC left: SWT6621S's `swt6621s_wifi/version.h` is generated at build time by `genver.pl`, not ignored, so
+     the harness's `git clean -fd` deletes it and `skw_core/skw_dentry/skw_vendor.o` rebuild. Content is stable.
 3. Expected: no-change 6.1 rebuild ~35 s, fork push = changed files + dependents + vmlinux relink/BTF.
 
 ## Verify (next R35 vendor build)
 
 - First build after the .gitignore commit: new fork SHA, so a drivers cache miss; the harness runs (fix 2). Expect
-  "Drivers harness: stashed/restored ignored files" in the log, and no ~900 driver CC.
+  no ~900 driver CC (no log line of its own; count `CC [M]  drivers/net/wireless/`).
   The .cmd files deleted by earlier builds are gone, so this one still relinks all modules + BTF once.
 - Second build, no change: fix 1; expect ~35 s, near-zero CC, no LD [M] / BTF [M] for all modules.
 - Compare against the table above.
