@@ -71,6 +71,12 @@ Compare: Blade 3 rockchip64-edge 7.4 with no change is ~35 s (see the kernel-pre
      Fixed 2026-12-14 in rpardini/armbian-drivers `swt6621s` ("swt6621s: wifi: static version.h instead of generating
      it at build time": committed header, genver.pl gone, SKW_VERSION `-armbian-drivers` suffix); the bump is folded
      into armbian-build "drivers_network: add Seekwave SWT6621S". Needs the drivers branch pushed before building.
+   - Retest 2026-12-14 after the push (forced drivers misses): Docker after Docker 0 CC / 0 LD [M] (34 s); host after
+     host 0 CC (39 s). The first run after the bump recompiled the 3 swt6621s objects once (header content changed).
+   - Switching host <-> Docker on the same cache recompiles rtl8852bs (~372 CC) and uwe5622 (34 CC): their Makefiles
+     bake absolute include paths into the command line (rtl8852bs "ANDROID COMMON KERNEL" block turns every `-I` into
+     `$(cd ... && pwd)`; uwe5622 top Makefile `UNISOCWCN_DIR := $(shell cd $(src)/unisocwcn/ && /bin/pwd)`), and the
+     tree is `/armbian/cache/...` in Docker vs `/opt/linuxdev/armbian-build/cache/...` on the host. Not fixed.
 3. Expected: no-change 6.1 rebuild ~35 s, fork push = changed files + dependents + vmlinux relink/BTF.
 
 ## Verify (next R35 vendor build)
