@@ -158,7 +158,9 @@ Board differences, Android vs EVB1:
 **Next steps when resuming:**
 0. (2026-12-14) eMMC: Mike's unit fails at HS400 (see "eMMC: HS200 default + slow/HS400 DTBs"). Waiting for his
    serial log and eMMC part. The fork commit "eMMC HS200 default, slow/HS400 variants" stays a separate commit (user):
-   it goes to a new armbian/linux-rockchip PR, since #647 is merged. The user cuts the next image release.
+   it goes to a new armbian/linux-rockchip PR, since #647 is merged. Fork pushed and image built + DTBs checked
+   locally (2026-12-14). The user cuts the next image release. Boot stays extlinux (user, 2026-12-14: no boot.scr;
+   the same-image USB/eMMC root UUID race stays, README warns).
 1. Check the forks with `scripts/03-verify.sh` / `git status -sb` in `kernel-rk61-fixes`, `armbian-drivers-swt6621s`,
    `armbian-firmware-seekwave-r35`, and the armbian-build `extensions` branch (today's R35/swt6621s commits there).
 2. Seekwave PRs sent 2026-12-12: driver [armbian/drivers#1](https://github.com/armbian/drivers/pull/1) (branch
@@ -735,6 +737,10 @@ Three fork commits on top of the board commit (separate at first; squashed into 
     `model`, so `/proc/device-tree/model` shows which one booted. Switch with the `fdt` line in `extlinux.conf`.
 - Kernel fork commit "rk3539-mekotronics-r35: eMMC HS200 default, slow/HS400 variants" on top of the board commit.
   Backup: `backup/rk61-fixes-pre-emmc-variants-20261214`.
+- Local image build 2026-12-14 (the meko-kodi target of the mike-mekotronics profile, plus `KERNEL_GIT_CACHE_TTL=0`;
+  log `runs/mekotronics-r35-vendor-20261214-145914.log`): kernel from the pushed fork at the eMMC commit. All three DTBs
+  checked with dtc in the dtb deb and byte-compared inside the image. extlinux `fdt` = the default (HS200) DTB.
+  The userpatches `rk3539-mekotronics-r35-mce-ir.dtb` inherits HS200 too. Not booted on a board yet.
 - Mainline U-Boot (UA4) is already Android-equivalent: DT HS200 at 150 MHz, `MMC_HS200_SUPPORT=y`, no HS400 in
   .config. The "U-Boot runs HS400" line above is about the factory U-Boot.
 
