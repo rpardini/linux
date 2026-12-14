@@ -68,6 +68,9 @@ Compare: Blade 3 rockchip64-edge 7.4 with no change is ~35 s (see the kernel-pre
      whole kernel step 39 s, 3 CC. Before (host, `rm -rf`): ~1260 CC.
    - The 3 CC left: SWT6621S's `swt6621s_wifi/version.h` is generated at build time by `genver.pl`, not ignored, so
      the harness's `git clean -fd` deletes it and `skw_core/skw_dentry/skw_vendor.o` rebuild. Content is stable.
+     Fixed 2026-12-14 in rpardini/armbian-drivers `swt6621s` ("swt6621s: wifi: static version.h instead of generating
+     it at build time": committed header, genver.pl gone, SKW_VERSION `-armbian-drivers` suffix); the bump is folded
+     into armbian-build "drivers_network: add Seekwave SWT6621S". Needs the drivers branch pushed before building.
 3. Expected: no-change 6.1 rebuild ~35 s, fork push = changed files + dependents + vmlinux relink/BTF.
 
 ## Verify (next R35 vendor build)
