@@ -58,6 +58,13 @@ Mask ROM mode; without it, boot continues:
   [Mask ROM mode, loaded over USB again]
   download key: button-recovery released
 
+The ums action was tested the same way, with recovery-action = "ums":
+the eMMC shows up on the host as a USB disk. On this board that also
+needs maximum-speed = "high-speed" on usbdp_phy0 in the -u-boot.dtsi:
+its DT uses Type-C mode/orientation switches instead of
+rockchip,dp-lane-mux, and without a TCPM in U-Boot the USB3 PLL of the
+combo PHY never locks, so the (high-speed only) gadget never starts.
+
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
 
