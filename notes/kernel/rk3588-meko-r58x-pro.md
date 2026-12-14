@@ -2,13 +2,14 @@
 
 - Branch `b4/rk3588-mekotronics-r58x-pro` (b4 prep, cover strategy commit), worktree `kernel-rk3588-meko-r58x-pro`, base `kernel-torvalds/master` (v7.4-rc2+). Check that it applies on `kernel-mmind/v7.5-armsoc/dts64` before sending.
 - Sources:
-  - Armbian DT: `armbian-build/patch/kernel/archive/rockchip64-7.4/dt/rk3588-mekotronics-r58x-pro.dts`. The u-boot v2026.10 `dt_upstream_rockchip` copy is identical.
+  - Armbian DT: `armbian-build/patch/kernel/archive/rockchip64-7.4/dt/rk3588-mekotronics-r58x-pro.dts`. The u-boot v2026.10 `dt_upstream_rockchip` copy is the series v4 DTS as it is (2026-12-14), without the Armbian DP audio nodes.
   - Vendor 6.1 DT: `kernel-armbian-linux-rockchip/rk-6.1-rkr7.2:arch/arm64/boot/dts/rockchip/rk3588-blueberry-edge-v12{.dtsi,-maizhuo-linux.dts}` (+ `rk3588-blueberry.dtsi`).
   - No public schematic exists.
 - Not in the series: the VK2C21 segment LCD (stays in Armbian only).
 
 ## Resume here (sent v4 2026-12-08)
 
+- **U-Boot Recovery key → MaskROM (2026-12-14): built, board tests pending.** See "U-Boot Recovery key" under Armbian.
 - **Sent v4 2026-12-08** by the user: `<20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be@pardini.net>`, tag `sent/20261118-rk3588-mekotronics-r58x-pro-54cfda4bd8a4-v4` (= local tree); b4 now at revision 5. v4 = v3 + krzk Acks on 1/3, 2/3 + dial `pcfg_pull_none` (Sashiko v3). Sashiko v4 pending at first fetch; re-run `scripts/20-lore.sh all K30`.
 - **Sent v3 2026-12-05** by the user: `<20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>`, tag `sent/20261118-rk3588-mekotronics-r58x-pro-54cfda4bd8a4-v3`. v3 = vdo 0x1c46 + `usbdp_phy0_dp_out`, `PDO_FIXED_DATA_SWAP`, headphones on LOUT2/ROUT2. No human replies on v1–v3 yet (checked 2026-12-05).
 - **Sashiko v3 (2026-12-05), 1 finding on 3/3, Medium, RESOLVED in local v4:** `key-volume-down/up` are `GPIO_ACTIVE_HIGH` (GPIO3_C6 / GPIO3_D0) while `dial_pins` sets `pcfg_pull_up`; Sashiko assumes normally-open switches to ground, so keys "always pressed" and inverted, and suggests `GPIO_ACTIVE_LOW` or pull-down/none. Same lines in v1/v2 (not flagged then) and in the Armbian DT. Board check 2026-12-05 (Armbian edge 7.4-rc5, read-only): `/sys/kernel/debug/gpio` shows both lines `in lo` at rest despite the pull-up, `evtest --query` = not pressed; evtest 2026-11-19 gave clean UP/DOWN pairs. So the keys behave correctly: something holds the lines low at rest (dial contacts closed to ground at detent, where the pull-up is needed, or a strong external pull-down). Vendor 6.1 DT: same `GPIO_ACTIVE_HIGH`, no pinctrl for the pins (our `pcfg_pull_up` came from Armbian commit "add gpio-keys for the big dial in the front", 2026-02). **Dial test 2026-12-05** (gpio-keys unbound, libgpiod, rebound after): at rest both lines read low with bias pull-up, pull-down and disabled alike, so they're actively driven low. Turning the dial: one direction pulses only GPIO3_D0 (Vol+), the other only GPIO3_C6 (Vol-), one clean high pulse per detent (5-95 ms), no overlap between lines. So it's not a raw quadrature encoder: something (encoder IC/MCU) gives push-pull, active-high CW/CCW pulses. `GPIO_ACTIVE_HIGH` + gpio-keys is correct; the pull-up is pointless (fights the driver at rest). **Fix (user, 2026-12-05): `pcfg_pull_none` in `dial_pins`**, amended into the v4 DTS commit (backup `backup/b4-meko-r58x-pro-pre-dial-pull-20261205`), CHECK_DTBS W=1 clean, dt-check-style unchanged; v4 cover changelog "Drop the pull-up on the volume dial GPIOs ... (Sashiko)" (user-approved wording, 2026-12-05; backup `backup/b4-meko-r58x-pro-pre-v4-cover-sashiko-20261205`); cover keeps "Tested on the board with v7.4-rc4" (user). **v4 ready locally; the user sends it later (2026-12-06).** rotary-encoder rejected: it needs quadrature (one line toggling up/down nets zero) and reports EV_REL/ABS, not volume keys. Armbian `extensions` commit "rockchip64-7.4: mekotronics-r58x-pro: no pull-up on the volume dial GPIOs". **Board test 2026-12-05:** Armbian edge 7.4-rc5 kernel+dtb debs from that commit installed, `armbianEnv.txt` `fdtfile` back to the packaged `rk3588-mekotronics-r58x-pro.dtb` (was the lout2-test copy; backup `armbianEnv.txt.bak-20261205-pre-dial-pull`). pinconf-pins: gpio3-22/24 `input bias disabled`, lines `lo` at rest; evtest: 9 clean KEY_VOLUMEUP and 8 clean KEY_VOLUMEDOWN press/release pairs, no cross-talk, nothing stuck after. **No reply to Sashiko at all, on-list or off (user, 2026-12-06)**: lore precedent is one-liners only, and Krzysztof has publicly complained about Sashiko noise ("Stop false review statements", 2026-05-16, <ad139e54-a7f0-4d09-832c-6b2bf2e93e03@kernel.org>); the v4 changelog credit is the answer.
@@ -218,9 +219,28 @@ Naming review (2026-11-20, user: avoid reviewer nags): LEDs `led-0/1/2` (leds-gp
 
 - `rockchip64-7.4` (edge since 2026-11-20; bleedingedge is 7.5): the DT is the kernel series (v2) plus the DP audio commit on top. Keep the series part in sync on every revision (`cp` from the worktree, then re-apply the audio nodes).
 - The segment LCD is the overlay `rockchip-rk3588-mekotronics-r58x-pro-lcd.dtso`, enabled with `overlays=mekotronics-r58x-pro-lcd`. It's on by default for non-vendor branches through `DEFAULT_OVERLAYS` in the board `.csc`.
-- `rockchip64-7.3` (edge) and the u-boot v2026.10 copy keep the old DT, with the LCD inline. On edge, the default overlay is just "not found".
+- `rockchip64-7.3` (edge) keeps the old DT, with the LCD inline (the u-boot v2026.10 copy moved to v4 on 2026-12-14, see below). On edge, the default overlay is just "not found".
 - The old variant with the LCD inline is kept as backup branch `backup/extensions-meko-lcd-inline-20261118`.
 - `lcd-clock.service` (board .csc) used `/sys/devices/platform/lcd_vk2c21/display`, which only exists with the vendor DT; with the overlay the node is `segment-lcd`, so the service was skipped every minute. Fixed 2026-11-20 (in Armbian and on the board): it now uses `/sys/bus/platform/drivers/lcd-vk2c21/*/display`.
+
+### U-Boot Recovery key (2026-12-14, board tests pending)
+
+Goal: holding Recovery (the button nearest the USB 3.0 Type-A) at power-on makes mainline U-Boot (v2026.10) reset into MaskROM, as on the R35 (RK17).
+Commits on `extensions`: "mekotronics-r58x-pro: mainline u-boot: Recovery key enters MaskROM; DT from v4" plus the R35 U-Boot commit (same patch, folded in).
+
+- Path: `board_late_init()` → `setup_boot_mode()` → `rockchip_dnl_key_pressed()` reads SARADC ch1; `ROCKCHIP_BOOT_MODE_REG=0xfd588080` (RK3588 default).
+- Patch `patch/u-boot/v2026.10/board_mekotronics-r58x-pro/rockchip-boot_mode-dnl-key-newer-saradc.patch` (byte-identical to the R35 copy): matches the `rockchip_saradc` driver (the node is `adc@fec10000`, not `saradc*`), scales the 0-30 range to the ADC resolution (12-bit: 0-120; the board reads 39-44 pressed, ~4085 idle), and prints `download key: adc@fec10000 channel 1 = N (pressed if 0-120)` on every boot.
+  - Board-scoped on purpose: upstream thread <https://lore.kernel.org/u-boot/20260610030154.173455-1-cnsztl@gmail.com/> (Tianling Shen, 2026-06, stalled). Jonas: fixing the name match enables ch1 sampling on every board (side effects); suggests a recovery button in the U-Boot config node via `UCLASS_BUTTON`. Quentin: phandle not path, no binding, or a Kconfig channel / per-board opt-in. Tianling's button prototype fits here (`adc-keys`/`button-recovery` in the v4 DT, `BUTTON_ADC` enabled). SPL variant rejected earlier: <https://lore.kernel.org/u-boot/fd15b6e4-5525-4ce5-a145-ceb47d44c40e@rock-chips.com/>. No own upstream series yet.
+- `dt_uboot/rk3588-mekotronics-r58x-pro-u-boot.dtsi` (was a heredoc in the board `.csc`): `&saradc { vdd-microvolts = <1800000>; }` (vref-supply is RK806 `vcc_1v8_s0`, no PMIC/SPI driver in U-Boot, so probe would fail) + USB-C OTG gadget (u2phy0, `usb_host0_xhci` peripheral/high-speed, usbdp_phy0).
+- defconfig: `CMD_ADC`, `BUTTON`, `BUTTON_ADC`. `dt_upstream_rockchip` DTS = K30 v4.
+- Compile-tested only (`./compile.sh rpardini-generic uboot BOARD=mekotronics-r58x-pro BRANCH=edge`, also R35 vendor).
+
+Pending board tests (the v4 DT changes more than the key):
+- [ ] Recovery held at power-on with USB-C to a host: `download key pressed, entering download mode...`, host sees `2207:350b`.
+- [ ] Without the key: the `download key:` line reads ~4085; `adc single adc@fec10000 1` idle/pressed.
+- [ ] PREBOOT LED sequence with the new names `green:wlan` / `green:lan` / `blue:power` (v4 DT has no `label`).
+- [ ] U-Boot Ethernet: PHY reset now `reset-gpios` on the PHY node, `rgmii-id`.
+- [ ] fusb302/TCPM now probes in U-Boot (v4 DT has the usb-c-connector): PD on the OTG port, `ums` still works.
 
 ### Ethernet delay tests (2026-11-18)
 
