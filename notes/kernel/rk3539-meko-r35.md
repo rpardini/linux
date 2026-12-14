@@ -156,6 +156,9 @@ Board differences, Android vs EVB1:
 ## Resume here: status (2026-12-11)
 
 **Next steps when resuming:**
+0. (2026-12-14) eMMC: Mike's unit fails at HS400 (see "eMMC: HS200 default + slow/HS400 DTBs"). Waiting for his
+   serial log and eMMC part. The fork commit "eMMC HS200 default, slow/HS400 variants" stays a separate commit (user):
+   it goes to a new armbian/linux-rockchip PR, since #647 is merged. The user cuts the next image release.
 1. Check the forks with `scripts/03-verify.sh` / `git status -sb` in `kernel-rk61-fixes`, `armbian-drivers-swt6621s`,
    `armbian-firmware-seekwave-r35`, and the armbian-build `extensions` branch (today's R35/swt6621s commits there).
 2. Seekwave PRs sent 2026-12-12: driver [armbian/drivers#1](https://github.com/armbian/drivers/pull/1) (branch
@@ -718,6 +721,22 @@ Three fork commits on top of the board commit (separate at first; squashed into 
   masks the IRQs the flush waits on). Tested as a module (`/root/panthor-fix`): no corruption (user), 0 MCU failures.
   Folded into "drm/panthor: rk3538: soft-reset the GPU on suspend ..." (backup
   `backup/rkr7.2-fixes-pre-panthor-flush-20261210`).
+
+## eMMC: HS200 default + slow/HS400 DTBs (2026-12-14)
+
+- Mike's unit on the meko-26.12.13-2213 image (HS400): at ~128 s the screen floods with `sdhci-dwcmshc fde10000.mmc:
+  Can't reduce the clock below 52MHz in HS200/HS400 mode` (core error recovery while still in HS200/HS400 timing) and
+  first-login fails with `Read-only file system` on root. Photos: `~/linuxdev/dumps/meko-r35/mike-issues-v1/`. The first
+  errors scrolled off; serial log asked from Mike. Is his eMMC also `Q2J96R`? Unknown.
+- User decision: three full DTBs; the default = Android-equivalent.
+  - `rk3539-mekotronics-r35.dtb`: HS200 at 150 MHz, driver type 4 (the same as the Android DTB).
+  - `-emmc-slow.dtb`: `max-frequency` 52 MHz, so dwcmshc_rk35xx_postinit drops HS200/HS400/DDR (no `no-1-8-v` needed).
+  - `-emmc-hs400.dtb`: HS400 at 150 MHz (the old default). The variants `#include` the board DTS and add a suffix to
+    `model`, so `/proc/device-tree/model` shows which one booted. Switch with the `fdt` line in `extlinux.conf`.
+- Kernel fork commit "rk3539-mekotronics-r35: eMMC HS200 default, slow/HS400 variants" on top of the board commit.
+  Backup: `backup/rk61-fixes-pre-emmc-variants-20261214`.
+- Mainline U-Boot (UA4) is already Android-equivalent: DT HS200 at 150 MHz, `MMC_HS200_SUPPORT=y`, no HS400 in
+  .config. The "U-Boot runs HS400" line above is about the factory U-Boot.
 
 ## eMMC HS400 + mmc aliases (2026-12-11)
 
