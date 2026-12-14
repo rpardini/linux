@@ -173,5 +173,14 @@ eMMC, spinner running; host (x13s): `2207:0010` "USB download gadget", `sda` 122
 Armbian history rewritten 2026-12-14 (user): the 4 R58X-Pro U-Boot commits are now 3 on `extensions`:
 "mekotronics-r58x-pro: mainline u-boot: DT from v4" (v4 DTS, -u-boot.dtsi file with gadget nodes + usbdp_phy0
 high-speed, PREBOOT LED names), "... Recovery key (download key)" (patch file, defconfig ADC/BUTTON, saradc vdd,
-recovery-button), "... Recovery key runs ums" (recovery-action = "ums", kept as the board default). Same final tree.
+recovery-button), "... Recovery key runs ums" (recovery-action = "ums"; folded on 2026-12-15, see below). Same final tree.
 Backup: `backup/extensions-pre-meko-uboot-squash-20261214`. armbian-armsurvivors/extensions needs a force-push (user).
+
+2026-12-15 (user): "Recovery key runs ums" folded into "mekotronics-r58x-pro: mainline u-boot: Recovery key (download key)";
+the dtsi keeps `/* recovery-action = "ums"; */` commented out (tested, uncomment to use), so the board's key enters
+Mask ROM mode. Now 2 commits on `extensions`. Backup: `backup/extensions-pre-meko-ums-fold-20261215`. Fork needs a
+force-push (user).
+
+Cover workflow: the user edits [`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt) directly (it is
+the b4 cover text without the tracking block, in sync with the b4 branch as of 2026-12-15); then apply it with
+`GIT_EDITOR="cp <that file>" b4 prep --edit-cover` in `u-boot-rockchip-download-key` (backup branch first).
