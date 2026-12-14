@@ -1,5 +1,9 @@
 rockchip: Make the download key usable on newer SoCs
 
+[editor's note: we should start like "This RFC continues [1] and [2]...
+... while trying to address most of the review comments on those ...
+... it might be doing too much, but the idea is to show how it could work ...]
+
 Holding the Recovery key at power-on on a Mekotronics R58X-Pro (RK3588)
 with mainline U-Boot does not get the board into Mask ROM mode. Two
 things are in the way.
@@ -20,6 +24,9 @@ confirmed at the U-Boot prompt with:
 
 (the host then sees 2207:350b). This does not depend on the TF-A in
 use, mainline or vendor, nor on the DDR blob version.
+
+[editor's note: move patch 2 to be the last one, as it should be completely
+independent and barely related]
 
 Patches 1-2 are Jonas's RFC, split in two: the SOC_CON1 fix, now as a
 per-SoC hook, and the reset to Mask ROM mode on hang, now disabled by
@@ -47,6 +54,9 @@ recovery-action-args) are not in dt-schema yet; I'll send that
 separately. A board using recovery-button (the R58X-Pro) will follow
 once its DT is in dts/upstream.
 
+[editor's note: add note to Kwiboo specifically about how did does or
+doesn't conflict with his new-soc series]
+
 Tested on a Mekotronics R58X-Pro (RK3588), with the recovery-button
 in its -u-boot.dtsi and U-Boot loaded over USB (an older U-Boot on the
 eMMC): with the Recovery key held, U-Boot resets straight back into
@@ -59,11 +69,7 @@ Mask ROM mode; without it, boot continues:
   download key: button-recovery released
 
 The ums action was tested the same way, with recovery-action = "ums":
-the eMMC shows up on the host as a USB disk. On this board that also
-needs maximum-speed = "high-speed" on usbdp_phy0 in the -u-boot.dtsi:
-its DT uses Type-C mode/orientation switches instead of
-rockchip,dp-lane-mux, and without a TCPM in U-Boot the USB3 PLL of the
-combo PHY never locks, so the (high-speed only) gadget never starts.
+the eMMC shows up on the host as a USB disk with the required usbdp_phy0 fixes.
 
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
