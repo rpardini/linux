@@ -1,0 +1,2333 @@
+=> reset
+resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h1,h1
+CH0 RX Vref:27.5%, TX Vref:21.8%,21.8%
+DQ rds:h5 h4 h4 h5 h4 h1 h3 h6, h3 h2 h3 h4 h3 h3 h4 h4
+
+DQS rds:l0,h1
+CH1 RX Vref:28.9%, TX Vref:23.8%,23.8%
+DQ rds:h1 h5 h1 h2 h3 h3 h3 l0, h3 h5 h3 h5 h3 h2 h6 h3
+
+DQS rds:l0,l0
+CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+DQ rds:l1 h4 h4 h3 h1 h5 h5 h3, h2 l0 h7 l0 h1 h3 h2 l0
+
+DQS rds:l0,l0
+CH3 RX Vref:26.7%, TX Vref:20.8%,21.8%
+DQ rds:h7 h1 h1 h2 h1 l0 h4 l0, h3 h4 h5 h3 l1 h2 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+Trying to boot from MMC1
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:39:35, Dec 14 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: adc@fec10000 channel 1 = 43 (pressed if 0-120)
+download key pressed, entering download mode...resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h2,l0
+CH0 RX Vref:27.5%, TX Vref:22.8%,21.8%
+DQ rds:h5 h4 h4 h5 h4 h1 h3 h7, h4 h2 h4 h4 h4 h3 h5 h6
+
+DQS rds:l0,h1
+CH1 RX Vref:29.7%, TX Vref:22.8%,23.8%
+DQ rds:h1 h4 h1 h1 h3 h3 h3 l0, h3 h4 h3 h5 h3 h2 h5 h3
+
+DQS rds:l0,l0
+CH2 RX Vref:28.5%, TX Vref:22.8%,22.8%
+DQ rds:l1 h4 h2 h2 h1 h3 h4 h3, h2 l0 h7 l1 h1 h2 h2 l0
+
+DQS rds:l0,h1
+CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+DQ rds:h7 h1 h1 h1 h1 l0 h3 l0, h2 h3 h4 h3 l1 h1 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+Trying to boot from MMC1
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:39:35, Dec 14 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: adc@fec10000 channel 1 = 41 (pressed if 0-120)
+download key pressed, entering download mode...resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h1,l0
+CH0 RX Vref:27.5%, TX Vref:21.8%,21.8%
+DQ rds:h4 h3 h4 h5 h5 h1 h2 h7, h4 h1 h3 h4 h4 h3 h6 h4
+
+DQS rds:l0,h1
+CH1 RX Vref:29.3%, TX Vref:23.8%,23.8%
+DQ rds:h1 h4 l0 h1 h2 h2 h2 l0, h3 h4 h2 h5 h2 h1 h5 h2
+
+DQS rds:l0,l0
+CH2 RX Vref:28.5%, TX Vref:22.8%,22.8%
+DQ rds:l1 h4 h2 h3 h1 h5 h4 h2, h2 l0 h6 l1 h1 h2 h2 l0
+
+DQS rds:l0,h1
+CH3 RX Vref:27.5%, TX Vref:21.8%,21.8%
+DQ rds:h6 h2 h1 h2 h1 l0 h3 l0, h2 h4 h3 h2 l1 h1 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+Trying to boot from MMC1
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:39:35, Dec 14 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: adc@fec10000 channel 1 = 43 (pressed if 0-120)
+download key pressed, entering download mode...resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h2,h1
+CH0 RX Vref:27.5%, TX Vref:21.8%,21.8%
+DQ rds:h5 h4 h5 h5 h4 h1 h3 h7, h4 h2 h3 h4 h3 h3 h5 h5
+
+DQS rds:l0,h1
+CH1 RX Vref:29.7%, TX Vref:22.8%,23.8%
+DQ rds:h1 h5 h1 h1 h3 h2 h3 l0, h3 h5 h3 h5 h3 h2 h6 h2
+
+DQS rds:l0,l0
+CH2 RX Vref:28.5%, TX Vref:22.8%,23.8%
+DQ rds:l1 h3 h3 h3 h1 h4 h5 h2, h2 l0 h7 l0 h1 h3 h2 l0
+
+DQS rds:l0,h1
+CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+DQ rds:h7 h1 h1 h1 h1 l0 h3 l0, h2 h4 h2 h2 l1 h1 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+Trying to boot from MMC1
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:39:35, Dec 14 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: adc@fec10000 channel 1 = 41 (pressed if 0-120)
+download key pressed, entering download mode...resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h1,l0
+CH0 RX Vref:27.5%, TX Vref:21.8%,21.8%
+DQ rds:h4 h4 h4 h5 h4 h1 h2 h6, h4 h2 h5 h4 h4 h2 h6 h4
+
+DQS rds:l0,h1
+CH1 RX Vref:28.9%, TX Vref:23.8%,23.8%
+DQ rds:h1 h4 h1 h1 h3 h3 h3 l0, h3 h5 h3 h5 h3 h2 h5 h3
+
+DQS rds:l0,l0
+CH2 RX Vref:28.5%, TX Vref:22.8%,21.8%
+DQ rds:l1 h4 h3 h2 h1 h5 h4 h2, h2 l0 h7 l0 h1 h3 h2 l0
+
+DQS rds:l0,h1
+CH3 RX Vref:27.5%, TX Vref:21.8%,21.8%
+DQ rds:h6 h1 h1 h1 h1 h1 h3 l0, h2 h4 h4 h3 l1 h2 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+Trying to boot from MMC1
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:39:35, Dec 14 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pd140-H9d79-V9ffb-Bd800-R448a (Dec 14 2026 - 16:39:59 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: adc@fec10000 channel 1 = 4088 (pressed if 0-120)
+Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+Hit any key to stop autoboot: 0
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning global bootmeth 'efi_mgr':
+Cannot persist EFI variables without system partition
+  0  efi_mgr      ready   (none)       0  <NULL>
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Scanning bootdev 'nvme#0.blk#1.bootdev':
+  1  script       ready   nvme         1  nvme#0.blk#1.bootdev.part /boot/boot.scr
+** Booting bootflow 'nvme#0.blk#1.bootdev.part_1' with script
+Boot script loaded from nvme 0:1
+256 bytes read in 1 ms (250 KiB/s)
+29429028 bytes read in 20 ms (1.4 GiB/s)
+39668224 bytes read in 26 ms (1.4 GiB/s)
+199098 bytes read in 2 ms (94.9 MiB/s)
+Working FDT set to 12000000
+469 bytes read in 4 ms (114.3 KiB/s)
+Applying kernel provided DT overlay rockchip-rk3588-mekotronics-r58x-pro-lcd.dtbo
+Trying kaslrseed command... Info: Unknown command can be safely ignored since kaslrseed does not apply to all boards.
+Unknown command 'kaslrseed' - try 'help'
+## Loading init Ramdisk from Legacy Image at 12180000 ...
+   Image Name:   uInitrd
+   Image Type:   AArch64 Linux RAMDisk Image (gzip compressed)
+   Data Size:    29428964 Bytes = 28.1 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 12000000
+   Booting using the fdt blob at 0x12000000
+Working FDT set to 12000000
+   Loading Ramdisk to eafef000, end ecbffce4 ... OK
+   Loading Device Tree to 00000000ecd85000, end 00000000ece1dfff ... OK
+Working FDT set to ecd85000
+[image_setup_libfdt] called
+[image_setup_libfdt] calling fdt_fixup_ethernet
+[fdt_fixup_ethernet] called
+[fdt_fixup_ethernet] alias #0: name='gpio0', path='/pinctrl/gpio@fd8a0000'
+[fdt_fixup_ethernet] alias #1: name='gpio1', path='/pinctrl/gpio@fec20000'
+[fdt_fixup_ethernet] alias #2: name='gpio2', path='/pinctrl/gpio@fec30000'
+[fdt_fixup_ethernet] alias #3: name='gpio3', path='/pinctrl/gpio@fec40000'
+[fdt_fixup_ethernet] alias #4: name='gpio4', path='/pinctrl/gpio@fec50000'
+[fdt_fixup_ethernet] alias #5: name='i2c0', path='/i2c@fd880000'
+[fdt_fixup_ethernet] alias #6: name='i2c1', path='/i2c@fea90000'
+[fdt_fixup_ethernet] alias #7: name='i2c2', path='/i2c@feaa0000'
+[fdt_fixup_ethernet] alias #8: name='i2c3', path='/i2c@feab0000'
+[fdt_fixup_ethernet] alias #9: name='i2c4', path='/i2c@feac0000'
+[fdt_fixup_ethernet] alias #10: name='i2c5', path='/i2c@fead0000'
+[fdt_fixup_ethernet] alias #11: name='i2c6', path='/i2c@fec80000'
+[fdt_fixup_ethernet] alias #12: name='i2c7', path='/i2c@fec90000'
+[fdt_fixup_ethernet] alias #13: name='i2c8', path='/i2c@feca0000'
+[fdt_fixup_ethernet] alias #14: name='serial0', path='/serial@fd890000'
+[fdt_fixup_ethernet] alias #15: name='serial1', path='/serial@feb40000'
+[fdt_fixup_ethernet] alias #16: name='serial2', path='/serial@feb50000'
+[fdt_fixup_ethernet] alias #17: name='serial3', path='/serial@feb60000'
+[fdt_fixup_ethernet] alias #18: name='serial4', path='/serial@feb70000'
+[fdt_fixup_ethernet] alias #19: name='serial5', path='/serial@feb80000'
+[fdt_fixup_ethernet] alias #20: name='serial6', path='/serial@feb90000'
+[fdt_fixup_ethernet] alias #21: name='serial7', path='/serial@feba0000'
+[fdt_fixup_ethernet] alias #22: name='serial8', path='/serial@febb0000'
+[fdt_fixup_ethernet] alias #23: name='serial9', path='/serial@febc0000'
+[fdt_fixup_ethernet] alias #24: name='spi0', path='/spi@feb00000'
+[fdt_fixup_ethernet] alias #25: name='spi1', path='/spi@feb10000'
+[fdt_fixup_ethernet] alias #26: name='spi2', path='/spi@feb20000'
+[fdt_fixup_ethernet] alias #27: name='spi3', path='/spi@feb30000'
+[fdt_fixup_ethernet] alias #28: name='spi4', path='/spi@fecb0000'
+[fdt_fixup_ethernet] alias #29: name='ethernet0', path='/ethernet@fe1b0000'
+[fdt_fixup_ethernet] env var for alias 'ethernet0' is 'ethaddr', value='0e:04:b6:19:df:47'
+[fdt_fixup_ethernet] Patching node '/ethernet@fe1b0000' (offset 132740) with MAC 0e:04:b6:19:df:47
+[fdt_fixup_ethernet] alias #30: name='ethernet1', path='/ethernet@fe1c0000'
+[fdt_fixup_ethernet] env var for alias 'ethernet1' is 'eth1addr', value='0e:04:b6:19:df:46'
+[fdt_fixup_ethernet] Patching node '/ethernet@fe1c0000' (offset 44768) with MAC 0e:04:b6:19:df:46
+[fdt_fixup_ethernet] alias #31: name='mmc0', path='/mmc@fe2e0000'
+[fdt_fixup_ethernet] SUMMARY: aliases found=32, attempted=2, skipped=0, patched=2
+[image_setup_libfdt] calling ft_board_setup
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 7.4.0-rc6-edge-rockchip64 (build@armbian) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #27 SMP PREEMPT_DYNAMIC Sun Dec  6 22:33:56 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] Machine model: Mekotronics R58X-Pro
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000e0fc0000, size 163840 KiB
+[    0.000000] OF: reserved mem: initialized node hdmi-receiver-cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000e0fc0000..0x00000000eafbffff (163840 KiB) nomap non-reusable hdmi-receiver-cma
+[    0.000000] OF: reserved mem: 0x000000000010f000..0x000000000010f0ff (0 KiB) nomap non-reusable shmem@10f000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000000200000-0x00000004ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x4fdf2ffc0-0x4fdf327ff]
+[    0.000000] cma: Reserved 128 MiB at 0x00000000d8e00000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.5
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000200000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x00000004ffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x00000000e0fbffff]
+[    0.000000]   node   0: [mem 0x00000000e0fc0000-0x00000000eafbffff]
+[    0.000000]   node   0: [mem 0x00000000eafc0000-0x00000000efffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x00000003fbffffff]
+[    0.000000]   node   0: [mem 0x00000003fc500000-0x00000003ffefffff]
+[    0.000000]   node   0: [mem 0x00000004f0000000-0x00000004ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x00000004ffffffff]
+[    0.000000] On node 0, zone DMA: 512 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 1280 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 256 pages in unavailable ranges
+[    0.000000] percpu: Embedded 36 pages/cpu s109208 r8192 d30056 u147456
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: Broken broadcast TLBI completion
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=UUID=9f003f07-c08d-4335-b968-02ea44b22bf8 rootwait rootfstype=ext4 splash=verbose console=ttyS2,1500000  consoleblank=0 loglevel=7 ubootpart= usb-storage.quirks=0x2537:0x1066:u,0x2537:0x1068:u   cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory
+[    0.000000] Unknown kernel command line parameters "splash=verbose ubootpart= cgroup_enable=memory cgroup_memory=1", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.000000] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000d4e00000-0x00000000d8e00000] (64MB)
+[    0.000000] Fallback order for Node 0: 0
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 4192256
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 60558 entries in 238 pages
+[    0.000000] ftrace: allocated 238 pages with 6 groups
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GIC: enabling workaround for GICv3: non-coherent attribute
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 480 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: MBI range [424:479]
+[    0.000000] GICv3: Using MBI frame 0x00000000fe610000
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000fe680000
+[    0.000000] ITS [mem 0xfe640000-0xfe65ffff]
+[    0.000000] GIC: enabling workaround for ITS: Rockchip erratum RK3588001
+[    0.000000] GIC: enabling workaround for ITS: non-coherent attribute
+[    0.000000] ITS@0x00000000fe640000: allocated 8192 Devices @100160000 (indirect, esz 8, psz 64K, shr 0)
+[    0.000000] ITS@0x00000000fe640000: allocated 32768 Interrupt Collections @100170000 (flat, esz 2, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] ITS [mem 0xfe660000-0xfe67ffff]
+[    0.000000] GIC: enabling workaround for ITS: Rockchip erratum RK3588001
+[    0.000000] GIC: enabling workaround for ITS: non-coherent attribute
+[    0.000000] ITS@0x00000000fe660000: allocated 8192 Devices @1001a0000 (indirect, esz 8, psz 64K, shr 0)
+[    0.000000] ITS@0x00000000fe660000: allocated 32768 Interrupt Collections @1001b0000 (flat, esz 2, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] GICv3: using LPI property table @0x00000001001c0000
+[    0.000000] GIC: using cache flushing for LPI property table
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x00000001001d0000
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-0[0] { /cpus/cpu@0[0] /cpus/cpu@100[1] /cpus/cpu@200[2] /cpus/cpu@300[3] }
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-1[1] { /cpus/cpu@400[4] /cpus/cpu@500[5] /cpus/cpu@600[6] /cpus/cpu@700[7] }
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 24.00MHz (hyp-virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000000] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.001849] Console: colour dummy device 80x25
+[    0.001983] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.001998] pid_max: default: 32768 minimum: 301
+[    0.002265] Yama: becoming mindful.
+[    0.002573] AppArmor: AppArmor initialized
+[    0.002772] VFS: Disk quotas dquot_6.6.0
+[    0.002797] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.002893] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.002941] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.003345] VFS: Finished mounting rootfs on nullfs
+[    0.007271] rcu: Hierarchical SRCU implementation.
+[    0.007278] rcu: 	Max phase no-delay instances is 1000.
+[    0.007655] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.009328] EFI services will not be available.
+[    0.009874] smp: Bringing up secondary CPUs ...
+[    0.011053] GICv3: CPU1: found redistributor 100 region 0:0x00000000fe6a0000
+[    0.011074] GICv3: CPU1: using allocated LPI pending table @0x00000001001e0000
+[    0.011129] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.012406] GICv3: CPU2: found redistributor 200 region 0:0x00000000fe6c0000
+[    0.012427] GICv3: CPU2: using allocated LPI pending table @0x00000001001f0000
+[    0.012478] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.013805] GICv3: CPU3: found redistributor 300 region 0:0x00000000fe6e0000
+[    0.013824] GICv3: CPU3: using allocated LPI pending table @0x0000000100200000
+[    0.013871] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.014846] CPU features: detected: Spectre-v4
+[    0.014852] CPU features: detected: Spectre-BHB
+[    0.014858] CPU features: detected: SSBS not fully self-synchronizing
+[    0.014996] GICv3: CPU4: found redistributor 400 region 0:0x00000000fe700000
+[    0.015006] GICv3: CPU4: using allocated LPI pending table @0x0000000100210000
+[    0.015035] CPU4: Booted secondary processor 0x0000000400 [0x414fd0b0]
+[    0.016063] GICv3: CPU5: found redistributor 500 region 0:0x00000000fe720000
+[    0.016076] GICv3: CPU5: using allocated LPI pending table @0x0000000100220000
+[    0.016108] CPU5: Booted secondary processor 0x0000000500 [0x414fd0b0]
+[    0.017234] GICv3: CPU6: found redistributor 600 region 0:0x00000000fe740000
+[    0.017247] GICv3: CPU6: using allocated LPI pending table @0x0000000100230000
+[    0.017276] CPU6: Booted secondary processor 0x0000000600 [0x414fd0b0]
+[    0.018335] GICv3: CPU7: found redistributor 700 region 0:0x00000000fe760000
+[    0.018347] GICv3: CPU7: using allocated LPI pending table @0x0000000100240000
+[    0.018377] CPU7: Booted secondary processor 0x0000000700 [0x414fd0b0]
+[    0.018479] smp: Brought up 1 node, 8 CPUs
+[    0.018491] SMP: Total of 8 processors activated.
+[    0.018495] CPU: All CPU(s) started at EL2
+[    0.018501] CPU features: detected: 32-bit EL0 Support
+[    0.018506] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.018512] CPU features: detected: Common not Private translations
+[    0.018516] CPU features: detected: CRC32 instructions
+[    0.018526] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.018531] CPU features: detected: LSE atomic instructions
+[    0.018537] CPU features: detected: Privileged Access Never
+[    0.018541] CPU features: detected: PMUv3
+[    0.018546] CPU features: detected: RAS Extension Support
+[    0.018553] CPU features: detected: XNX
+[    0.018559] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.018652] alternatives: applying system-wide alternatives
+[    0.024089] CPU features: detected: ICV_DIR_EL1 trapping
+[    0.024099] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.024928] Memory: 16008264K/16769024K available (19520K kernel code, 3090K rwdata, 12828K rodata, 3136K init, 672K bss, 620140K reserved, 131072K cma-reserved)
+[    0.025751] devtmpfs: initialized
+[    0.039096] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.039160] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.039952] 22896 pages in range for non-PLT usage
+[    0.039955] 514416 pages in range for PLT usage
+[    0.040522] DMI: not present or invalid.
+[    0.042608] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.043458] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.043839] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.043858] audit: initializing netlink subsys (disabled)
+[    0.044024] audit: type=2000 audit(0.036:1): state=initialized audit_enabled=0 res=1
+[    0.081083] thermal_sys: Registered thermal governor 'fair_share'
+[    0.081089] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.081091] thermal_sys: Registered thermal governor 'step_wise'
+[    0.081093] thermal_sys: Registered thermal governor 'user_space'
+[    0.081149] cpuidle: using governor menu
+[    0.081334] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.081506] ASID allocator initialised with 32768 entries
+[    0.081623] Serial: AMBA PL011 UART driver
+[    0.095140] /dp@fde50000: Fixed dependency cycle(s) with /vop@fdd90000
+[    0.095150] /vop@fdd90000: Fixed dependency cycle(s) with /dp@fde50000
+[    0.095532] /hdmi@fde80000: Fixed dependency cycle(s) with /vop@fdd90000
+[    0.095541] /vop@fdd90000: Fixed dependency cycle(s) with /hdmi@fde80000
+[    0.102459] /usb@fc000000: Fixed dependency cycle(s) with /i2c@fec80000/usb-typec@22/connector
+[    0.102469] /i2c@fec80000/usb-typec@22/connector: Fixed dependency cycle(s) with /usb@fc000000
+[    0.103189] /phy@fed80000: Fixed dependency cycle(s) with /usb@fc000000
+[    0.103194] /phy@fed80000: Fixed dependency cycle(s) with /i2c@fec80000/usb-typec@22/connector
+[    0.103202] /i2c@fec80000/usb-typec@22/connector: Fixed dependency cycle(s) with /phy@fed80000
+[    0.103230] /phy@fed80000: Fixed dependency cycle(s) with /dp@fde50000
+[    0.103241] /dp@fde50000: Fixed dependency cycle(s) with /phy@fed80000
+[    0.103275] /usb@fc000000: Fixed dependency cycle(s) with /phy@fed80000
+[    0.112520] rockchip-gpio fd8a0000.gpio: probed /pinctrl/gpio@fd8a0000
+[    0.112982] rockchip-gpio fec20000.gpio: probed /pinctrl/gpio@fec20000
+[    0.113295] rockchip-gpio fec30000.gpio: probed /pinctrl/gpio@fec30000
+[    0.113698] rockchip-gpio fec40000.gpio: probed /pinctrl/gpio@fec40000
+[    0.114059] rockchip-gpio fec50000.gpio: probed /pinctrl/gpio@fec50000
+[    0.116073] /dp@fde60000: Fixed dependency cycle(s) with /vop@fdd90000
+[    0.116082] /vop@fdd90000: Fixed dependency cycle(s) with /dp@fde60000
+[    0.117015] /pcie@fe150000: Fixed dependency cycle(s) with /pcie@fe150000/legacy-interrupt-controller
+[    0.117541] /pcie@fe170000: Fixed dependency cycle(s) with /pcie@fe170000/legacy-interrupt-controller
+[    0.118819] /dp-con: Fixed dependency cycle(s) with /dp@fde60000
+[    0.118825] /dp@fde60000: Fixed dependency cycle(s) with /dp-con
+[    0.119188] /hdmi0-con: Fixed dependency cycle(s) with /hdmi@fde80000
+[    0.119193] /hdmi@fde80000: Fixed dependency cycle(s) with /hdmi0-con
+[    0.121638] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.121644] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.121648] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.121650] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.121653] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.121655] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.121658] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.121659] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.124355] iommu: Default domain type: Translated
+[    0.124359] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.128706] SCSI subsystem initialized
+[    0.128963] usbcore: registered new interface driver usbfs
+[    0.128982] usbcore: registered new interface driver hub
+[    0.129001] usbcore: registered new device driver usb
+[    0.129363] pps_core: LinuxPPS API ver. 1 registered
+[    0.129366] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.129373] PTP clock support registered
+[    0.129399] EDAC MC: Ver: 3.0.0
+[    0.130020] scmi_core: SCMI protocol bus registered
+[    0.130421] Advanced Linux Sound Architecture Driver Initialized.
+[    0.130907] NetLabel: Initializing
+[    0.130909] NetLabel:  domain hash size = 128
+[    0.130912] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.130946] NetLabel:  unlabeled traffic allowed by default
+[    0.131282] vgaarb: loaded
+[    0.131914] clocksource: Switched to clocksource arch_sys_counter
+[    0.146182] AppArmor: AppArmor Filesystem Enabled
+[    0.146305] NET: Registered PF_INET protocol family
+[    0.146611] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.155786] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.155948] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.156072] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.157266] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.159150] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.159269] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.159890] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.159920] NET: Registered PF_XDP protocol family
+[    0.159930] PCI: CLS 0 bytes, default 64
+[    0.159970] NET: Registered PF_INET6 protocol family
+[    0.160971] Segment Routing with IPv6
+[    0.160997] In-situ OAM (IOAM) with IPv6
+[    0.161330] Trying to unpack rootfs image as initramfs...
+[    0.169759] kvm [1]: nv: 576 coarse grained trap handlers
+[    0.170104] kvm [1]: nv: 710 fine grained trap handlers
+[    0.170337] kvm [1]: IPA Size Limit: 40 bits
+[    0.170450] kvm [1]: GICv3: no GICV resource entry
+[    0.170453] kvm [1]: disabling GICv2 emulation
+[    0.170572] kvm [1]: GIC system register CPU interface enabled
+[    0.170593] kvm [1]: vgic interrupt IRQ9
+[    0.170808] kvm [1]: VHE mode initialized successfully
+[    0.173319] Initialise system trusted keyrings
+[    0.173386] Key type blacklist registered
+[    0.173859] workingset: timestamp_bits=44 (anon: 39) max_order=22 bucket_order=0 (anon: 0)
+[    0.174305] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.174812] fuse: init (API version 7.47)
+[    0.175315] integrity: Platform Keyring initialized
+[    0.175597] cryptd: max_cpu_qlen set to 1000
+[    0.175666] Key type asymmetric registered
+[    0.175669] Asymmetric key parser 'x509' registered
+[    0.175706] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    0.176095] io scheduler mq-deadline registered
+[    0.176103] io scheduler kyber registered
+[    0.176136] io scheduler bfq registered
+[    0.187368] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.191359] dma-pl330 fea10000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.191367] dma-pl330 fea10000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.192467] dma-pl330 fea30000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.192473] dma-pl330 fea30000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.193595] dma-pl330 fed10000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.193603] dma-pl330 fed10000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.195885] Serial: 8250/16550 driver, 8 ports, IRQ sharing disabled
+[    0.199654] fd890000.serial: ttyS0 MMIO32:0x00000000fd890000 (irq = 31, base_baud = 1500000) is a 16550A
+[    0.200931] feb50000.serial: ttyS2 MMIO32:0x00000000feb50000 (irq = 32, base_baud = 1500000) is a 16550A
+[    0.201199] printk: console [ttyS2] enabled
+[    0.201798] feb60000.serial: ttyS3 MMIO32:0x00000000feb60000 (irq = 33, base_baud = 1500000) is a 16550A
+[    0.202393] feb90000.serial: ttyS6 MMIO32:0x00000000feb90000 (irq = 34, base_baud = 1500000) is a 16550A
+[    0.202532] serial serial0: tty port ttyS6 registered
+[    0.203407] Serial: AMBA driver
+[    0.203989] arm-smmu-v3 fc900000.iommu: oas 48-bit (features 0x001c1eaf)
+[    0.205278] arm-smmu-v3 fc900000.iommu: allocated 65536 entries for cmdq
+[    0.206054] arm-smmu-v3 fc900000.iommu: allocated 32768 entries for evtq
+[    0.206926] arm-smmu-v3 fc900000.iommu: msi_domain absent - falling back to wired irqs
+[    0.208837] platform fdb50000.video-codec: Adding to iommu group 0
+[    0.209635] platform fdb60000.rga: Adding to iommu group 1
+[    0.210410] platform fdb70000.rga: Adding to iommu group 2
+[    0.211203] platform fdba0000.video-codec: Adding to iommu group 3
+[    0.211957] platform fdba4000.video-codec: Adding to iommu group 4
+[    0.212683] platform fdba8000.video-codec: Adding to iommu group 5
+[    0.213389] platform fdbac000.video-codec: Adding to iommu group 6
+[    0.214207] platform fdd90000.vop: Adding to iommu group 7
+[    0.215189] platform fdc70000.video-codec: Adding to iommu group 8
+[    0.225681] loop: module loaded
+[    0.227016] Key type psk registered
+[    0.228965] ahci-dwc fe210000.sata: supply ahci not found, using dummy regulator
+[    0.229036] ahci-dwc fe210000.sata: supply phy not found, using dummy regulator
+[    0.229256] platform fe210000.sata:sata-port@0: supply target not found, using dummy regulator
+[    0.229423] ahci-dwc fe210000.sata: PMPn is limited up to 5 ports
+[    0.229483] ahci-dwc fe210000.sata: forcing port_map 0x0 -> 0x1
+[    0.229487] ahci-dwc fe210000.sata: masking port_map 0x1 -> 0x1
+[    0.229511] ahci-dwc fe210000.sata: AHCI vers 0001.0300, 32 command slots, 6 Gbps, platform mode
+[    0.229518] ahci-dwc fe210000.sata: 1/1 ports implemented (port mask 0x1)
+[    0.229522] ahci-dwc fe210000.sata: flags: ncq sntf pm led clo only pmp fbs pio slum part ccc apst
+[    0.231505] scsi host0: ahci-dwc
+[    0.231643] ata1: SATA max UDMA/133 mmio [mem 0xfe210000-0xfe210fff] port 0x100 irq 47 lpm-pol 0
+[    0.233376] /spi@feb20000/pmic@0: Fixed dependency cycle(s) with /spi@feb20000/pmic@0/regulators/dcdc-reg7
+[    0.233415] /spi@feb20000/pmic@0: Fixed dependency cycle(s) with /spi@feb20000/pmic@0/dvs3-null-pins
+[    0.233424] /spi@feb20000/pmic@0: Fixed dependency cycle(s) with /spi@feb20000/pmic@0/dvs2-null-pins
+[    0.233432] /spi@feb20000/pmic@0: Fixed dependency cycle(s) with /spi@feb20000/pmic@0/dvs1-null-pins
+[    0.235709] thunder_xcv, ver 1.0
+[    0.235733] thunder_bgx, ver 1.0
+[    0.235751] nicpf, ver 1.0
+[    0.257626] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    0.257641] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 1
+[    0.257735] xhci-hcd xhci-hcd.0.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    0.257765] xhci-hcd xhci-hcd.0.auto: irq 50, io mem 0xfcd00000
+[    0.257838] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    0.257844] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 2
+[    0.257850] xhci-hcd xhci-hcd.0.auto: Host supports USB 3.0 SuperSpeed
+[    0.257887] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[    0.257962] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.257967] usb usb1: Product: xHCI Host Controller
+[    0.257970] usb usb1: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 xhci-hcd
+[    0.257973] usb usb1: SerialNumber: xhci-hcd.0.auto
+[    0.260300] hub 1-0:1.0: USB hub found
+[    0.260339] hub 1-0:1.0: 1 port detected
+[    0.260525] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.260529] usb usb2: New USB device found: idVendor=1d6b, idProduct=0003, bcdDevice=7.04
+[    0.260595] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.260599] usb usb2: Product: xHCI Host Controller
+[    0.260603] usb usb2: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 xhci-hcd
+[    0.260606] usb usb2: SerialNumber: xhci-hcd.0.auto
+[    0.261115] hub 2-0:1.0: USB hub found
+[    0.261136] hub 2-0:1.0: 1 port detected
+[    0.261369] usbcore: registered new interface driver usb-storage
+[    0.261620] usbcore: registered new device driver onboard-usb-dev
+[    0.265122] mousedev: PS/2 mouse device common for all mice
+[    0.265478] i2c_dev: i2c /dev entries driver
+[    0.266983] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier 2-0042 for /power-management@fd8d8000/power-controller/power-domain@8
+[    0.272896] device-mapper: uevent: version 1.0.3
+[    0.273027] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.277111] mmc0: CQHCI version 5.10
+[    0.277253] arm-scmi arm-scmi.1.auto: Using scmi_smc_transport
+[    0.277261] arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    0.277344] scmi_protocol scmi_dev.1: Enabled polling mode TX channel - prot_id:16
+[    0.277615] arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+[    0.277656] arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    0.277692] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+[    0.279344] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.279650] hid: raw HID events driver (C) Jiri Kosina
+[    0.279707] usbcore: registered new interface driver usbhid
+[    0.279709] usbhid: USB HID core driver
+[    0.280870] rockchip-dfi fe060000.dfi: dfi initialized, dram type: 0x8, channels: 4
+[    0.284359] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 (0,8000003f) counters available
+[    0.285335] hw perfevents: enabled with armv8_cortex_a76 PMU driver, 7 (0,8000003f) counters available
+[    0.291526] NET: Registered PF_PACKET protocol family
+[    0.291552] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    0.291897] Key type dns_resolver registered
+[    0.298079] registered taskstats version 1
+[    0.298482] Loading compiled-in X.509 certificates
+[    0.304121] zswap: loaded using pool zstd
+[    0.304764] Demotion targets for Node 0: null
+[    0.304870] Key type .fscrypt registered
+[    0.304873] Key type fscrypt-provisioning registered
+[    0.305032] Key type encrypted registered
+[    0.305036] AppArmor: AppArmor sha256 policy hashing enabled
+[    0.331522] rockchip-dw-pcie a40800000.pcie: host bridge /pcie@fe170000 ranges:
+[    0.331562] rockchip-dw-pcie a40800000.pcie:       IO 0x00f2100000..0x00f21fffff -> 0x00f2100000
+[    0.331589] rockchip-dw-pcie a40800000.pcie:      MEM 0x00f2200000..0x00f2ffffff -> 0x00f2200000
+[    0.331605] rockchip-dw-pcie a40800000.pcie:      MEM 0x0980000000..0x09bfffffff -> 0x0980000000
+[    0.331749] rockchip-dw-pcie a40800000.pcie: iATU: unroll T, 8 ob, 8 ib, align 64K, limit 8G
+[    0.532040] rockchip-dw-pcie a40800000.pcie: PCIe Gen.1 x1 link up
+[    0.532768] rockchip-dw-pcie a40800000.pcie: PCI host bridge to bus 0002:20
+[    0.532786] pci_bus 0002:20: root bus resource [bus 20-2f]
+[    0.532801] pci_bus 0002:20: root bus resource [io  0x0000-0xfffff] (bus address [0xf2100000-0xf21fffff])
+[    0.532812] pci_bus 0002:20: root bus resource [mem 0xf2200000-0xf2ffffff]
+[    0.532822] pci_bus 0002:20: root bus resource [mem 0x980000000-0x9bfffffff]
+[    0.533027] pci 0002:20:00.0: [1d87:3588] type 01 class 0x060400 PCIe Root Port
+[    0.533059] pci 0002:20:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    0.533071] pci 0002:20:00.0: PCI bridge to [bus 01-ff]
+[    0.533084] pci 0002:20:00.0:   bridge window [io  0x0000-0x0fff]
+[    0.533095] pci 0002:20:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    0.533110] pci 0002:20:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    0.533182] pci 0002:20:00.0: supports D1 D2
+[    0.533191] pci 0002:20:00.0: PME# supported from D0 D1 D3hot
+[    0.534542] pci 0002:20:00.0: Adding to iommu group 9
+[    0.544165] ata1: SATA link down (SStatus 0 SControl 300)
+[    0.550440] pci 0002:20:00.0: Primary bus is hard wired to 0
+[    0.550453] pci 0002:20:00.0: bridge configuration invalid ([bus 01-ff]), reconfiguring
+[    0.550868] pci 0002:21:00.0: [14e4:449d] type 00 class 0x028000 PCIe Endpoint
+[    0.551116] pci 0002:21:00.0: BAR 0 [mem 0x00000000-0x0000ffff 64bit]
+[    0.551142] pci 0002:21:00.0: BAR 2 [mem 0x00000000-0x003fffff 64bit]
+[    0.551747] pci 0002:21:00.0: supports D1 D2
+[    0.551756] pci 0002:21:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    0.553459] pci 0002:21:00.0: Adding to iommu group 9
+[    0.559974] pci 0002:21:00.0: ASPM: default states L1
+[    0.560028] pci_bus 0002:21: busn_res: [bus 21-2f] end is updated to 21
+[    0.560067] pci 0002:20:00.0: bridge window [mem 0xf2300000-0xf27fffff]: assigned
+[    0.560080] pci 0002:20:00.0: ROM [mem 0xf2200000-0xf220ffff pref]: assigned
+[    0.560097] pci 0002:21:00.0: BAR 2 [mem 0xf2400000-0xf27fffff 64bit]: assigned
+[    0.560154] pci 0002:21:00.0: BAR 0 [mem 0xf2300000-0xf230ffff 64bit]: assigned
+[    0.560210] pci 0002:20:00.0: PCI bridge to [bus 21]
+[    0.560221] pci 0002:20:00.0:   bridge window [mem 0xf2300000-0xf27fffff]
+[    0.560236] pci_bus 0002:20: resource 4 [io  0x0000-0xfffff]
+[    0.560246] pci_bus 0002:20: resource 5 [mem 0xf2200000-0xf2ffffff]
+[    0.560255] pci_bus 0002:20: resource 6 [mem 0x980000000-0x9bfffffff]
+[    0.560265] pci_bus 0002:21: resource 1 [mem 0xf2300000-0xf27fffff]
+[    0.564171] pcieport 0002:20:00.0: PME: Signaling with IRQ 70
+[    0.565002] pcieport 0002:20:00.0: AER: enabled with IRQ 71
+[    0.570885] rk_gmac-dwmac fe1c0000.ethernet: IRQ sfty not found
+[    0.570938] of_net: DEBUG /ethernet@fe1c0000: MAC 0e:04:b6:19:df:46 from local-mac-address
+[    0.571789] of_net: DEBUG rockchip cpuid 413238564b00000000000000000b0417 index 1
+[    0.571799] of_net: DEBUG /ethernet@fe1c0000: unique-id would give 0e:04:b6:19:df:46 (match)
+[    0.572058] rk_gmac-dwmac fe1c0000.ethernet: supply phy not found, using dummy regulator
+[    0.572196] rk_gmac-dwmac fe1c0000.ethernet: clock input or output? (output).
+[    0.572207] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: tx_delay.
+[    0.572214] rk_gmac-dwmac fe1c0000.ethernet: set tx_delay to 0x30
+[    0.572223] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: rx_delay.
+[    0.572229] rk_gmac-dwmac fe1c0000.ethernet: set rx_delay to 0x10
+[    0.572252] rk_gmac-dwmac fe1c0000.ethernet: integrated PHY? (no).
+[    0.577320] rk_gmac-dwmac fe1c0000.ethernet: init for RGMII_ID
+[    0.577850] rk_gmac-dwmac fe1c0000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    0.577868] rk_gmac-dwmac fe1c0000.ethernet: 	DWMAC4/5
+[    0.577877] rk_gmac-dwmac fe1c0000.ethernet: DMA HW capability register supported
+[    0.577885] rk_gmac-dwmac fe1c0000.ethernet: Active PHY interface: RGMII (1)
+[    0.577893] rk_gmac-dwmac fe1c0000.ethernet: RX Checksum Offload Engine supported
+[    0.577900] rk_gmac-dwmac fe1c0000.ethernet: TX Checksum insertion supported
+[    0.577907] rk_gmac-dwmac fe1c0000.ethernet: Wake-Up On Lan supported
+[    0.577978] rk_gmac-dwmac fe1c0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    0.577989] rk_gmac-dwmac fe1c0000.ethernet: Enabled L3L4 Flow TC (entries=2)
+[    0.577998] rk_gmac-dwmac fe1c0000.ethernet: Enabled RFS Flow TC (entries=10)
+[    0.578006] rk_gmac-dwmac fe1c0000.ethernet: TSO supported
+[    0.578012] rk_gmac-dwmac fe1c0000.ethernet: TSO feature enabled
+[    0.578018] rk_gmac-dwmac fe1c0000.ethernet: SPH feature enabled
+[    0.578026] rk_gmac-dwmac fe1c0000.ethernet: Using 32/32 bits DMA host/device width
+[    1.304859] Freeing initrd memory: 28736K
+[    1.337506] mmc0: SDHCI controller on fe2e0000.mmc [fe2e0000.mmc] using ADMA
+[    1.388097] sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    1.389642] mmc0: Command Queue Engine enabled
+[    1.389670] mmc0: new HS400 Enhanced strobe MMC card at address 0001
+[    1.390675] mmcblk0: mmc0:0001 CJTD4R 58.2 GiB
+[    1.397002]  mmcblk0: p1
+[    1.397704] mmcblk0boot0: mmc0:0001 CJTD4R 4.00 MiB
+[    1.400031] mmcblk0boot1: mmc0:0001 CJTD4R 4.00 MiB
+[    1.402235] mmcblk0rpmb: mmc0:0001 CJTD4R 4.00 MiB, chardev (242:0)
+[    1.450276] rk_gmac-dwmac fe1b0000.ethernet: IRQ sfty not found
+[    1.450334] of_net: DEBUG /ethernet@fe1b0000: MAC 0e:04:b6:19:df:47 from local-mac-address
+[    1.451184] of_net: DEBUG rockchip cpuid 413238564b00000000000000000b0417 index 0
+[    1.451194] of_net: DEBUG /ethernet@fe1b0000: unique-id would give 0e:04:b6:19:df:47 (match)
+[    1.451683] rk_gmac-dwmac fe1b0000.ethernet: supply phy not found, using dummy regulator
+[    1.451819] rk_gmac-dwmac fe1b0000.ethernet: clock input or output? (output).
+[    1.451831] rk_gmac-dwmac fe1b0000.ethernet: TX delay(0x44).
+[    1.451841] rk_gmac-dwmac fe1b0000.ethernet: Can not read property: rx_delay.
+[    1.451848] rk_gmac-dwmac fe1b0000.ethernet: set rx_delay to 0x10
+[    1.451865] rk_gmac-dwmac fe1b0000.ethernet: integrated PHY? (no).
+[    1.457077] rk_gmac-dwmac fe1b0000.ethernet: init for RGMII_RXID
+[    1.457512] rk_gmac-dwmac fe1b0000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    1.457528] rk_gmac-dwmac fe1b0000.ethernet: 	DWMAC4/5
+[    1.457537] rk_gmac-dwmac fe1b0000.ethernet: DMA HW capability register supported
+[    1.457545] rk_gmac-dwmac fe1b0000.ethernet: Active PHY interface: RGMII (1)
+[    1.457553] rk_gmac-dwmac fe1b0000.ethernet: RX Checksum Offload Engine supported
+[    1.457560] rk_gmac-dwmac fe1b0000.ethernet: TX Checksum insertion supported
+[    1.457567] rk_gmac-dwmac fe1b0000.ethernet: Wake-Up On Lan supported
+[    1.457634] rk_gmac-dwmac fe1b0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.457644] rk_gmac-dwmac fe1b0000.ethernet: Enabled L3L4 Flow TC (entries=2)
+[    1.457654] rk_gmac-dwmac fe1b0000.ethernet: Enabled RFS Flow TC (entries=10)
+[    1.457661] rk_gmac-dwmac fe1b0000.ethernet: TSO supported
+[    1.457668] rk_gmac-dwmac fe1b0000.ethernet: TSO feature enabled
+[    1.457674] rk_gmac-dwmac fe1b0000.ethernet: SPH feature enabled
+[    1.457682] rk_gmac-dwmac fe1b0000.ethernet: Using 32/32 bits DMA host/device width
+[    1.605328] fan53555-regulator 2-0042: FAN53555 Option[10] Rev[1] Detected!
+[    1.606070] fan53555-regulator 0-0043: FAN53555 Option[10] Rev[1] Detected!
+[    1.606691] fan53555-regulator 0-0042: FAN53555 Option[10] Rev[1] Detected!
+[    1.611489] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier 2-0042 for /power-management@fd8d8000/power-controller/power-domain@8
+[    1.614494] platform fdab0000.npu: Adding to iommu group 10
+[    1.620068] platform fdac0000.npu: Adding to iommu group 11
+[    1.625262] platform fdad0000.npu: Adding to iommu group 12
+[    1.630433] platform fdc38000.video-codec: Adding to iommu group 13
+[    1.635608] platform fdc40000.video-codec: Adding to iommu group 14
+[    1.657648] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier spi2.0 for /power-management@fd8d8000/power-controller/power-domain@12
+[    1.672749] xhci-hcd xhci-hcd.5.auto: xHCI Host Controller
+[    1.672780] xhci-hcd xhci-hcd.5.auto: new USB bus registered, assigned bus number 3
+[    1.672930] xhci-hcd xhci-hcd.5.auto: USB0 root hub has no ports
+[    1.672950] xhci-hcd xhci-hcd.5.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    1.672996] xhci-hcd xhci-hcd.5.auto: irq 98, io mem 0xfc400000
+[    1.673217] usb usb3: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[    1.673436] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.673449] usb usb3: Product: xHCI Host Controller
+[    1.673457] usb usb3: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 xhci-hcd
+[    1.673465] usb usb3: SerialNumber: xhci-hcd.5.auto
+[    1.674247] hub 3-0:1.0: USB hub found
+[    1.674309] hub 3-0:1.0: 1 port detected
+[    1.678359] typec_fusb302 6-0022: tcpm: Unable to find pd-revision property or incorrect array size
+[    1.678422] ehci-platform fc800000.usb: EHCI Host Controller
+[    1.678434] ehci-platform fc800000.usb: new USB bus registered, assigned bus number 4
+[    1.678510] ehci-platform fc800000.usb: irq 99, io mem 0xfc800000
+[    1.680935] ehci-platform fc880000.usb: EHCI Host Controller
+[    1.680949] ehci-platform fc880000.usb: new USB bus registered, assigned bus number 5
+[    1.681035] ehci-platform fc880000.usb: irq 101, io mem 0xfc880000
+[    1.681152] ohci-platform fc840000.usb: Generic Platform OHCI controller
+[    1.681166] ohci-platform fc840000.usb: new USB bus registered, assigned bus number 6
+[    1.681243] ohci-platform fc840000.usb: irq 102, io mem 0xfc840000
+[    1.681280] ohci-platform fc8c0000.usb: Generic Platform OHCI controller
+[    1.681292] ohci-platform fc8c0000.usb: new USB bus registered, assigned bus number 7
+[    1.681357] ohci-platform fc8c0000.usb: irq 103, io mem 0xfc8c0000
+[    1.687367] typec_fusb302 6-0022: pre-reset regs: 02=40 03=20 06=08 08=07 09=07 0a=7f 0b=0f 0e=bf 0f=ff 3c=0c 3d=00 3e=00 3f=00 40=23 41=28 42=a0
+[    1.687839] typec_fusb302 6-0022: pre-reset stale RX FIFO: 0 message(s)
+[    1.688033] ehci-platform fc800000.usb: USB 2.0 started, EHCI 1.00
+[    1.688095] usb usb4: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[    1.688157] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.688162] usb usb4: Product: EHCI Host Controller
+[    1.688166] usb usb4: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 ehci_hcd
+[    1.688169] usb usb4: SerialNumber: fc800000.usb
+[    1.688194] typec_fusb302 6-0022: fusb302: sw reset
+[    1.688665] hub 4-0:1.0: USB hub found
+[    1.688696] hub 4-0:1.0: 1 port detected
+[    1.692090] typec_fusb302 6-0022: fusb302: fusb302 device ID: 0x91
+[    1.692113] typec_fusb302 6-0022: tcpm: Setting usb_comm capable false
+[    1.692125] typec_fusb302 6-0022: fusb302: pd is already off
+[    1.692135] typec_fusb302 6-0022: fusb302: vbus is already off
+[    1.692146] typec_fusb302 6-0022: fusb302: charge is already off
+[    1.692156] typec_fusb302 6-0022: fusb302: vconn is already off
+[    1.692168] typec_fusb302 6-0022: tcpm: Setting voltage/current limit 0 mV 0 mA
+[    1.692340] typec_fusb302 6-0022: tcpm: polarity 0
+[    1.692355] typec_fusb302 6-0022: tcpm: Requesting mux state 0, usb-role 0, orientation 0
+[    1.693259] typec_fusb302 6-0022: fusb302: pd header := Sink, Device
+[    1.693401] typec_fusb302 6-0022: tcpm: state change INVALID_STATE -> SRC_UNATTACHED [rev1 NONE_AMS]
+[    1.693421] typec_fusb302 6-0022: fusb302: cc1=Open, cc2=Open
+[    1.693436] typec_fusb302 6-0022: tcpm: CC1: 0 -> 0, CC2: 0 -> 0 [state SRC_UNATTACHED, polarity 0, disconnected]
+[    1.693449] typec_fusb302 6-0022: tcpm: 6-0022: registered
+[    1.693527] typec_fusb302 6-0022: tcpm: Setting usb_comm capable false
+[    1.693546] typec_fusb302 6-0022: fusb302: pd is already off
+[    1.693557] typec_fusb302 6-0022: fusb302: vbus is already off
+[    1.693568] typec_fusb302 6-0022: fusb302: charge is already off
+[    1.693578] typec_fusb302 6-0022: fusb302: vconn is already off
+[    1.693589] typec_fusb302 6-0022: tcpm: Setting voltage/current limit 0 mV 0 mA
+[    1.693615] typec_fusb302 6-0022: tcpm: polarity 0
+[    1.693626] typec_fusb302 6-0022: tcpm: Requesting mux state 0, usb-role 0, orientation 0
+[    1.694667] typec_fusb302 6-0022: fusb302: pd header := Sink, Device
+[    1.694696] typec_fusb302 6-0022: tcpm: cc:=4
+[    1.694708] typec_fusb302 6-0022: fusb302: cc := Rp-1.5
+[    1.700024] ehci-platform fc880000.usb: USB 2.0 started, EHCI 1.00
+[    1.700088] usb usb5: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[�d�1.700160] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.700165] usb usb5: Product: EHCI Host Controller
+[    1.700169] usb usb5: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 ehci_hcd
+[    1.700172] usb usb5: SerialNumber: fc880000.usb
+[    1.700748] hub 5-0:1.0: USB hub found
+[    1.700769] hub 5-0:1.0: 1 port detected
+[    1.701665] typec_fusb302 6-0022: tcpm: pending state change PORT_RESET -> PORT_RESET_WAIT_OFF @ 100 ms [rev1 NONE_AMS]
+[    1.708293] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    1.708893] of_cfs_init
+[    1.708918] of_cfs_init: OK
+[    1.709537] clk: Disabling unused clocks
+[    1.710071] PM: genpd: Disabling unused power domains
+[    1.710099] ALSA device list:
+[    1.710101]   No soundcards found.
+[    1.711512] dw-apb-uart feb50000.serial: forbid DMA for kernel console
+[    1.740237] usb usb6: New USB device found: idVendor=1d6b, idProduct=0001, bcdDevice=7.04
+[    1.740301] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.740306] usb usb6: Product: Generic Platform OHCI controller
+[    1.740309] usb usb6: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 ohci_hcd
+[    1.740311] usb usb6: SerialNumber: fc840000.usb
+[    1.740946] hub 6-0:1.0: USB hub found
+[    1.740968] hub 6-0:1.0: 1 port detected
+[    1.744230] usb usb7: New USB device found: idVendor=1d6b, idProduct=0001, bcdDevice=7.04
+[    1.744364] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.744375] usb usb7: Product: Generic Platform OHCI controller
+[    1.744382] usb usb7: Manufacturer: Linux 7.4.0-rc6-edge-rockchip64 ohci_hcd
+[    1.744389] usb usb7: SerialNumber: fc8c0000.usb
+[    1.745386] hub 7-0:1.0: USB hub found
+[    1.745426] hub 7-0:1.0: 1 port detected
+[    1.750852] Freeing unused kernel memory: 3136K
+[    1.801961] typec_fusb302 6-0022: tcpm: state change PORT_RESET -> PORT_RESET_WAIT_OFF [delayed 100 ms]
+[    1.802002] typec_fusb302 6-0022: tcpm: state change PORT_RESET_WAIT_OFF -> SRC_UNATTACHED [rev1 NONE_AMS]
+[    1.802028] typec_fusb302 6-0022: tcpm: Start toggling
+[    1.806923] Checked W+X mappings: passed, no W+X pages found
+[    1.806938] Run /init as init process
+[    1.810941] typec_fusb302 6-0022: fusb302: start drp toggling
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+[    1.948135] usb 5-1: new high-speed USB device number 2 using ehci-platform
+[    2.096218] usb 5-1: New USB device found: idVendor=05e3, idProduct=0608, bcdDevice=60.90
+[    2.097693] usb 5-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[    2.097699] usb 5-1: Product: USB2.0 Hub
+[    2.098046] input: adc-keys as /devices/platform/adc-keys/input/input1
+[    2.104029] hub 5-1:1.0: USB hub found
+[    2.104438] hub 5-1:1.0: 4 ports detected
+[    2.132558] rk_gmac-dwmac fe1b0000.ethernet end0: renamed from eth1
+[    2.132862] rk_gmac-dwmac fe1c0000.ethernet end1: renamed from eth0
+[    2.164598] rockchip-dw-pcie a40000000.pcie: host bridge /pcie@fe150000 ranges:
+[    2.164614] rockchip-dw-pcie a40000000.pcie:       IO 0x00f0100000..0x00f01fffff -> 0x00f0100000
+[    2.164623] rockchip-dw-pcie a40000000.pcie:      MEM 0x00f0200000..0x00f0ffffff -> 0x00f0200000
+[    2.164628] rockchip-dw-pcie a40000000.pcie:      MEM 0x0900000000..0x093fffffff -> 0x0900000000
+[    2.175412] rockchip-dw-pcie a40000000.pcie: iATU: unroll T, 8 ob, 8 ib, align 64K, limit 8G
+[    2.185122] rtc-hym8563 6-0051: registered as rtc0
+[    2.186136] rtc-hym8563 6-0051: setting system clock to 2026-12-14T20:26:57 UTC (1797280017)
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... [    2.241438] raid6: using neon recovery algorithm
+[    2.281476] raid6: int64x1  gen()   656 MB/s
+[    2.296763] raid6: int64x2  gen()  1731 MB/s
+[    2.322982] raid6: int64x4  gen()  1002 MB/s
+[    2.351166] raid6: int64x8  gen()   936 MB/s
+[    2.357538] raid6: neonx1   gen()  4124 MB/s
+[    2.360179] raid6: neonx2   gen() 10082 MB/s
+[    2.362305] raid6: neonx4   gen() 12379 MB/s
+[    2.364436] raid6: neonx8   gen() 12349 MB/s
+[    2.364437] raid6: using algorithm neonx4 gen() 12379 MB/s
+[    2.365757] raid6: .... xor() 9988 MB/s, rmw enabled
+[    2.367375] xor: measuring software checksum speed
+[    2.367785]    neon            : 32122 MB/sec
+[    2.368363]    32regs          : 22776 MB/sec
+[    2.368929]    8regs           : 23200 MB/sec
+[    2.368930] xor: using function: neon (32122 MB/sec)
+[    2.398427] Btrfs loaded, zoned=yes, fsverity=yes
+Scanning for Btrfs filesystems
+done.
+[    2.476131] rockchip-dw-pcie a40000000.pcie: PCIe Gen.3 x4 link up
+[    2.476320] rockchip-dw-pcie a40000000.pcie: PCI host bridge to bus 0000:00
+[    2.476336] pci_bus 0000:00: root bus resource [bus 00-0f]
+[    2.476350] pci_bus 0000:00: root bus resource [io  0x100000-0x1fffff] (bus address [0xf0100000-0xf01fffff])
+[    2.476359] pci_bus 0000:00: root bus resource [mem 0xf0200000-0xf0ffffff]
+[    2.476367] pci_bus 0000:00: root bus resource [mem 0x900000000-0x93fffffff]
+[    2.476402] pci 0000:00:00.0: [1d87:3588] type 01 class 0x060400 PCIe Root Port
+[    2.476424] pci 0000:00:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    2.476435] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.476445] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    2.476453] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    2.476464] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    2.476515] pci 0000:00:00.0: supports D1 D2
+[    2.476521] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    2.477771] pci 0000:00:00.0: Adding to iommu group 15
+Begin: Waiting for root file system ... [    2.490534] pci_bus 0000:01: busn_res: can not insert [bus 01-ff] under [bus 00-0f] (conflicts with (null) [bus 00-0f])
+[    2.490619] pci 0000:01:00.0: [15b7:501a] type 00 class 0x010802 PCIe Endpoint
+[    2.490735] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x00003fff 64bit]
+[    2.490750] pci 0000:01:00.0: BAR 4 [mem 0x00000000-0x000000ff 64bit]
+[    2.491423] pci 0000:01:00.0: Adding to iommu group 15
+[    2.500067] pci 0000:01:00.0: ASPM: default states L1
+[    2.500102] pci 0000:00:00.0: bridge window [mem 0xf0200000-0xf02fffff]: assigned
+[    2.500106] pci 0000:00:00.0: ROM [mem 0xf0300000-0xf030ffff pref]: assigned
+[    2.500110] pci 0000:01:00.0: BAR 0 [mem 0xf0200000-0xf0203fff 64bit]: assigned
+[    2.500132] pci 0000:01:00.0: BAR 4 [mem 0xf0204000-0xf02040ff 64bit]: assigned
+[    2.500154] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.500156] pci 0000:00:00.0:   bridge window [mem 0xf0200000-0xf02fffff]
+[    2.500160] pci_bus 0000:00: resource 4 [io  0x100000-0x1fffff]
+[    2.500162] pci_bus 0000:00: resource 5 [mem 0xf0200000-0xf0ffffff]
+[    2.500164] pci_bus 0000:00: resource 6 [mem 0x900000000-0x93fffffff]
+[    2.500166] pci_bus 0000:01: resource 1 [mem 0xf0200000-0xf02fffff]
+[    2.501195] pcieport 0000:00:00.0: PME: Signaling with IRQ 121
+[    2.501620] pcieport 0000:00:00.0: AER: enabled with IRQ 122
+[    2.502256] nvme nvme0: pci function 0000:01:00.0
+[    2.502274] nvme 0000:01:00.0: enabling device (0000 -> 0002)
+[    2.513089] hwmon hwmon8: temp1_input not attached to any thermal zone
+[    2.513125] nvme nvme0: passthrough uses implicit buffer lengths
+[    2.535501] nvme nvme0: allocated 128 MiB host memory buffer (1 segment).
+[    2.541046] nvme nvme0: 8/0/0 default/read/poll queues
+[    2.548488]  nvme0n1: p1
+Begin: Running /scripts/local-block ... done.
+done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/nvme0n1p1] fsck.ext4 -a -C0 /dev/nvme0n1p1
+armbi_root: clean, 51033/60212160 files, 5082938/244186545 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... [    3.589231] EXT4-fs (nvme0n1p1): mounted filesystem 9f003f07-c08d-4335-b968-02ea44b22bf8 ro with writeback data mode. Quota mode: none.
+GROWROOT: NOCHANGE: partition 1 is size 1953492367. it cannot be grown
+done.
+Begin: Running /scripts/init-bottom ... done.
+[    3.847088] systemd[1]: Inserted module 'autofs4'
+
+Welcome to Armbian-armsurvivors 26.12.14-2216 trixie!
+
+[    3.912126] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    3.912148] systemd[1]: Detected architecture arm64.
+[    3.925377] systemd[1]: Hostname set to <mekotronics-r58x-pro>.
+[    4.016652] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    4.238858] systemd[1]: Condition check resulted in dev-ttyS2.device - /dev/ttyS2 being skipped.
+[    4.240318] systemd[1]: Queued start job for default target graphical.target.
+[  OK  ] Created slice system-getty.slice    4.243696] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+m - Slice /system/getty.
+[  OK  ] Created slice system-modprobe.slice - Slice /system/modprobe.
+[    4.252439] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[  OK  ] Created slice system-serial\x2dget…slice - Slice /system/serial-getty.
+[    4.261948] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[  OK  ] Created slice user.slice - User and Session Slice.
+[    4.269590] systemd[1]: Created slice user.slice - User and Session Slice.
+[  OK  ] Started systemd-ask-password-conso…equests to Console Directory Watch.
+[    4.276638] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Started systemd-ask-password-wall.…d Requests to Wall Directory Watch.
+[    4.284665] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[  OK  ] Set up automount proc-sys-fs-binfm�[    4.293083] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+��ormats File System Automount Point.
+[  OK  ] Reached target paths.target - Path Units.
+[    4.300406] systemd[1]: Reached target paths.target - Path Units.
+[    4.301858] systemd[1]: Reached target slices.target - Slice Units.
+[  OK  ] Reached target slices.target - Slice Units.
+[  OK  ] Reached target swap.target - Swaps.
+[  OK  ] Listening on dm-event.socket - [    4.308446] systemd[1]: Reached target swap.target - Swaps.
+[    4.310215] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+Device-mapper event daemon FIFOs.
+[  OK  ] Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[    4.320530] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[  OK  ] Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[    4.345732] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[  OK  ] Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    4.354661] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[  OK  ] Listening on systemd-initctl.socke…- initctl Compatibility Named Pipe.
+[    4.364842] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[  OK  ] Listening on systemd-journald-dev-…socket - Journal Socket (/dev/log).
+[    4.372896] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[  OK  ] Listening on systemd-journald.socket - Journal Sockets.
+[    4.380943] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[  OK  ] Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[    4.389043] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[  OK  ] Listening on systemd-udevd-control.socket - udev Control Socket.
+[    4.396442] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.396537] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.397034] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[  OK  ] Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    4.404713] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+         Mounting dev-hugepages.mount - Huge Pages File System...
+[    4.416565] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    4.421232] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    4.429838] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    4.442203] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting sys-kernel-tracing.mount - Kernel[    4.451399] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+ Trace File System...
+         Starting blk-availability.service - Availability of block devices...
+[    4.460107] systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS skipped, unmet condition check ConditionPathExists=/etc/krb5.keytab
+[    4.461658] systemd[1]: Starting blk-availability.service - Availability of block devices...
+         Starting keyboard-setup.service - Set the console keyboard layout...
+[    4.472391] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+         Starting kmod-static-nodes.service…eate [    4.487724] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+List of Static Device Nodes...
+         Starting lvm2-monitor.service - Mo…ing dmeventd or progress polling...
+[    4.502755] systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+         Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    4.510795] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting modprobe@drm.service - Load Kernel Module drm...
+[    4.518804] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+[    4.525850] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    4.533449] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting systemd-journald.service - Journal Service...
+[    4.540152] systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+[    4.540247] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathExists=!/run/initramfs/fsck-root
+[    4.540273] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.543005] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting systemd-modules-load.service - Load Kernel Modules...
+[    4.550539] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting systemd-remount-fs.servic…unt Root and Kernel File Systems...
+[    4.556035] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.557187] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting systemd-time-wait-sync.se…t Until Kernel Time Synchronized...
+[    4.565146] systemd[1]: Starting systemd-time-wait-sync.service - Wait Until Kernel Time Synchronized...
+[    4.569856] systemd-journald[328]: Collecting audit messages is disabled.
+         Starting systemd-udev-load-credent…Load udev Rules from Credentials...
+[    4.572826] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.575318] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+         Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    4.586316] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[  OK  ] Mounted dev-hugepages.mount - Huge Pages File System.
+[    4.594261] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[  OK  ] Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    4.600211] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[  OK  ] Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    4.608298] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    4.609203] EXT4-fs (nvme0n1p1): re-mounted 9f003f07-c08d-4335-b968-02ea44b22bf8 r/w.
+[  OK  ] Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    4.616840] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[  OK  ] Started systemd-journald.service - Journal Service.
+[    4.624239] systemd[1]: Started systemd-journald.service - Journal Service.
+[  OK  ] Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[  OK  ] Finished blk-availability.service - Availability of block devices.
+[  OK  ] Finished keyboard-setup.service - Set the console keyboard layout.
+[  OK  ] Finished kmod-static-nodes.service…Create List of Static Device Nodes.
+[  OK  ] Finished modprobe@configfs.service - Load Kernel Module configfs.
+[  OK  ] Finished modprobe@drm.service - Load Kernel Module drm.
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[  OK  ] Finished modprobe@fuse.service - Load Kernel Module fuse.
+[  OK  ] Finished systemd-modules-load.service - Load Kernel Modules.
+[  OK  ] Finished systemd-remount-fs.servic…mount Root and Kernel File Systems.
+[  OK  ] Finished systemd-udev-load-credent…- Load udev Rules from Credentials.
+         Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+         Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Starting cloud-init-main.service - Cloud-init: Single Process...
+         Starting systemd-journal-flush.ser…sh Journal to Persistent Storage...
+         Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    4.767535] systemd-journald[328]: Received client request to flush runtime journal.
+         Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting systemd-tmpfiles-setup-de… Device Nodes in /dev gracefully...
+[  OK  ] Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[  OK  ] Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[  OK  ] Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    4.811934] random: crng init done
+[  OK  ] Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[  OK  ] Finished systemd-journal-flush.ser…lush Journal to Persistent Storage.
+[  OK  ] Finished systemd-sysctl.service - Apply Kernel Variables.
+[  OK  ] Finished systemd-tmpfiles-setup-de…ic Device Nodes in /dev gracefully.
+[  OK  ] Finished lvm2-monitor.service - Mo…using dmeventd or progress polling.
+         Starting systemd-resolved.service - Network Name Resolution...
+         Starting systemd-timesyncd.service - Network Time Synchronization...
+         Starting systemd-tmpfiles-setup-de…eate Static Device Nodes in /dev...
+[  OK  ] Finished systemd-tmpfiles-setup-de…Create Static Device Nodes in /dev.
+[  OK  ] Reached target local-fs-pre.target…Preparation for Local File Systems.
+         Starting systemd-udevd.service - R…ager for Device Events and Files...
+[  OK  ] Started systemd-timesyncd.service - Network Time Synchronization.
+[  OK  ] Started systemd-resolved.service - Network Name Resolution.
+[  OK  ] Reached target nss-lookup.target - Host and Network Name Lookups.
+[  OK  ] Reached target time-set.target - System Time Set.
+[  OK  ] Started systemd-udevd.service - Ru…anager for Device Events and Files.
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    5.237394] rockchip-drm display-subsystem: bound fdd90000.vop (ops 0xffffa22d12498e30)
+[    5.251602] mc: Linux media interface: v0.10
+[    5.251959] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    5.263702] panthor fb000000.gpu: [drm] clock rate = 200000000
+[    5.265582] panthor fb000000.gpu: [drm] Mali-G610 id 0xa867 major 0x0 minor 0x0 status 0x5
+[    5.265594] panthor fb000000.gpu: [drm] Features: L2:0x7120306 Tiler:0x809 Mem:0x301 MMU:0x2830 AS:0xff
+[    5.265599] panthor fb000000.gpu: [drm] shader_present=0x50005 l2_present=0x1 tiler_present=0x1
+[    5.266821] videodev: Linux video capture interface: v2.00
+[    5.269557] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    5.269762] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    5.277562] panthor fb000000.gpu: [drm] Firmware protected mode entry is not supported, ignoring
+[    5.277625] panthor fb000000.gpu: [drm] Firmware git sha: 95a25d71030715381f33105394285e1dcc860a65
+[    5.278149] panthor fb000000.gpu: [drm] CSF FW using interface v1.5.0, Features 0x0 Instrumentation features 0x71
+[    5.278826] panthor fb000000.gpu: [drm] Using Transparent Hugepage
+[    5.280030] [drm] Initialized rocket 0.0.0 for rknn on minor 0
+[    5.280127] [drm] Initialized panthor 1.9.0 for fb000000.gpu on minor 1
+[    5.281846] rockchip-rga fdb60000.rga: HW Version: 0x03.00
+[    5.282179] rkvdec fdc40000.video-codec: missing multi-core support, ignoring this instance
+[    5.282567] usbcore: registered new interface driver brcmfmac
+[    5.282630] brcmfmac 0002:21:00.0: enabling device (0000 -> 0002)
+[    5.283012] rockchip-rga fdb60000.rga: Registered rockchip-rga as /dev/video1
+[  OK  ] Reached target usb-gadget.target    5.283116] rockchip-rga fdb70000.rga: missing multi-core support, ignoring this instance
+[    5.283247] rockchip-rga fdb80000.rga: HW Version: 0x03.02
+[    5.283570] rockchip-rga fdb80000.rga: Registered rockchip-rga as /dev/video2
+[    5.284008] rocket fdab0000.npu: Rockchip NPU core 0 version: 1179210309
+[    5.286183] rocket fdac0000.npu: Rockchip NPU core 1 version: 1179210309
+[    5.286252] snps_hdmirx fdee0000.hdmi_receiver: assigned reserved memory node hdmi-receiver-cma
+[    5.287462] rocket fdad0000.npu: Rockchip NPU core 2 version: 1179210309
+[    5.289670] hantro-vpu fdb50000.video-codec: registered rockchip,rk3328-vpu-dec as /dev/video4
+[    5.290263] hantro-vpu fdba0000.video-codec: registered rockchip,rk3588-vepu121-enc as /dev/video5
+[    5.290425] hantro-vpu fdba4000.video-codec: missing multi-core support, ignoring this instance
+[    5.290475] hantro-vpu fdba8000.video-codec: missing multi-core support, ignoring this instance
+[    5.290517] hantro-vpu fdbac000.video-codec: missing multi-core support, ignoring this instance
+[    5.291750] hantro-vpu fdc70000.video-codec: registered rockchip,rk3588-av1-vpu-dec as /dev/video6
+m - Hardware activated USB gadget.
+[    5.317982] input: rk805 pwrkey as /devices/platform/feb20000.spi/spi_master/spi2/spi2.0/rk805-pwrkey.4.auto/input/input2
+[    5.319110] lcd-vk2c21 segment-lcd: I2C bitbang @ ~100000 Hz, half-period 5000 ns
+[    5.327225] lcd-vk2c21 segment-lcd: VK2C21 segment LCD ready
+[    5.356195] rockchip-drm display-subsystem: bound fde50000.dp (ops 0xffffa22d124a3f80)
+[    5.372350] Bluetooth: Core ver 2.22
+[    5.372381] NET: Registered PF_BLUETOOTH protocol family
+[    5.372383] Bluetooth: HCI device and connection manager initialized
+[    5.372388] Bluetooth: HCI socket layer initialized
+[    5.372391] Bluetooth: L2CAP socket layer initialized
+[    5.372394] Bluetooth: SCO socket layer initialized
+[    5.384433] Bluetooth: HCI UART driver ver 2.3
+[    5.384439] Bluetooth: HCI UART protocol H4 registered
+[    5.384440] Bluetooth: HCI UART protocol BCSP registered
+[    5.384467] Bluetooth: HCI UART protocol LL registered
+[    5.384468] Bluetooth: HCI UART protocol ATH3K registered
+[    5.384476] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[    5.384558] Bluetooth: HCI UART protocol Intel registered
+[    5.384943] Bluetooth: HCI UART protocol Broadcom registered
+[    5.384957] Bluetooth: HCI UART protocol QCA registered
+[    5.384964] Bluetooth: HCI UART protocol AG6XX registered
+[    5.384972] Bluetooth: HCI UART protocol Marvell registered
+[    5.389341] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43752-pcie for chip BCM43752/2
+[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+[    5.393885] of_net: DEBUG /pcie@fe170000/pcie@0,0/wifi@0,0: no MAC, last tried unique-id: -2
+[  OK  ] Started cloud-init-main.service - Cloud-init: Single Process.
+         Starting cloud-init-local.service …-init: Local Stage (pre-network)...
+[    5.472590] rockchip-drm display-subsystem: bound fde60000.dp (ops 0xffffa22d124a3f80)
+[    5.474476] dwhdmiqp-rockchip fde80000.hdmi: registered DesignWare HDMI QP I2C bus driver
+[    5.474950] rockchip-drm display-subsystem: bound fde80000.hdmi (ops 0xffffa22d124a2140)
+[    5.475720] [drm] Initialized rockchip 1.0.0 for display-subsystem on minor 0
+[    5.475798] rockchip-drm display-subsystem: [drm] Cannot find any crtc or sizes
+[    5.476647] rockchip-i2s-tdm fddf0000.i2s: using zero-initialized flat cache, this may cause unexpected behavior
+[    5.476841] rockchip-drm display-subsystem: [drm] Cannot find any crtc or sizes
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    5.549164] cloud-init[488]: Cloud-init v. 25.1.4 running 'init-local' at Mon, 14 Dec 2026 20:27:00 +0000. Up 5.52 seconds.
+[    5.557255] cloud-init[488]: log_util.py[DEBUG]: Cloud-init v. 25.1.4 running 'init-local' at Mon, 14 Dec 2026 20:27:00 +0000. Up 5.52 seconds.
+[    5.564431] cloud-init[488]: main.py[INFO]: PID [1] started cloud-init 'init-local'.
+[    5.572700] cloud-init[488]: main.py[DEBUG]: No kernel command line url found.
+[    5.580804] cloud-init[488]: main.py[DEBUG]: Closing stdin
+[    5.581958] cloud-init[488]: util.py[DEBUG]: Writing to /var/log/cloud-init.log - ab: [640] 0 bytes
+[    5.588455] cloud-init[488]: util.py[DEBUG]: Changing the ownership of /var/log/cloud-init.log to 0:4
+         Mounting tmp.mount - /tmp...
+[    5.596248] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/python-version (quiet=False)
+[  OK  ] Finished cloud-init-local.service …ud-init: Local Stage (pre-network).
+[    5.616290] cloud-init[488]: util.py[DEBUG]: Reading 4 bytes from /var/lib/cloud/data/python-version
+[  OK  ] Mounted tmp.mount - /tmp.
+[    5.647271] brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)
+[    5.647516] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43752/2 wl0: Jul 12 2022 18:54:54 version 18.35.387.23.146 (g412cc5ec) FWID 01-93c53be6
+[    5.636308] cloud-init[488]: util.py[DEBUG]: Attempting to remove /var/lib/cloud/instance/boot-finished
+[    5.652340] cloud-init[488]: handlers.py[DEBUG]: start: init-local/check-cache: attempting to read from cache [check]
+[    5.660332] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/obj.pkl (quiet=False)
+[    5.668211] cloud-init[488]: util.py[DEBUG]: Reading 24558 bytes from /var/lib/cloud/instance/obj.pkl
+[  OK  ] Reached target bluetooth.target - Bluetooth Support.
+[    5.668404] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/seed/nocloud/meta-data (quiet=False)
+[  OK  ] Reached target network-pre.target - Preparation for Network.
+[    5.676704] cloud-init[488]: util.py[DEBUG]: Reading 305 bytes from /var/lib/cloud/seed/nocloud/meta-data
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+[    5.702936] brcmfmac 0002:21:00.0 wlP2p33s0: renamed from wlan0
+[    5.692232] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 305 with allowed root types (<class 'dict'>,)
+[  OK  ] Reached target local-fs.target - Local File Systems.
+[    5.708388] cloud-init[488]: stages.py[DEBUG]: restored from checked cache: DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud]
+[  OK  ] Listening on systemd-sysext.socket… System Extension Image Management.
+[    5.716589] cloud-init[488]: handlers.py[DEBUG]: finish: init-local/check-cache: SUCCESS: restored from checked cache: DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud]
+         Starting console-setup.service - Set console font and keymap...
+[    5.745929] Bluetooth: hci0: BCM: chip id 159
+[    5.746466] Bluetooth: hci0: BCM: features 0x0f
+[    5.732339] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[    5.749087] Bluetooth: hci0: BCM4362A2
+[    5.749105] Bluetooth: hci0: BCM4362A2 (000.017.017) build 0000
+[    5.750079] Bluetooth: hci0: BCM4362A2 'brcm/BCM4362A2.hcd' Patch
+         Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+[    5.748441] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[    5.748562] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+         Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+[    5.766105] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+         Starting systemd-networkd.service - Network Configuration...
+[    5.780386] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+         Starting systemd-tmpfiles-setup.se…ate System Files and Directories...
+[    5.800362] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[    5.808397] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[  OK  ] Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+[    5.816440] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[    5.826099] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    5.832312] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[    5.852223] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[  OK  ] Finished console-setup.service - Set console font and keymap.
+[    5.852463] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[    5.855258] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[    5.860264] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+         Mounting proc-sys-fs-binfmt_misc.m…cutable File Formats File System...
+[    5.868161] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[  OK  ] Finished systemd-tmpfiles-setup.se…reate System Files and Directories.
+[    5.888461] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[    5.888687] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+         Mounting run-rpc_pipefs.mount - RPC Pipe File System...
+[    5.896579] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[    5.916288] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+         Starting rpcbind.service - RPC bind portmap service...
+[    5.916493] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[  OK  ] Mounted proc-sys-fs-binfmt_misc.mo…xecutable File Formats File System.
+[    5.932544] cloud-init[488]: util.py[DEBUG]: Reading from /etc/hosts (quiet=False)
+[  OK  ] Started rpcbind.service - RPC bind portmap service.
+[    5.948291] cloud-init[488]: util.py[DEBUG]: Reading 230 bytes from /etc/hosts
+[  OK  ] Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[    5.956240] cloud-init[488]: util.py[DEBUG]: Writing to /run/cloud-init/cloud-id-nocloud - wb: [644] 8 bytes
+[    5.968309] cloud-init[488]: util.py[DEBUG]: Creating symbolic link from '/run/cloud-init/cloud-id' => '/run/cloud-init/cloud-id-nocloud'
+[  OK  ] Reached target rpcbind.target - RPC Port Mapper.
+[    5.981494] RPC: Registered named UNIX socket transport module.
+[    5.981499] RPC: Registered udp transport module.
+[    5.981500] RPC: Registered tcp transport module.
+[    5.981501] RPC: Registered tcp-with-tls transport module.
+[    5.968461] cloud-init[488]: atomic_helper.py[DEBUG]: Atomica[    5.981502] RPC: Registered tcp NFSv4.1 backchannel transport module.
+lly writing to file /run/cloud-init/instance-data-sensitive.json (via temporary file /run/cloud-init/tmpj_jt2wzq) - w: [600] 12272 bytes/chars
+[  OK  ] Mounted run-rpc_pipefs.mount - RPC Pipe File System.
+[    5.989608] sh[480]: Completed socket interaction for boot stage local
+[  OK  ] Reached target rpc_pipefs.target.
+[    5.998790] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /run/cloud-init/instance-data.json (via temporary file /run/cloud-init/tmp43m5is60) - w: [644] 1669 bytes/chars
+[    6.000765] cloud-init[488]: stages.py[INFO]: Instance link already exists, not recreating it.
+         Starting nfs-blkmap.service - pNFS block layout mapping daemon...
+[    6.025603] rk_gmac-dwmac fe1c0000.ethernet end1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    6.026566] rk_gmac-dwmac fe1c0000.ethernet end1: Register MEM_TYPE_PAGE_POOL RxQ-1
+[    6.008521] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/datasource (quiet=False)
+[  OK  ] Reached target nfs-client.target - NFS client services.
+[  OK  ] Reached target remote-fs-pre.targe…reparation for Remote File Systems.
+[    6.021601] cloud-init[488]: util.py[DEBUG]: Reading 72 bytes from /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/datasource
+[  OK  ] Reached target remote-fs.target - Remote File Systems.
+[    6.028426] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/datasource - wb: [644] 72 bytes
+[  OK  ] Started systemd-networkd.service - Network Configuration.
+[    6.052926] rk_gmac-dwmac fe1c0000.ethernet end1: PHY [stmmac-1:01] driver [RTL8211F Gigabit Ethernet] (irq=POLL)
+[    6.054850] dwmac4: Master AXI performs any burst length
+[    6.054868] rk_gmac-dwmac fe1c0000.ethernet end1: No Safety Features support found
+[    6.055311] rk_gmac-dwmac fe1c0000.ethernet end1: IEEE 1588-2008 Advanced Timestamp supported
+[    6.055524] rk_gmac-dwmac fe1c0000.ethernet end1: registered PTP clock
+[    6.055528] rk_gmac-dwmac fe1c0000.ethernet end1: configuring for phy/rgmii-id link mode
+[    6.042238] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/data/previous-datasource - wb: [644] 72 bytes
+[  OK  ] Started nfs-blkmap.service - pNFS block layout mapping daemon.
+[    6.052411] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/instance-id (quiet=False)
+         Starting systemd-networkd-persiste…tent Storage in systemd-networkd...
+[    6.076209] cloud-init[488]: util.py[DEBUG]: Reading 29 bytes from /var/lib/cloud/data/instance-id
+[    6.084893] rk_gmac-dwmac fe1b0000.ethernet end0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    6.086690] rk_gmac-dwmac fe1b0000.ethernet end0: Register MEM_TYPE_PAGE_POOL RxQ-1
+         Starting systemd-networkd-wait-onl…ait for Network to be Configured...
+[    6.088253] cloud-init[488]: stages.py[DEBUG]: previous iid found to be arm2023_mekotronics-r58x-pro
+[    6.096415] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/data/instance-id - wb: [644] 29 bytes
+[    6.117040] rk_gmac-dwmac fe1b0000.ethernet end0: PHY [stmmac-0:01] driver [RTL8211F Gigabit Ethernet] (irq=POLL)
+[    6.119106] dwmac4: Master AXI performs any burst length
+[    6.119128] rk_gmac-dwmac fe1b0000.ethernet end0: No Safety Features support found
+[    6.119865] rk_gmac-dwmac fe1b0000.ethernet end0: IEEE 1588-2008 Advanced Timestamp supported
+[    6.112300] cloud-init[488]: util.py[DEBUG]: Writing to /run/[    6.120648] rk_gmac-dwmac fe1b0000.ethernet end0: registered PTP clock
+[    6.120656] rk_gmac-dwmac fe1b0000.ethernet end0: configuring for phy/rgmii-rxid link mode
+cloud-init/.instance-id - wb: [644] 29 bytes
+[    6.124786] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/data/previous-instance-id - wb: [644] 29 bytes
+[    6.132918] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instance/obj.pkl - wb: [400] 24567 bytes
+[    6.140376] cloud-init[488]: stages.py[INFO]: Not re-loading configuration, instance id and datasource have not changed.
+[    6.148274] cloud-init[488]: main.py[DEBUG]: [local] init will now be targeting instance id: arm2023_mekotronics-r58x-pro. new=False
+[  OK  ] Finished systemd-networkd-persiste…istent Storage in systemd-networkd.
+[    6.149684] cloud-init[488]: stages.py[DEBUG]: Using distro class <class 'cloudinit.distros.debian.Distro'>
+[    6.168621] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/end0/address (quiet=False)
+[    6.180634] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/end0/address
+[    6.192510] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/lo/address (quiet=False)
+[    6.204595] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/lo/address
+[    6.212403] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/end1/address (quiet=False)
+[    6.220661] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/end1/address
+[    6.228483] cloud-init[488]: stages.py[DEBUG]: network config disabled by system_cfg
+[    6.240303] cloud-init[488]: stages.py[INFO]: network config is disabled by system_cfg
+[    6.261294] cloud-init[488]: main.py[DEBUG]: Network connectivity determined necessary for cloud-init's network stage. Reason: non-cloud-config user data found in user data
+[    6.272200] cloud-init[488]: main.py[DEBUG]: [local] Exiting. datasource DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud] not in local mode.
+[    6.273750] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[    6.280556] cloud-init[488]: util.py[DEBUG]: Reading 11 bytes from /proc/uptime
+[    6.281885] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpoeiarkmj) - w: [644] 533 bytes/chars
+[    6.292489] cloud-init[488]: performance.py[DEBUG]: cloud-init stage: 'init-local' took 0.119 seconds
+[    6.304373] cloud-init[488]: handlers.py[DEBUG]: finish: init-local: SUCCESS: searching for local datasources
+[    6.312633] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Waiting on external services to complete before starting the network stage.)
+[    7.126495] Bluetooth: hci0: BCM: features 0x0f
+[    7.130979] Bluetooth: hci0: BCM43752A2 UART 37.4MHz Ampak AP6398 sLNA iLNA CL1 [Version: 1012.1017]
+[    7.130999] Bluetooth: hci0: BCM4362A2 (000.017.017) build 1017
+[   10.185962] rk_gmac-dwmac fe1c0000.ethernet end1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   10.253640] rk_gmac-dwmac fe1b0000.ethernet end0: Link is Up - 1Gbps/Full - flow control rx/tx
+[  OK  ] Finished systemd-networkd-wait-onl… Wait for Network to be Configured.
+[   15.593028] rockchip-pm-domain fd8d8000.power-management:power-controller: sync_state() pending due to fdb70000.rga
+[   15.593071] rockchip-pm-domain fd8d8000.power-management:power-controller: sync_state() pending due to fdba4000.video-codec
+[   15.593093] rockchip-pm-domain fd8d8000.power-management:power-controller: sync_state() pending due to fdba8000.video-codec
+[   15.593113] rockchip-pm-domain fd8d8000.power-management:power-controller: sync_state() pending due to fdbac000.video-codec
+[   15.593136] rockchip-pm-domain fd8d8000.power-management:power-controller: sync_state() pending due to fdc40000.video-codec
+[  OK  ] Finished systemd-time-wait-sync.se…ait Until Kernel Time Synchronized.
+[  OK  ] Reached target time-sync.target - System Time Synchronized.
+         Starting cloud-init-network.service - Cloud-init: Network Stage...
+[   16.423505] cloud-init[488]: performance.py[DEBUG]: Waiting to start stage network took 10.828 seconds
+[   16.436671] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Running (network stage))
+[   16.444437] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   16.446377] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   16.456883] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   16.464807] cloud-init[488]: handlers.py[DEBUG]: start: init-network: searching for network datasources
+[   16.472509] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   16.484312] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   16.492471] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[   16.494063] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[   16.500792] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[   16.508840] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   16.511319] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[   16.513475] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   16.515506] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   16.517442] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[   16.524521] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[   16.532739] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   16.540530] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   16.548902] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   16.556643] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   16.558686] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   16.564841] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   16.572922] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   16.580701] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   16.588377] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   16.596233] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/status.json (quiet=False)
+[   16.604368] cloud-init[488]: util.py[DEBUG]: Reading 533 bytes from /var/lib/cloud/data/status.json
+[   16.612355] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   16.620292] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   16.628296] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpckfthefw) - w: [644] 536 bytes/chars
+[   16.630117] cloud-init[488]: util.py[DEBUG]: Creating symbolic link from '/run/cloud-init/status.json' => '../../var/lib/cloud/data/status.json'
+[   16.640404] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   16.648543] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   16.656226] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   16.664345] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   16.672528] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[   16.680239] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[   16.688201] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[   16.696353] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   16.704415] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[   16.706457] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   16.708470] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   16.716583] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[   16.724438] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[   16.732799] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   16.744416] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   16.752569] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   16.760266] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   16.772533] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   16.784249] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   16.792182] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   16.800240] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   16.808250] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   16.820315] cloud-init[488]: Cloud-init v. 25.1.4 running 'init' at Mon, 14 Dec 2026 20:27:11 +0000. Up 16.44 seconds.
+[   16.828345] cloud-init[488]: log_util.py[DEBUG]: Cloud-init v. 25.1.4 running 'init' at Mon, 14 Dec 2026 20:27:11 +0000. Up 16.44 seconds.
+[   16.829758] cloud-init[488]: main.py[INFO]: PID [1] started cloud-init 'init'.
+[   16.836210] cloud-init[488]: main.py[DEBUG]: No kernel command line url found.
+[   16.848316] cloud-init[488]: util.py[DEBUG]: Writing to /var/log/cloud-init.log - ab: [640] 0 bytes
+[   16.856312] cloud-init[488]: util.py[DEBUG]: Changing the ownership of /var/log/cloud-init.log to 0:4
+[   16.868264] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/python-version (quiet=False)
+[   16.876443] cloud-init[488]: util.py[DEBUG]: Reading 4 bytes from /var/lib/cloud/data/python-version
+[   16.884566] cloud-init[488]: main.py[DEBUG]: Will wait for network connectivity before continuing
+[   16.892361] cloud-init[488]: stages.py[DEBUG]: Using distro class <class 'cloudinit.distros.debian.Distro'>
+[   16.900285] cloud-init[488]: subp.py[DEBUG]: Running command ['ip', '--json', 'addr'] with allowed return codes [0] (shell=False, capture=True)
+[   16.908413] cloud-init[488]: performance.py[DEBUG]: Running ['ip', '--json', 'addr'] took 0.016 seconds
+[   16.916511] cloud-init[488]: subp.py[DEBUG]: Running command ['ip', '-o', 'route', 'list'] with allowed return codes [0] (shell=False, capture=True)
+[   16.924651] cloud-init[488]: subp.py[DEBUG]: Running command ['ip', '--oneline', '-6', 'route', 'list', 'table', 'all'] with allowed return codes [0, 1] (shell=False, capture=True)
+[   16.932545] cloud-init[488]: ci-info: ++++++++++++++++++++++++++++++++++++++++++++++Net device info++++++++++++++++++++++++++++++++++++++++++++++
+[   16.940371] cloud-init[488]: ci-info: +-----------+-------+----------------------------------------+---------------+--------+-------------------+
+[   16.952276] cloud-init[488]: ci-info: |   Device  |   Up  |                Address                 |      Mask     | Scope  |     Hw-Address    |
+[   16.960294] cloud-init[488]: ci-info: +-----------+-------+----------------------------------------+---------------+--------+-------------------+
+[   16.968434] cloud-init[488]: ci-info: |    end0   |  True |             192.168.66.175             | 255.255.255.0 | global | 0e:04:b6:19:df:47 |
+[   16.980715] cloud-init[488]: ci-info: |    end0   |  True |        2a02:a466:4d7a::1ed/128         |       .       | global | 0e:04:b6:19:df:47 |
+[   16.992510] cloud-init[488]: ci-info: |    end0   |  True |        fd00:dead:beef::1ed/128         |       .       | global | 0e:04:b6:19:df:47 |
+[   17.000345] cloud-init[488]: ci-info: |    end0   |  True | 2a02:a466:4d7a:0:c04:b6ff:fe19:df47/64 |       .       | global | 0e:04:b6:19:df:47 |
+[   17.008236] cloud-init[488]: ci-info: |    end0   |  True | fd00:dead:beef:0:c04:b6ff:fe19:df47/64 |       .       | global | 0e:04:b6:19:df:47 |
+[   17.016501] cloud-init[488]: ci-info: |    end0   |  True |      fe80::c04:b6ff:fe19:df47/64       |       .       |  link  | 0e:04:b6:19:df:47 |
+[   17.025670] cloud-init[488]: ci-info: |    end1   |  True |             192.168.66.174             | 255.255.255.0 | global | 0e:04:b6:19:df:46 |
+[   17.032356] cloud-init[488]: ci-info: |    end1   |  True |        2a02:a466:4d7a::1ec/128         |       .       | global | 0e:04:b6:19:df:46 |
+[   17.040705] cloud-init[488]: ci-info: |    end1   |  True |        fd00:dead:beef::1ec/128         |       .       | global | 0e:04:b6:19:df:46 |
+[   17.048328] cloud-init[488]: ci-info: |    end1   |  True | 2a02:a466:4d7a:0:c04:b6ff:fe19:df46/64 |       .       | global | 0e:04:b6:19:df:46 |
+[   17.056166] cloud-init[488]: ci-info: |    end1   |  True | fd00:dead:beef:0:c04:b6ff:fe19:df46/64 |       .       | global | 0e:04:b6:19:df:46 |
+[   17.064179] cloud-init[488]: ci-info: |    end1   |  True |      fe80::c04:b6ff:fe19:df46/64       |       .       |  link  | 0e:04:b6:19:df:46 |
+[   17.072294] cloud-init[488]: ci-info: |     lo    |  True |               127.0.0.1                |   255.0.0.0   |  host  |         .         |
+[   17.080260] cloud-init[488]: ci-info: |     lo    |  True |                ::1/128                 |       .       |  host  |         .         |
+[   17.088434] cloud-init[488]: ci-info: | wlP2p33s0 | False |                   .                    |       .       |   .    | b8:13:32:73:bb:32 |
+[   17.096261] cloud-init[488]: ci-info: +-----------+-------+----------------------------------------+---------------+--------+-------------------+
+[   17.104230] cloud-init[488]: ci-info: +++++++++++++++++++++++++++++++Route IPv4 info+++++++++++++++++++++++++++++++
+[   17.112594] cloud-init[488]: ci-info: +-------+--------------+--------------+-----------------+-----------+-------+
+[   17.120521] cloud-init[488]: ci-info: | Route | Destination  |   Gateway    |     Genmask     | Interface | Flags |
+[   17.128429] cloud-init[488]: ci-info: +-------+--------------+--------------+-----------------+-----------+-------+
+[   17.136561] cloud-init[488]: ci-info: |   0   |   0.0.0.0    | 192.168.66.1 |     0.0.0.0     |    end1   |   UG  |
+[   17.144824] cloud-init[488]: ci-info: |   1   |   0.0.0.0    | 192.168.66.1 |     0.0.0.0     |    end0   |   UG  |
+[   17.152733] cloud-init[488]: ci-info: |   2   | 192.168.66.0 |   0.0.0.0    |  255.255.255.0  |    end1   |   U   |
+[   17.160815] cloud-init[488]: ci-info: |   3   | 192.168.66.0 |   0.0.0.0    |  255.255.255.0  |    end0   |   U   |
+[   17.168747] cloud-init[488]: ci-info: |   4   | 192.168.66.1 |   0.0.0.0    | 255.255.255.255 |    end1   |   UH  |
+[   17.176610] cloud-init[488]: ci-info: |   5   | 192.168.66.1 |   0.0.0.0    | 255.255.255.255 |    end0   |   UH  |
+[   17.184570] cloud-init[488]: ci-info: +-------+--------------+--------------+-----------------+-----------+-------+
+[   17.192272] cloud-init[488]: ci-info: ++++++++++++++++++++++++++++++++Route IPv6 info++++++++++++++++++++++++++++++++
+[   17.200285] cloud-init[488]: ci-info: +-------+---------------------+---------------------------+-----------+-------+
+[   17.208207] cloud-init[488]: ci-info: | Route |     Destination     |          Gateway          | Interface | Flags |
+[   17.216895] cloud-init[488]: ci-info: +-------+---------------------+---------------------------+-----------+-------+
+[   17.224455] cloud-init[488]: ci-info: |   0   | 2a02:a466:4d7a::/64 |             ::            |    end1   |   Ue  |
+[   17.232761] cloud-init[488]: ci-info: |   1   | 2a02:a466:4d7a::/48 | fe80::b827:c0ff:fee8:ebc5 |    end1   |  UGe  |
+[   17.240674] cloud-init[488]: ci-info: |   2   | 2a02:a466:4d7a::/48 | fe80::b827:c0ff:fee8:ebc5 |    end0   |  UGe  |
+[   17.248688] cloud-init[488]: ci-info: |   3   | fd00:dead:beef::/64 |             ::            |    end1   |   Ue  |
+[   17.256777] cloud-init[488]: ci-info: |   4   | fd00:dead:beef::/48 | fe80::b827:c0ff:fee8:ebc5 |    end1   |  UGe  |
+[   17.264793] cloud-init[488]: ci-info: |   5   | fd00:dead:beef::/48 | fe80::b827:c0ff:fee8:ebc5 |    end0   |  UGe  |
+[   17.272650] cloud-init[488]: ci-info: |   6   |      fe80::/64      |             ::            |    end1   |   U   |
+[   17.280680] cloud-init[488]: ci-info: |   7   |      fe80::/64      |             ::            |    end0   |   U   |
+[   17.288446] cloud-init[488]: ci-info: |   8   |         ::/0        | fe80::b827:c0ff:fee8:ebc5 |    end1   |  UGe  |
+[   17.296185] cloud-init[488]: ci-info: |   9   |         ::/0        | fe80::b827:c0ff:fee8:ebc5 |    end0   |  UGe  |
+[   17.304346] cloud-init[488]: ci-info: |   11  |        local        |             ::            |    end1   |   U   |
+[   17.312420] cloud-init[488]: ci-info: |   12  |        local        |             ::            |    end0   |   U   |
+[   17.320249] cloud-init[488]: ci-info: |   13  |        local        |             ::            |    end1   |   U   |
+[   17.328335] cloud-init[488]: ci-info: |   14  |        local        |             ::            |    end0   |   U   |
+[   17.340317] cloud-init[488]: ci-info: |   15  |        local        |             ::            |    end1   |   U   |
+[   17.352258] cloud-init[488]: ci-info: |   16  |        local        |             ::            |    end0   |   U   |
+[   17.364329] cloud-init[488]: ci-info: |   17  |        local        |             ::            |    end1   |   U   |
+[   17.372311] cloud-init[488]: ci-info: |   18  |        local        |             ::            |    end0   |   U   |
+[   17.384746] cloud-init[488]: ci-info: |   19  |        local        |             ::            |    end1   |   U   |
+[   17.392603] cloud-init[488]: ci-info: |   20  |        local        |             ::            |    end0   |   U   |
+[   17.401031] cloud-init[488]: ci-info: |   21  |      multicast      |             ::            |    end1   |   U   |
+[   17.408678] cloud-init[488]: ci-info: |   22  |      multicast      |             ::            |    end0   |   U   |
+[   17.416804] cloud-init[488]: ci-info: +-------+---------------------+---------------------------+-----------+-------+
+[   17.426686] cloud-init[488]: handlers.py[DEBUG]: start: init-network/check-cache: attempting to read from cache [trust]
+[   17.436729] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/obj.pkl (quiet=False)
+[   17.444847] cloud-init[488]: util.py[DEBUG]: Reading 24567 bytes from /var/lib/cloud/instance/obj.pkl
+[   17.452774] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/.instance-id (quiet=False)
+[   17.460664] cloud-init[488]: util.py[DEBUG]: Reading 29 bytes from /run/cloud-init/.instance-id
+[   17.468680] cloud-init[488]: stages.py[DEBUG]: restored from cache with run check: DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud]
+[   17.470324] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/check-cache: SUCCESS: restored from cache with run check: DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud]
+[   17.480214] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   17.492304] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   17.500305] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[   17.508367] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[   17.516356] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[   17.524246] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   17.532267] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[   17.533547] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   17.540294] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   17.548235] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[   17.556172] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[   17.564606] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   17.572218] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   17.580589] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   17.589037] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   17.596501] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   17.598141] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   17.604546] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   17.612541] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   17.620788] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   17.628872] cloud-init[488]: stages.py[INFO]: Instance link already exists, not recreating it.
+[   17.636471] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/datasource (quiet=False)
+[   17.638097] cloud-init[488]: util.py[DEBUG]: Reading 72 bytes from /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/datasource
+[   17.644561] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/datasource - wb: [644] 72 bytes
+[   17.652224] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/data/previous-datasource - wb: [644] 72 bytes
+[   17.660350] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/instance-id (quiet=False)
+[   17.668286] cloud-init[488]: util.py[DEBUG]: Reading 29 bytes from /var/lib/cloud/data/instance-id
+[   17.676942] cloud-init[488]: stages.py[DEBUG]: previous iid found to be arm2023_mekotronics-r58x-pro
+[   17.684782] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/data/instance-id - wb: [644] 29 bytes
+[   17.692354] cloud-init[488]: util.py[DEBUG]: Writing to /run/cloud-init/.instance-id - wb: [644] 29 bytes
+[   17.700375] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/data/previous-instance-id - wb: [644] 29 bytes
+[   17.708483] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instance/obj.pkl - wb: [400] 24567 bytes
+[   17.716537] cloud-init[488]: stages.py[INFO]: Not re-loading configuration, instance id and datasource have not changed.
+[   17.724311] cloud-init[488]: main.py[DEBUG]: [net] init will now be targeting instance id: arm2023_mekotronics-r58x-pro. new=False
+[   17.726076] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/end0/address (quiet=False)
+[   17.732222] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/end0/address
+[   17.740197] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/lo/address (quiet=False)
+[   17.748259] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/lo/address
+[   17.756262] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/wlP2p33s0/address (quiet=False)
+[   17.764744] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/wlP2p33s0/address
+[   17.772496] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/net/end1/address (quiet=False)
+[   17.780914] cloud-init[488]: util.py[DEBUG]: Reading 18 bytes from /sys/class/net/end1/address
+[   17.788754] cloud-init[488]: stages.py[DEBUG]: network config disabled by system_cfg
+[   17.796577] cloud-init[488]: stages.py[INFO]: network config is disabled by system_cfg
+[   17.804735] cloud-init[488]: handlers.py[DEBUG]: start: init-network/setup-datasource: setting up datasource
+[   17.812568] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/setup-datasource: SUCCESS: setting up datasource
+[   17.820273] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/user-data.txt - wb: [600] 103 bytes
+[   17.828394] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/user-data.txt.i - wb: [600] 15322 bytes
+[   17.836286] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/vendor-data.txt - wb: [600] 0 bytes
+[   17.844323] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/vendor-data.txt.i - wb: [600] 308 bytes
+[   17.852330] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/vendor-data2.txt - wb: [600] 0 bytes
+[   17.860317] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/vendor-data2.txt.i - wb: [600] 308 bytes
+[   17.868266] cloud-init[488]: stages.py[DEBUG]: Using distro class <class 'cloudinit.distros.debian.Distro'>
+[   17.876365] cloud-init[488]: helpers.py[DEBUG]: consume_data already ran (freq=once-per-instance)
+[   17.884418] cloud-init[488]: handlers.py[DEBUG]: start: init-network/consume-user-data: reading and applying user-data
+[   17.892258] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/cloud-config-jsonp', 'text/cloud-config'} from CloudConfigPartHandler: [['text/cloud-config', 'text/cloud-config-jsonp']]
+[   17.905845] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/x-shellscript'} from ShellScriptPartHandler: [['text/x-shellscript']]
+[   17.917172] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/x-shellscript-per-boot'} from ShellScriptByFreqPartHandler: [['text/x-shellscript-per-boot']]
+[   17.924659] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/x-shellscript-per-instance'} from ShellScriptByFreqPartHandler: [['text/x-shellscript-per-instance']]
+[   17.932790] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/x-shellscript-per-once'} from ShellScriptByFreqPartHandler: [['text/x-shellscript-per-once']]
+[   17.940677] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/cloud-boothook'} from BootHookPartHandler: [['text/cloud-boothook']]
+[   17.948622] cloud-init[488]: stages.py[DEBUG]: Added default handler for {'text/jinja2'} from JinjaTemplatePartHandler: [['text/jinja2']]
+[   17.950538] cloud-init[488]: handlers[DEBUG]: Calling handler CloudConfigPartHandler: [['text/cloud-config', 'text/cloud-config-jsonp']] (__begin__, None, 3) with frequency always
+[   17.956828] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptPartHandler: [['text/x-shellscript']] (__begin__, None, 2) with frequency always
+[   17.964578] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptByFreqPartHandler: [['text/x-shellscript-per-boot']] (__begin__, None, 2) with frequency always
+[   17.972429] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptByFreqPartHandler: [['text/x-shellscript-per-instance']] (__begin__, None, 2) with frequency always
+[   17.984323] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptByFreqPartHandler: [['text/x-shellscript-per-once']] (__begin__, None, 2) with frequency always
+[   17.992299] cloud-init[488]: handlers[DEBUG]: Calling handler BootHookPartHandler: [['text/cloud-boothook']] (__begin__, None, 2) with frequency always
+[   18.000512] cloud-init[488]: handlers[DEBUG]: Calling handler JinjaTemplatePartHandler: [['text/jinja2']] (__begin__, None, 3) with frequency always
+[   18.008563] cloud-init[488]: handlers[DEBUG]: {'MIME-Version': '1.0', 'Content-Type': 'text/cloud-config', 'Content-Disposition': 'attachment; filename="part-001"'}
+[   18.016522] cloud-init[488]: handlers[DEBUG]: Calling handler CloudConfigPartHandler: [['text/cloud-config', 'text/cloud-config-jsonp']] (text/cloud-config, part-001, 3) with frequency always
+[   18.018860] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2262 with allowed root types (<class 'dict'>,)
+[   18.028539] cloud-init[488]: cloud_config.py[DEBUG]: Merging by applying [('dict', ['replace']), ('list', []), ('str', [])]
+[   18.036429] cloud-init[488]: handlers[DEBUG]: {'MIME-Version': '1.0', 'Content-Type': 'text/x-shellscript', 'Content-Disposition': 'attachment; filename="part-002"'}
+[   18.044479] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptPartHandler: [['text/x-shellscript']] (text/x-shellscript, part-002, 2) with frequency always
+[   18.052615] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instance/scripts/part-002 - wb: [700] 12610 bytes
+[   18.060330] cloud-init[488]: handlers[DEBUG]: Calling handler CloudConfigPartHandler: [['text/cloud-config', 'text/cloud-config-jsonp']] (__end__, None, 3) with frequency always
+[   18.068378] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instances/arm2023_mekotronics-r58x-pro/cloud-config.txt - wb: [600] 2235 bytes
+[   18.076586] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptPartHandler: [['text/x-shellscript']] (__end__, None, 2) with frequency always
+[   18.084498] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptByFreqPartHandler: [['text/x-shellscript-per-boot']] (__end__, None, 2) with frequency always
+[   18.092529] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptByFreqPartHandler: [['text/x-shellscript-per-instance']] (__end__, None, 2) with frequency always
+[   18.100585] cloud-init[488]: handlers[DEBUG]: Calling handler ShellScriptByFreqPartHandler: [['text/x-shellscript-per-once']] (__end__, None, 2) with frequency always
+[   18.108477] cloud-init[488]: handlers[DEBUG]: Calling handler BootHookPartHandler: [['text/cloud-boothook']] (__end__, None, 2) with frequency always
+[   18.116443] cloud-init[488]: handlers[DEBUG]: Calling handler JinjaTemplatePartHandler: [['text/jinja2']] (__end__, None, 3) with frequency always
+[   18.124364] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/consume-user-data: SUCCESS: reading and applying user-data
+[   18.125799] cloud-init[488]: handlers.py[DEBUG]: start: init-network/consume-vendor-data: reading and applying vendor-data
+[   18.132353] cloud-init[488]: stages.py[DEBUG]: no vendordata from datasource
+[   18.140501] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/consume-vendor-data: SUCCESS: reading and applying vendor-data
+[   18.142581] cloud-init[488]: handlers.py[DEBUG]: start: init-network/consume-vendor-data2: reading and applying vendor-data2
+[   18.143870] cloud-init[488]: stages.py[DEBUG]: no vendordata2 from datasource
+[   18.144880] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/consume-vendor-data2: SUCCESS: reading and applying vendor-data2
+[   18.156555] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   18.164546] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   18.176493] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[   18.178024] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[   18.184679] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[   18.192560] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   18.194158] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[   18.200629] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   18.202263] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   18.212395] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[   18.220494] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[   18.228574] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   18.230235] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   18.236512] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   18.244516] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   18.246053] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   18.252424] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   18.260375] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   18.268599] cloud-init[488]: util.py[DEBUG]: Reading 2235 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   18.280321] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2235 with allowed root types (<class 'dict'>,)
+[   18.288758] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /run/cloud-init/combined-cloud-config.json (via temporary file /run/cloud-init/tmpqy3ndqm8) - w: [600] 6541 bytes/chars
+[   18.296430] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/instance-data-sensitive.json (quiet=False)
+[   18.304485] cloud-init[488]: util.py[DEBUG]: Reading 12272 bytes from /run/cloud-init/instance-data-sensitive.json
+[   18.312303] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /run/cloud-init/instance-data-sensitive.json (via temporary file /run/cloud-init/tmp1nzvqlou) - w: [600] 13384 bytes/chars
+[   18.320667] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   18.328485] cloud-init[488]: util.py[DEBUG]: Reading 2235 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   18.336403] cloud-init[488]: util.py[DEBUG]: Reading from /usr/lib/python3/dist-packages/cloudinit/config/schemas/schema-cloud-config-v1.json (quiet=False)
+[   18.344403] cloud-init[488]: util.py[DEBUG]: Reading 150458 bytes from /usr/lib/python3/dist-packages/cloudinit/config/schemas/schema-cloud-config-v1.json
+[   18.352394] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   18.360483] cloud-init[488]: util.py[DEBUG]: Reading 2235 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   18.368486] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2235 with allowed root types (<class 'dict'>,)
+[   18.370029] cloud-init[488]: handlers.py[DEBUG]: start: init-network/activate-datasource: activating datasource
+[   18.376488] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instance/obj.pkl - wb: [400] 24558 bytes
+[   18.384572] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/activate-datasource: SUCCESS: activating datasource
+[   18.392672] cloud-init[488]: main.py[DEBUG]: no di_report found in config.
+[   18.393936] cloud-init[488]: stages.py[DEBUG]: Using distro class <class 'cloudinit.distros.debian.Distro'>
+[   18.400794] cloud-init[488]: modules.py[INFO]: Skipping modules 'write-files,disk_setup,update_etc_hosts,ca-certs,rsyslog' because no applicable config is provided.
+[   18.412575] cloud-init[488]: modules.py[DEBUG]: Running module seed_random (<module 'cloudinit.config.cc_seed_random' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_seed_random.py'>) with frequency once-per-instance
+[   18.424483] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-seed_random: running config-seed_random with frequency once-per-instance
+[   18.437768] cloud-init[488]: helpers.py[DEBUG]: config-seed_random already ran (freq=once-per-instance)
+[   18.444319] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-seed_random: SUCCESS: config-seed_random previously ran
+[   18.445610] cloud-init[488]: modules.py[DEBUG]: Running module bootcmd (<module 'cloudinit.config.cc_bootcmd' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_bootcmd.py'>) with frequency always
+[   18.452350] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-bootcmd: running config-bootcmd with frequency always
+[   18.453698] cloud-init[488]: helpers.py[DEBUG]: Running config-bootcmd using lock (<cloudinit.helpers.DummyLock object at 0xff72dbe6c1a0>)
+[   18.460212] cloud-init[488]: util.py[DEBUG]: Shellified 1 commands.
+[   18.460972] cloud-init[488]: subp.py[DEBUG]: Running command ['/bin/sh', '/run/cloud-init/tmp/tmplcrxtciy.sh'] with allowed return codes [0] (shell=False, capture=False)
+[   18.468233] cloud-init[488]: Oldskool loading https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/dropper?bash_force_color_logging=true ...
+[   18.476251] cloud-init[488]:   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+[   18.484357] cloud-init[488]:                                  Dload  Upload   Total   Spent    Left  Speed
+100 56333  100 56333    0     0   443k      0 --:--:-- --:--:-- --:--:--  447k
+[   18.500375] cloud-init[488]: LOG: oldskool-dropper: INFO: Preparing OldSkool gather run - HTTP1.1 and IPv4 ...
+[   18.508222] cloud-init[488]: LOG: oldskool-dropper: INFO: Found metadata at /var/run/cloud-init/instance-data.json -- fast.
+[   18.516356] cloud-init[488]: LOG: oldskool-dropper: INFO: Debian/Ubuntu cloud-init/changelog.Debian.gz detected -- fast.
+[   18.524131] cloud-init[488]: LOG: oldskool-dropper: INFO: Armbian detected. Processing /etc/armbian-release -- fast.
+[   18.532250] cloud-init[488]: LOG: oldskool-dropper: INFO: DTB Device Tree found in /sys/firmware, using that as well -- fast.
+[   18.540645] cloud-init[488]: xargs: WARNING: a NUL character occurred in the input.  It cannot be passed through in the argument list.  Did you mean to use the --null option?
+[   18.548607] cloud-init[488]: LOG: oldskool-dropper: DEBUG: Dropper CURL_PARAMS quoted: '--silent' '--show-error' '--http1.1' '-4' '--data-urlencode' 'bash_force_color_logging=true' '--data-urlencode' 'osg_os_arch=aarch64' '--data-urlencode' 'osg_os_release_pairs=PRETTY_NAME="Armbian-armsurvivors 26.12.14-2216 trixie";NAME="Debian GNU/Linux";VERSION_ID="13";VERSION="13 (trixie)";VERSION_CODENAME=trixie;DEBIAN_VERSION_FULL=13.8;ARMBIAN_PRETTY_NAME="Armbian-armsurvivors 26.12.14-2216 trixie";' '--data-urlencode' 'osg_kernel_cmdline=root=UUID=9f003f07-c08d-4335-b968-02ea44b22bf8 rootwait rootfstype=ext4 splash=verbose console=ttyS2,1500000 consoleblank=0 loglevel=7 ubootpart= usb-storage.quirks=0x2537:0x1066:u,0x2537:0x1068:u cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory' '--data-urlencode' 'osg_cpu_info=' '--data-urlencode' 'osg_cpu_serial=' '--data-urlencode' 'osg_ip2_intf=end1' '--data-urlencode' 'osg_ip2_addr=192.168.66.174/24 2a02:a466:4d7a::1ec/128 fd00:dead:beef::1ec/128 2a02:a466:4d7a:0:c04:b6ff:fe19:df46/64 fd00:dead:beef:0:c04:b6ff:fe19:df46/64' '--data-urlencode' 'osg_json_ci_meta={ "base64_encoded_keys": [], "ds": {  "_doc": "EXPERIMENTAL: The structure and format of content scoped under the '\''ds'\'' key may change in subsequent releases of cloud-init.",  "meta_data": {   "dsmode": "net",   "example-key": "example-value",   "instance-id": "arm2023_mekotronics-r58x-pro"  } }, "merged_cfg": "redacted for non-root user", "merged_system_cfg": "redacted for non-root user", "sensitive_keys": [  "merged_cfg",  "merged_system_cfg" ], "sys_info": {  "dist": [   "debian",   "13",   "trixie"  ],  "platform": "Linux-7.4.0-rc6-edge-rockchip64-aarch64-with-glibc2.41",  "python": "3.13.5",  "release": "7.4.0-rc6-edge-rockchip64",  "system": "Linux",  "uname": [   "Linux",   "mekotronics-r58x-pro",   "7.4.0-rc6-edge-rockchip64",   "#27 SMP PREEMPT_DYNAMIC Sun Dec  6 22:33:56 UTC 2026",   "aarch64",   ""  ],  "variant": "debian" }, "v1": {  "_beta_keys": [   "subplatform"  ],  "availability-zone": null,  "availability_zone": null,  "cloud-name": "unknown",  "cloud_id": "nocloud",  "cloud_name": "unknown",  "distro": "debian",  "distro_release": "trixie",  "distro_version": "13",  "instance-id": "arm2023_mekotronics-r58x-pro",  "instance_id": "arm2023_mekotronics-r58x-pro",  "kernel_release": "7.4.0-rc6-edge-rockchip64",  "local-hostname": "mekotronics-r58x-pro",  "local_hostname": "mekotronics-r58x-pro",  "machine": "aarch64",  "platform": "nocloud",  "public_ssh_keys": [],  "python_version": "3.13.5",  "region": null,  "subplatform": "seed-dir (/var/lib/cloud/seed/nocloud)",  "system_platform": "Linux-7.4.0-rc6-edge-rockchip64-aarch64-with-glibc2.41",  "variant": "debian" }}' '--data-urlencode' 'osg_os_ci_version=25.1.4-1+deb13u1' '--data-urlencode' 'osg_armbian_release_pairs=BOARD=mekotronics-r58x-pro;BOARD_NAME="R58X-Pro";BOARDFAMILY=rockchip-rk3588;BUILD_REPOSITORY_URL=https://github.com/armsurvivors/armbian-build;BUILD_REPOSITORY_COMMIT=0b93dd9;LINUXFAMILY=rockchip64;ARCH=arm64;BOOT_SOC=rk3588;IMAGE_TYPE=nightly;BOARD_TYPE=csc;INITRD_ARCH=arm64;KERNEL_IMAGE_TYPE=Image;KERNEL_TARGET=edge,vendor;KERNEL_TEST_TARGET=;FORCE_BOOTSCRIPT_UPDATE=;FORCE_UBOOT_UPDATE=;OVERLAY_DIR="/boot/dtb/rockchip/overlay";VENDOR="Armbian-armsurvivors";VENDORCOLOR="247;16;0";VENDORDOCS="https://docs.armbian.com/";VENDORURL="https://duckduckgo.com/";VENDORSUPPORT="https://community.armbian.com/";VENDORBUGS="https://armbian.atlassian.net/";INSTALL_CLONE_SUPPORTED=no;BOOTSCRIPT_FORCE_UPDATE="no";BOOTSCRIPT_DST="boot.cmd";VERSION=26.12.14-2215;REVISION=26.12.14-2215;BRANCH=edge;' '--data-urlencode' 'osg_kernel_dtb_model=Mekotronics R58X-Pro'
+[   18.585148] cloud-init[488]: LOG: oldskool-dropper: INFO: Getting YAML /var/lib/cloud/instance/cloud-config.txt from https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/real/cloud/init/yaml with 10 retries
+[   18.592628] cloud-init[488]: LOG: oldskool-dropper: INFO: Will sub-gather https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/subdropper
+[   18.600589] cloud-init[488]: LOG: oldskool-dropper: DEBUG: Getting scripts via /tmp/ci.subgather.sh from https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/subdropper
+[   18.608332] cloud-init[488]: LOG: oldskool-dropper: DEBUG: Deploying script /var/lib/cloud/instance/scripts/part-002 from https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/launchers
+[   18.620264] cloud-init[488]: LOG: oldskool-dropper: INFO: Deploying script 'https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/launchers'...
+[   18.628313] cloud-init[488]: LOG: oldskool-bundle: INFO: Real home is
+[   18.636390] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating relauncher for URL: https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/launchers
+[   18.644263] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'oldskool_install_launchers' for 'https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/launchers'
+[   18.652227] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink /usr/local/bin/oldskool_install_launchers exists, and is not a symlink. Removing anyway!
+[   18.660412] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script oldskool_install_launchers.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/arm2023_mekotronics-r58x-pro/launchers) (non-Etag)...
+[   18.672772] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script oldskool_install_launchers.sh from server OK.
+[   18.680261] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.689032] cloud-init[488]: LOG: oldskool-bundle: INFO: Use /usr/local/bin/oldskool_install_launchers to re-create the launchers.
+[   18.696876] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'armbian_kodi' for '_/scripts/armbian_kodi.sh'
+[   18.704360] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/armbian_kodi is a symlink, will be replaced.
+[   18.712802] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script armbian_kodi.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/armbian_kodi.sh) (non-Etag)...
+[   18.720554] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script armbian_kodi.sh from server OK.
+[   18.728894] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.736541] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'armbian_ssd1306' for '_/scripts/armbian_ssd1306.sh'
+[   18.744421] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/armbian_ssd1306 is a symlink, will be replaced.
+[   18.752340] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script armbian_ssd1306.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/armbian_ssd1306.sh) (non-Etag)...
+[   18.754654] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script armbian_ssd1306.sh from server OK.
+[   18.760337] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.768429] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'hid_work' for '_/scripts/hid_work.sh'
+[   18.776342] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/hid_work is a symlink, will be replaced.
+[   18.784184] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script hid_work.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/hid_work.sh) (non-Etag)...
+[   18.792261] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script hid_work.sh from server OK.
+[   18.804412] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.812496] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'audio_gadget' for '_/scripts/audio_gadget.sh'
+[   18.820661] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/audio_gadget is a symlink, will be replaced.
+[   18.828528] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script audio_gadget.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/audio_gadget.sh) (non-Etag)...
+[   18.840366] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script audio_gadget.sh from server OK.
+[   18.848338] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.856489] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'deploy_dualroot_rescue' for '_/scripts/apt-based/deploy_dualroot_rescue.sh'
+[   18.868700] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/deploy_dualroot_rescue is a symlink, will be replaced.
+[   18.876596] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script deploy_dualroot_rescue.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/deploy_dualroot_rescue.sh) (non-Etag)...
+[   18.888455] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script deploy_dualroot_rescue.sh from server OK.
+[   18.896317] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.904668] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'deploy_vmagent_scraper' for '_/scripts/apt-based/deploy_vmagent_scraper.sh'
+[   18.916440] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/deploy_vmagent_scraper is a symlink, will be replaced.
+[   18.924499] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script deploy_vmagent_scraper.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/deploy_vmagent_scraper.sh) (non-Etag)...
+[   18.932518] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script deploy_vmagent_scraper.sh from server OK.
+[   18.940577] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.948499] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'lvm_thin_ext4_prepare' for '_/scripts/apt-based/lvm_thin_ext4_prepare.sh'
+[   18.950392] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/lvm_thin_ext4_prepare is a symlink, will be replaced.
+[   18.956353] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script lvm_thin_ext4_prepare.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/lvm_thin_ext4_prepare.sh) (non-Etag)...
+[   18.964869] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script lvm_thin_ext4_prepare.sh from server OK.
+[   18.972583] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   18.980488] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'prepare_lvm_thin_vg_on_partition' for '_/scripts/apt-based/prepare_lvm_thin_vg_on_partition.sh'
+[   18.988405] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/prepare_lvm_thin_vg_on_partition is a symlink, will be replaced.
+[   18.996558] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script prepare_lvm_thin_vg_on_partition.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/prepare_lvm_thin_vg_on_partition.sh) (non-Etag)...
+[   19.004515] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script prepare_lvm_thin_vg_on_partition.sh from server OK.
+[   19.012493] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.020596] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'simple_lan_bridge' for '_/scripts/apt-based/simple_lan_bridge.sh'
+[   19.028607] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/simple_lan_bridge is a symlink, will be replaced.
+[   19.031054] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script simple_lan_bridge.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/simple_lan_bridge.sh) (non-Etag)...
+[   19.040551] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script simple_lan_bridge.sh from server OK.
+[   19.048536] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.056304] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'minimal_k3s' for '_/scripts/apt-based/smth/minimal_k3s.sh'
+[   19.064332] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/minimal_k3s is a symlink, will be replaced.
+[   19.072613] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script minimal_k3s.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/smth/minimal_k3s.sh) (non-Etag)...
+[   19.081023] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script minimal_k3s.sh from server OK.
+[   19.088516] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.096534] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'minimal_router' for '_/scripts/apt-based/smth/minimal_router.sh'
+[   19.104835] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/minimal_router is a symlink, will be replaced.
+[   19.114608] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script minimal_router.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/smth/minimal_router.sh) (non-Etag)...
+[   19.206806] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script minimal_router.sh from server OK.
+[   19.216465] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.225027] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'armbian_github_runner' for '_/scripts/apt-based/build/armbian_github_runner.sh'
+[   19.235656] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/armbian_github_runner is a symlink, will be replaced.
+[   19.259965] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script armbian_github_runner.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/build/armbian_github_runner.sh) (non-Etag)...
+[   19.371642] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script armbian_github_runner.sh from server OK.
+[   19.384500] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.396768] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'armsurvivors_github_runner' for '_/scripts/apt-based/build/armsurvivors_github_runner.sh'
+[   19.404358] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/armsurvivors_github_runner is a symlink, will be replaced.
+[   19.420713] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script armsurvivors_github_runner.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/build/armsurvivors_github_runner.sh) (non-Etag)...
+[   19.526580] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script armsurvivors_github_runner.sh from server OK.
+[   19.532328] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.544593] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'build_armbian' for '_/scripts/apt-based/build/build_armbian.sh'
+[   19.546313] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/build_armbian is a symlink, will be replaced.
+[   19.567413] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script build_armbian.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/build/build_armbian.sh) (non-Etag)...
+[   19.678559] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script build_armbian.sh from server OK.
+[   19.685702] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.693877] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'build_libreelec' for '_/scripts/apt-based/build/build_libreelec.sh'
+[   19.700325] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/build_libreelec is a symlink, will be replaced.
+[   19.722836] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script build_libreelec.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/build/build_libreelec.sh) (non-Etag)...
+[   19.831802] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script build_libreelec.sh from server OK.
+[   19.840509] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   19.852740] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'build_postmarketos' for '_/scripts/apt-based/build/build_postmarketos.sh'
+[   19.860742] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/build_postmarketos is a symlink, will be replaced.
+[   19.888177] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script build_postmarketos.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/build/build_postmarketos.sh) (non-Etag)...
+[   19.992043] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script build_postmarketos.sh from server OK.
+[   20.000499] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   20.012621] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'setup_github_runner' for '_/scripts/apt-based/build/setup_github_runner.sh'
+[   20.020747] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/setup_github_runner is a symlink, will be replaced.
+[   20.038592] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script setup_github_runner.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/apt-based/build/setup_github_runner.sh) (non-Etag)...
+[   20.135206] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script setup_github_runner.sh from server OK.
+[   20.144357] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   20.156786] cloud-init[488]: LOG: oldskool-bundle: INFO: Creating launcher 'prom_node_exporter' for '_/scripts/prometheus/prom_node_exporter.sh'
+[   20.159573] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Symlink target /usr/local/bin/prom_node_exporter is a symlink, will be replaced.
+[   20.183490] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updating script prom_node_exporter.sh (https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/prometheus/prom_node_exporter.sh) (non-Etag)...
+[   20.288062] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Updated script prom_node_exporter.sh from server OK.
+[   20.300339] cloud-init[488]: LOG: oldskool-bundle: DEBUG: Skipping execution due to OLDSKOOL_DONT_EXECUTE=yes.
+[   20.308682] cloud-init[488]: LOG: oldskool-dropper: DEBUG: Deploying script /var/lib/cloud/instance/scripts/part-003 from https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/base.sh
+[   20.316537] cloud-init[488]: LOG: oldskool-dropper: INFO: Deploying script 'https://cloud-init.pardini.net/rpardini/oldskool-rpardini/master/_/scripts/base.sh'...
+[   20.415327] cloud-init[488]: LOG: oldskool-dropper: INFO: Waiting for jobs to finish before considering bootscripts...
+[   20.428299] cloud-init[488]: LOG: oldskool-dropper: DEBUG: Done subgather for scripts.
+[   20.436389] cloud-init[488]: LOG: oldskool-dropper: INFO: Main gather run done.
+[   20.437691] cloud-init[488]: performance.py[DEBUG]: Running ['/bin/sh', '/run/cloud-init/tmp/tmplcrxtciy.sh'] took 3.853 seconds
+[   20.448469] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-bootcmd: SUCCESS: config-bootcmd ran successfully and took 3.854 seconds
+[   20.460328] cloud-init[488]: modules.py[DEBUG]: Running module growpart (<module 'cloudinit.config.cc_growpart' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_growpart.py'>) with frequency always
+[   20.468345] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-growpart: running config-growpart with frequency always
+[   20.476213] cloud-init[488]: helpers.py[DEBUG]: Running config-growpart using lock (<cloudinit.helpers.DummyLock object at 0xff72dbe5d950>)
+[   20.484584] cloud-init[488]: cc_growpart.py[DEBUG]: No 'growpart' entry in cfg.  Using default: {'mode': 'auto', 'devices': ['/'], 'ignore_growroot_disabled': False}
+[   20.492731] cloud-init[488]: subp.py[DEBUG]: Running command ['growpart', '--help'] with allowed return codes [0] (shell=False, capture=True)
+[   20.500234] cloud-init[488]: util.py[DEBUG]: Reading from /proc/356/mountinfo (quiet=False)
+[   20.508272] cloud-init[488]: util.py[DEBUG]: Reading 2596 bytes from /proc/356/mountinfo
+[   20.516382] cloud-init[488]: cc_growpart.py[DEBUG]: growpart found fs=ext4
+[   20.524896] cloud-init[488]: util.py[DEBUG]: Reading from /sys/class/block/nvme0n1p1/partition (quiet=False)
+[   20.534855] cloud-init[488]: util.py[DEBUG]: Reading 2 bytes from /sys/class/block/nvme0n1p1/partition
+[   20.540256] cloud-init[488]: util.py[DEBUG]: Reading from /sys/devices/platform/a40000000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/nvme/nvme0/nvme0n1/dev (quiet=False)
+[   20.552339] cloud-init[488]: util.py[DEBUG]: Reading 6 bytes from /sys/devices/platform/a40000000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/nvme/nvme0/nvme0n1/dev
+[   20.560483] cloud-init[488]: util.py[DEBUG]: Reading from /proc/356/mountinfo (quiet=False)
+[  OK  ] Finished cloud-init-network.service - Cloud-init: Network Stage.
+[   20.568505] cloud-init[488]: util.py[DEBUG]: Reading 2596 bytes from /proc/356/mountinfo
+[   20.588675] cloud-init[488]: util.py[DEBUG]: Reading from /proc/356/mountinfo (quiet=False)
+[  OK  ] Reached target cloud-config.target - Cloud-config availability.
+[   20.589073] cloud-init[488]: util.py[DEBUG]: Reading 2596 bytes from /proc/356/mountinfo
+[   20.608602] cloud-init[488]: subp.py[DEBUG]: Running command ['growpart', '--dry-run', '/dev/nvme0n1', '1'] with allowed return codes [0] (shell=False, capture=True)
+[  OK  ] Reached target sysinit.target - System Initialization.
+[   20.610290] sh[551]: Completed socket interaction for boot stage network
+[  OK  ] Started apt-daily.timer - Daily apt download activities.
+[   20.612585] cloud-init[488]: performance.py[DEBUG]: Running ['growpart', '--dry-run', '/dev/nvme0n1', '1'] took 0.073 seconds
+[  OK  ] Started apt-daily-upgrade.timer - …y apt upgrade and clean activities.
+[   20.622538] cloud-init[488]: performance.py[DEBUG]: Resizing devices took 0.078 seconds
+[  OK  ] Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[   20.624861] cloud-init[488]: cc_growpart.py[DEBUG]: '/' NOCHANGE: no change necessary (/dev/nvme0n1, 1)
+[  OK  ] Started e2scrub_all.timer - Period…Metadata Check for All Filesystems.
+[   20.636516] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-growpart: SUCCESS: config-growpart ran successfully and took 0.089 seconds
+[   20.644500] cloud-init[488]: modules.py[DEBUG]: Running module resizefs (<module 'cloudinit.config.cc_resizefs' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_resizefs.py'>) with frequency always
+[  OK  ] Started fstrim.timer - Discard unused filesystem blocks once a week.
+[   20.644676] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-resizefs: running config-resizefs with frequency always
+[  OK  ] Started lcd-clock.timer - Update segment LCD clock every minute.
+[   20.660440] cloud-init[488]: helpers.py[DEBUG]: Running config-resizefs using lock (<cloudinit.helpers.DummyLock object at 0xff72dbe5c410>)
+[  OK  ] Started logrotate.timer - Daily rotation of log files.
+[   20.668474] cloud-init[488]: util.py[DEBUG]: Reading from /proc/356/mountinfo (quiet=False)
+[   20.676426] cloud-init[488]: util.py[DEBUG]: Reading 2596 bytes from /proc/356/mountinfo
+[  OK  ] Started man-db.timer - Daily man-db regeneration.
+[   20.676604] cloud-init[488]: cc_resizefs.py[DEBUG]: resize_info: dev=/dev/nvme0n1p1 mnt_point=/ path=/
+[  OK  ] Started systemd-tmpfiles-clean.tim…y Cleanup of Temporary Directories.
+[   20.684707] cloud-init[488]: cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/nvme0n1p1
+[  OK  ] Reached target timers.target - Timer Units.
+[   20.687132] cloud-init[488]: subp.py[DEBUG]: Running command ('resize2fs', '/dev/nvme0n1p1') with allowed return codes [0] (shell=False, capture=True)
+[  OK  ] Listening on cloud-init-hotplugd.s…t - cloud-init hotplug hook socket.
+[   20.704581] cloud-init[488]: performance.py[DEBUG]: Running ('resize2fs', '/dev/nvme0n1p1') took 0.024 seconds
+[  OK  ] Listening on dbus.socket - D-Bus System Message Bus Socket.
+[   20.712455] cloud-init[488]: cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+[  OK  ] Listening on sshd-unix-local.socke…temd-ssh-generator, AF_UNIX Local).
+[   20.720500] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.027 seconds
+[   20.740724] cloud-init[488]: modules.py[DEBUG]: Running module mounts (<module 'cloudinit.config.cc_mounts' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_mounts.py'>) with frequency once-per-instance
+[  OK  ] Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[   20.741143] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-mounts: running config-mounts with frequency once-per-instance
+[   20.750517] cloud-init[488]: helpers.py[DEBUG]: config-mounts already ran (freq=once-per-instance)
+[   20.756410] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-mounts: SUCCESS: config-mounts previously ran
+[  OK  ] Reached target sockets.target - Socket Units.
+[   20.756640] cloud-init[488]: modules.py[DEBUG]: Running module set_hostname (<module 'cloudinit.config.cc_set_hostname' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_set_hostname.py'>) with frequency once-per-instance
+         Starting armbian-hardware-monitor.…ce - Armbian hardware monitoring...
+[   20.776460] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-set_hostname: running config-set_hostname with frequency once-per-instance
+         Starting armbian-hardware-optimize… - Armbian hardware optimization...
+[   20.784343] cloud-init[488]: helpers.py[DEBUG]: config-set_hostname already ran (freq=once-per-instance)
+[   20.796658] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-set_hostname: SUCCESS: config-set_hostname previously ran
+         Starting armbian-led-state.service - Armbian leds state...
+[   20.805842] cloud-init[488]: modules.py[DEBUG]: Running module update_hostname (<module 'cloudinit.config.cc_update_hostname' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_update_hostname.py'>) with frequency always
+[   20.812279] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-update_hostname: running config-update_hostname with frequency always
+[  OK  ] Finished armbian-hardware-monitor.…vice - Armbian hardware monitoring.
+[   20.812478] cloud-init[488]: helpers.py[DEBUG]: Running config-update_hostname using lock (<cloudinit.helpers.DummyLock object at 0xff72dbe70050>)
+[   20.820284] cloud-init[488]: util.py[DEBUG]: Reading from /etc/hosts (quiet=False)
+[   20.820370] cloud-init[488]: util.py[DEBUG]: Reading 230 bytes from /etc/hosts
+[   20.820427] cloud-init[488]: util.py[DEBUG]: Reading from /etc/hosts (quiet=False)
+[   20.840159] cloud-init[488]: util.py[DEBUG]: Reading 230 bytes from /etc/hosts
+[   20.848230] cloud-init[488]: cc_update_hostname.py[DEBUG]: Updating hostname to mekotronics-r58x-pro (mekotronics-r58x-pro)
+[  OK  ] Finished armbian-hardware-optimize…ce - Armbian hardware optimization.
+[   20.856344] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/previous-hostname (quiet=False)
+[   20.872184] cloud-init[488]: util.py[DEBUG]: Reading 21 bytes from /var/lib/cloud/data/previous-hostname
+[  OK  ] Reached target basic.target - Basic System.
+[   20.880283] cloud-init[488]: util.py[DEBUG]: Reading from /etc/hostname (quiet=False)
+[   20.896210] cloud-init[488]: util.py[DEBUG]: Reading 21 bytes from /etc/hostname
+         Starting alsa-restore.service - Save/Restore Sound Card State...
+[   20.896368] cloud-init[488]: distros[DEBUG]: Attempting to update hostname to mekotronics-r58x-pro in 0 files
+         Starting armbian-uboot-mmc-env-con…at the u-boot environment on MMC...
+[   20.916326] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-update_hostname: SUCCESS: config-update_hostname ran successfully and took 0.002 seconds
+[   20.916502] cloud-init[488]: modules.py[DEBUG]: Running module users-groups (<module 'cloudinit.config.cc_users_groups' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_users_groups.py'>) with frequency once-per-instance
+[  OK  ] Started cron.service - Regular background program processing daemon.
+[   20.918584] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-users-groups: running config-users-groups with frequency once-per-instance
+[   20.932535] cloud-init[488]: helpers.py[DEBUG]: config-users-groups already ran (freq=once-per-instance)
+         Starting dbus.service - D-Bus System Message Bus...
+[   20.944603] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-users-groups: SUCCESS: config-users-groups previously ran
+[   20.957529] cloud-init[488]: modules.py[DEBUG]: Running module ssh (<module 'cloudinit.config.cc_ssh' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_ssh.py'>) with frequency once-per-instance
+         Starting e2scrub_reap.service - Re…ne ext4 Metadata Check Snapshots...
+[   20.968290] cloud-init[488]: handlers.py[DEBUG]: start: init-network/config-ssh: running config-ssh with frequency once-per-instance
+         Starting lcd-clock.service - Update segment LCD clock display...
+[   20.980475] cloud-init[488]: helpers.py[DEBUG]: config-ssh already ran (freq=once-per-instance)
+[   20.988189] cloud-init[488]: handlers.py[DEBUG]: finish: init-network/config-ssh: SUCCESS: config-ssh previously ran
+[   20.996254] cloud-init[488]: main.py[DEBUG]: Ran 9 modules with 0 failures
+         Starting lm-sensors.service - Init…lize hardware monitoring sensors...
+[   20.996505] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+         Starting systemd-logind.service - User Login Management...
+[   21.008598] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[  OK  ] Started dbus.service - D-Bus System Message Bus.
+[  OK  ] Finished armbian-led-state.service - Armbian leds state.
+[   21.028477] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpynqaat04) - w: [644] 535 bytes/chars
+[  OK  ] Finished alsa-restore.service - Save/Restore Sound Card State.
+[   21.048243] cloud-init[488]: performance.py[DEBUG]: cloud-init stage: 'init-network' took 4.129 seconds
+[   21.068223] cloud-init[488]: handlers.py[DEBUG]: finish: init-network: SUCCESS: searching for network datasources
+[   21.068302] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Waiting on external services to complete before starting the config stage.)
+[  OK  ] Finished armbian-uboot-mmc-env-con…v at the u-boot environment on MMC.
+[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+[  OK  ] Finished lcd-clock.service - Update segment LCD clock display.
+[  OK  ] Started systemd-logind.service - User Login Management.
+[  OK  ] Reached target sound.target - Sound Card.
+         Starting wpa_supplicant.service - WPA supplicant...
+         Starting systemd-hostnamed.service - Hostname Service...
+[  OK  ] Started wpa_supplicant.service - WPA supplicant.
+[  OK  ] Reached target network.target - Network.
+[  OK  ] Reached target network-online.target - Network is Online.
+         Starting cloud-config.service - Cloud-init: Config Stage...
+         Starting rc-local.service - /etc/rc.local Compatibility...
+         Starting rpc-statd-notify.service - Notify NFS peers of a restart...
+         Starting ssh.service - OpenBSD Secure Shell server...
+[   21.220056] cloud-init[488]: performance.py[DEBUG]: Waiting to start stage config took 0.666 seconds
+         Starting systemd-user-sessions.service - Permit User Sessions...
+[   21.232279] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Running (config stage))
+[   21.232346] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   21.232377] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[  OK  ] Started systemd-hostnamed.service - Hostname Service.
+[   21.252372] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   21.252493] cloud-init[488]: handlers.py[DEBUG]: start: modules-config: running modules for config
+[   21.252592] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[  OK  ] Finished lm-sensors.service - Initialize hardware monitoring sensors.
+[   21.260476] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   21.276151] NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030
+[  OK  ] Started rc-local.service - /etc/rc.local Compatibility.
+[   21.276259] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[  OK  ] Finished cloud-config.service - Cloud-init: Config Stage.
+[   21.296337] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[  OK  ] Started rpc-statd-notify.service - Notify NFS peers of a restart.
+[   21.312309] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+[   21.328338] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   21.336561] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[  OK  ] Started getty@tty1.service - Getty on tty1.
+[   21.344505] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   21.353596] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   21.353743] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[  OK  ] Started serial-getty@ttyS2.service - Serial Getty on ttyS2.
+[   21.360516] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[  OK  ] Reached target getty.target - Login Prompts.
+[   21.368362] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[  OK  ] Started ssh.service - OpenBSD Secure Shell server.
+[   21.388269] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[  OK  ] Reached target multi-user.target - Multi-User System.
+[   21.408278] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[  OK  ] Reached target graphical.target - Graphical Interface.
+[   21.428339] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+         Starting cloud-final.service - Cloud-init: Final Stage...
+[   21.444239] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   21.444310] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   21.444340] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   21.460256] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.460309] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.460651] sh[1500]: Completed socket interaction for boot stage config
+[   21.477302] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/status.json (quiet=False)
+[   21.484351] cloud-init[488]: util.py[DEBUG]: Reading 535 bytes from /var/lib/cloud/data/status.json
+[   21.492365] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   21.500426] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   21.508215] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpygq2zhnp) - w: [644] 548 bytes/chars
+[   21.516339] cloud-init[488]: util.py[DEBUG]: Creating symbolic link from '/run/cloud-init/status.json' => '../../var/lib/cloud/data/status.json'
+[   21.524320] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[  OK  ] Finished cloud-final.service - Cloud-init: Final Stage.
+[   21.532441] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[  OK  ] Reached target cloud-init.target - Cloud-init target.
+[   21.549062] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   21.564503] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   21.564634] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[   21.564737] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[   21.564838] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[   21.564938] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   21.565042] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[   21.565144] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   21.565245] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   21.565346] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[   21.565447] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[   21.565547] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   21.565646] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   21.565744] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   21.565844] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   21.565943] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   21.566042] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   21.566140] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   21.566239] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.566338] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.566438] cloud-init[488]: handlers.py[DEBUG]: start: modules-config/check-cache: attempting to read from cache [trust]
+[   21.566539] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/obj.pkl (quiet=False)
+[   21.566639] cloud-init[488]: util.py[DEBUG]: Reading 24558 bytes from /var/lib/cloud/instance/obj.pkl
+[   21.566739] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/.instance-id (quiet=False)
+[   21.566837] cloud-init[488]: util.py[DEBUG]: Reading 29 bytes from /run/cloud-init/.instance-id
+[   21.566936] cloud-init[488]: stages.py[DEBUG]: restored from cache with run check: DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud]
+[   21.567036] cloud-init[488]: handlers.py[DEBUG]: finish: modules-config/check-cache: SUCCESS: restored from cache with run check: DataSourceNoCloud [seed=/var/lib/cloud/seed/nocloud]
+[   21.567147] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   21.567247] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   21.567348] cloud-init[488]:[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   21.590723] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   21.590866] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   21.590972] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   21.591073] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   21.591174] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   21.591273] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   21.591392] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.591492] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.591648] cloud-init[488]: Cloud-init v. 25.1.4 running 'modules:config' at Mon, 14 Dec 2026 20:27:16 +0000. Up 21.23 seconds.
+[   21.591778] cloud-init[488]: log_util.py[DEBUG]: Cloud-init v. 25.1.4 running 'modules:config' at Mon, 14 Dec 2026 20:27:16 +0000. Up 21.23 seconds.
+[   21.591950] cloud-init[488]: main.py[INFO]: PID [1] started cloud-init 'modules:config'.
+[   21.592076] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   21.592178] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.592279] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.592379] cloud-init[488]: stages.py[DEBUG]: Using distro class <class 'cloudinit.distros.debian.Distro'>
+[   21.592483] cloud-init[488]: modules.py[INFO]: Skipping modules 'snap,keyboard,grub-dpkg,apt-pipelining,ntp,timezone,disable-ec2-metadata,runcmd' because no applicable config is provided.
+[   21.592587] cloud-init[488]: modules.py[DEBUG]: Running module ssh-import-id (<module 'cloudinit.config.cc_ssh_import_id' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_ssh_import_id.py'>) with frequency once-per-instance
+[   21.593717] cloud-init[48ig.cc_byobu' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_byobu.py'>) with frequency once-per-instance
+[   21.608578] cloud-init[488]: handlers.py[DEBUG]: start: modules-config/config-byobu: running config-byobu with frequency once-per-instance
+[   21.608719] cloud-init[488]: helpers.py[DEBUG]: config-byobu already ran (freq=once-per-instance)
+[   21.608820] cloud-init[488]: handlers.py[DEBUG]: finish: modules-config/config-byobu: SUCCESS: config-byobu previously ran
+[   21.608919] cloud-init[488]: main.py[DEBUG]: Ran 5 modules with 0 failures
+[   21.609024] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   21.609123] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   21.609227] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpns45arvj) - w: [644] 537 bytes/chars
+[   21.609332] cloud-init[488]: performance.py[DEBUG]: cloud-init stage: 'modules-config' took 0.054 seconds
+[   21.609434] cloud-init[488]: handlers.py[DEBUG]: finish: modules-config: SUCCESS: running modules for config
+[   21.609534] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Waiting on external services to complete before starting the final stage.)
+[   21.609634] cloud-init[488]: performance.py[DEBUG]: Waiting to start stage final took 0.195 seconds
+[   21.609733] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Running (final stage))
+[   21.609833] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   21.609933] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   21.610032] cloud-init[488]: signal_handler.py[INFO]: Signal state [<function _handle_exit at 0xff72dd3a45e0>] - previously custom handler.
+[   21.610129] cloud-init[488]: handlers.py[DEBUG]: start: modules-final: running modules for final
+[   21.610301] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg (quiet=False)
+[   21.610401] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   21.610500] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2724 with allowed root types (<class 'dict'>,)
+[   21.610599] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg (quiet=False)
+[   21.610697] cloud-init[488]: util.py[DEBUG]: Reading 251 bytes from /etc/cloud/cloud.cfg.d/99-armbian-boot.cfg
+[   21.610796] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 251 with allowed root types (<class 'dict'>,)
+[   21.610895] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg (quiet=False)
+[   21.610995] cloud-init[488]: util.py[DEBUG]: Reading 118 bytes from /etc/cloud/cloud.cfg.d/98-armbian-disable-net-config.cfg
+[   21.611096] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 118 with allowed root types (<class 'dict'>,)
+[   21.611196] cloud-init[488]: util.py[DEBUG]: Reading from /etc/cloud/cloud.cfg.d/05_logging.cfg (quiet=False)
+[   21.611296] cloud-init[488]: util.py[DEBUG]: Reading 909 bytes from /etc/cloud/cloud.cfg.d/05_logging.cfg
+[   21.611412] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 909 with allowed root types (<class 'dict'>,)
+[   21.611512] cloud-init[488]: util.py[DEBUG]: Reading from /run/cloud-init/cloud.cfg (quiet=False)
+[   21.611611] cloud-init[488]: util.py[DEBUG]: Reading 35 bytes from /run/cloud-init/cloud.cfg
+[   21.611709] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 35 with allowed root types (<class 'dict'>,)
+[   21.611808] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 0 with allowed root types (<class 'dict'>,)
+[   21.611907] cloud-init[488]: util.py[DEBUG]: loaded blob returned None, returning default.
+[   21.612035] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   21.612138] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.612238] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.612337] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/data/status.json (quiet=False)
+[   21.612436] cloud-init[488]: util.py[DEBUG]: Reading 537 bytes from /var/lib/cloud/data/status.json
+[   21.641977] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   21.642097] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   21.642226] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpkq4omull) - w: [644] 549 bytes/chars
+[   21.642335] cloud-init[4[   21.646550] cloud-init[488]: util.py[DEBUG]: Reading 2724 bytes from /etc/cloud/cloud.cfg
+[   21.646652] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string �3�[6�6�h 2724 with allowed root types (<class 'dict'>,)
+
+mekotronics-r58x-[   21.648317] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.648753] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.648888] cloud-init[488]: Cloud-init v. 25.1.4 running 'modules:final' at Mon, 14 Dec 2026 20:27:16 +0000. Up 21.48 seconds.
+[   21.648999] cloud-init[488]: log_util.py[DEBUG]: Cloud-init v. 25.1.4 running 'modules:final' at Mon, 14 Dec 2026 20:27:16 +0000. Up 21.48 seconds.
+[   21.649142] cloud-init[488]: main.py[INFO]: PID [1] started cloud-init 'modules:final'.
+[   21.649248] cloud-init[488]: util.py[DEBUG]: Reading from /var/lib/cloud/instance/cloud-config.txt (quiet=False)
+[   21.649352] cloud-init[488]: util.py[DEBUG]: Reading 2163 bytes from /var/lib/cloud/instance/cloud-config.txt
+[   21.649456] cloud-init[488]: util.py[DEBUG]: Attempting to load yaml from string of length 2163 with allowed root types (<class 'dict'>,)
+[   21.649559] cloud-init[488]: stages.py[DEBUG]: Using distro class <class 'cloudinit.distros.debian.Distro'>
+[   21.649665] cloud-init[488]: modules.py[INFO]: Skipping modules 'fan,landscape,lxd,write-files-deferred,puppet,chef,mcollective,salt-minion,phone-home,power-state-change' because no applicable config is provided.
+[   21.649773] cloud-init[488]: modules.py[DEBUG]: Running module package-update-upgrade-install (<module 'cloudinit.config.cc_package_update_upgrade_install' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_package_update_upgrade_install.py'>) with frequency once-per-instance
+[   21.649881] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-package-update-upgrade-install: running config-package-update-upgrade-install with frequency once-per-instance
+[   21.650004] cloud-init[488]: helpers.py[DEBUG]: config-package-update-upgrade-install already ran (freq=once-per-instance)
+[   21.650110] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-package-update-upgrade-install: SUCCESS: config-package-update-upgrade-install previously ran
+[   21.650231] cloud-init[488]: modules.py[DEBUG]: Running module reset_rmc (<module 'cloudinit.config.cc_reset_rmc' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_reset_rmc.py'>) with frequency once-per-instance
+[   21.650341] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-reset_rmc: running config-reset_rmc with frequency once-per-instance
+[   21.651071] cloud-init[488]: helpers.py[DEBUG]: config-reset_rmc already ran (freq=once-per-instance)
+[   21.651183] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-reset_rmc: SUCCESS: config-reset_rmc previously ran
+[   21.651293] cloud-init[488]: modules.py[DEBUG]: Running module scripts-vendor (<module 'cloudinit.config.cc_scripts_vendor' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_scripts_vendor.py'>) with frequency once-per-instance
+[   21.651418] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-scripts-vendor: running config-scripts-vendor with frequency once-per-instance
+[   21.651523] cloud-init[488]: helpers.py[DEBUG]: config-scripts-vendor already ran (freq=once-per-instance)
+[   21.651629] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-scripts-vendor: SUCCESS: config-scripts-vendor previously ran
+[   21.651733] cloud-init[488]: modules.py[DEBUG]: Running module scripts-per-once (<module 'cloudinit.config.cc_scripts_per_once' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_scripts_per_once.py'>) with frequency once
+[   21.651839] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-scripts-per-once: running config-scripts-per-once with frequency once
+[   21.651942] cloud-init[488]: helpers.py[DEBUG]: config-scripts-per-once already ran (freq=once)
+[   21.652108] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-scripts-per-once: SUCCESS: config-scripts-per-once previously ran
+[   21.652220] cloud-init[488]: modules.py[DEBUG]: Running module scripts-per-boot (<module 'cloudinit.config.cc_scripts_per_boot' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_scripts_per_boot.py'>) with frequency always
+[   21.652326] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-scripts-per-boot: running config-scripts-per-boot with frequency always
+[   21.652431] cloud-init[488]: helpers.py[DEBUG]: Running config-scripts-per-boot using lock (<cloudinit.helpers.DummyLock object at 0xff72dbe72ea0>)
+[   21.652536] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-scripts-per-boot: SUCCESS: config-scripts-per-boot ran successfully and took 0.000 seconds
+[   21.681875] cloud-init[488]: modules.py[DEBUG]: Running module scripts-per-instance (<module 'cloudinit.config.cc_scripts_per_instance' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_scripts_per_instance.py'>) with frequency once-per-instance
+[   21.682015] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-scripts-per-instance: running config-scripts-per-instance with frequency once-per-instance
+[   21.682137] cloud-init[488]: helpers.py[DEBUG]: config-scripts-per-instance already ran (freq=once-per-instance)
+[   21.682287] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-scripts-per-instance: SUCCESS: config-scripts-per-instance previously ran
+[   21.682396] cloud-init[488]: modules.py[DEBUG]: Running module scripts-user (<module 'cloudinit.config.cc_scripts_user' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_scripts_user.py'>) with frequency once-per-instance
+[   21.682502] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-scripts-user: running config-scripts-user with frequency once-per-instance
+[   21.682618] cloud-init[488]: helpers.py[DEBUG]: config-scripts-user already ran (freq=once-per-instance)
+[   21.682722] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-scripts-user: SUCCESS: config-scripts-user previously ran
+[   21.682828] cloud-init[488]: modules.py[DEBUG]: Running module ssh-authkey-fingerprints (<module 'cloudinit.config.cc_ssh_authkey_fingerprints' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_ssh_authkey_fingerprints.py'>) with frequency once-per-instance
+[   21.682935] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-ssh-authkey-fingerprints: running config-ssh-authkey-fingerprints with frequency once-per-instance
+[   21.683040] cloud-init[488]: helpers.py[DEBUG]: config-ssh-authkey-fingerprints already ran (freq=once-per-instance)
+[   21.683144] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-ssh-authkey-fingerprints: SUCCESS: config-ssh-authkey-fingerprints previously ran
+[   21.683250] cloud-init[488]: modules.py[DEBUG]: Running module keys-to-console (<module 'cloudinit.config.cc_keys_to_console' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_keys_to_console.py'>) with frequency once-per-instance
+[   21.683356] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-keys-to-console: running config-keys-to-console with frequency once-per-instance
+[   21.683474] cloud-init[488]: helpers.py[DEBUG]: config-keys-to-console already ran (freq=once-per-instance)
+[   21.683585] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-keys-to-console: SUCCESS: config-keys-to-console previously ran
+[   21.683693] cloud-init[488]: modules.py[DEBUG]: Running module install-hotplug (<module 'cloudinit.config.cc_install_hotplug' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_install_hotplug.py'>) with frequency once-per-instance
+[   21.683801] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-install-hotplug: running config-install-hotplug with frequency once-per-instance
+[   21.683906] cloud-init[488]: helpers.py[DEBUG]: config-install-hotplug already ran (freq=once-per-instance)
+[   21.684034] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-install-hotplug: SUCCESS: config-install-hotplug previously ran
+[   21.684145] cloud-init[488]: modules.py[DEBUG]: Running module final-message (<module 'cloudinit.config.cc_final_message' from '/usr/lib/python3/dist-packages/cloudinit/config/cc_final_message.py'>) with frequency always
+[   21.684253] cloud-init[488]: handlers.py[DEBUG]: start: modules-final/config-final-message: running config-final-message with frequency always
+[   21.684358] cloud-init[488]: helpers.py[DEBUG]: Running config-final-message using lock (<cloudinit.helpers.DummyLock object at 0xff72dbe3be30>)
+[   21.684464] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   21.684567] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   21.684668] cloud-init[488]: -> [base::1] Initial base went for on_premises ...
+[   21.714042] cloud-init[488]: -> [base::5] Ubuntu/Debian base activated.
+[   21.714236] cloud-init[488]: -> [base::8] Prometheus Node Exporter via systemd (base)...
+[   21.714357] cloud-init[488]: -> [on_premises::1] on-premises recipe including password, mirror and local_proxy
+[   21.714469] cloud-init[488]: -> [password::1] Using default root password. Make sure this is not a production instance!
+[   21.714575] cloud-init[488]: -> [mirror::1] No APT mirrors for os debian
+[   21.714679] cloud-init[488]: OldSkool machine is ready! The system is finally up, after 21.52 seconds.
+[   21.714808] cloud-init[488]: Instance ID: arm2023_mekotronics-r58x-pro
+[   21.714911] cloud-init[488]: OS: debian Release: trixie  Release is LTS: lts
+[   21.715012] cloud-init[488]: Cloud: nocloud
+[   21.715113] cloud-init[488]: On CPU: unknown (arch: arm64)
+[   21.715236] cloud-init[488]: Outside-visible IP address is: ::ffff:192.168.66.174
+[   21.715338] cloud-init[488]: GeoIP info for ::ffff:192.168.66.174: Country: unknown Continent: unknown AS: unknown
+[   21.715441] cloud-init[488]: The default-route interface ("default interface") is: end1
+[   21.716120] cloud-init[488]: The default-route IP address ("internal IP") is: 192.168.66.174/24 2a02:a466:4d7a::1ec/128 fd00:dead:beef::1ec/128 2a02:a466:4d7a:0:c04:b6ff:fe19:df46/64 fd00:dead:beef:0:c04:b6ff:fe19:df46/64
+[   21.716288] cloud-init[488]: log_util.py[DEBUG]: -> [base::1] Initial base went for on_premises ...
+[   21.716401] cloud-init[488]: -> [base::5] Ubuntu/Debian base activated.
+[   21.716509] cloud-init[488]: -> [base::8] Prometheus Node Exporter via systemd (base)...
+[   21.716632] cloud-init[488]: -> [on_premises::1] on-premises recipe including password, mirror and local_proxy
+[   21.716736] cloud-init[488]: -> [password::1] Using default root password. Make sure this is not a production instance!
+[   21.716838] cloud-init[488]: -> [mirror::1] No APT mirrors for os debian
+[   21.716940] cloud-init[488]: OldSkool machine is ready! The system is finally up, after 21.52 seconds.
+[   21.717046] cloud-init[488]: Instance ID: arm2023_mekotronics-r58x-pro
+[   21.717168] cloud-init[488]: OS: debian Release: trixie  Release is LTS: lts
+[   21.717269] cloud-init[488]: Cloud: nocloud
+[   21.717371] cloud-init[488]: On CPU: unknown (arch: arm64)
+[   21.717474] cloud-init[488]: Outside-visible IP address is: ::ffff:192.168.66.174
+[   21.717596] cloud-init[488]: GeoIP info for ::ffff:192.168.66.174: Country: unknown Continent: unknown AS: unknown
+[   21.717699] cloud-init[488]: The default-route interface ("default interface") is: end1
+[   21.717804] cloud-init[488]: The default-route IP address ("internal IP") is: 192.168.66.174/24 2a02:a466:4d7a::1ec/128 fd00:dead:beef::1ec/128 2a02:a466:4d7a:0:c04:b6ff:fe19:df46/64 fd00:dead:beef:0:c04:b6ff:fe19:df46/64
+[   21.717908] cloud-init[488]: util.py[DEBUG]: Writing to /var/lib/cloud/instance/boot-finished - wb: [644] 52 bytes
+[   21.718011] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final/config-final-message: SUCCESS: config-final-message ran successfully and took 0.001 seconds
+[   21.718135] cloud-init[488]: main.py[DEBUG]: Ran 11 modules with 0 failures
+[   21.718240] cloud-init[488]: util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+[   21.718345] cloud-init[488]: util.py[DEBUG]: Reading 13 bytes from /proc/uptime
+[   21.718451] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpf4v7snyp) - w: [644] 539 bytes/chars
+[   21.718581] cloud-init[488]: atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/result.json (via temporary file /var/lib/cloud/data/tmp2i6aak4a) - w: [644] 103 bytes/chars
+[   21.718693] cloud-init[488]: util.py[DEBUG]: Creating symbolic link from '/run/cloud-init/result.json' => '../../var/lib/cloud/data/result.json'
+[   21.718797] cloud-init[488]: performance.py[DEBUG]: cloud-init stage: 'modules-final' took 0.060 seconds
+[   21.718903] cloud-init[488]: handlers.py[DEBUG]: finish: modules-final: SUCCESS: running modules for final
+[   21.719026] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STATUS=Completed)
+[   21.719129] cloud-init[488]: socket.py[INFO]: Sending sd_notify(STOPPING=1)
+[   21.719614] sh[1611]: Completed socket interaction for boot stage final
+▛▀▖▛▀▘▞▀▖▌ ▌  ▛▀▖
+▙▄▘▙▄ ▚▄▘▝▞▄▄▖▙▄▘▙▀▖▞▀▖
+▌▚ ▖ ▌▌ ▌▞▝▖  ▌  ▌  ▌ ▌
+▘ ▘▝▀ ▝▀ ▘ ▘  ▘  ▘  ▝▀
+ v26.12.14-2215 for R58X-Pro running Armbian-armsurvivors 7.4.0-rc6-edge-rockchip64
+ Packages:     Debian stable (trixie)
+ Support:      for advanced users (rolling release)
+ IP addresses: (LAN) IPv4: 192.168.66.175 192.168.66.174
+
+[root@mekotronics-r58x-pro](arm2023_mekotronics-r58x-pro) ~
+#

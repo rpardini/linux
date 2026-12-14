@@ -158,4 +158,12 @@ b4 branch on next, 6 patches (backups `backup/b4-rockchip-download-key-pre-{rewo
 - Armbian: committed on `extensions` 2026-12-14 ("mekotronics-r58x-pro: mainline u-boot: Recovery key fix (SOC_CON1) + recovery-button in DT"); patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
   { compatible = "u-boot,config"; recovery-button = <&{/adc-keys/button-recovery}>; }`. button-adc range for the
   board DT (press 17000 µV, keyup 1.8 V): pressed 0-908.5 mV; readings 18.5 mV pressed / 1797 mV released.
-- Cover (user: "reads fine", 2026-12-14): in the b4 cover commit and [`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt); "Tested on" still `<TBD after board test>`. Series is an RFC (`b4 prep --set-prefixes RFC`, user). Backup before: `backup/b4-rockchip-download-key-pre-cover-20261214`.
+- Cover (user: "reads fine", 2026-12-14): in the b4 cover commit and [`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt); "Tested on" filled after the board test. Series is an RFC (`b4 prep --set-prefixes RFC`, user). Backup before: `backup/b4-rockchip-download-key-pre-cover-20261214`.
+
+## Board test (2026-12-14): PASS
+
+R58X-Pro, Armbian build from `extensions` (user pushed + ran `EXT=rkusbboot` on the x13s), MaskROM via the mw.l line,
+old U-Boot on eMMC. Key held: `download key: button-recovery pressed` → `entering download mode ...` → reset → MaskROM
+(RAMBOOTed again, same build, `Trying to boot from RAM`; a lost flag would have booted the eMMC U-Boot). Released:
+`download key: button-recovery released`, autoboot. Log: `rk3588/meko-r58x-uart-logs-ramboot-with-and-without-button.txt`.
+Not tested: ums/rockusb actions, ADC opt-in path, HANG_TO_BROM, RK3568.

@@ -1,0 +1,187 @@
+=> mw.l 0xfd58a004 0xffff0000; mw.l 0xfd588080 0xef08a53c; reset.
+resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h1,l0
+CH0 RX Vref:27.5%, TX Vref:22.8%,21.8%
+DQ rds:h5 h3 h4 h5 h4 h1 h4 h6, h4 h2 h5 h4 h4 h3 h5 h5
+
+DQS rds:l0,h1
+CH1 RX Vref:29.3%, TX Vref:23.8%,23.8%
+DQ rds:h1 h3 l0 h1 h2 h2 h2 l0, h2 h4 h2 h4 h2 h1 h5 h2
+
+DQS rds:l0,l0
+CH2 RX Vref:27.9%, TX Vref:23.8%,23.8%
+DQ rds:l1 h5 h3 h2 h1 h3 h4 h2, h1 l0 h7 l0 h1 h2 h2 l0
+
+DQS rds:l0,l0
+CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+DQ rds:h6 h1 h1 h1 l0 l0 h2 l0, h2 h3 h3 h2 l1 h1 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pfb14-Hcacb-V9ffb-Bd800-R448a (Dec 14 2026 - 22:18:33 +0000)
+Trying to boot from RAM
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+spl_perform_arch_fixups: could not map boot_device to ofpath: -19
+spl_perform_arch_fixups: could not map BootROM boot device to ofpath
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:59:17, Nov 29 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pfb14-Hcacb-V9ffb-Bd800-R448a (Dec 14 2026 - 22:18:33 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: button-recovery pressed
+download key pressed, entering download mode ...
+resetting ...
+DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+ch0 ttot16
+LPDDR4X, 2112MHz
+channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch1 ttot16
+channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch2 ttot16
+channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+ch3 ttot16
+channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+Manufacturer ID:0xff
+DQS rds:h2,l0
+CH0 RX Vref:27.9%, TX Vref:21.8%,21.8%
+DQ rds:h5 h4 h4 h6 h3 h1 h3 h7, h4 h2 h4 h4 h4 h4 h5 h5
+
+DQS rds:l0,h1
+CH1 RX Vref:29.3%, TX Vref:23.8%,23.8%
+DQ rds:h1 h5 h1 h1 h2 h3 h2 l0, h2 h4 h3 h5 h3 h1 h5 h2
+
+DQS rds:l0,l0
+CH2 RX Vref:28.5%, TX Vref:23.8%,23.8%
+DQ rds:l1 h4 h3 h2 h1 h5 h4 h1, h2 l0 h7 l0 h1 h2 h1 l0
+
+DQS rds:l0,l0
+CH3 RX Vref:27.1%, TX Vref:20.8%,21.8%
+DQ rds:h7 h1 h1 h1 l0 l0 h3 l0, h2 h4 h4 h2 l1 h1 h1 l0
+
+stride=0x2, ddr_config=0x4
+hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+change to F1: 528MHz
+ch0 ttot10
+ch1 ttot10
+ch2 ttot10
+ch3 ttot10
+change to F2: 1068MHz
+ch0 ttot12
+ch1 ttot12
+ch2 ttot12
+ch3 ttot12
+change to F3: 1560MHz
+ch0 ttot14
+ch1 ttot14
+ch2 ttot14
+ch3 ttot14
+change to F0: 2112MHz
+ch0 ttot18
+ch1 ttot18
+ch2 ttot18
+ch3 ttot18
+out
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-Pfb14-Hcacb-V9ffb-Bd800-R448a (Dec 14 2026 - 22:18:33 +0000)
+Trying to boot from RAM
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+spl_perform_arch_fixups: could not map boot_device to ofpath: -19
+spl_perform_arch_fixups: could not map BootROM boot device to ofpath
+NOTICE:  BL31: v2.13.0(release):armbian
+NOTICE:  BL31: Built : 16:59:17, Nov 29 2026
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 511
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x800000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-Pfb14-Hcacb-V9ffb-Bd800-R448a (Dec 14 2026 - 22:18:33 +0000)
+
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+DRAM:  16 GiB
+Core:  830 devices, 36 uclasses, devicetree: separate
+MMC:   mmc@fe2e0000: 0
+Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@feb50000
+Out:   serial@feb50000
+Err:   serial@feb50000
+Model: Mekotronics R58X-Pro
+SoC:   RK3588
+download key: button-recovery released
+Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+Hit any key to stop autoboot: 0
+=>

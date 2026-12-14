@@ -47,7 +47,16 @@ recovery-action-args) are not in dt-schema yet; I'll send that
 separately. A board using recovery-button (the R58X-Pro) will follow
 once its DT is in dts/upstream.
 
-Tested on a Mekotronics R58X-Pro (RK3588): <TBD after board test>.
+Tested on a Mekotronics R58X-Pro (RK3588), with the recovery-button
+in its -u-boot.dtsi and U-Boot loaded over USB (an older U-Boot on the
+eMMC): with the Recovery key held, U-Boot resets straight back into
+Mask ROM mode; without it, boot continues:
+
+  download key: button-recovery pressed
+  download key pressed, entering download mode ...
+  resetting ...
+  [Mask ROM mode, loaded over USB again]
+  download key: button-recovery released
 
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
