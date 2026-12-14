@@ -1,6 +1,8 @@
 # U8: Rockchip download key → MaskROM (`b4/rockchip-download-key`)
 
-Worktree `u-boot-rockchip-download-key`, base v2026.10. Board story: K30 notes, "U-Boot Recovery key"
+Two worktrees (user, 2026-12-14): `u-boot-rockchip-download-key` = b4 branch on uboot-upstream/next (673981ba930; rebased from v2026.10, backup `backup/b4-rockchip-download-key-pre-next-20261214`), for sending; `u-boot-v2026.10-rockchip-download-key` = UA5 `armbian-tree/v2026.10-rockchip-download-key`, same patches on v2026.10 without the b4 cover, source of the Armbian patch file.
+
+Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 bare U-Boot TPL: would do the flag check itself; SOC_CON1 still needed), `sysreset-bind`/`ci-clk` (sysreset_rockchip rework → keep SOC_CON1 out of the sysreset driver), new SARADC driver data (RK3562, RV1106/RV1103, RV1103B/RV1106B, RV1126B, RK3506). In next: Johan Jonker's MaskROM/back-to-ROM docs (base our doc patch on them), button-adc `get_code()`. Board story: K30 notes, "U-Boot Recovery key"
 ([`../kernel/rk3588-meko-r58x-pro.md`](../kernel/rk3588-meko-r58x-pro.md)).
 
 ## Series (2026-12-14)

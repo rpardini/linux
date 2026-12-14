@@ -57,3 +57,4 @@ K36	kernel	b4/rk3588-emmc-hs400-txtap	-	keep	-	-	kernel-rpardini-linux	y	rk3588-
 UA4	u-boot	armbian-tree/v2026.10-rk3538-meko-r35	-	keep	-	-	uboot-rpardini-armbian	-	rk3538-meko-r35
 U7	u-boot	mainline/rk3539-mekotronics-r35	-	keep	-	-	uboot-rpardini-armbian	-	rk3539-meko-r35-kwiboo
 U8	u-boot	b4/rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	y	rockchip-download-key
+UA5	u-boot	armbian-tree/v2026.10-rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	-	v2026.10-rockchip-download-key
