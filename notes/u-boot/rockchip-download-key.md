@@ -155,7 +155,7 @@ b4 branch on next, 6 patches (backups `backup/b4-rockchip-download-key-pre-{rewo
   unchanged for all three; all-on config (ADC opt-in + mV, BUTTON_ADC, HANG_TO_BROM + SPL, UMS action) OK.
   First run caught a `ret` redeclaration in patch 5 on ADC-enabled builds (fixed).
 - UA5: patches 1-5 on v2026.10 (doc skipped: Johan's section not in v2026.10), code identical to the b4 branch.
-- Armbian (uncommitted until user OK): patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
+- Armbian: committed on `extensions` 2026-12-14 ("mekotronics-r58x-pro: mainline u-boot: Recovery key fix (SOC_CON1) + recovery-button in DT"); patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
   { compatible = "u-boot,config"; recovery-button = <&{/adc-keys/button-recovery}>; }`. button-adc range for the
   board DT (press 17000 µV, keyup 1.8 V): pressed 0-908.5 mV; readings 18.5 mV pressed / 1797 mV released.
 - Cover draft: session scratchpad `u8-cover.txt` (user review pending).
