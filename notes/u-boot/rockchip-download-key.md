@@ -100,3 +100,36 @@ Sources:
      behavior), so nothing changes silently for boards that never matched.
 3. Our current SARADC patch (driver-name match for all boards) is what Jonas/Quentin objected to in Tianling's
    thread: as-is it won't be accepted upstream. Fine for Armbian (board-scoped).
+
+## Design (agreed with the user, 2026-12-14)
+
+Constraints (user): don't change or count on mainline TF-A changing; must work with vendor blobs (DDR/BL31); default
+builds behave exactly as today unless DT or Kconfig opt in; 10/12/13-bit SARADC subject goes in the cover and in the
+commit it applies to.
+
+Key source, in order of precedence:
+1. DT `/options/u-boot { recovery-button = <&{/adc-keys/button-recovery}>; }` → UCLASS_BUTTON, threshold from the
+   button's own `press-threshold-microvolt`. dtc path reference = phandle without a label in the kernel DTS.
+   Precedent in dt-schema `options/u-boot.yaml`: `boot-led`/`activity-led` phandles. Credit: `Suggested-by:` Tianling
+   Shen + Link to his thread.
+2. `ROCKCHIP_RECOVERY_ADC=y` (default n): SARADC matched by driver (`rockchip_saradc`), `ROCKCHIP_RECOVERY_ADC_CHANNEL`
+   (default 1); threshold `ROCKCHIP_RECOVERY_ADC_MAX_MV` if > 0 (via adc_raw_to_uV), else 30/1024 of full scale scaled
+   by `adc_data_mask()` (10-bit 0-30, 12-bit 0-120, 13-bit 0-240).
+3. Otherwise today's legacy path, unchanged (`saradc*` name, ch1, raw 0-30).
+
+Action: Kconfig choice `ROCKCHIP_RECOVERY_ACTION_{BOOTROM (default), UMS, ROCKUSB}` + `ROCKCHIP_RECOVERY_ACTION_ARGS`
+(string, default "mmc 0"); DT `recovery-action` ("bootrom"|"ums"|"rockusb") and `recovery-action-args` override.
+ums/rockusb run from `preboot` (no reset, so no SOC_CON1 dependency), like the existing BOOT_UMS. DFU later.
+BOOT_UMS (`ums mmc 0`, 2016, accidental arg parse) left alone.
+
+Jonas's RFC split: (a) SOC_CON1 clear before the download reset, in per-SoC code with named defines (author Jonas,
+`[rpardini: split from RFC, ...]`); (b) HANG_TO_BROM, default n, generic defconfig hunks dropped (Dragan).
+
+Board user: add the R58X-Pro U-Boot board upstream (defconfig + -u-boot.dtsi) once the kernel DT (K30) is in
+dts/upstream. dt-schema: PR adding recovery-button/recovery-action/recovery-action-args to options/u-boot.yaml
+(user sends).
+
+Testing (user): eMMC kept as is (valid MaskROM test, like R35 Round 5 which ran before the R35 eMMC wipe); enter
+MaskROM via `mw.l 0xfd58a004 0xffff0000; mw.l 0xfd588080 0xef08a53c; reset`; user runs Armbian `compile.sh ... uboot
+EXT=rkusbboot` on the x13s from committed armbian-build (rkusbboot RAMBoots usb471/usb472). Pass = key held in the
+RAMBOOTed U-Boot → MaskROM again; fail = old eMMC U-Boot boots.
