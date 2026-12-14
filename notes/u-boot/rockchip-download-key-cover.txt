@@ -1,0 +1,55 @@
+rockchip: Make the download key usable on newer SoCs
+
+Holding the Recovery key at power-on on a Mekotronics R58X-Pro (RK3588)
+with mainline U-Boot does not get the board into Mask ROM mode. Two
+things are in the way.
+
+First, the download key is not found: rockchip_dnl_key_pressed() looks
+for an ADC device named "saradc*", but the node is "adc@..." in newer
+device trees, and its 0-30 threshold was written for a 10-bit SARADC,
+while RK3576/RK3588 have 12-bit and RV1126B/RK3538 13-bit ones.
+
+Second, once the key is found, U-Boot writes BOOT_BROM_DOWNLOAD and
+resets, but the board just boots again (in a loop, as long as the key
+is held): TF-A leaves SOC_CON1 set, so the global reset clears the boot
+mode register before the DDR init blob gets to check it. Clearing
+SOC_CON1 first, as Jonas did in his 2024 RFC [1], fixes this, and was
+confirmed at the U-Boot prompt with:
+
+  => mw.l 0xfd58a004 0xffff0000; mw.l 0xfd588080 0xef08a53c; reset
+
+(the host then sees 2207:350b). This does not depend on the TF-A in
+use, mainline or vendor, nor on the DDR blob version.
+
+Patches 1-2 are Jonas's RFC, split in two: the SOC_CON1 fix, now as a
+per-SoC hook, and the reset to Mask ROM mode on hang, now disabled by
+default and not enabled in the generic defconfigs, as asked in the RFC
+review.
+
+Patches 3-5 follow the review of Tianling's download key fix [2]:
+simply matching any Rockchip SARADC would start sampling channel 1 on
+boards where it was never read, so the existing behavior stays the
+default and boards opt in, either:
+
+- with a recovery-button in /options/u-boot, pointing at a button from
+  the board's upstream DTS (a path reference in the -u-boot.dtsi, so no
+  label is needed), or
+- with Kconfig options for the SARADC channel and threshold, scaled to
+  the SARADC resolution (or in mV).
+
+The key can also run ums or rockusb instead of resetting to Mask ROM
+mode, chosen in Kconfig or per board in /options/u-boot.
+
+Patch 6 documents it all next to the Mask ROM mode section.
+
+The new /options/u-boot properties (recovery-button, recovery-action,
+recovery-action-args) are not in dt-schema yet; I'll send that
+separately. A board using recovery-button (the R58X-Pro) will follow
+once its DT is in dts/upstream.
+
+Tested on a Mekotronics R58X-Pro (RK3588): <TBD after board test>.
+
+[1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
+[2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
+
+I used Claude for code review and research of related threads on lore.

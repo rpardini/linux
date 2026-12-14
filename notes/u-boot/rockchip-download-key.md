@@ -158,4 +158,4 @@ b4 branch on next, 6 patches (backups `backup/b4-rockchip-download-key-pre-{rewo
 - Armbian: committed on `extensions` 2026-12-14 ("mekotronics-r58x-pro: mainline u-boot: Recovery key fix (SOC_CON1) + recovery-button in DT"); patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
   { compatible = "u-boot,config"; recovery-button = <&{/adc-keys/button-recovery}>; }`. button-adc range for the
   board DT (press 17000 µV, keyup 1.8 V): pressed 0-908.5 mV; readings 18.5 mV pressed / 1797 mV released.
-- Cover draft: session scratchpad `u8-cover.txt` (user review pending).
+- Cover (user: "reads fine", 2026-12-14): in the b4 cover commit and [`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt); "Tested on" still `<TBD after board test>`. Series is an RFC (`b4 prep --set-prefixes RFC`, user). Backup before: `backup/b4-rockchip-download-key-pre-cover-20261214`.
