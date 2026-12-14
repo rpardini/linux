@@ -168,4 +168,4 @@ old U-Boot on eMMC. Key held: `download key: button-recovery pressed` → `enter
 `download key: button-recovery released`, autoboot. Log: `rk3588/meko-r58x-uart-logs-ramboot-with-and-without-button.txt`.
 ums action (2026-12-14, PASS): Armbian test commit "Recovery key runs ums (test)" (`recovery-action = "ums"` in the
 -u-boot.dtsi, maybe discarded later) + usbdp_phy0 high-speed fix: key held → `running "ums 0 mmc 0" ...`, UMS LUN 0 =
-eMMC, spinner running. Not tested: rockusb action, ADC opt-in path, HANG_TO_BROM, RK3568.
+eMMC, spinner running; host (x13s): `2207:0010` "USB download gadget", `sda` 122142720 blocks (= 0x747c000, 58.2 GiB) with `sda1`, high-speed. Not tested: rockusb action, ADC opt-in path, HANG_TO_BROM, RK3568.
