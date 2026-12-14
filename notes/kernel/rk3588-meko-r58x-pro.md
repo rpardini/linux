@@ -226,7 +226,7 @@ Naming review (2026-11-20, user: avoid reviewer nags): LEDs `led-0/1/2` (leds-gp
 ### U-Boot Recovery key (2026-12-14, board tests pending)
 
 Goal: holding Recovery (the button nearest the USB 3.0 Type-A) at power-on makes mainline U-Boot (v2026.10) reset into MaskROM, as on the R35 (RK17).
-Commits on `extensions`: "mekotronics-r58x-pro: mainline u-boot: Recovery key enters MaskROM; DT from v4" plus the R35 U-Boot commit (same patch, folded in).
+Commits on `extensions`: "mekotronics-r58x-pro: mainline u-boot: DT from v4" + "mekotronics-r58x-pro: mainline u-boot: Recovery key (download key)" plus the R35 U-Boot commit (same patch, folded in).
 
 - Path: `board_late_init()` → `setup_boot_mode()` → `rockchip_dnl_key_pressed()` reads SARADC ch1; `ROCKCHIP_BOOT_MODE_REG=0xfd588080` (RK3588 default).
 - Patch `patch/u-boot/v2026.10/board_mekotronics-r58x-pro/rockchip-boot_mode-dnl-key-newer-saradc.patch` (byte-identical to the R35 copy): matches the `rockchip_saradc` driver (the node is `adc@fec10000`, not `saradc*`), scales the 0-30 range to the ADC resolution (12-bit: 0-120; the board reads 39-44 pressed, ~4085 idle), and prints `download key: adc@fec10000 channel 1 = N (pressed if 0-120)` on every boot.
@@ -248,7 +248,7 @@ Pending board tests (the v4 DT changes more than the key):
 - [ ] PREBOOT LED sequence with the new names `green:wlan` / `green:lan` / `blue:power` (v4 DT has no `label`).
 - [ ] U-Boot Ethernet: PHY reset now `reset-gpios` on the PHY node, `rgmii-id`.
 - [~] fusb302/TCPM now probes in U-Boot (v4 DT has the usb-c-connector): PD on the OTG port, `ums` still works.
-  - 2026-12-14: `ums` was BROKEN with the v4 DT (`rockchip_udphy phy@fed80000: cmn ana lcpll lock timeout`, `Couldn't init USB controller`): no `rockchip,dp-lane-mux` any more → usbdp driver tries full USB3 without a TCPM. Fix: `&usbdp_phy0 { maximum-speed = "high-speed"; }` in the -u-boot.dtsi (Armbian commit "mekotronics-r58x-pro: mainline u-boot: usbdp_phy0 high-speed only (fixes ums)"); board-tested OK (Recovery → `ums 0 mmc 0`, LUN 0 = eMMC 0x747c000 sectors). PD/TCPM in U-Boot not checked.
+  - 2026-12-14: `ums` was BROKEN with the v4 DT (`rockchip_udphy phy@fed80000: cmn ana lcpll lock timeout`, `Couldn't init USB controller`): no `rockchip,dp-lane-mux` any more → usbdp driver tries full USB3 without a TCPM. Fix: `&usbdp_phy0 { maximum-speed = "high-speed"; }` in the -u-boot.dtsi (folded into Armbian commit "mekotronics-r58x-pro: mainline u-boot: DT from v4"); board-tested OK (Recovery → `ums 0 mmc 0`, LUN 0 = eMMC 0x747c000 sectors). PD/TCPM in U-Boot not checked.
 
 ### Ethernet delay tests (2026-11-18)
 

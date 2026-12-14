@@ -155,7 +155,7 @@ b4 branch on next, 6 patches (backups `backup/b4-rockchip-download-key-pre-{rewo
   unchanged for all three; all-on config (ADC opt-in + mV, BUTTON_ADC, HANG_TO_BROM + SPL, UMS action) OK.
   First run caught a `ret` redeclaration in patch 5 on ADC-enabled builds (fixed).
 - UA5: patches 1-5 on v2026.10 (doc skipped: Johan's section not in v2026.10), code identical to the b4 branch.
-- Armbian: committed on `extensions` 2026-12-14 ("mekotronics-r58x-pro: mainline u-boot: Recovery key fix (SOC_CON1) + recovery-button in DT"); patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
+- Armbian: committed on `extensions` 2026-12-14 ("mekotronics-r58x-pro: mainline u-boot: Recovery key (download key)"); patch file regenerated; R58X-Pro -u-boot.dtsi `/options/u-boot
   { compatible = "u-boot,config"; recovery-button = <&{/adc-keys/button-recovery}>; }`. button-adc range for the
   board DT (press 17000 µV, keyup 1.8 V): pressed 0-908.5 mV; readings 18.5 mV pressed / 1797 mV released.
 - Cover (user: "reads fine", 2026-12-14): in the b4 cover commit and [`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt); "Tested on" filled after the board test. Series is an RFC (`b4 prep --set-prefixes RFC`, user). Backup before: `backup/b4-rockchip-download-key-pre-cover-20261214`.
@@ -166,6 +166,12 @@ R58X-Pro, Armbian build from `extensions` (user pushed + ran `EXT=rkusbboot` on 
 old U-Boot on eMMC. Key held: `download key: button-recovery pressed` → `entering download mode ...` → reset → MaskROM
 (RAMBOOTed again, same build, `Trying to boot from RAM`; a lost flag would have booted the eMMC U-Boot). Released:
 `download key: button-recovery released`, autoboot. Log: `rk3588/meko-r58x-uart-logs-ramboot-with-and-without-button.txt`.
-ums action (2026-12-14, PASS): Armbian test commit "Recovery key runs ums (test)" (`recovery-action = "ums"` in the
+ums action (2026-12-14, PASS): Armbian test commit "Recovery key runs ums" (`recovery-action = "ums"` in the
 -u-boot.dtsi, maybe discarded later) + usbdp_phy0 high-speed fix: key held → `running "ums 0 mmc 0" ...`, UMS LUN 0 =
 eMMC, spinner running; host (x13s): `2207:0010` "USB download gadget", `sda` 122142720 blocks (= 0x747c000, 58.2 GiB) with `sda1`, high-speed. Not tested: rockusb action, ADC opt-in path, HANG_TO_BROM, RK3568.
+
+Armbian history rewritten 2026-12-14 (user): the 4 R58X-Pro U-Boot commits are now 3 on `extensions`:
+"mekotronics-r58x-pro: mainline u-boot: DT from v4" (v4 DTS, -u-boot.dtsi file with gadget nodes + usbdp_phy0
+high-speed, PREBOOT LED names), "... Recovery key (download key)" (patch file, defconfig ADC/BUTTON, saradc vdd,
+recovery-button), "... Recovery key runs ums" (recovery-action = "ums", kept as the board default). Same final tree.
+Backup: `backup/extensions-pre-meko-uboot-squash-20261214`. armbian-armsurvivors/extensions needs a force-push (user).
