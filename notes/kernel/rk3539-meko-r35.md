@@ -733,6 +733,11 @@ Three fork commits on top of the board commit (separate at first; squashed into 
 - Mike's serial logs (2026-12-15), `~/linuxdev/dumps/meko-r35/mike-uart-captures-1/` (UTF-16LE, CRLF; ~6.1k of the
   ~8.4k lines are the clock message): image meko-26.12.13-2213 (U-Boot `…-S5508-P1166-…` Dec 13, kernel `#5` Dec 12,
   default DTB = HS400).
+  - Confirmed against [armsurvivors/armbian-release](https://github.com/armsurvivors/armbian-release/releases) CI:
+    the kernel version's `-Sxxxx-` is the kernel fork commit, and the banner date is that commit's committer date.
+    Mike's `#5 … Dec 12 17:43:22` = `b65fd6eab0e4` "add Mekotronics R35" = `6.1.172-Sb65f-…` in meko-26.12.13-2213
+    (run 49164867142, kernel from run 49111681117). meko-26.12.14-2214 has `-S1d7e-` (`1d7e591675bf`, HS200
+    default, Dec 14 13:33; run 49304067635). U-Boot `…-P1166-…` is the same in both releases.
   - **His eMMC is `RX14MB` 29.1 GiB, not our `Q2J96R` 14.7 GiB.** manfid/CID/EXT_CSD not in the logs.
   - Mainline U-Boot (HS400) reads extlinux, Image, initrd and DTB from it with no errors.
   - Kernel: same init as ours (ADMA 64-bit, Host Software Queue, `new HS400 MMC card`). 85 ms later: read errors at
