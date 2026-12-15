@@ -157,8 +157,8 @@ Board differences, Android vs EVB1:
 
 **Next steps when resuming:**
 0. (2026-12-15) eMMC: HS200 fixes Mike's RX14MB (4 GB eMCP), see "eMMC: HS200 default (2026-12-14/15)". Variant
-   DTBs dropped (user); fork commit is now "rk3539-mekotronics-r35: eMMC HS200" (separate commit, user): ready for a
-   new armbian/linux-rockchip PR (user cuts it with prtool; #647 is merged).
+   DTBs dropped (user); fork commit "rk3539-mekotronics-r35: eMMC HS200" sent by the user 2026-12-15 as
+   [armbian/linux-rockchip#649](https://github.com/armbian/linux-rockchip/pull/649); follow review, then rebase the fork.
    HS400 lives only in the userpatches MCE IR DT. Soak test + eMMC IDs asked from Mike
    (`rk3539-meko-r35-email-mike-2026-12-15-hs200.txt`, draft). Boot stays extlinux (user, 2026-12-14: no boot.scr;
    the same-image USB/eMMC root UUID race stays, README warns).
