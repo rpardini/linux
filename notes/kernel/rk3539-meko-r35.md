@@ -762,6 +762,9 @@ USB" wording should say so.
     Root UUIDs (CI `Mounting rootfs` / fstab): 13 = `30143249-6f1e-41f5-b9a7-492edeed0d5e` (= Mike's `root=`),
     14 = `ef49876a-ee01-4457-a1ad-d3f938200622`: a 14 stick next to a 13 eMMC has no root UUID race.
   - **His eMMC is `RX14MB` 29.1 GiB, not our `Q2J96R` 14.7 GiB.** manfid/CID/EXT_CSD not in the logs.
+  - RAM differs too (DDR loader): his LPDDR3 4096 MB, Col=11, `MID:0x1`; ours 2048 MB, Col=10, `MID:0xff` (MR5 vendor
+    ID; from memory 0x01 = Samsung, 0xff = Micron, unverified). Both RAM and eMMC changed: maybe an eMCP (eMMC+LPDDR in one
+    package). Asked Mike (mail 2026-12-15).
   - Mainline U-Boot (HS400) reads extlinux, Image, initrd and DTB from it with no errors.
   - Kernel: same init as ours (ADMA 64-bit, Host Software Queue, `new HS400 MMC card`). 85 ms later: read errors at
     sectors 0/1, the partition scan only succeeds after retries; read errors at ~13 s, write errors at ~24 s, root
