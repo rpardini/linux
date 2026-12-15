@@ -266,7 +266,7 @@ Pending board tests (the v4 DT changes more than the key):
   - Meko DT `&hdmi_receiver_sound` enabled. Also enabled on Blade 3 (K12) and reComputer RK3588 (K10) with `&i2s7_8ch`, both untested.
 - **K30 follow-up (not now):** once 3/4 is upstream (or in a v5, as a stated dependency), add `&hdmi_receiver_sound { status = "okay"; };` to the K30 DTS next to the existing `&i2s7_8ch`.
 - Tested-by for 3/4: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md) (the user replies).
-- Board test: pending (HDMI0 out → HDMI-In loopback).
+- Board test 2026-12-15 (edge 7.4-rc6, HDMI0 out → HDMI-In loopback cable, 2160p30): **works**. Card `RK3588 HDMI-IN` present. Cold `arecord` → EIO until one v4l2 stream cycle. Tones L 440 / R 1000 come back exact at 48k and 44.1k (same RMS); 60 s with no xrun or dropout. Details: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md). Board left on this kernel (`armbianEnv.txt.bak-20261215-pre-hdmirx-audio`).
 
 ### Ethernet delay tests (2026-11-18)
 
