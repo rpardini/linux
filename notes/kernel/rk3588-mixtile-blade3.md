@@ -58,6 +58,11 @@
 - **U.2 PCIe endpoint (board to board, 2026-11-29):** separate note [`rk3588-mixtile-blade3-pcie-ep.md`](rk3588-mixtile-blade3-pcie-ep.md).
 - Not done/possible later: mSATA `.dtso` (user: not in v1; test on blade3a first), microSD / HDMI-in / mini-PCIe / U.2 SATA tests, auto data-role in the kernel (tcpm has no sink-prefers-host policy; Armbian uses the udev rule).
 
+## HDMI-In audio (2026-12-15)
+
+- Armbian 7.4 DT now enables `&hdmi_receiver_sound` + `&i2s7_8ch` (needs `rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch`, Igor's hdmirx DT 3/4+4/4). Untested on the Blade 3.
+- Upstream: follow-up after 3/4 lands. Details in [`rk3588-meko-r58x-pro.md`](rk3588-meko-r58x-pro.md) "HDMI-In audio".
+
 ## PD DRD bits (from K11 Sashiko v2, 2026-12-04): DONE in v1 (2026-12-06, see Resume here)
 
 - First deferred (2026-12-04), then added to v1 before sending (user, 2026-12-06).

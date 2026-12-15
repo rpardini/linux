@@ -43,7 +43,7 @@
   - `sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode` (x3 at boot, `dmesg --level err`): harmless intermediate state during eMMC init (Shawn Lin). Downgraded to dev_dbg by "mmc: sdhci-of-dwcmshc: downgrade HS200/HS400 clock-reduce message to dev_dbg" (Jun Yan), applied by Ulf 2026-10-30, linux-next 199a09a191be; not in 7.4. User: no Armbian patch needed.
   - fusb302 "IRQ: PD retry failed" spam at boot (also without Sebastian's series).
   - On mmind dts64, CHECK_DTBS warns about vop resets for every rk3588 board (mmind f245313cd545).
-- **Not tested / not described (cover says nothing, answer "per schematic/vendor DT" if asked):** USB-A devices, SATA (no disk), RS232/RS485, HDMI-in, mic (needs es8328 `slrck` driver fix), microSD (dropped). DP alt mode is not in v1, but works on the test branch (see "DP alt mode test 2").
+- **Not tested / not described (cover says nothing, answer "per schematic/vendor DT" if asked):** USB-A devices, SATA (no disk), RS232/RS485, HDMI-in (audio needs a DT card, see "HDMI-In audio"), mic (needs es8328 `slrck` driver fix), microSD (dropped). DP alt mode is not in v1, but works on the test branch (see "DP alt mode test 2").
 - **Tested-by tags for Sebastian's series: all sent 2026-11-21**, see [`tested-by-pending.md`](tested-by-pending.md). dw-dp v12 got runtime/system PM review from Laurent Pinchart (2026-11-22, 14/23 and 16/23; details there): retest DP alt mode when v13 comes out.
 - **Optional later:** es8328 slrck (0x2B) driver fix for capture; SD slot debug; decide whether DP alt mode goes back into v2 (works with the Apple adapter, `test/meko-dp-altmode-v2-20261120`); boot-time HPD race (below).
 
@@ -249,6 +249,24 @@ Pending board tests (the v4 DT changes more than the key):
 - [ ] U-Boot Ethernet: PHY reset now `reset-gpios` on the PHY node, `rgmii-id`.
 - [~] fusb302/TCPM now probes in U-Boot (v4 DT has the usb-c-connector): PD on the OTG port, `ums` still works.
   - 2026-12-14: `ums` was BROKEN with the v4 DT (`rockchip_udphy phy@fed80000: cmn ana lcpll lock timeout`, `Couldn't init USB controller`): no `rockchip,dp-lane-mux` any more → usbdp driver tries full USB3 without a TCPM. Fix: `&usbdp_phy0 { maximum-speed = "high-speed"; }` in the -u-boot.dtsi (folded into Armbian commit "mekotronics-r58x-pro: mainline u-boot: DT from v4"); board-tested OK (Recovery → `ums 0 mmc 0`, LUN 0 = eMMC 0x747c000 sectors). PD/TCPM in U-Boot not checked.
+
+### HDMI-In audio (2026-12-15)
+
+- Report (NicoD, upstream armbian-build edge 7.4): no HDMI-In audio at all.
+- Cause: mainline has the snps_hdmirx audio driver (`d667a3c4d003`) and the `#sound-dai-cells` binding (`ee6a964dca65`) since v7.4-rc1, but no DT wires it: `hdmi_receiver` has no `#sound-dai-cells` and there is no card. K30 (v4) and the Armbian DT only enabled `&i2s7_8ch`, which does nothing by itself. The vendor 6.1 DT (`hdmiin-sound`, `rockchip,hdmi`, i2s7 + `<&hdmirx_ctrler 0>`) is fine.
+- Pending upstream DT: Igor Paunovic, "media: synopsys: hdmirx: add HDMI audio capture support" v4 (https://lore.kernel.org/r/20260721064115.64809-1-royalnet026@gmail.com):
+  - 3/4 is the SoC card `hdmi_receiver_sound` "RK3588 HDMI-IN" in `rk3588-extra.dtsi`, disabled by default (https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com). R-b Sebastian + Dmitry, T-b Francesco (ROCK 5B+).
+  - 4/4 enables it on the OPi5+.
+  - As of 2026-12-15, 3/4 and 4/4 are not in mmind for-next or linux-next (Igor pinged Heiko 2026-09-23).
+- Caveats (lore):
+  - After (re)plugging a source, `arecord` gets EIO until video has streamed once (one STREAMON/STREAMOFF): https://lore.kernel.org/r/CAEWPSH7b=KaVhz_Vhyrbj4mM2KANYSEzXPPqNSj1bW0xPLLRGw@mail.gmail.com
+  - A second suspend/resume in the same boot leaves audio silent until reboot (open).
+- Armbian (`extensions`, 2026-12-15):
+  - `rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch` = b4 dump of 3/4 + 4/4. Regenerate with `DRY_RUN=0 scripts/30-armbian-b4.sh ext 20260721064115.64809-1-royalnet026@gmail.com kernel/archive/rockchip64-7.4 rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch -P 3-4`. Drop it once 3/4 is in the Armbian base.
+  - Meko DT `&hdmi_receiver_sound` enabled. Also enabled on Blade 3 (K12) and reComputer RK3588 (K10) with `&i2s7_8ch`, both untested.
+- **K30 follow-up (not now):** once 3/4 is upstream (or in a v5, as a stated dependency), add `&hdmi_receiver_sound { status = "okay"; };` to the K30 DTS next to the existing `&i2s7_8ch`.
+- Tested-by for 3/4: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md) (the user replies).
+- Board test: pending (HDMI0 out → HDMI-In loopback).
 
 ### Ethernet delay tests (2026-11-18)
 
