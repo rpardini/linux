@@ -11,18 +11,24 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - The vendor kernel is unfinished: eARC entry point with no caller, and the PHY eARC mode is ignored.
   - Mainline has only register defines and DT clocks/IRQs.
   - Enablement can be generic. It's SoC code plus one opt-in per board in DT (see "Board-specific or generic?").
+- **Main development target: Mixtile Blade 3, unit `blade3a` (root@192.168.66.145)** (user, 2026-12-15).
+  - It is wired for eARC on HDMI0 (C440/C441, nets `HDMI0_eARC+/-`), the only HDMI TX port.
+  - It will be connected to a TV that does **both ARC and eARC**.
+  - Vendor and mainline kernels can be switched freely on it (user).
+  - Port mapping: HDMI TX0 → `SPDIF_RX0` (0xfde08000), GRF `VO1_CON4`, PHY `hdptxphy0` / `hdptxphy_hdmi0`.
+  - Board history, boot and extlinux habits: `rk3588-mixtile-blade3.md`. K12 is the upstream DT series. Its worktree is `kernel-rk3588-mixtile-blade3` (hdmi0 + `hdmi0_sound` already enabled).
 - **Next step options (ask the user which):**
-  1. **Proof of HW on a vendor kernel** (rk-6.1 / rk-6.12 Armbian), on a reComputer RK3576 or a NanoPC-T6, with an ARC (or eARC) TV or AVR. Try legacy ARC first. See "First test plan".
+  1. **Proof of HW on blade3a** (vendor rk-6.1/rk-6.12 Armbian or mainline + debug hacks). Try legacy ARC first, then eARC: the Blade 3 has no "ARC only" note. See "First test plan".
   2. **Mainline SPDIF RX driver first.** It's independently useful, and nothing else works without it. Base it on the vendor `rockchip_spdifrx.c`.
   3. **RFC to dri-devel / linux-sound** on how to model eARC RX in DRM bridge + ASoC, before writing the state machine.
 - **Test boards and who may touch them:**
+  - **blade3a (main)**; blade3c (root@192.168.66.123) is a second Blade 3.
   - reComputer RK3576 devkit (K11, the user's own; ARC block present on the schematic).
   - NanoPC-T6 LTS: wired, but **the user's T6 LTS is production, hands off**.
   - reComputer RK3588: ARC-capable only once C192/C193 (TX0) or C203/C205 (TX1) are fitted. Probably DNP by default; check the board.
   - Needs a sink with ARC/eARC (TV or AVR/soundbar). Ask the user what they have.
 - **Open questions for the user:**
-  - Which TV/AVR is available (ARC-only or eARC)?
-  - Is it OK to test on the reComputer RK3576?
+  - ~~Which TV/AVR~~: answered, a TV with ARC and eARC on blade3a. Ask for its model, and whether CEC is enabled on it (needed for ARC).
   - Does a Rockchip HW design guide (RK3588/RK3576 "Hardware Design Guide", from the vendor SDK docs) explain "not support eARC"? Is it a silicon/PHY limitation or just this circuit? Not on disk; ask the user whether they have it.
 
 ## Sources and revisions
@@ -49,6 +55,7 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   | NanoPC-T6 LTS | `dumps/nanopc-t6-lts/schematics/NanoPC-T6_LTS_2310_SCH.pdf` (FriendlyElec wiki) |
   | reComputer RK3576 | `dumps/recomputer-rk3576/schematics/RECOMPUTER_RK3576_V1.0_SCH_2026.pdf` (Seeed) |
   | Meko R35 | `dumps/meko-r35/schematics/rk3539_emcp_347_00_v20_20260320.pdf` |
+  | Mixtile Blade 3 v1.2.0 | `dumps/mixtile-blade3/Schematic_Blade_3_v1.2.0.pdf` (HDMI on p19 "HDMI TX eARC", SoC sideband p11) |
   | reComputer RK3588 V1.0 | `dumps/recomputer-rk3588/schematics/RECOMPUTER_RK3588_V10_0119.pdf` (downloaded by the user; the Seeed URL returns 403 to curl) |
 
 ## TL;DR
@@ -65,7 +72,8 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - reComputer RK3588: wired on TX0/TX1, with a design note: "Not support eARC, but supports ARC, these two capacitors need to be stuffed if it is necessary to support ARC."
   - That note is identical on both ports and reads like Rockchip reference-design text. So eARC on these boards is at least doubtful, and ARC is the safe target.
   - Meko R35: not wired.
-  - R58X-Pro, Blade 3: unknown.
+  - **Mixtile Blade 3: wired for eARC on HDMI0** (nets named `HDMI0_eARC+/-`, no "ARC only" note). This is the main target.
+  - R58X-Pro: unknown.
 - **Vendor kernel: unfinished.**
   - `dw_hdmi_qp_set_earc()` exists with no caller.
   - Its PHY "eARC mode" request is silently ignored by the Rockchip glue.
@@ -140,9 +148,27 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
 | reComputer RK3576 V1.0 | **Yes, TX0** | p28 "28.VO-HDMI TX", block "HDMI TX ARC": C132 1µF 0402 SBDP → J12 pin 14; C131 1µF SBDN → pin 19. HPD: pin 19 → R186 1K → 2SK3018 Q13 (R187 47K to GND) → Q14 → `HDMI_TX_HPDIN_M0` (47K pull-ups to 3V3_S0). Note "Cj<=0.2pF" by J12, so low-capacitance ESD (TPD1E10B06, ESDFSA0402V05). No eDP connector. No HDMI RX |
 | Meko R35 (RK3539) | **No** | Pin 14 NC. eARC PHY balls RFU1..3 NC. Pin 19 → R5000 20K → `HDMI_TX_HPDIN_H`, no caps, no FETs. The net name `HDMITX_HPDIN/HDMITX_SBDN` is only a label |
 | reComputer RK3588 V1.0 | **ARC only (by design note), caps probably DNP** | Sheet 31 "VO-HDMI2.1_TX*2", block "HDMI TX eARC". TX0: SBDP → C192 (1µF 6.3V X5R 0201) → `HDMI0_TX_SBDP0` → pin 14; SBDN → C193 (1µF) → `HDMI0_TX_SBDN0` → pin 19. HPD: pin 19 → R285 1K → 2SK3018 Q23 (R290 47K to GND) → Q22 → `HDMITX0_HPDIN_M0` (47K pull-ups to 1V8_S0). TX1: C203/C205, R306/R307, Q32/Q31. ESD TPD1E10B06, "Cj<=0.2pF". Red note on both: *"Not support eARC,but supports ARC, these two capacitors need to be stuffed if it is necessary to support ARC."* The caps aren't marked DNP on the sheet, but the note implies they aren't fitted (check the BOM or the board). HDMI RX (sheet 30): pin 14 = CEC-port net, no ARC. No eDP, no SPDIF RX pins |
-| Meko R58X-Pro, Mixtile Blade 3 | unknown | No schematic on disk |
+| **Mixtile Blade 3 v1.2.0** | **Yes, HDMI TX0, labelled eARC** | p19 block "HDMI TX eARC". One HDMI TX connector J3B on HDMI0. SBDP → C440 (1µF 0201) → `HDMI0_eARC+` → pin 14; SBDN → C441 (1µF 0201) → `HDMI0_eARC-` → pin 19. No DNP/NC mark on C440/C441, but the Seeed sheet had none either, so check the board visually (two 0201 caps near J3B). HPD: the same 2SK3018 Q13/Q14 chain (R188 1.2K into the gate, R189 47K to GND, R178/R179 47K pull-ups to 3V3_S0) → `HDMITX0_HPDIN_M0`. This is the reference topology, not a special eARC network. ESD on the sideband/HPD/DDC/CEC nets: ED10..ED14 GESDU5V0Y1 (no Cj note); data-lane ESD SE03NRC14HA, "Cj<=0.2pF". TMDS 499R level-shift switched by `HDMI0_TX_ON_H` (GPIO4_B1; HDMI2.0 on, FRL off). HDMI TX1/eDP1 sideband: "If not used: Floating" (TX1 not used as HDMI). HDMI RX J3A: pin 14 unconnected. No SPDIF RX pins |
+| Meko R58X-Pro | unknown | No schematic on disk |
 
 - The NanoPC-T6 (non-LTS) probably shares the T6 LTS HDMI design (unchecked).
+
+## Blade 3 DTs (as of 2026-12-15)
+
+- **Armbian vendor `rk-6.1-rkr7.2` / `rk-6.12-rkr1.1`, `rk3588-mixtile-blade3.dts`** (identical in both; `rk3588-blade3-v101-linux.dts` just includes it):
+  - Enabled: hdmi0 (`enable-gpios = <&gpio4 RK_PB1>`, `cec-enable`), hdptxphy_hdmi0, dp0, dp1, hdmirx_ctrler (`hdmirx-det-gpios` GPIO1_D5).
+  - Sound cards: `hdmi0-sound` (i2s5_8ch), `hdmiin-sound` (i2s7_8ch), `dp0/dp1-sound` (spdif_tx2/tx5).
+  - `spdif_rx0/1/2` are disabled in the dtsi. No spdif_rx card, nothing about arc/earc.
+  - In rk-6.1 the cards are at lines 47-84 and the ports at 655-690.
+- **Mixtile 5.10** (`kernel-mixtile/mixtile/blade3/debian11/kernel5.10`, `rk3588-blade3-v101-linux.dts`): the same ports, HDMI-in via simple-audio-card + dummy codec. No spdif_rx or earc.
+- **Mainline K12 worktree** (`kernel-rk3588-mixtile-blade3/.../rk3588-mixtile-blade3.dts`):
+  - hdmi0 (around line 251): `frl-enable-gpios = <&gpio4 RK_PB1 GPIO_ACTIVE_LOW>`, pinctrl `hdmim0_tx0_{cec,hpd,scl,sda}` + `hdmi0_tx_on_h`.
+  - `hdmi0_sound` is enabled (around line 271), along with `hdmi_receiver` and `hdptxphy0`.
+  - No spdif_rx, no DP.
+- **ARC enablement on the Blade 3 needs, per tree:**
+  - An `spdif_rx0` node (mainline: new; vendor: already in the dtsi) set to `okay`.
+  - An ARC capture card, simple-audio-card with a dummy codec or `rockchip,hdmi`-style, linking `spdif_rx0` and hdmi0.
+  - The driver bits listed under "What's missing".
 
 ## Board-specific or generic?
 
@@ -268,17 +294,20 @@ Priority: **legacy ARC first** (items 1, 2 ARC mode, 3 ARC part, 4, 5, 6), then 
 
 ## First test plan (not started; ask the user before touching any board)
 
-0. **Precondition:** pick the board.
+0. **Precondition:** the board is **blade3a** (decided).
+   - Check that C440/C441 are fitted (visual, near J3B).
+   - Get the TV model; turn on CEC/ARC/eARC in the TV menu.
+   - The other boards, for reference:
    - reComputer RK3576: ARC caps fitted per the schematic.
    - reComputer RK3588: check whether C192/C193 are fitted first.
    - NanoPC-T6: caps on the schematic.
    - Start with **legacy ARC (step 4)**, since the reference circuit claims ARC only.
-1. **Board and kernel:** reComputer RK3576 (or a NanoPC-T6, but never the user's production T6 LTS) running an Armbian vendor kernel (rk-6.1 or rk-6.12), with an eARC TV/AVR on HDMI TX0.
+1. **Board and kernel:** blade3a on the Armbian vendor kernel (rk-6.1 or rk-6.12; `spdif_rx0` and the eARC IRQ/handlers are already there) or on mainline with the K12 DT plus a ported spdifrx. TV on HDMI0.
 2. **eARC:**
    - Add a debugfs or sysfs hook calling `dw_hdmi_qp_set_earc()` and log "discovery done/timeout".
    - If discovery times out, also set `SB_EARC_EN`/`SB_EARC_CMDC_EN` in the PHY. Dump the PHY SB regs and `VO1_GRF_STS4/6` with devmem (as in the K37 hdmirx debugging).
 3. **Capture:**
-   - Enable the SPDIF RX node for that port (RK3588: `spdif_rx0`; RK3576: find out which, probably `spdif_rx2`).
+   - Enable the SPDIF RX node for that port (Blade 3 / RK3588 HDMI0: `spdif_rx0`; RK3576: find out which, probably `spdif_rx2`).
    - Add a simple-audio-card with a dummy codec, then `arecord -D hw:X -f S16_LE -r 48000 -c 2`, with the TV playing PCM stereo.
 4. **Legacy ARC:**
    - Set `VO1_CON4[7:6]=01` with devmem, put the PHY sideband in ARC mode, and run `cec-ctl --playback` / `cec-ctl --audio-system`.

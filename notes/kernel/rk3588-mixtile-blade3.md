@@ -137,3 +137,9 @@ Report: session scratchpad `sch/crosscheck.md` (Sonnet; key points verified by h
 | fan | off at 40°C (trip 55°C); forced states 1/3/5 → pwm 35/100/150, 263/674/938 rpm |
 | OLED (i2c5) | 0x3c answers |
 | Not tested | microSD (no card), HDMI-in, mini-PCIe (no card), SATA0/PCIe on U.2 (no baseboard), header PWM/I2C beyond OLED probe |
+
+## Related: HDMI ARC/eARC (2026-12-15)
+
+- HDMI0 is wired for eARC (C440/C441, `HDMI0_eARC+/-`, schematic p19).
+- blade3a is the main ARC/eARC development target, with a TV that does ARC + eARC.
+- See `rockchip-hdmi-arc-earc.md`.
