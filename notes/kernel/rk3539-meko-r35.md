@@ -740,9 +740,10 @@ USB" wording should say so.
 - Seen in Mike's `usb-log.log`: stick on the OTG port (`usb 1-1 … using xhci-hcd`, `io mem 0xfc000000`); U-Boot's USB
   scan only lists `usb@fc100000` / `usb@fc180000` (root hubs only), then boots extlinux from the eMMC. Linux then mounts
   root from the stick's `sda1` only because of the same-image root UUID race. Not a USB boot.
-- Default `BOOT_TARGETS` (`include/configs/rockchip-common.h`) is `mmc1 mmc0 nvme scsi usb …`: SD, eMMC, …, USB. A stick
-  on the host port only boots if neither SD nor eMMC has a bootflow. (Mike's log shows `usb start` output between the SD
-  and eMMC scans; ordering not investigated.) Booting from a stick on the host port: untested.
+- Boot order is **SD, USB, eMMC**: the board file (`config/boards/mekotronics-r35.csc`,
+  `pre_config_uboot_target__mekotronics_r35_boot_order`) sets `BOOT_TARGETS` to `mmc1 usb mmc0 pxe dhcp`. Mike's log
+  matches: SD scan, `usb start`, then eMMC. So a bootable stick on the host port wins over the eMMC, no prompt needed.
+  Booting from a stick on the host port: untested.
 
 ## eMMC: HS200 default + slow/HS400 DTBs (2026-12-14)
 
