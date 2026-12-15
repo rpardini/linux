@@ -730,6 +730,23 @@ Three fork commits on top of the board commit (separate at first; squashed into 
   Can't reduce the clock below 52MHz in HS200/HS400 mode` (core error recovery while still in HS200/HS400 timing) and
   first-login fails with `Read-only file system` on root. Photos: `~/linuxdev/dumps/meko-r35/mike-issues-v1/`. The first
   errors scrolled off; serial log asked from Mike. Is his eMMC also `Q2J96R`? Unknown.
+- Mike's serial logs (2026-12-15), `~/linuxdev/dumps/meko-r35/mike-uart-captures-1/` (UTF-16LE, CRLF; ~6.1k of the
+  ~8.4k lines are the clock message): image meko-26.12.13-2213 (U-Boot `…-S5508-P1166-…` Dec 13, kernel `#5` Dec 12,
+  default DTB = HS400).
+  - **His eMMC is `RX14MB` 29.1 GiB, not our `Q2J96R` 14.7 GiB.** manfid/CID/EXT_CSD not in the logs.
+  - Mainline U-Boot (HS400) reads extlinux, Image, initrd and DTB from it with no errors.
+  - Kernel: same init as ours (ADMA 64-bit, Host Software Queue, `new HS400 MMC card`). 85 ms later: read errors at
+    sectors 0/1, the partition scan only succeeds after retries; read errors at ~13 s, write errors at ~24 s, root
+    remounted read-only. 6124 `Can't reduce the clock` lines, 42 I/O errors printed (+175 suppressed).
+  - Our `Q2J96R` on the same kernel + DTB (`uart-logs-emmc-mainline.txt`): HS400, 0 errors.
+  - `usb-log.log`: Image/initrd/DTB still come from the eMMC (U-Boot scans only MMC), root came from `sda1` (USB stick
+    with the same image, same root UUID). Same eMMC error burst at probe, then quiet (nothing on the eMMC is mounted);
+    reaches first-login.
+  - The clock message: `dwcmshc_rk3568_set_clock()` (vendor `sdhci-of-dwcmshc.c`) refuses a clock <= 52 MHz while
+    timing is still HS200/HS400 (DLL off, `goto exit`), so error-recovery fallback never takes. Symptom, not cause.
+    Web search (2026-12-15): no public hits for `RX14MB` / `Q2J96R`; vendor unknown until we have manfid.
+  - Next: the HS200 default (Dec 14 image) on his unit; `-emmc-slow` if that fails. Ask him for
+    `/sys/block/mmcblk0/device/{manfid,oemid,name,fwrev,hwrev,date,cid}` and `mmc extcsd read /dev/mmcblk0`.
 - User decision: three full DTBs; the default = Android-equivalent.
   - `rk3539-mekotronics-r35.dtb`: HS200 at 150 MHz, driver type 4 (the same as the Android DTB).
   - `-emmc-slow.dtb`: `max-frequency` 52 MHz, so dwcmshc_rk35xx_postinit drops HS200/HS400/DDR (no `no-1-8-v` needed).
