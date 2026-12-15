@@ -1,153 +1,286 @@
 # Rockchip HDMI ARC / eARC (RK3588, RK3576, RK3538/RK3539, RK3528): research
 
-Research 2026-12-15. No STATUS topic yet. Trees: linux-next `next-20261214`, Collabora `rockchip-devel` (2026-12-14),
-rockchip-linux `develop-6.1` (`77168c8d5ab8`), `develop-6.12` (`470f9dccbdc4`), Armbian `rk-6.1-rkr7.2` / `rk-6.12-rkr1.1`.
-TRM: `reference-material/Rockchip RK3588 TRM V1.0 Part{1,2}.pdf`.
+Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing has been built or tested.
+
+## Resume here
+
+- **State:** research done (SoC, boards, vendor, mainline, lore). No code and no board test yet.
+- **Answer so far:**
+  - The HW is there on RK3588/RK3576 (and RK3538).
+  - **But the board reference circuit is "ARC yes, eARC no"** (the Seeed reComputer RK3588 schematic note, see Boards), so **legacy ARC is the realistic first target.**
+  - The vendor kernel is unfinished: eARC entry point with no caller, and the PHY eARC mode is ignored.
+  - Mainline has only register defines and DT clocks/IRQs.
+  - Enablement can be generic. It's SoC code plus one opt-in per board in DT (see "Board-specific or generic?").
+- **Next step options (ask the user which):**
+  1. **Proof of HW on a vendor kernel** (rk-6.1 / rk-6.12 Armbian), on a reComputer RK3576 or a NanoPC-T6, with an ARC (or eARC) TV or AVR. Try legacy ARC first. See "First test plan".
+  2. **Mainline SPDIF RX driver first.** It's independently useful, and nothing else works without it. Base it on the vendor `rockchip_spdifrx.c`.
+  3. **RFC to dri-devel / linux-sound** on how to model eARC RX in DRM bridge + ASoC, before writing the state machine.
+- **Test boards and who may touch them:**
+  - reComputer RK3576 devkit (K11, the user's own; ARC block present on the schematic).
+  - NanoPC-T6 LTS: wired, but **the user's T6 LTS is production, hands off**.
+  - reComputer RK3588: ARC-capable only once C192/C193 (TX0) or C203/C205 (TX1) are fitted. Probably DNP by default; check the board.
+  - Needs a sink with ARC/eARC (TV or AVR/soundbar). Ask the user what they have.
+- **Open questions for the user:**
+  - Which TV/AVR is available (ARC-only or eARC)?
+  - Is it OK to test on the reComputer RK3576?
+  - Does a Rockchip HW design guide (RK3588/RK3576 "Hardware Design Guide", from the vendor SDK docs) explain "not support eARC"? Is it a silicon/PHY limitation or just this circuit? Not on disk; ask the user whether they have it.
+
+## Sources and revisions
+
+- **Kernel trees** (all in `kernel/`; read with `git grep <rev>` / `git show <rev>:<path>`, no checkout needed):
+
+  | Tree | Revision |
+  |---|---|
+  | linux-next | `kernel-linux-next/master` = next-20261214 (`18bc3012f24c`) |
+  | Collabora | `kernel-collabora-rk3588/rockchip-devel` (`262aae1ad925`, 2026-12-14); worktree `kernel-collabora-rockchip-devel/` |
+  | rockchip-linux `develop-6.12` | `470f9dccbdc4` |
+  | rockchip-linux `develop-6.1` | `77168c8d5ab8` |
+  | Armbian forks | `kernel-armbian-linux-rockchip/rk-6.1-rkr7.2`, `rk-6.12-rkr1.1` (same ARC/eARC state as the vendor trees) |
+
+  - The rockchip-linux branches were fetched to FETCH_HEAD only (there's no remote for them in `remotes.tsv`). If the objects are gone, refetch: `git fetch https://github.com/rockchip-linux/kernel develop-6.12 develop-6.1`.
+- **TRM:** `reference-material/Rockchip RK3588 TRM V1.0 Part{1,2}.pdf`.
+  - The TRM line numbers below are from `pdftotext -layout` output. Regenerate with `pdftotext -layout "<pdf>" out.txt`.
+  - Page numbers come from the TRM footers.
+  - No RK3576 or RK3538 TRM is on disk.
+- **Schematics:**
+
+  | Board | Path |
+  |---|---|
+  | NanoPC-T6 LTS | `dumps/nanopc-t6-lts/schematics/NanoPC-T6_LTS_2310_SCH.pdf` (FriendlyElec wiki) |
+  | reComputer RK3576 | `dumps/recomputer-rk3576/schematics/RECOMPUTER_RK3576_V1.0_SCH_2026.pdf` (Seeed) |
+  | Meko R35 | `dumps/meko-r35/schematics/rk3539_emcp_347_00_v20_20260320.pdf` |
+  | reComputer RK3588 V1.0 | `dumps/recomputer-rk3588/schematics/RECOMPUTER_RK3588_V10_0119.pdf` (downloaded by the user; the Seeed URL returns 403 to curl) |
 
 ## TL;DR
 
-- **Hardware: yes on RK3588/RK3576/RK3538.**
-  - The Synopsys DW HDMI QP **TX** controller has an eARC **RX** block (CMDC + DMAC). It also does legacy HDMI 1.4 ARC.
-  - Direction: the board is the HDMI source, and the TV/AVR sends audio back to the board.
-  - The sideband rides on dedicated SoC balls `HDMI_TXn_SBDP/SBDN`, which are shared with eDP AUX.
-  - The audio lands in an on-die SPDIF RX controller. No external SPDIF pin is involved.
-- **HDMI RX (hdmirx): no.** There is no ARC/eARC transmitter, so the board can't be the TV side that sends audio back.
+- **HW yes on RK3588, RK3576 and RK3538.**
+  - The Synopsys DW HDMI QP **TX** controller has an eARC **RX** controller (CMDC + DMAC) and legacy HDMI 1.4 ARC.
+  - Direction: the board is the HDMI source and eARC/ARC receiver, and the TV or AVR sends audio back to it. In eARC terms, the TV is the "eARC TX" and the board is the "eARC RX".
+  - The sideband uses dedicated balls `HDMI_TXn_SBDP/SBDN`, shared with eDP AUX.
+  - Audio lands in an on-die SPDIF RX.
+- **HDMI RX (hdmirx): no ARC/eARC transmitter.** The board can't feed a soundbar from its HDMI-in side.
 - **Boards:**
-  - NanoPC-T6 LTS: wired on both TX ports.
-  - Meko R35 (RK3539): not wired.
-  - Meko R58X-Pro, Blade 3, reComputer RK3576: unknown, no schematics on disk.
-- **Vendor kernel:**
-  - eARC bring-up code (`dw_hdmi_qp_set_earc()`) is exported, but nothing calls it: dead code.
-  - The `rockchip_spdifrx` driver and SPDIF RX nodes are there.
-  - Nothing ties them together, no board uses them, and there's no ARC code at all except in the RK628 bridge.
+  - NanoPC-T6 LTS: wired on TX0 and TX1.
+  - reComputer RK3576: wired (a schematic block is literally titled "HDMI TX ARC").
+  - reComputer RK3588: wired on TX0/TX1, with a design note: "Not support eARC, but supports ARC, these two capacitors need to be stuffed if it is necessary to support ARC."
+  - That note is identical on both ports and reads like Rockchip reference-design text. So eARC on these boards is at least doubtful, and ARC is the safe target.
+  - Meko R35: not wired.
+  - R58X-Pro, Blade 3: unknown.
+- **Vendor kernel: unfinished.**
+  - `dw_hdmi_qp_set_earc()` exists with no caller.
+  - Its PHY "eARC mode" request is silently ignored by the Rockchip glue.
+  - The `rockchip_spdifrx` driver and nodes exist but aren't connected to HDMI.
+  - Nothing does legacy ARC.
 - **Mainline:**
-  - Register defines exist, and the `earc` clock and IRQ are in the binding and the dtsi.
-  - The eARC RX register block is in the regmap, but no code uses it.
+  - Register defines and the binding/dtsi `earc` clock and IRQ only.
   - No Rockchip SPDIF RX driver.
-  - No ARC/eARC code anywhere in the Rockchip stack.
-  - Nothing on lore either: zero ARC/eARC threads for Rockchip, dw-hdmi-qp or snps_hdmirx.
+  - No ARC/eARC code.
+  - Nothing on lore.
 
 ## Hardware (RK3588 TRM)
 
-- **HDMI TX feature list** (Part2, 24.1/24.2, around p.2605):
+- **HDMI TX, Part2 24.1/24.2 (around p.2605, txt around line 161090):**
   - "Support eARC function. The eARC TX uses the HPD and utility lines of the HDMI connector to receive audio samples from HDMI sink to HDMI source, along with bidirectional control data packets."
   - The block list has "EARC: eARC Rx Controller", "SRI: S/PDIF Rx Interface" and "IRI: I2S Rx Interface".
-  - 24.3.4: eARC RX output selectable as S/PDIF or I2S, up to 8 channels.
-  - 24.6.4: "eARC Programming Model" (CMDC discovery, heartbeat, DMAC receive).
+  - 24.3.4 (txt around line 161337): eARC RX audio output is selectable as S/PDIF or I2S, up to 8 channels.
+  - 24.6.4 "eARC Programming Model" (txt around line 183193): CMDC discovery, heartbeat, transactions, DMAC receive, and the PHY interface timing in Table 24-9.
 - **Registers:**
-  - `EARCRX_CMDC_*` start at 0x1800 in the HDMI TX register space, `EARCRX_DMAC_*` follow, then `EARCRX_0/1_INT_*`.
-  - IRQs `irq_hdmitx{0,1}_oearcrx` are the `earc` interrupt in DT.
-- **Pins:**
-  - `HDMI_TX0_SBDP/eDP_TX0_AUXP`, `HDMI_TX0_SBDN/eDP_TX0_AUXN`, and the same for TX1. These are dedicated PHY balls with no IOMUX.
-  - Board wiring: connector pin 14 (Utility/HEAC+) → SBDP and pin 19 (HPD/HEAC-) → SBDN, each through a series capacitor. HPD keeps its own DC path to the HPD GPIO.
+  - `EARCRX_CMDC_*` start at 0x1800 of the HDMI TX block, followed by `EARCRX_DMAC_*` and `EARCRX_0/1_INT_*` (txt around lines 163104-163470).
+  - The IRQs `irq_hdmitx{0,1}_oearcrx` (Part1 txt lines 1530/1534) are the `earc` interrupt in DT.
+- **Pins** (Part2 txt around lines 159721/182763):
+  - `hdmitx0_sbdp` = ball `HDMI_TX0_SBDP/eDP_TX0_AUXP` and `hdmitx0_sbdn` = `HDMI_TX0_SBDN/eDP_TX0_AUXN`; TX1 is the same.
+  - These are PHY balls with no IOMUX.
+  - Board wiring: connector pin 14 (Utility/HEAC+) → series cap → SBDP; pin 19 (HPD/HEAC-) → series cap → SBDN. HPD keeps its own DC path to the HPD input.
 - **PHY (Samsung HDPTX combo):**
-  - The sideband provides legacy ARC RX (`o_aux_arc_rxdata`), eARC differential RX (`o_earc_dmac_rxclk/rxdata`) and CMDC common-mode.
-  - The eARC-mode sequence is in Part2 27.6.2, Table 27-6.
-  - In the GRF, `HDPTXPHY_GRF_CON0` has `earc_tx_mode` (bit2), `earc_rx_mode` (bit3, the CMDC receiver) and `aux_tx_mode` (bit4). `hdptx_mode_sel` (bit1) chooses whether these come from the GRF or from the controller.
-- **Routing:** `VO1_GRF_VO1_CON4` (TX0) and `VO1_GRF_VO1_CON7` (TX1):
+  - The sideband offers legacy ARC RX (`o_aux_arc_rxdata`), eARC differential RX (`o_earc_dmac_rxclk/rxdata`) and CMDC common-mode TX/RX (Part2 txt around line 159792).
+  - The eARC-mode sequence is in Part2 27.6.2, Table 27-6 (txt around line 203311).
+- **`HDPTXPHY_GRF_CON0`** (Part1 p.952-953, txt line 62768):
+
+  | Bit | Name | Meaning |
+  |---|---|---|
+  | 0 | `hdptx_mode_sel` | 0 = `earc_tx_mode`/`earc_rx_mode`/`aux_tx_mode` driven by the HDMI TX **controller**; 1 = driven by the eDP controller or GRF |
+  | 2 | `earc_tx_mode` | "CMDC transmission" |
+  | 3 | `earc_rx_mode` | "CMDC receiver" |
+  | 4 | `aux_tx_mode` | |
+
+  - Mainline sets `HDPTX_MODE_SEL` to 0 in HDMI mode (`phy-rockchip-samsung-hdptx.c:1756`) and 1 for DP (`:1728`).
+  - So in HDMI mode the HDMI TX controller drives the PHY's CMDC modes itself (inference from the TRM text).
+- **`VO1_GRF_VO1_CON4`** (0x10, HDMI TX0; Part1 txt line 52255) and `VO1_GRF_VO1_CON7` (0x1c, TX1):
 
   | Field | Bits | Meaning |
   |---|---|---|
-  | `hdmitxN_select_sao_spdifrx` | 7:6 | Source of the "ARC serial audio output to SPDIF": `01` = PHY `aux_arc_rxdata` (legacy ARC), `10` = PHY `earc_or_arc_dmac_rxdata`, `00`/`11` (default) = controller eARC RX output `oearcrx_dmac_sao_spdif` |
+  | `hdmitxN_select_sao_spdifrx` | 7:6 | "ARC serial audio output to SPDIF": `01` = PHY `aux_arc_rxdata` (legacy ARC); `10` = PHY `earc_or_arc_dmac_rxdata`; `00`/`11` (reset 0) = controller `oearcrx_dmac_sao_spdif` (eARC RX output) |
   | `hdmitxN_earc_selcru` | 8 | eARC bit clock from the PHY (0) or the CRU (1) |
+  | `hdmitxN_dbgearc_mod` | 9 | debug |
+  | `hdmitxN_dbgcmdc_ack` | 10 | debug |
 
-  - `VO1_GRF_VO1_STS4/6`: `oearctx_h14arc_sel` (1.4 ARC active), DMAC/CMDC enables.
-- **SPDIF RX** (Part1 24.5): "SPDIF_RX0/SPDIF_RX1 are connected to HDMI TX Controller0/HDMI TX Controller1 respectively, while SPDIF_RX2 is connected to HDMIRX."
-  - These are on-die and have no pins: 0xfde08000, 0xfde10000, 0xfde18000, in the VO1 power domain.
-  - Clocks `MCLK/HCLK_SPDIFRX0..2` are in mainline clk-rk3588.
-  - **So the eARC/ARC capture path is:** connector → HDPTX sideband → (eARC RX controller | legacy ARC) → GRF select → SPDIF_RXn → DMA → ALSA capture.
-- **HDMI RX:** chapter 25 has no ARC/eARC TX. Its audio leaves as I2S/SPDIF into the SoC (SPDIF_RX2 per the line above). This is a negative grep result, not a quote.
-- **RK3576** (no TRM on disk; vendor DT only):
-  - Same IP. The hdmi node has `CLK_HDMITX0_EARC` and an `earc` IRQ, in mainline too.
-  - Three SPDIF RX:
-    - `spdif_rx0`/`spdif_rx1` have external pinctrl.
-    - `spdif_rx2` (0x27d30000) sits in the VO0 domain on `hclk_vo0_root`. It is probably the HDMI-attached one (inference).
+  - `VO1_GRF_VO1_STS4/6` (txt around lines 52702-52811): `oearctx_h14arc_sel` (1.4 ARC active), DMAC/CMDC enables.
+  - The vendor and mainline glue only touch other bits of CON4/7 (HDMI21 mode, HDCP1.4 mem): `RK3588_HDMI21_MASK` BIT(0), `RK3588_HDMI_HDCP14_MEM_EN` BIT(15).
+- **SPDIF RX** (Part1 24.5, txt line 102645): "SPDIF_RX0/SPDIF_RX1 are connected to HDMI TX Controller0/HDMI TX Controller1 respectively, while SPDIF_RX2 is connected to HDMIRX."
+  - They are on-die with no pins: 0xfde08000 / 0xfde10000 / 0xfde18000, VO1 power domain.
+  - Clocks `MCLK/HCLK_SPDIFRX0..2` are already in mainline `clk-rk3588.c`.
+  - **The capture path is:** connector → HDPTX sideband → (controller eARC RX | legacy ARC) → GRF select → SPDIF_RXn → DMA → ALSA capture.
+- **HDMI RX (ch.25):** no ARC/eARC TX found (negative grep). Its audio exits as I2S/SPDIF into the SoC (SPDIF_RX2).
+- **RK3576** (no TRM; DT only):
+  - Same IP: the hdmi node has `CLK_HDMITX0_EARC` and an `earc` IRQ (mainline too).
+  - Vendor `spdif_rx0`/`spdif_rx1` have external pinctrl.
+  - `spdif_rx2` (0x27d30000, VO0 domain, `hclk_vo0_root`) is probably the HDMI-attached one (inference; confirm in the RK3576 TRM if one turns up).
 - **RK3538/RK3539** (vendor DT):
   - The hdmi node has an `earc` IRQ and `CLK_HDMITX_EARC`.
   - A dedicated `spdif-rx@fdb20000` (`rockchip,rk3538-spdifrx`) has clocks `MCLK_SPDIF_ARC_RX_SRC`/`HCLK_SPDIF_ARC_RX`.
   - The CRU has `CLK_EARCRXPHY_*` and `mclk_from_earcrx_to_sai1`.
-  - The eARC is a separate "eARC PHY" (R35 schematic: balls K19/K20/1E8 = RFU1..3) next to an HDMI 2.0 PHY.
-- **RK3528:** no `earc` or SPDIF RX anywhere in the vendor DT. Mainline has no RK3528 HDMI TX at all (see `rk3528-rk3538-mainline-display-decode-estimate.md`).
+  - A separate "eARC PHY" sits next to the HDMI 2.0 PHY (R35 schematic: balls K19/K20/1E8 = RFU1..3).
+- **RK3528:** nothing about eARC/SPDIF RX in the vendor DT. Mainline has no RK3528 HDMI TX yet (see `rk3528-rk3538-mainline-display-decode-estimate.md`).
 
 ## Boards
 
-| Board | ARC/eARC wiring | Source |
+| Board | ARC/eARC wiring | Details |
 |---|---|---|
-| NanoPC-T6 LTS (rev 2310) | **Yes, HDMI TX0 and TX1.** Pin 14 → C9861/C9877 1µF → `HDMIn_TX_SBDP/eDPn_TX_AUXP`; pin 19 → C9862/C9878 1µF → `HDMIn_TX_SBDN`, plus a discrete MOSFET HPD level shifter on the same pin. Only ESD to GND. No eDP connector, so the sideband balls are HDMI-only. HDMI-In: pin 14 NC. No SPDIF RX pin wired | `dumps/nanopc-t6-lts/schematics/NanoPC-T6_LTS_2310_SCH.pdf` p12, p25-27 |
-| Meko R35 (RK3539) | **No.** Pin 14 NC; eARC PHY balls RFU1..3 NC; pin 19 net `HDMITX_HPDIN/HDMITX_SBDN` (naming only, HPD via 20K) | `dumps/meko-r35/schematics/rk3539_emcp_347_00_v20_20260320.pdf` |
-| Meko R58X-Pro, Mixtile Blade 3, reComputer RK3576 | unknown (no schematic on disk; a DT can't show it) | - |
+| NanoPC-T6 LTS (rev 2310) | **Yes, TX0 and TX1** | p26/27: pin 14 → C9861/C9877 (1µF 0201) → `HDMIn_TX_SBDP`; pin 19 → C9862/C9878 (1µF) → `HDMIn_TX_SBDN`. HPD: pin 19 → R9922 1.2K → 2SK3018W (Q20, 47K R9921 to GND) → Q19 → `HDMITXn_HPDIN_M0` (10K pull-ups to 3V3). ESD LESD8D5.0CB1T5G on pins 14/19 (an agent said 20 pF, not checked against the datasheet). No eDP connector, so SBD* is HDMI-only. HDMI-In pin 14 NC. No SPDIF RX pin wired |
+| reComputer RK3576 V1.0 | **Yes, TX0** | p28 "28.VO-HDMI TX", block "HDMI TX ARC": C132 1µF 0402 SBDP → J12 pin 14; C131 1µF SBDN → pin 19. HPD: pin 19 → R186 1K → 2SK3018 Q13 (R187 47K to GND) → Q14 → `HDMI_TX_HPDIN_M0` (47K pull-ups to 3V3_S0). Note "Cj<=0.2pF" by J12, so low-capacitance ESD (TPD1E10B06, ESDFSA0402V05). No eDP connector. No HDMI RX |
+| Meko R35 (RK3539) | **No** | Pin 14 NC. eARC PHY balls RFU1..3 NC. Pin 19 → R5000 20K → `HDMI_TX_HPDIN_H`, no caps, no FETs. The net name `HDMITX_HPDIN/HDMITX_SBDN` is only a label |
+| reComputer RK3588 V1.0 | **ARC only (by design note), caps probably DNP** | Sheet 31 "VO-HDMI2.1_TX*2", block "HDMI TX eARC". TX0: SBDP → C192 (1µF 6.3V X5R 0201) → `HDMI0_TX_SBDP0` → pin 14; SBDN → C193 (1µF) → `HDMI0_TX_SBDN0` → pin 19. HPD: pin 19 → R285 1K → 2SK3018 Q23 (R290 47K to GND) → Q22 → `HDMITX0_HPDIN_M0` (47K pull-ups to 1V8_S0). TX1: C203/C205, R306/R307, Q32/Q31. ESD TPD1E10B06, "Cj<=0.2pF". Red note on both: *"Not support eARC,but supports ARC, these two capacitors need to be stuffed if it is necessary to support ARC."* The caps aren't marked DNP on the sheet, but the note implies they aren't fitted (check the BOM or the board). HDMI RX (sheet 30): pin 14 = CEC-port net, no ARC. No eDP, no SPDIF RX pins |
+| Meko R58X-Pro, Mixtile Blade 3 | unknown | No schematic on disk |
 
-- NanoPC-T6 LTS is the obvious test board. The user's T6 LTS is a production box (hands off), so testing needs another T6 / T6 LTS.
-- The non-LTS NanoPC-T6 probably uses the same HDMI design (inference, unchecked).
+- The NanoPC-T6 (non-LTS) probably shares the T6 LTS HDMI design (unchecked).
 
-## Vendor kernels (develop-6.1 / develop-6.12, and the identical Armbian rk-6.1-rkr7.2 / rk-6.12-rkr1.1)
+## Board-specific or generic?
 
-- `drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c:1407` (6.12) `dw_hdmi_qp_set_earc()` does:
-  1. PHY `set_mode(HDMI_PHY_EARC_MASK = BIT(29))` and PHY enable.
-  2. Unmasks the CMDC discovery done/timeout IRQs, sets `EARCRX_CMDC_DISCOVERY_EN` and `EARCRX_CONNECTOR_HPD`, then waits 100 ms on `earc_cmp`.
-  3. `EARCRX_DMAC_PHY_CONTROL=1`, `CMDC_SWINIT_P`, `DMAC_CONFIG=0xf3`, `CONTROL0=0x63`, `CONTROL1=0xff`.
-  4. Channel-status streamer defaults.
+**Mostly generic.** All three wired boards (T6 LTS, reComputer RK3576, reComputer RK3588) use the same Rockchip reference topology:
+- 1µF series caps on SBDP/SBDN.
+- Pin 19 shared with a 2SK3018 two-stage HPD level shifter: about 1K series into the gate, 47K pull-down.
 
-  It has been in the driver since b73433e36e58 "drm/rockchip: Add dw-hdmi-qp driver" (Algea Cao, 2021).
-- **No caller in either tree.** `EXPORT_SYMBOL_GPL` with its prototype in `include/drm/bridge/dw_hdmi.h:406`. Maybe an Android HAL or out-of-tree module calls it (inference).
-- The eARC IRQ (index 2) is requested with hardirq/thread handlers that fill `earc_intr` and complete `earc_cmp`. The glue enables the optional `earc` clock.
-- No legacy-ARC code. Nothing programs `VO1_GRF_CON4[7:6]`; the default selects the eARC RX controller output.
-- `sound/soc/rockchip/rockchip_spdifrx.c`: a generic SPDIF receiver, `rockchip,rk3308-spdifrx` plus SoC compatibles that fall back to it. It has FS-change detection and rate estimation, and no HDMI awareness.
-- **DT:** SPDIF RX nodes are in rk3588s/rk3588/rk3576/rk3538/rk3572 dtsi. No board links an SPDIF RX to HDMI in a sound card.
-- **RK628 (HDMI→CSI bridge chip):** the only ARC code. It is an `arc_enable` sysfs flag, plus a workaround that skips the HPD plugout while ARC is on (e5c8e1cc2f04 / 8008e8505874, 2024). It isn't relevant to SoC HDMI TX.
-- **CEC:** no ARC logic in the vendor CEC drivers. ARC negotiation is left to userspace (libcec / cec-ctl).
-- The vendor HDPTX PHY defines and programs `SB_EARC_*` sideband bits in its common init. The `HDMI_PHY_EARC_MASK` mode bit selects eARC mode.
+The wiring that works is the Rockchip reference topology: both RK3588 and RK3576 boards above use the same circuit, with only part values differing. That leaves very little for each board to describe.
+
+- **Generic (SoC/driver):**
+  - The sideband balls are fixed per HDMI TX port. There is no pinmux, so no pinctrl in DT.
+  - The capture SPDIF RX is fixed per port (RK3588: TX0→RX0, TX1→RX1), with no pins either. It belongs in the SoC dtsi, possibly as a phandle from the hdmi node or found by the HDMI driver.
+  - GRF selection (`VO1_CON4/7`), the controller eARC RX, the PHY sideband/CMDC mode, the eARC clock and the IRQ are all SoC-level, and the clock/IRQ are already in the dtsi.
+  - HPD sensing already goes through the existing per-board `hdmim*_tx*_hpd` pinctrl or HPD GPIO. eARC discovery needs HPD from the TV, which the driver already tracks.
+- **Board-specific (only these):**
+  1. **Is it wired at all?**
+     - Pin 14 → cap → SBDP and pin 19 → cap → SBDN: R35 isn't, the T6 LTS and reComputer RK3576 are.
+     - A DT has no way to tell this today, so ARC capture must be **opt-in per board**. Without wiring, eARC discovery just times out and legacy ARC would capture silence, but userspace would still see a dead capture device.
+     - The natural opt-in is the usual pattern: `&spdif_rx0 { status = "okay"; }` plus a sound card node, like today's `hdmi0_sound` + `&i2s5_8ch`. Alternatively a boolean on the hdmi node, but a new property needs binding review. The sound-card/status pattern needs none.
+  2. **eDP vs HDMI on that PHY.** If a board uses `HDMI_TXn` as eDP (`edp0`), its SBD* pins are eDP AUX and ARC is impossible. The DT already says so (edp enabled vs hdmi enabled), so the driver can tell.
+  3. **Signal quality.** The T6 LTS ESD is reportedly 20 pF, against the reComputer's ≤0.2 pF note.
+     - ARC is single-ended S/PDIF at up to about 6 MHz on pin 14, while eARC is differential up to about 50 MHz (inference).
+     - So the T6 LTS may work for ARC and fail for high-rate eARC, which is not knowable without testing.
+     - There's no DT knob for this. At most a board could opt into "ARC only".
+- **eARC vs ARC is effectively a board property.**
+  - The reComputer RK3588 note says this reference circuit supports ARC, not eARC.
+  - Likely reasons (inference):
+    - The HPD level shifter (about 1K + FET gate + 47K) loads the HEAC- common-mode signal.
+    - The 1µF series caps and the lack of a proper HEAC termination/impedance network don't meet the eARC differential spec.
+    - Or Rockchip doesn't support eARC on RK3588 at all, despite the TRM listing it.
+  - So: implement legacy ARC first, generically. Treat eARC as an optional, separately opt-in capability that only a board with a known-good eARC circuit enables. None is known today.
+- **Conclusion:** one SoC-level implementation (PHY + bridge + SPDIF RX + glue) plus a 2-3 line per-board DT opt-in. No per-board driver code.
+
+## Vendor kernels (develop-6.1 / develop-6.12; Armbian rk-6.1-rkr7.2 / rk-6.12-rkr1.1 identical)
+
+- **`dw_hdmi_qp_set_earc()`**, `drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c:1407` (6.12; `:1419` in 6.1):
+  1. `hdmi->phy.ops->set_mode(..., HDMI_PHY_EARC_MASK = BIT(29), true)`, then PHY enable.
+  2. Unmask `EARCRX_CMDC_DISCOVERY_{TIMEOUT,DONE}_IRQ` in `EARCRX_0_INT_MASK_N`.
+  3. Set `EARCRX_CMDC_DISCOVERY_EN` and `EARCRX_CONNECTOR_HPD` in `EARCRX_CMDC_CONTROL`, then wait 100 ms on `earc_cmp`.
+  4. `EARCRX_DMAC_PHY_CONTROL=1`; `EARCRX_CMDC_SWINIT_P`; `EARCRX_DMAC_CONFIG=0xf3`, `CONTROL0=0x63`, `CONTROL1=0xff`.
+  5. `CMDC_CONFIG0 |= XACTREAD_STOP_CFG|XACTREAD_RETRY_CFG|DSCVR_EARCVALID0_TO_DISC1|XACT_RESTART_EN`.
+  6. `DMAC_CHSTATUS_STREAMER1=0x1b0e`, `STREAMER4=0xf2000000`, the others 0.
+
+  Other facts about it:
+  - It came in b73433e36e58 "drm/rockchip: Add dw-hdmi-qp driver" (Algea Cao, 2021).
+  - It's `EXPORT_SYMBOL_GPL`, with the prototype at `include/drm/bridge/dw_hdmi.h:406`.
+  - **No caller in any tree.**
+- **The PHY eARC mode is never applied.**
+  - The vendor glue's `dw_hdmi_rk3588_phy_set_mode()` (`dw_hdmi_qp-rockchip.c` around line 4651) handles only `HDMI_MODE_FRL_MASK`. `HDMI_EARC_MODE` BIT(29), at line 176, is defined and never used.
+  - The vendor HDPTX PHY never writes `SB_EARC_EN`, `SB_EARC_CMDC_EN` or `SB_EARC_AFC_EN`. It only sets `SB_TG_EARC_DMRX_RECVRD_CLK_CNT=0xa` and `SB_EARC_SIG_DET_BYPASS=1` in its sideband init (around lines 1791-1798; mainline has the same around lines 1645-1652).
+  - **So even the vendor eARC path is incomplete** (inference: possibly fine if the controller drives the CMDC modes through `hdptx_mode_sel=0`, but `SB_EARC_EN` is never set by anyone).
+- **IRQ and clock:** the eARC IRQ (platform IRQ index 2) is requested (`dw-hdmi-qp.c` around lines 5228/5234) with hardirq/thread handlers that fill `earc_intr` and complete `earc_cmp`. The glue gets the optional `earc` clock with `devm_clk_get_optional_enabled` (line 1582).
+- **Legacy ARC:** no code. Nothing programs `VO1_CON4[7:6]`.
+- **`sound/soc/rockchip/rockchip_spdifrx.c`:**
+  - A generic receiver: `rockchip,rk3308-spdifrx`, with SoC compatibles (`rockchip,rk3588-spdifrx`, ...) falling back to it.
+  - It has FS-change detection and rate estimation. Recent commits: 4ca85fc61745, bb3fd4709b1f, d75d18f67bb5, 70d3a4345581, cdb007ff0cee.
+- **Vendor DT nodes:**
+  - RK3588 `spdif_rx0` @fde08000 (`rk3588s.dtsi:5764`, `dmas = <&dmac0 21>`, VO1 domain), plus `spdif_rx1`/`spdif_rx2` in `rk3588.dtsi:213/230`.
+  - RK3576 `rk3576.dtsi:3765/5430/5447`.
+  - RK3538 `spdif_rx@fdb20000`.
+  - RK3572 nodes (6.12 only).
+  - No board links an SPDIF RX to HDMI. Only `rk3572-evb.dtsi` and RK3308 boards have spdif-rx cards, on external connectors.
+- **RK628 bridge:** the only "ARC" code is an `arc_enable` sysfs flag plus a skip-HPD-plugout workaround (e5c8e1cc2f04, 8008e8505874; Jason Zhang 2024). It isn't relevant here.
+- **CEC:** no ARC logic. ARC negotiation is left to userspace.
 
 ## Mainline / Collabora
 
-- `dw-hdmi-qp.h`: the full `EARCRX_*` register map, including CMDC at 0x1800 and DMAC.
-  - `dw-hdmi-qp.c` uses it only for `.max_register = EARCRX_1_INT_FORCE`.
-  - There is no ARC/eARC code.
-  - It came with the original library, 5bd0d8e687bf.
-- Binding `rockchip,rk3588-dw-hdmi-qp.yaml`: an optional `earc` clock ("EARC RX biphase clock") and an `earc` IRQ.
-  - Wired in `rk3588-base.dtsi`, `rk3588-extra.dtsi` and `rk3576.dtsi`.
-  - No property linking to an audio consumer.
-- dw-hdmi-qp CEC adapter: merged (`CONFIG_DRM_DW_HDMI_QP_CEC`, `drm_hdmi_cec_helper`). The CEC core only validates the ARC opcodes, so ARC negotiation is userspace's job.
-- `phy-rockchip-samsung-hdptx.c` (mainline) has the same `SB_EARC_*` defines and the same two writes in the common init.
-  - It has no eARC/ARC mode and no API to request one.
-  - The v1 PHY series (2024-01) carried an `earc_en` flag passed through `bus_width`. Cristian dropped it with FRL/10-bit because the generic PHY API had no clean way to pass it: https://lore.kernel.org/r/ba848de7-1a20-47ee-9013-10500eb3da00@collabora.com
-- No Rockchip SPDIF RX driver or binding in mainline.
-  - A RK3308 `rockchip_spdifrx` submission, 2021-10, was reviewed by Mark Brown but never merged: https://lore.kernel.org/r/20211024094317.1641949-2-t123yh@outlook.com
-  - The `MCLK/HCLK_SPDIFRX*` clocks exist in clk-rk3588.
-- Collabora `rockchip-devel` has about 250 commits over next, covering FRL, TxFFE and HDMI audio serialisation. None touch ARC, eARC or SPDIF RX.
-- The initial RK3588 HDMI TX series listed eARC as an IP feature and kept audio, CEC and HDMI 2.1 out of scope: https://lore.kernel.org/r/20240601-b4-rk3588-bridge-upstream-v1-0-f6203753232b@collabora.com
-- **Generic pieces:**
-  - The CEC uAPI has the ARC opcodes and feature bits.
-  - `SNDRV_PCM_RATE_128000` (Jerome Brunet's eARC rates, https://lore.kernel.org/r/20240628122429.2018059-1-jbrunet@baylibre.com) is merged.
-  - The only mainline eARC/ARC receiver is NXP `sound/soc/fsl/fsl_xcvr.c` (i.MX8MP), an ASoC CPU DAI on its own XCVR block. It is the closest reference for the ALSA side. Latest: https://lore.kernel.org/r/20261214081435.2822997-1-shengjiu.wang@oss.nxp.com
-  - There is no DRM or hdmi-codec ARC/eARC API.
+- **dw-hdmi-qp:**
+  - `dw-hdmi-qp.h` has the full `EARCRX_*` map (CMDC at 0x1800, DMAC, INT). `dw-hdmi-qp.c` only uses `.max_register = EARCRX_1_INT_FORCE`, from the original library 5bd0d8e687bf.
+  - No ARC/eARC code.
+  - `dw_hdmi_qp-rockchip.c` supports only rk3576 and rk3588.
+- **Binding** `rockchip,rk3588-dw-hdmi-qp.yaml`: an optional `earc` clock ("EARC RX biphase clock") and an `earc` IRQ, wired in `rk3588-base.dtsi`, `rk3588-extra.dtsi` and `rk3576.dtsi`. No audio-consumer link.
+- **CEC:** merged (`CONFIG_DRM_DW_HDMI_QP_CEC`, `drm_hdmi_cec_helper`). The CEC core only validates the ARC opcodes, and userspace (`cec-ctl`, libcec) does the negotiation.
+- **HDPTX PHY:**
+  - Same `SB_EARC_*` defines and the same two writes. No ARC/eARC mode and no API to request one.
+  - The 2024-01 v1 PHY series had an `earc_en` flag carried in `bus_width`. Cristian dropped it along with FRL/10-bit because the generic PHY API had no clean way to carry it: https://lore.kernel.org/r/ba848de7-1a20-47ee-9013-10500eb3da00@collabora.com
+  - Mainline later grew `phy_configure_opts_hdmi` (TMDS rate, bpc) and FRL handling is in Collabora's tree. An ARC/eARC sideband flag would extend that.
+- **SPDIF RX:**
+  - No Rockchip SPDIF RX driver or binding in mainline.
+  - The RK3308 `rockchip_spdifrx` submission (2021-10, Mark Brown replied) was never merged: https://lore.kernel.org/r/20211024094317.1641949-2-t123yh@outlook.com
+  - Only `spdif-tx` nodes exist in the dtsi.
+- **Collabora `rockchip-devel`:** about 250 commits over next (FRL 953f457ff732/58cb8e7305e8, TxFFE, HDMI audio serialisation 9f13c4fe1b40). None touch ARC, eARC or SPDIF RX.
+- **Lore:**
+  - The RK3588 HDMI TX v1 cover listed eARC as an IP feature and left audio, CEC and HDMI 2.1 out of scope: https://lore.kernel.org/r/20240601-b4-rk3588-bridge-upstream-v1-0-f6203753232b@collabora.com
+  - Binding patch, with Andy Yan saying `earc` is a generic Synopsys clock: https://lore.kernel.org/r/20240601-b4-rk3588-bridge-upstream-v1-12-f6203753232b@collabora.com
+  - No ARC/eARC threads at all for Rockchip, dw-hdmi-qp or snps_hdmirx.
+- **Generic infrastructure to reuse:**
+  - CEC uAPI ARC opcodes and feature bits.
+  - eARC ALSA rates, including `SNDRV_PCM_RATE_128000` (merged): https://lore.kernel.org/r/20240628122429.2018059-1-jbrunet@baylibre.com
+  - dw-hdmi-qp TX audio (Detlev Casanova): https://lore.kernel.org/r/20250117164815.67253-2-detlev.casanova@collabora.com
+  - The only mainline eARC/ARC receiver is NXP `sound/soc/fsl/fsl_xcvr.c` (i.MX8MP): an ASoC CPU DAI on its own XCVR block that does ARC and eARC. It is the reference for the ALSA model and controls. Latest patch: https://lore.kernel.org/r/20261214081435.2822997-1-shengjiu.wang@oss.nxp.com
+  - There is no DRM / hdmi-codec ARC/eARC API.
 
 ## What's missing (mainline, RK3588/RK3576 first)
 
-1. **SPDIF RX driver + binding** (`rockchip,rk3588-spdifrx` and similar).
-   - Port the vendor `rockchip_spdifrx.c`, or revive the 2021 RK3308 submission.
-   - Add dtsi nodes `spdif_rx0/1` (VO1 domain). They have no pinctrl because they're internal.
-   - This is useful on its own, and RK3576 `spdif_rx0/1` also have external pins.
-2. **HDPTX PHY:**
-   - A way to enable the sideband in ARC or eARC mode alongside HDMI TMDS/FRL mode. That means a `phy_configure_opts_hdmi` extension or a submode, plus the GRF `HDPTXPHY_GRF_CON0` bits.
-   - This needs agreement with the PHY maintainers (Vinod) and Cristian. It's the part dropped in 2024.
+Priority: **legacy ARC first** (items 1, 2 ARC mode, 3 ARC part, 4, 5, 6), then eARC.
+
+1. **SPDIF RX driver + binding** (`rockchip,rk3588-spdifrx`, `rockchip,rk3576-spdifrx`, maybe the RK3308 base).
+   - Port the vendor `rockchip_spdifrx.c`, using the 2021 RK3308 review as a guide.
+   - Add dtsi nodes `spdif_rx0/1/2`, disabled, VO1 domain, no pinctrl on RK3588.
+   - Standalone value: RK3576 `spdif_rx0/1` have external pins.
+2. **HDPTX PHY:** enable the sideband in ARC or eARC mode alongside HDMI TMDS/FRL, covering the `SB_EARC_EN`/`AFC`/`CMDC` bits and whatever Table 27-6 lists.
+   - API options: a flag in `phy_configure_opts_hdmi`, or a PHY submode.
+   - Needs agreement with Vinod (PHY) and Cristian.
 3. **dw-hdmi-qp bridge:**
-   - The eARC RX state machine: CMDC discovery on HPD, heartbeat, latency/capability (RXCAP) exchange, DMAC enable, and the `earc` IRQ handler. The vendor function is only a happy-path seed with no heartbeat or capability-data handling.
-   - Legacy ARC mode, the HDMI 1.4 `h14arc` path via `VO1_GRF_CON4[7:6]=01`.
-   - The `earc` clock enable and the GRF select in the Rockchip glue.
-4. **Audio side:**
-   - A capture DAI: SPDIF RX as the CPU DAI, plus a DT sound card linking it to the HDMI port.
-   - An ALSA control or jack reporting eARC/ARC link state and the stream format. eARC carries LPCM 2-8 ch up to 192k and compressed HBR.
-5. **Control plane:**
-   - Who decides to start ARC? Legacy ARC needs CEC `Initiate ARC` (userspace, cec-ctl/libcec), after which the kernel only switches the path.
-   - eARC is HPD/CMDC-driven, with no CEC needed. A sysfs/ALSA-control enable or automatic start on HPD is a design question for DRM/ALSA maintainers; nobody has proposed one yet.
-6. **RK3538/RK3539/RK3528:** HDMI TX itself is not in mainline yet, so ARC/eARC there comes later. RK3538 also has a separate eARC PHY and `spdif_rx`.
-7. **HDMI RX as an ARC transmitter:** not possible (no hardware).
+   - The eARC RX state machine (24.6.4): CMDC discovery on HPD, heartbeat, capability-data (RXCAP) read/write, latency, DMAC enable, `earc` IRQ handling and the loss/re-discovery path. The vendor function is only a happy-path seed.
+   - Legacy ARC mode, the `h14arc` path.
+   - It must keep running while video modes change, because the PHY is reconfigured per mode.
+4. **Rockchip glue:**
+   - GRF `VO1_CON4/7[7:6]` source select (eARC vs ARC) and `earc_selcru`.
+   - The `earc` clock (already requested).
+   - The RK3576 equivalents, which are unknown without the RK3576 TRM. Diff the vendor RK3576 glue.
+5. **Audio side:**
+   - A capture card: SPDIF RX as the CPU DAI, linked to the hdmi port.
+   - ALSA controls or a jack for link state (off / ARC / eARC), channel status and format.
+   - eARC carries LPCM 2-8 ch up to 192k and compressed HBR. Legacy ARC carries S/PDIF 2 ch PCM or compressed.
+6. **Control plane (design question for an RFC):**
+   - Legacy ARC needs CEC `Initiate ARC` (userspace), and then something has to switch the path. That needs a kernel hook, for example an ALSA control or sysfs, or acting on CEC messages in the adapter.
+   - eARC is driven by HPD and CMDC, with no CEC, so it can start automatically when enabled in DT.
+   - Nobody has proposed a model yet.
+7. **RK3538/RK3539/RK3528:** HDMI TX itself isn't in mainline yet. RK3538 has a separate eARC PHY and `spdif_rx`, so its ARC/eARC work comes later.
+8. **HDMI RX as an ARC transmitter:** impossible (no hardware).
 
-## Ideas for a first test (not started; ask before touching boards)
+## First test plan (not started; ask the user before touching any board)
 
-- Vendor kernel on a NanoPC-T6 (LTS or not) with an eARC AVR or TV:
-  - Call `dw_hdmi_qp_set_earc()` from a debugfs hook.
-  - Enable `spdif_rx0` with a simple-audio-card plus a dummy codec, then `arecord`.
-  - This proves the hardware path before any mainline design work.
-- Legacy ARC on the same board: set the GRF select to `01`, put the PHY sideband in ARC mode, send `cec-ctl --initiate-arc` / respond to the TV's request, then capture from `spdif_rx0`.
+0. **Precondition:** pick the board.
+   - reComputer RK3576: ARC caps fitted per the schematic.
+   - reComputer RK3588: check whether C192/C193 are fitted first.
+   - NanoPC-T6: caps on the schematic.
+   - Start with **legacy ARC (step 4)**, since the reference circuit claims ARC only.
+1. **Board and kernel:** reComputer RK3576 (or a NanoPC-T6, but never the user's production T6 LTS) running an Armbian vendor kernel (rk-6.1 or rk-6.12), with an eARC TV/AVR on HDMI TX0.
+2. **eARC:**
+   - Add a debugfs or sysfs hook calling `dw_hdmi_qp_set_earc()` and log "discovery done/timeout".
+   - If discovery times out, also set `SB_EARC_EN`/`SB_EARC_CMDC_EN` in the PHY. Dump the PHY SB regs and `VO1_GRF_STS4/6` with devmem (as in the K37 hdmirx debugging).
+3. **Capture:**
+   - Enable the SPDIF RX node for that port (RK3588: `spdif_rx0`; RK3576: find out which, probably `spdif_rx2`).
+   - Add a simple-audio-card with a dummy codec, then `arecord -D hw:X -f S16_LE -r 48000 -c 2`, with the TV playing PCM stereo.
+4. **Legacy ARC:**
+   - Set `VO1_CON4[7:6]=01` with devmem, put the PHY sideband in ARC mode, and run `cec-ctl --playback` / `cec-ctl --audio-system`.
+   - Answer the TV's `Request ARC Initiation` with `Initiate ARC` (or `cec-follower`), then capture from the same SPDIF RX.
+5. **Outcome:** this proves the HW path and gives the PHY register list before any mainline design work.
