@@ -5,6 +5,27 @@ Two worktrees (user, 2026-12-14): `u-boot-rockchip-download-key` = b4 branch on 
 Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 bare U-Boot TPL: would do the flag check itself; SOC_CON1 still needed), `sysreset-bind`/`ci-clk` (sysreset_rockchip rework → keep SOC_CON1 out of the sysreset driver), new SARADC driver data (RK3562, RV1106/RV1103, RV1103B/RV1106B, RV1126B, RK3506). In next: Johan Jonker's MaskROM/back-to-ROM docs (base our doc patch on them), button-adc `get_code()`. Board story: K30 notes, "U-Boot Recovery key"
 ([`../kernel/rk3588-meko-r58x-pro.md`](../kernel/rk3588-meko-r58x-pro.md)).
 
+
+## Resume here (2026-12-15)
+
+State: U8 RFC ready to send except SoB/checks. b4 branch `b4/rockchip-download-key` on uboot-upstream/next 673981ba930,
+6 patches + cover (user-approved after two rounds of editor's notes; editable source
+[`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt), apply with `GIT_EDITOR="cp <file>" b4 prep
+--edit-cover`). Prefix RFC. Board-tested on the R58X-Pro (Mask ROM + ums). Armbian: 2 R58X-Pro U-Boot commits on
+`extensions` (force-push pending, user).
+
+Next (user, for 2026-12-15+):
+1. Rebase Kwiboo's new-SoC work (`uboot-kwiboo-contrib/rk3562`: RK3538/RK3539, RK3562, RV1106, ... based on v2026.10)
+   onto the same base as U8 (uboot-upstream/next, v2027.01-rcX+). Check what his newer `rk3506` branch (already on
+   rc4) carries first; it may be a better starting point.
+2. Port RK17 (Meko R35, RK3539) onto it: today on UA4 `armbian-tree/v2026.10-rk3538-meko-r35` / U7
+   `mainline/rk3539-mekotronics-r35` (worktrees `u-boot-rk3538-meko-r35`, `u-boot-rk3539-meko-r35-kwiboo`).
+3. Apply U8 on top; R35 -u-boot.dtsi gets `/options/u-boot recovery-button` (R35 key is SARADC ch1, 13-bit).
+4. Full RAMBOOT test on the R35 (eMMC holds mainline U-Boot now, so the key → Mask ROM test is valid): key → Mask ROM,
+   released → boot; maybe ums.
+Then: SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
+Also: dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
+
 ## Series (2026-12-14)
 
 1. Jonas Karlman, "rockchip: Reset to bootrom download mode on hang" (RFC 2024-02-02, never merged,
