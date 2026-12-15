@@ -759,6 +759,8 @@ USB" wording should say so.
     Mike's `#5 … Dec 12 17:43:22` = `b65fd6eab0e4` "add Mekotronics R35" = `6.1.172-Sb65f-…` in meko-26.12.13-2213
     (run 49164867142, kernel from run 49111681117). meko-26.12.14-2214 has `-S1d7e-` (`1d7e591675bf`, HS200
     default, Dec 14 13:33; run 49304067635). U-Boot `…-P1166-…` is the same in both releases.
+    Root UUIDs (CI `Mounting rootfs` / fstab): 13 = `30143249-6f1e-41f5-b9a7-492edeed0d5e` (= Mike's `root=`),
+    14 = `ef49876a-ee01-4457-a1ad-d3f938200622`: a 14 stick next to a 13 eMMC has no root UUID race.
   - **His eMMC is `RX14MB` 29.1 GiB, not our `Q2J96R` 14.7 GiB.** manfid/CID/EXT_CSD not in the logs.
   - Mainline U-Boot (HS400) reads extlinux, Image, initrd and DTB from it with no errors.
   - Kernel: same init as ours (ADMA 64-bit, Host Software Queue, `new HS400 MMC card`). 85 ms later: read errors at
