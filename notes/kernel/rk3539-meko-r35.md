@@ -158,7 +158,7 @@ Board differences, Android vs EVB1:
 **Next steps when resuming:**
 0. (2026-12-15) eMMC: HS200 fixes Mike's RX14MB (4 GB eMCP), see "eMMC: HS200 default (2026-12-14/15)". Variant
    DTBs dropped (user); fork commit is now "rk3539-mekotronics-r35: eMMC HS200" (separate commit, user): ready for a
-   new armbian/linux-rockchip PR (user cuts it with prtool; #647 is merged). Fork needs a force-push (amended).
+   new armbian/linux-rockchip PR (user cuts it with prtool; #647 is merged).
    HS400 lives only in the userpatches MCE IR DT. Soak test + eMMC IDs asked from Mike
    (`rk3539-meko-r35-email-mike-2026-12-15-hs200.txt`, draft). Boot stays extlinux (user, 2026-12-14: no boot.scr;
    the same-image USB/eMMC root UUID race stays, README warns).
@@ -175,8 +175,7 @@ Board differences, Android vs EVB1:
 4. armbian/linux-rockchip PRs (rk-6.1-rkr7.2, cut by the user with prtool on 2026-12-11):
    [#645](https://github.com/armbian/linux-rockchip/pull/645) panthor (3 `[BACKPORT]` G310 commits + rk3538
    soft-reset-on-suspend fix + `rk3538-panthor.dtsi`) and [#646](https://github.com/armbian/linux-rockchip/pull/646)
-   `.gitignore`. Follow review; the board PR ("add Mekotronics R35 (RK3539)", needs #645 for the dtsi include) is
-   not sent yet: the user's call. When they merge, rebase the fork onto armbian and drop the merged commits.
+   `.gitignore`, and #647 board DT: all three merged; the fork was rebased onto them 2026-12-15 (see below).
 5. Then the Pending list below.
 
 Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on the SanDisk USB stick):
@@ -202,8 +201,11 @@ Works (board-tested on Armbian trixie, vendor 6.1.172 S51e2, rootfs + /boot on t
 - IR: 4 remotes in the DT (0xf709, 0xfe01, 0xdf00, 0x212 from the vendor keymap); none tested.
 
 Where things live:
-- Kernel: fork `nyanmisaka-rk-6.1-rkr7.2-fixes` (rebased onto armbian `rk-6.1-rkr7.2`, includes armbian PR 638),
-  worktree `kernel-rk61-fixes`. Reordered into PR blocks on 2026-12-11 (backup branches
+- Kernel: fork `nyanmisaka-rk-6.1-rkr7.2-fixes`, worktree `kernel-rk61-fixes`. 2026-12-15: rebased onto armbian
+  `rk-6.1-rkr7.2` 42f1738d098d (#645, #646, #647 merged; their 7 commits dropped as already applied); 5 commits left:
+  fusb302 DEBUG, recomputer adc keys, dwcmshc clk-phase-mmc-hs400, meko-r58x-pro HS400, "rk3539-mekotronics-r35:
+  eMMC HS200"; backup `backup/rkr7.2-fixes-pre-rebase-armbian-20261215`; force-pushed with lease (user OK).
+  History before 2026-12-15: Reordered into PR blocks on 2026-12-11 (backup branches
   `nyanmisaka-rk-6.1-rkr7.2-fixes-bak-20261211` = old order, `-bak2-20261211` = before the `[BACKPORT]` prefixes):
   1. on the base, not R35: fusb302 DEBUG, recomputer adc keys, dwcmshc clk-phase-mmc-hs400, meko-r58x-pro HS400;
   2. panthor block (PR #645): `[BACKPORT]` x3 G310 backports, "drm/panthor: rk3538: soft-reset the GPU on suspend
