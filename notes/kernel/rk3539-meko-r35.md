@@ -156,10 +156,11 @@ Board differences, Android vs EVB1:
 ## Resume here: status (2026-12-11)
 
 **Next steps when resuming:**
-0. (2026-12-14) eMMC: Mike's unit fails at HS400 (see "eMMC: HS200 default + slow/HS400 DTBs"). Waiting for his
-   serial log and eMMC part. The fork commit "eMMC HS200 default, slow/HS400 variants" stays a separate commit (user):
-   it goes to a new armbian/linux-rockchip PR, since #647 is merged. Fork pushed and image built + DTBs checked
-   locally (2026-12-14). The user cuts the next image release. Boot stays extlinux (user, 2026-12-14: no boot.scr;
+0. (2026-12-15) eMMC: HS200 fixes Mike's RX14MB (4 GB eMCP), see "eMMC: HS200 default (2026-12-14/15)". Variant
+   DTBs dropped (user); fork commit is now "rk3539-mekotronics-r35: eMMC HS200" (separate commit, user): ready for a
+   new armbian/linux-rockchip PR (user cuts it with prtool; #647 is merged). Fork needs a force-push (amended).
+   HS400 lives only in the userpatches MCE IR DT. Soak test + eMMC IDs asked from Mike
+   (`rk3539-meko-r35-email-mike-2026-12-15-hs200.txt`, draft). Boot stays extlinux (user, 2026-12-14: no boot.scr;
    the same-image USB/eMMC root UUID race stays, README warns).
 1. Check the forks with `scripts/03-verify.sh` / `git status -sb` in `kernel-rk61-fixes`, `armbian-drivers-swt6621s`,
    `armbian-firmware-seekwave-r35`, and the armbian-build `extensions` branch (today's R35/swt6621s commits there).
@@ -745,7 +746,7 @@ USB" wording should say so.
   matches: SD scan, `usb start`, then eMMC. So a bootable stick on the host port wins over the eMMC, no prompt needed.
   Booting from a stick on the host port: untested.
 
-## eMMC: HS200 default + slow/HS400 DTBs (2026-12-14)
+## eMMC: HS200 default (2026-12-14/15)
 
 - Mike's unit on the meko-26.12.13-2213 image (HS400): at ~128 s the screen floods with `sdhci-dwcmshc fde10000.mmc:
   Can't reduce the clock below 52MHz in HS200/HS400 mode` (core error recovery while still in HS200/HS400 timing) and
@@ -778,13 +779,24 @@ USB" wording should say so.
     Web search (2026-12-15): no public hits for `RX14MB` / `Q2J96R`; vendor unknown until we have manfid.
   - Next: the HS200 default (Dec 14 image) on his unit; `-emmc-slow` if that fails. Ask him for
     `/sys/block/mmcblk0/device/{manfid,oemid,name,fwrev,hwrev,date,cid}` and `mmc extcsd read /dev/mmcblk0`.
-- User decision: three full DTBs; the default = Android-equivalent.
+- Mike's unit on meko-26.12.14-2214 from the eMMC (`emmc-log-2.log`, 2026-12-15, 43 s to login): mainline U-Boot
+  from eMMC, kernel `#6 … Dec 14 13:33:29` (`1d7e591675bf`), default DTB (model without suffix), root UUID
+  `ef49876a-…` on `mmcblk0p1` (no USB stick). `new HS200 MMC card`, partition scan first try, no I/O errors, no
+  read-only remount. Only 3 `Can't reduce the clock` lines at card init, before `new HS200`: baseline, our Q2J96R
+  prints 3–4 too. One burst of 10 `POST_BUF_EMPTY_INTR` at 27.8 s (display takeover, seen on ours too). DMC same as
+  ours (idc 23 vs 31 = leakage bin). Mike (via user): Kodi plays; **his part is an eMCP** (eMMC + 4 GB LPDDR3).
+  Still no manfid/CID/EXT_CSD. Only a short boot: soak test asked.
+- User decision 2026-12-15: HS200 default, **variant DTBs dropped**; HS400 moved to the user's userpatches
+  `rk3539-mekotronics-r35-mce-ir.dts` (model "Mekotronics R35 (MCE IR, eMMC HS400)"; armbian-build `extensions`
+  commit "R35 MCE IR: eMMC HS400"). Fork commit amended to "rk3539-mekotronics-r35: eMMC HS200" (`36f466f71efa`, DTS
+  only); backup `backup/rk61-fixes-pre-emmc-hs200-only-20261215`. Both DTs checked with cpp+dtc + fdtget.
+- Superseded (2026-12-14): three full DTBs; the default = Android-equivalent.
   - `rk3539-mekotronics-r35.dtb`: HS200 at 150 MHz, driver type 4 (the same as the Android DTB).
   - `-emmc-slow.dtb`: `max-frequency` 52 MHz, so dwcmshc_rk35xx_postinit drops HS200/HS400/DDR (no `no-1-8-v` needed).
   - `-emmc-hs400.dtb`: HS400 at 150 MHz (the old default). The variants `#include` the board DTS and add a suffix to
     `model`, so `/proc/device-tree/model` shows which one booted. Switch with the `fdt` line in `extlinux.conf`.
-- Kernel fork commit "rk3539-mekotronics-r35: eMMC HS200 default, slow/HS400 variants" on top of the board commit.
-  Backup: `backup/rk61-fixes-pre-emmc-variants-20261214`.
+- Kernel fork commit "rk3539-mekotronics-r35: eMMC HS200 default, slow/HS400 variants" on top of the board commit
+  (amended 2026-12-15, see above). Backup: `backup/rk61-fixes-pre-emmc-variants-20261214`.
 - Local image build 2026-12-14 (the meko-kodi target of the mike-mekotronics profile, plus `KERNEL_GIT_CACHE_TTL=0`;
   log `runs/mekotronics-r35-vendor-20261214-145914.log`): kernel from the pushed fork at the eMMC commit. All three DTBs
   checked with dtc in the dtb deb and byte-compared inside the image. extlinux `fdt` = the default (HS200) DTB.
