@@ -264,6 +264,14 @@ Pending board tests (the v4 DT changes more than the key):
 - Armbian (`extensions`, 2026-12-15):
   - `rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch` = b4 dump of 3/4 + 4/4. Regenerate with `DRY_RUN=0 scripts/30-armbian-b4.sh ext 20260721064115.64809-1-royalnet026@gmail.com kernel/archive/rockchip64-7.4 rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch -P 3-4`. Drop it once 3/4 is in the Armbian base.
   - Meko DT `&hdmi_receiver_sound` enabled. Also enabled on Blade 3 (K12) and reComputer RK3588 (K10) with `&i2s7_8ch`, both untested.
+- **Cold-start EIO fixed → K37 (2026-12-15):**
+  - Root cause: `hdmirx_audio_setup()` sets `AUDIO_ENABLE` but never resets the audio domain. The vendor driver writes `GLOBAL_SWRESET_REQUEST` = `AUDIO_SWRESETREQ` (BIT(9)) right after it.
+  - Without the reset: after boot or a replug the i2s7 RX gets no bit clock. The first `arecord` gets EIO, and later ones fail in prepare ("rockchip-i2s-tdm fddf8000.i2s: clear still pending (0x2), no bit clock?", ASoC -110) until one video STREAMON.
+  - Found with `busybox devmem 0xfdee0020 32 0x200`, poked the moment `AUDIO_ENABLE` went up (3/3 OK). Cold state without a reboot: `v4l2-ctl --clear-edid` + `--set-edid` (EDID saved in /root/edid.hex on the board). Note that the hdmirx video node number changes across boots (video6 → video4).
+  - `CED_DYN_CONTROL` (0x76c) bus-errors on read and isn't needed.
+  - K37 `b4/hdmirx-audio-cold-start` (worktree `kernel-hdmirx-audio-cold-start`, base next-20261207): 1/2 the reset (Fixes d667a3c4d003), 2/2 audio work → `system_dfl_wq` (removes the dmesg deprecated-wq warning).
+  - Armbian `rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch` (format-patch, no lore link yet).
+  - Board test with that build: arecord right after boot, with no video ever streamed, works. 3× replug at 48k, 2× replug at 44.1k and 60 s at 48k all OK; tones exact; no "no bit clock", no wq warning.
 - **K30 follow-up (not now):** once 3/4 is upstream (or in a v5, as a stated dependency), add `&hdmi_receiver_sound { status = "okay"; };` to the K30 DTS next to the existing `&i2s7_8ch`.
 - Tested-by for 3/4: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md) (the user replies).
 - Board test 2026-12-15 (edge 7.4-rc6, HDMI0 out → HDMI-In loopback cable, 2160p30): **works**. Card `RK3588 HDMI-IN` present. Cold `arecord` → EIO until one v4l2 stream cycle. Tones L 440 / R 1000 come back exact at 48k and 44.1k (same RMS); 60 s with no xrun or dropout. Details: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md). Board left on this kernel (`armbianEnv.txt.bak-20261215-pre-hdmirx-audio`).
