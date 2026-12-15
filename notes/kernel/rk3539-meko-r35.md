@@ -724,6 +724,26 @@ Three fork commits on top of the board commit (separate at first; squashed into 
   Folded into "drm/panthor: rk3538: soft-reset the GPU on suspend ..." (backup
   `backup/rkr7.2-fixes-pre-panthor-flush-20261210`).
 
+## USB ports and "boot from USB" (2026-12-15)
+
+**U-Boot can only ever boot from USB on the non-OTG (EHCI/OHCI host) port.** Tell users; the README's "boot from
+USB" wording should say so.
+
+- Two USB 2.0 Type-A ports:
+  - OTG/MaskROM port = DWC3 `usb@fc000000`. Linux: xHCI host (`dr_mode = "host"` in the kernel DT, fork 51b7ee5226ec).
+  - Host port = EHCI/OHCI `usb@fc100000` / `usb@fc180000`.
+- Mainline U-Boot v2026.10 (Armbian `dt_uboot/rk3539-mekotronics-r35.dts` + Kwiboo's rk3538.dtsi): `&usb_drd_dwc3` keeps
+  `dr_mode = "otg"`. `dwc3_glue_bind_common()` (`drivers/usb/dwc3/dwc3-generic.c`) binds OTG as
+  `dwc3-generic-peripheral` (gadget: rockusb/ums), and binds `dwc3-generic-host` only for `dr_mode = "host"`. So U-Boot's
+  `usb start` never scans the OTG port, even with `CONFIG_USB_XHCI_HCD=y`. Intentional: rockusb/ums need gadget mode.
+  (The 2026-12-11 note above about "U-Boot runs it as xHCI host" was a different U-Boot; not true for this build.)
+- Seen in Mike's `usb-log.log`: stick on the OTG port (`usb 1-1 … using xhci-hcd`, `io mem 0xfc000000`); U-Boot's USB
+  scan only lists `usb@fc100000` / `usb@fc180000` (root hubs only), then boots extlinux from the eMMC. Linux then mounts
+  root from the stick's `sda1` only because of the same-image root UUID race. Not a USB boot.
+- Default `BOOT_TARGETS` (`include/configs/rockchip-common.h`) is `mmc1 mmc0 nvme scsi usb …`: SD, eMMC, …, USB. A stick
+  on the host port only boots if neither SD nor eMMC has a bootflow. (Mike's log shows `usb start` output between the SD
+  and eMMC scans; ordering not investigated.) Booting from a stick on the host port: untested.
+
 ## eMMC: HS200 default + slow/HS400 DTBs (2026-12-14)
 
 - Mike's unit on the meko-26.12.13-2213 image (HS400): at ~128 s the screen floods with `sdhci-dwcmshc fde10000.mmc:
