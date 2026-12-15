@@ -8,11 +8,13 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ## Pending
 
+## Sent
+
 ### Igor Paunovic: arm64: dts: rockchip: add HDMI RX audio on RK3588 (v4 3/4)
 
 - https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com. Tested on the Meko 2026-12-15 (loopback); facts in [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md). The user replies.
+- **Sent by the user 2026-12-15 13:36 +0100**: https://lore.kernel.org/r/2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net
 
-## Sent
 
 ### Andre Eikmeyer: drm/amd/pm: use the VBIOS trained UCLK levels on the MacBookPro16,1 (v1, single patch)
 

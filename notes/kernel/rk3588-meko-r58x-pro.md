@@ -273,7 +273,7 @@ Pending board tests (the v4 DT changes more than the key):
   - Armbian `rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch` (format-patch, no lore link yet).
   - Board test with that build: arecord right after boot, with no video ever streamed, works. 3× replug at 48k, 2× replug at 44.1k and 60 s at 48k all OK; tones exact; no "no bit clock", no wq warning.
 - **K30 follow-up (not now):** once 3/4 is upstream (or in a v5, as a stated dependency), add `&hdmi_receiver_sound { status = "okay"; };` to the K30 DTS next to the existing `&i2s7_8ch`.
-- Tested-by for 3/4: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md) (the user replies).
+- Tested-by for 3/4: sent 2026-12-15 (https://lore.kernel.org/r/2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net), with a nudge to Heiko; facts in [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md).
 - Board test 2026-12-15 (edge 7.4-rc6, HDMI0 out → HDMI-In loopback cable, 2160p30): **works**. Card `RK3588 HDMI-IN` present. Cold `arecord` → EIO until one v4l2 stream cycle. Tones L 440 / R 1000 come back exact at 48k and 44.1k (same RMS); 60 s with no xrun or dropout. Details: [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md). Board left on this kernel (`armbianEnv.txt.bak-20261215-pre-hdmirx-audio`).
 
 ### Ethernet delay tests (2026-11-18)
