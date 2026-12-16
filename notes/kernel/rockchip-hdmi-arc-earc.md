@@ -31,6 +31,16 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - ~~Which TV/AVR~~: answered, a TV with ARC and eARC on blade3a. Ask for its model, and whether CEC is enabled on it (needed for ARC).
   - Does a Rockchip HW design guide (RK3588/RK3576 "Hardware Design Guide", from the vendor SDK docs) explain "not support eARC"? Is it a silicon/PHY limitation or just this circuit? Not on disk; ask the user whether they have it.
 
+## blade3a vendor-kernel session (2026-12-16)
+
+- Board: Armbian-armsurvivors trixie, `6.1.172-vendor-rk35xx` on NVMe, mainline U-Boot on eMMC. New host key.
+- Installed on the board: v4l-utils (cec-ctl/cec-follower), edid-decode, alsa-utils, sox, i2c-tools. busybox `devmem` is there; `CONFIG_SND_SOC_ROCKCHIP_SPDIFRX=y`, `SND_SIMPLE_CARD=y`, `DUMMY_CODEC=y`, `STRICT_DEVMEM=y` (IO not strict).
+- TV: EDID "Beyond TV", mfg "XXX"; CEC OSD "Living room TV", vendor 0x6d746b ("mtk", MediaTek TV SoC), **CEC 1.4**, so no CEC 2.0 feature bits for ARC. EDID audio: LPCM 2ch 32/44.1/48, AC-3 6ch, E-AC-3 6ch, MAT/TrueHD 8ch.
+- Topology: TV 0.0.0.0; Fire TV Stick 1.0.0.0; **blade3a 3.0.0.0 (TV HDMI 3)**. CEC works (`cec-ctl --playback`, `-S`).
+- At idle, with 4K60 TMDS active: `VO1_GRF_VO1_CON4` (0xfd5a8010) = 0, `VO1_GRF_VO1_STS5` (0xfd5a8044) = 0, so even `hdmitx0_phyo_sb_rdy` is 0.
+  - Correction: the HDMITX0 eARC/ARC status bits are in **STS5** (0x44): h14arc_sel 28, dmac_phy_rcv_en 27, cmdc_rx_en 26, cmdc_dataout_drv_en 25, sb_rdy 24. Not in STS4/6.
+- **DON'T devmem the EARCRX block (0xfde81800+) from userspace:** a read of `EARCRX_CMDC_CONFIG0` **kernel-panicked the board** (most likely SError: the eARC RX is not clocked or not in reset yet). Access it only from kernel code, after the `earc` clock is enabled.
+
 ## Sources and revisions
 
 - **Kernel trees** (all in `kernel/`; read with `git grep <rev>` / `git show <rev>:<path>`, no checkout needed):
