@@ -68,7 +68,7 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
   2. ~~PulseAudio~~ done (see above).
   3. ~~Board-test phase 3~~ done (see below).
   4. ~~Packaging~~ done (see below).
-  5. Kubernetes via the peer session `kubernetes-clusters-remote` (cluster rk3588ng): request sent, waiting for its report.
+  5. ~~Kubernetes via the peer~~ implemented by `kubernetes-clusters-remote`, **uncommitted in its working tree; committing and deploying are the user's call** (see "Peer report" below).
 - **Push + image (2026-12-16, user's OK):** kodi-rockchip-deb `main` pushed 8773f81..7273fe7. GHA run 49832821223 (push trigger) green for trixie + forky. First tag **`ghcr.io/armsurvivors/kodi-rockchip-deb/kodi-cec-arc-pulse:trixie-20261216-1527`** (+ `trixie-latest`); anonymous pull works (public).
 - **rk3588ng values (user, 2026-12-16):** `KCAP_HDMI_PORT=1`, **`KCAP_STANDBY_AFTER_SCREENSAVER_MIN=5`**, Kodi's own CEC off by default when the daemon is enabled. Test leftovers on the reComputer: keep (user).
 - **Phase 5 request sent to `kubernetes-clusters-remote` (2026-12-16 ~16:35):** cluster rk3588ng; image/tags + versions/varsFromVersions entry; privileged + hostNetwork, `/dev` + `/run` hostPaths, wait-for-pulse initContainer, 64Mi "a guess" memory request; DaemonSet pinned like pulse behind `KODI_ROCKCHIP_CEC_ARC_PULSE_ENABLED`; env mapping from `KODI_ROCKCHIP_*`; option-B Kodi-CEC toggle step (every `cec_*.xml` + create `cec__dev_cec<N>.xml` per adapter, hash annotation); groovy test in `066.tests/rk3588ng/`; validate with `./run.sh test`. Told explicitly: no deploy / upgrade (user's call).
@@ -536,3 +536,22 @@ Two possible mechanisms. **OPEN, decide when implementing:**
 - **devmem on RK3588 HDMI/eARC registers panics the board** (SError): use the debugfs files.
 - ARC needs the TV's **sound output set to "ARC"**: on "auto" the TV never sent ARC audio.
 - The vendor spdifrx gives S24_LE data; before d07f21ba5446a, S16/S32 captures were garbage or quiet.
+
+## Peer report: rk3588ng k8s implementation (kubernetes-clusters-remote, 2026-12-16)
+
+Implemented in kohntarkosz-clusters, **uncommitted, nothing deployed, the cluster untouched**.
+
+- **Files:** `kohntarkosz.rk3588ng.yaml` (versions entry `kodi-rockchip-cec-arc-pulse` = `trixie-20261216-1527`, include `^trixie-\d{8}-\d{4}$`; varsFromVersions `KODI_ROCKCHIP_CEC_ARC_PULSE_IMAGE_REPOSITORY/_IMAGE_TAG`; 4 vars), `kodi-rockchip/kodi-rockchip-helm-values.yaml.ftl` (@ftlvariable lines, controller `cec-arc-pulse`, kodi initContainer `set-kodi-cec`, kodi-data mount, kodi annotation), `066.tests/rk3588ng/kodi_cec_arc_pulse.groovy` (new).
+- **Vars (rk3588ng):**
+  - `KODI_ROCKCHIP_CEC_ARC_PULSE_ENABLED: true` (gate);
+  - `KODI_ROCKCHIP_CEC_ARC_PULSE_HDMI_PORT: "1"` → `KCAP_HDMI_PORT`;
+  - `KODI_ROCKCHIP_CEC_ARC_PULSE_STANDBY_MIN: "5"` → `KCAP_STANDBY_AFTER_SCREENSAVER_MIN`;
+  - `KODI_ROCKCHIP_KODI_CEC_ENABLED: "false"` ("true"/"false"/""; "" = no init container, Kodi's files untouched). Repo rule "no defaults hidden in templates": set explicitly, not derived from the gate; its comment says "false while kodi-cec-arc-pulse owns CEC, true without it".
+  - `KCAP_STANDBY_ONLY_IF_ACTIVE_SOURCE` hardcoded "true" in the template; all other KCAP_* left at image defaults.
+- **DaemonSet:** controller `cec-arc-pulse`, forceRename → `kodi-cec-arc-pulse`, label `app.kubernetes.io/app: kodi-cec-arc-pulse`, hostNetwork + nodeSelector from defaultPodOptions (pinned like pulse), privileged, no command/args, 64Mi "a guess, not measured yet (2026-12-16)", env TZ + 3 KCAP_*, wait-for-pulse initContainer, `/dev` + `/run` via the existing hostPath globalMounts. No PVC/Service/ports.
+- **Kodi-CEC toggle (option B):** kodi initContainer `set-kodi-cec` (kodi image, /bin/sh, **dependsOn seed-skeleton**: otherwise it would create `userdata/` on a fresh PVC and seed-skeleton would skip seeding), kodi-data at `/root/.kodi`, env `WANT=1|0`. Seds `enabled` in every `cec_*.xml` (inserts the line if missing), creates `cec__dev_cecN.xml` with only `enabled` for each `/dev/cec[0-9]*` without a file, `grep -H` for the log. Idempotent (checked locally with GNU sed; uses `0,/re/`, fine in the Debian kodi image). Restart on toggle: kodi pod annotation `kohntarkosz/kodi-cec-enabled: "<value>"`.
+  - Kodi filling in defaults for a file with only `enabled`: unverified (the peer's understanding: peripherals.xml defaults, file ids override). **Watch the first start.**
+- **Tests:** `./run.sh test rk3588ng`: 18 tests, 15 pass (incl. the new one, the app-template schema check and image_versions); **3 failures pre-existing** (checked before the change): `frigate.groovy`, `kodi_placement.groovy`, `kodi_skeleton.groovy`, stale (expect kodi on nanopct6lts / frigate on rek3588; the yaml now puts kodi on rek3588 and the vendor-kernel selector on blade3c). Left for the user.
+- **Next deploy would change (namespace kodi-rockchip only):** new DaemonSet `kodi-cec-arc-pulse` on rek3588; kodi Deployment gets the init container + annotation → kodi restarts once, Kodi's CEC off in `cec__dev_cec0.xml`, `cec__dev_cec1.xml` created with enabled=0.
+- **Commit split (their AGENTS.md):** 1) mechanism (template + test) with the controller disabled; 2) the rk3588ng vars that turn it on. Currently both live in the same uncommitted yaml. Commits + deploy = the user's call.
+
