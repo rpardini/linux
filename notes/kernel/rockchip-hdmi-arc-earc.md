@@ -37,9 +37,16 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
 - Installed on the board: v4l-utils (cec-ctl/cec-follower), edid-decode, alsa-utils, sox, i2c-tools. busybox `devmem` is there; `CONFIG_SND_SOC_ROCKCHIP_SPDIFRX=y`, `SND_SIMPLE_CARD=y`, `DUMMY_CODEC=y`, `STRICT_DEVMEM=y` (IO not strict).
 - TV: EDID "Beyond TV", mfg "XXX"; CEC OSD "Living room TV", vendor 0x6d746b ("mtk", MediaTek TV SoC), **CEC 1.4**, so no CEC 2.0 feature bits for ARC. EDID audio: LPCM 2ch 32/44.1/48, AC-3 6ch, E-AC-3 6ch, MAT/TrueHD 8ch.
 - Topology: TV 0.0.0.0; Fire TV Stick 1.0.0.0; **blade3a 3.0.0.0 (TV HDMI 3)**. CEC works (`cec-ctl --playback`, `-S`).
-- At idle, with 4K60 TMDS active: `VO1_GRF_VO1_CON4` (0xfd5a8010) = 0, `VO1_GRF_VO1_STS5` (0xfd5a8044) = 0, so even `hdmitx0_phyo_sb_rdy` is 0.
+- `VO1_GRF_VO1_CON4` (0xfd5a8010) / `STS5` (0xfd5a8044) read 0 from devmem, but that is the gated GRF clock (see below), not real state.
   - Correction: the HDMITX0 eARC/ARC status bits are in **STS5** (0x44): h14arc_sel 28, dmac_phy_rcv_en 27, cmdc_rx_en 26, cmdc_dataout_drv_en 25, sb_rdy 24. Not in STS4/6.
-- **DON'T devmem the EARCRX block (0xfde81800+) from userspace:** a read of `EARCRX_CMDC_CONFIG0` **kernel-panicked the board** (most likely SError: the eARC RX is not clocked or not in reset yet). Access it only from kernel code, after the `earc` clock is enabled.
+- **Panics while poking with devmem (2026-12-16), two SErrors:**
+  - panic-1 (`dumps/mixtile-blade3/uart/panic-1.txt`): **my bug, not eARC.** The address was passed as decimal and busybox devmem parsed it as hex (`x5 = 0x4259846000`), so it read past the end of RAM. **Always pass hex `0x...` addresses to busybox devmem.**
+  - panic-2 (`panic-2.txt`): a real eARC-block fault.
+    - Reads OK: 0x1800=0x07040004 (CMDC_CONFIG0), 0x1804=0x00d1d074, 0x1808=0x10 (CMDC_CONTROL: HEARTBEAT_LOSS_EN), 0x181c=0, 0x1820=0, 0x182c=0, 0x1c00=0.
+    - 0x1828 failed; 0x1c08 was followed by an SError.
+    - The vendor `hdmi_reg_table` (dw-hdmi-qp.c around line 4549) skips exactly those offsets (it lists 0x1800-0x1820, 0x182c, 0x1840-0x1940, 0x1960-0x1a60, 0x1b00, 0x1c00, ...). **Only read offsets from that table.** DMAC regs past 0x1c00 probably need the DMAC enabled first.
+  - The `clk_hdmitx0_earc` clock **is** enabled at boot (held as "earc" by fde80000.hdmi).
+- **VO1_GRF reads 0 and ignores writes from userspace:** its `pclk_vo1_grf` gate is enabled by syscon only around each regmap access. So `CON4`=0 / `STS5`=0 above mean nothing; read and write it from kernel code (or keep the clock on).
 
 ## Sources and revisions
 
