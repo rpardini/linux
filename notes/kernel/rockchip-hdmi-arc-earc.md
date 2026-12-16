@@ -103,6 +103,13 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - **The daemon must answer all of these.** Re-initiating ARC on `REQUEST_ARC_INITIATION` is the "re-claim at TV power-on".
 - Gotcha: `pkill -f <pattern>` inside an `ssh host '...'` command also kills the ssh's own remote shell when the command line contains the pattern (exit 255).
 
+### reComputer RK3588 ARC DT (2026-12-16)
+
+- 80fdc2a164cae (pushed): `rk3588-recomputer-rk3588-devkit.dts` gets `rockchip,hdmi-arc` on hdmi0/hdmi1 + hdptxphy0/1, `spdif_rx0/1` okay, cards `rockchip-hdmi0-arc` (TX0 → spdif_rx0) and `rockchip-hdmi1-arc` (TX1 → spdif_rx1). The dtb builds; untested.
+- The user builds in CI and tests it themselves: **the board is in a k8s cluster, never touch it.**
+- Risk: the schematic note says the ARC caps (TX0 C192/C193, TX1 C203/C205) "need to be stuffed" for ARC, so they may be DNP. If there's no lock, check those caps.
+- Test recipe for the user: CEC handshake (`cec-ctl -d<N> --audio --feat-source-has-arc-rx`, `cec-ctl -t0 --initiate-arc`; no cec-follower, no manual SAM broadcast), TV sound output = ARC, then `arecord -D hw:CARD=rockchiphdmi0ar,DEV=0 -f S24_LE -r 48000 -c 2 -d 5 x.wav` (or `rockchiphdmi1ar` for TX1). The cec device for HDMI1 is probably /dev/cec1.
+
 ## Product goal and design (user, 2026-12-16)
 
 - **Full daemon spec: `notes/media/kodi-cec-arc-pulse.md`.**
