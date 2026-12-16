@@ -9,14 +9,22 @@ Nothing of the daemon exists yet: this file is the spec.
 
 ## Resume here
 
-- **State:** the kernel side works on blade3a (TX0) and on the reComputer RK3588 (TX1; its TX0 has no EDID). Legacy ARC comes up automatically on boot, mode changes and TV power cycles.
-- **Daemon:** not started. All decisions below are confirmed by the user unless marked **OPEN**.
-- **First steps when resuming:**
-  1. Check that blade3a still runs the debug/ARC kernel: `dmesg | grep "ARC: active"`.
-  2. If the kernel simplification (drop the eARC controller dance, see "Kernel interface") has landed, re-check the card and controls.
-  3. Write the CEC core of the daemon (Python, ioctls) with a `--dry-run` / log-only mode, and test it on blade3a against the TCL TV **before** touching PulseAudio or Kodi.
-  4. Then PulseAudio loopback + volume, then Kodi JSON-RPC (wake/standby/keys), then Dockerfile + GHA + compose.
-- **Never** leave `cec-follower` running alongside the daemon, and never broadcast `Set System Audio Mode` by hand. See "Pitfalls" (System Audio Mode ping-pong).
+- **State (2026-12-16, end of the ARC session):**
+  - **Kernel:** done and pushed (fork branch `nyanmisaka-rk-6.1-rkr7.2-fixes`, HEAD `29e11d407bdf4`). Legacy ARC comes up automatically (PHY sideband + GRF route); eARC is dropped for good.
+  - **Boards proven:** blade3a (TX0, `/dev/cec0`, `rockchiphdmi0ar`) and the reComputer RK3588 (TX1, `/dev/cec1`, `rockchiphdmi1ar`; its TX0 has no EDID).
+  - **CEC handshake:** proven by hand with cec-ctl.
+  - **PulseAudio loopback:** proven by hand on the reComputer's k8s pulse pod, about 58 ms, user heard it.
+  - **The daemon `kodi-cec-arc-pulse`: no code exists yet.** Everything below is the spec. Decisions are confirmed by the user unless marked **OPEN**.
+- **Next:**
+  1. Write the CEC core (Python + ioctls, `--dry-run`) and test it on **blade3a** (free to use, `root@192.168.66.145`) against the TCL TV.
+  2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
+  3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
+  4. Packaging in kodi-rockchip-deb (`main` branch): Dockerfile, GHA with `trixie-YYYYMMDD-HHMM` tags, compose.
+  5. Then the rk3588ng k8s pieces in kohntarkosz-clusters, which the user deploys.
+- **Board rules:**
+  - The **reComputer (`192.168.66.178`) is a production k8s node**: ask the user before every write or test on it.
+  - Never `devmem` the HDMI blocks.
+  - Never run `cec-follower` next to the daemon, and never broadcast System Audio Mode by hand (ping-pong pitfall).
 
 ## Goal (user, 2026-12-16)
 
