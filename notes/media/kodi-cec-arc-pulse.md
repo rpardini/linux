@@ -155,7 +155,7 @@ The user's actual stack on the reComputer (pulse + avahi + sendspin + kodi-rkmpp
 - **PulseAudio container:**
   - Image `ghcr.io/armsurvivors/kodi-rockchip-deb/pulseaudio:trixie-20261208-1115`, PulseAudio **17.0**.
   - Args: `pulseaudio --system --disallow-exit --exit-idle-time=-1 --disable-shm --enable-memfd --realtime --log-target=stderr --log-level=debug --log-time=1 --log-meta=1`.
-  - Mounts: `/dev` (rw), **host `/run` (rw), so the socket is host `/run/pulse/native`** (owner pulse, mode srwxrwxrwx); `/etc/pulse` ← ConfigMap **`pulse-config`**, which holds only `system.pa` (daemon.conf/client.conf = image defaults).
+  - Mounts: `/dev` (rw), **host `/run` (rw), so the socket is host `/run/pulse/native`** (owner pulse, mode srwxrwxrwx); `/etc/pulse` ← ConfigMap **`pulse-config`** (`system.pa` + `client.conf` + `daemon.conf`; the last two had no active lines when I grepped).
   - Default sample spec s16le 2ch 44100 Hz; the sink runs at 48000.
 - **`system.pa` (k8s ConfigMap), NOT the repo's udev-detect one:**
   ```
@@ -184,6 +184,52 @@ The user's actual stack on the reComputer (pulse + avahi + sendspin + kodi-rkmpp
   - `PULSE_SERVER=unix:/run/pulse/native`;
   - Kodi JSON-RPC on the node IP / localhost:9090, so hostNetwork, or reach the Kodi pod via its service.
   - Ask the user how Kodi's pod networking is set up.
+
+## Deployment on cluster rk3588ng (from the `kubernetes-clusters-remote` session, 2026-12-16)
+
+Answers from repo files only: rk3588ng is **production**, and even read-only cluster access needs the user's own per-action approval.
+
+- **Repo:** `kohntarkosz-clusters` (`~/projects/oldskool/kohntarkosz-clusters` on the user's machine), deployed by **kohntarkosz-v2** (the user's Java deployer: FreeMarker templates → helm). No Argo/Flux for this app.
+  - Cluster def `kohntarkosz.rk3588ng.yaml`, phase `kodi-rockchip` (around line 772): `kodi-rockchip/skeleton-secret.yaml.ftl` + `{ helm: kodi-rockchip, chart: app-template }` (**bjw-s app-template**, one release with all controllers).
+  - Values: `kodi-rockchip/kodi-rockchip-helm-values.yaml.ftl`. `configMaps.pulse-config` is inline there. The ALSA device_id comes from var `KODI_ROCKCHIP_ALSA_DEVICE_ID` ("CODEC"); profile/volume/log level from `KODI_ROCKCHIP_*` vars (cluster yaml around line 325).
+  - Ignore `gitops/repos/std/charts/bootstrap-helm-external/apps/kodi-rockchip.yaml` (old ArgoCD era, cm3588 selectors).
+  - Tests: `066.tests/rk3588ng/kodi_*.groovy` (placement, ir, sendspin, skeleton). **Add one for the new component.** Validate offline with `./run.sh test`.
+- **Workloads:**
+  - pulse = DaemonSet; avahi = DaemonSet (dbus + avahi).
+  - kodi = Deployment (Recreate, replicas `STORAGE_CONSUMER_REPLICAS_KODI`, RWO Longhorn PVC); sendspin = Deployment (Recreate, same var, own RWO PVC).
+  - `STORAGE_CONSUMER_REPLICAS_KODI` is currently **"0"** on rk3588ng, on purpose; that's why kodi/sendspin were stopped.
+  - **kodi-cec-arc-pulse owns no PVC → DaemonSet**, like pulse.
+- **Pinning:** `defaultPodOptions.nodeSelector` from `KODI_ROCKCHIP_NODE_SELECTOR` = `{ "topology.kubernetes.io/zone": "rek3588" }`. No tolerations. All pods must share the node, since they share host `/run`.
+- **Networking:**
+  - `defaultPodOptions`: **hostNetwork: true**, `dnsPolicy: ClusterFirstWithHostNet` for every controller.
+  - Kodi ports on the node: 8080 (HTTP/JSON-RPC), **9090 (JSON-RPC TCP)**, 9777/udp (EventServer). **The daemon uses `127.0.0.1:9090`** and must retry: Kodi is often absent (replicas 0, restarts).
+  - A Cilium BGP LB Service `kodi-rockchip-lb-bgp` exists, for LAN remotes only.
+  - hostNetwork port rule (cluster AGENTS.md): no clashes. 10443/10080 = k8s API proxy, Kodi 8080/9090/9777, pulse TCP 4713. If the daemon ever listens (eg. metrics/health), pick something else.
+- **Privileges / mounts:**
+  - All containers `securityContext: { privileged: true }` (no device plugins).
+  - `persistence`: hostPath `/dev`→`/dev` and `/run`→`/run` as **globalMounts (rw)** for every container. Pulse socket `/run/pulse/native`; avahi bus `/run/avahi/bus`.
+  - Copy the initContainer that kodi/sendspin use to wait for pulse: `until [ -S /run/pulse/native ]; do sleep 1; done`.
+- **Kodi data / disabling Kodi's CEC:**
+  - `/root/.kodi` is PVC `kodi-rockchip` (persistence "kodi-data", forceRename, longhorn, `KODI_ROCKCHIP_DATA_SIZE` = 15Gi, RWO), mounted only in kodi + its seed-skeleton initContainer. **The daemon can't mount it.**
+  - The repo-native way: the **userdata skeleton** `kodi-rockchip/skeleton/userdata/...` → Secret `kodi-skeleton` → copied by the `seed-skeleton` initContainer.
+  - But it's **only seeded when `userdata/` doesn't exist**, unless `KODI_ROCKCHIP_SKELETON_OVERWRITE=true`, which makes Jellyfin rescan everything.
+  - **OPEN (ask the user):** add `userdata/peripheral_data/<cec adapter>.xml` to the skeleton (fresh installs only), plus a one-off/initContainer in the kodi pod for the existing install? Or have the user flip it in the Kodi GUI once?
+- **Conventions (kohntarkosz-clusters/AGENTS.md):**
+  - Pod label `app.kubernetes.io/app: <name>` (Hubble flow naming).
+  - `resources.requests.memory` with a basis comment ("24h peak working set +25% (date)" or "a guess, not measured yet").
+  - `env TZ: "${DEFAULT_TIMEZONE}"`.
+  - **Images:**
+    - a top-level `versions:` entry, eg. `kodi-rockchip-cec-arc-pulse: { type: image, source: ghcr.io/armsurvivors/kodi-rockchip-deb/kodi-cec-arc-pulse, version: trixie-YYYYMMDD-HHMM, include: [ '^trixie-\d{8}-\d{4}$' ] }`;
+    - plus `varsFromVersions` `KODI_ROCKCHIP_<X>_IMAGE_REPOSITORY` / `_IMAGE_TAG`;
+    - never hardcode tags;
+    - updates via `./run.sh check-update rk3588ng` / `./run.sh upgrade rk3588ng` + the user's yaml diff review.
+    - So the GHA workflow must publish **`trixie-YYYYMMDD-HHMM`** tags like the other images, not only `trixie-latest`.
+  - No imagePullSecrets (public ghcr).
+  - Node-specific settings become `KODI_ROCKCHIP_*` vars (with an `@ftlvariable` header in the .ftl), plus an enable gate var like `KODI_ROCKCHIP_SENDSPIN_ENABLED` → eg. **`KODI_ROCKCHIP_CEC_ARC_PULSE_ENABLED`**. The daemon's `KCAP_*` env vars get their values from those.
+  - FreeMarker: no dollar-brace in shell inside values; use `$VAR`.
+  - Restart policy = chart default; config changes that should restart pods use a hash annotation (see kodi's skeleton-hash).
+  - **Deploying = the user's call** (production via kohntarkosz-v2).
+- **Board-specific values for rk3588ng:** `KCAP_HDMI_PORT=1` (or auto: TX0 has no EDID), ARC card `rockchiphdmi1ar`, `/dev/cec1`, sink `alsa_output.my-usb-soundcard.analog-stereo`, `PULSE_SERVER=unix:/run/pulse/native`, Kodi `127.0.0.1:9090`.
 
 ## Architecture
 
@@ -374,7 +420,7 @@ Two possible mechanisms. **OPEN, decide when implementing:**
   - `run-pulse:/run/pulse`;
   - `depends_on: pulse healthy`;
   - env from `.env`.
-- **k8s:** `hostNetwork: true`, privileged (or a device plugin for `/dev/cec0` + `/dev/snd`), hostPath `/dev`; the pulse socket via a shared volume or the pulse TCP port (`module-native-protocol-tcp` is loaded, anonymous).
+- **k8s (rk3588ng):** see "Deployment on cluster rk3588ng": a DaemonSet in the bjw-s app-template release of kohntarkosz-clusters `kodi-rockchip`, hostNetwork, privileged, global `/dev` + `/run` hostPaths, wait-for-pulse initContainer, versions/varsFromVersions image pinning, `KODI_ROCKCHIP_CEC_ARC_PULSE_ENABLED` gate, a groovy test.
 - **README:** the env table, "disable Kodi's CEC", the TV settings (sound output ARC, format PCM), and the kernel requirement (vendor 6.1 with the fork commits + DT opt-in).
 
 ## Test plan
