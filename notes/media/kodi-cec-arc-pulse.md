@@ -67,6 +67,8 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
   1. ~~Test the CEC core on the reComputer~~ done (see above).
   2. ~~PulseAudio~~ done (see above).
   3. ~~Board-test phase 3~~ done (see below).
+  4. ~~Packaging~~ done (see below).
+  5. Kubernetes via the peer session `kubernetes-clusters-remote` (cluster rk3588ng).
 - **PHASE 3 board test (2026-12-16 16:16-16:20, reComputer + Kodi on rk3588ng; log `runs/kcap-recomputer-real-20261216-161619.log`; test env `KCAP_STANDBY_AFTER_SCREENSAVER_MIN=1`):**
   - Connected to Kodi :9090; screensaver already on at connect → timer started; no wake on the daemon's first connection (by design).
   - Timer expired while the Fire TV (1.0.0.0) was on screen → "not putting it to standby" (only-if-active-source works).
@@ -75,6 +77,14 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
   - `GUI.ActivateScreensaver` → 1 min → directed `STANDBY` → the TV did its standby sequence (mute toggle, ACTIVE_SOURCE 0.0.0.0, ARC request/termination, STANDBY broadcast); the loopback unloaded.
   - Screensaver off with the TV in standby → `IMAGE_VIEW_ON`, TV on 2 s later, ACTIVE_SOURCE ×5 (confirmed at #4), the TV re-did the ARC handshake + SAM on; the loopback re-loaded muted (Kodi on screen).
   - Remote keys to LA4 not tested: the user's TV remote doesn't send CEC keys to playback devices.
+  - The user chose to STOP the test daemon afterwards (16:22:59; LAs released, PA back to 3 base modules). Before that, Kodi's own screensaver kicked in again and the 1-min test timer put the TV into standby at 16:22:07.
+  - Leftovers on the reComputer: `/root/kcap-test/` (source copy), `/run/kodi-cec-arc-pulse/state.json`, host package `python3-pulsectl` (+ libpulse0), installed by the user for the test.
+- **PHASE 4 DONE (2026-12-16), kodi-rockchip-deb `main` 7273fe7 (not pushed):**
+  - `Dockerfile.kodi-cec-arc-pulse` (trixie, libpulse0 + pactl/arecord/cec-ctl, uv CPython 3.13, unit tests run during the build); local arm64 build OK, 340 MB.
+  - `.github/workflows/kodi-cec-arc-pulse-latest.yml`: tags `<distro>-latest` + `<distro>-YYYYMMDD-HHMM` (trixie + forky), weekly cron (Tue 00:55), manual, **and on push to main** for `kodi-cec-arc-pulse/**`, the Dockerfile and the workflow (user's choice).
+  - Compose: service `kodi-cec-arc-pulse` in both pulse stacks (`/dev`, `run-pulse:/run/pulse`, bind `/run/kodi-cec-arc-pulse`), `KCAP_*` in the `.env.example`s.
+  - READMEs: companion image entry; requirements section (kernel + DT, Kodi CEC off, **Kodi display sleep/DPMS off**, TV sound output ARC + PCM).
+  - kodi-rockchip-deb commits so far: 856ddd7 (phase 1), 58b767a (phase 2), 418eb01 (phase 3), 7273fe7 (phase 4). The image only exists after the user pushes (push trigger builds it).
   - Committed on kodi-rockchip-deb `main` (not pushed).
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
   3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
