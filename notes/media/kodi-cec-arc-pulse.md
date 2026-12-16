@@ -66,7 +66,16 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
 - **Next:**
   1. ~~Test the CEC core on the reComputer~~ done (see above).
   2. ~~PulseAudio~~ done (see above).
-  3. Board-test phase 3 against the running Kodi.
+  3. ~~Board-test phase 3~~ done (see below).
+- **PHASE 3 board test (2026-12-16 16:16-16:20, reComputer + Kodi on rk3588ng; log `runs/kcap-recomputer-real-20261216-161619.log`; test env `KCAP_STANDBY_AFTER_SCREENSAVER_MIN=1`):**
+  - Connected to Kodi :9090; screensaver already on at connect → timer started; no wake on the daemon's first connection (by design).
+  - Timer expired while the Fire TV (1.0.0.0) was on screen → "not putting it to standby" (only-if-active-source works).
+  - Screensaver off (JSON-RPC `Input.ExecuteAction noop`) → ACTIVE_SOURCE 3.0.0.0; **the TV switched to Kodi (user confirmed)**; the loopback was muted (we are the active source).
+  - **This TV sends no SET_STREAM_PATH/ROUTING_* when it switches because of Active Source** (TV already on): all 5 attempts are always sent (harmless). After a wake from standby it did confirm (attempt 4).
+  - `GUI.ActivateScreensaver` → 1 min → directed `STANDBY` → the TV did its standby sequence (mute toggle, ACTIVE_SOURCE 0.0.0.0, ARC request/termination, STANDBY broadcast); the loopback unloaded.
+  - Screensaver off with the TV in standby → `IMAGE_VIEW_ON`, TV on 2 s later, ACTIVE_SOURCE ×5 (confirmed at #4), the TV re-did the ARC handshake + SAM on; the loopback re-loaded muted (Kodi on screen).
+  - Remote keys to LA4 not tested: the user's TV remote doesn't send CEC keys to playback devices.
+  - Committed on kodi-rockchip-deb `main` (not pushed).
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
   3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
   4. Packaging in kodi-rockchip-deb (`main` branch): Dockerfile, GHA with `trixie-YYYYMMDD-HHMM` tags, compose.
