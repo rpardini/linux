@@ -147,6 +147,44 @@ Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fix
   The PA source must survive both: zeros are harmless; EIO needs the reload/recovery handling (see PulseAudio).
 - **When nobody follows CEC** (`cec-ctl` sets addresses but no follower runs), the kernel core sends `FEATURE_ABORT` to the TV's `GIVE_DEVICE_POWER_STATUS`. The daemon, as exclusive follower, receives such messages instead and **must** answer power status (already in the opcode table).
 
+## reComputer RK3588: real deployment facts (read-only survey, 2026-12-16)
+
+The user's actual stack on the reComputer (pulse + avahi + sendspin + kodi-rkmpp) "works great". At the time of the survey only pulse/dbus/avahi were running; Kodi and sendspin were stopped.
+
+- **k8s, not compose:** namespace `kodi-rockchip`, pods `kodi-rockchip-pulse-*` (container `pulse`) and `kodi-rockchip-avahi-*` (containers `dbus` + `avahi`). Seen with `crictl ps` / `crictl inspect` on the node. `kubectl` on the node has no kubeconfig, and the manifests live elsewhere (ask the user where).
+- **PulseAudio container:**
+  - Image `ghcr.io/armsurvivors/kodi-rockchip-deb/pulseaudio:trixie-20261208-1115`, PulseAudio **17.0**.
+  - Args: `pulseaudio --system --disallow-exit --exit-idle-time=-1 --disable-shm --enable-memfd --realtime --log-target=stderr --log-level=debug --log-time=1 --log-meta=1`.
+  - Mounts: `/dev` (rw), **host `/run` (rw), so the socket is host `/run/pulse/native`** (owner pulse, mode srwxrwxrwx); `/etc/pulse` ← ConfigMap **`pulse-config`**, which holds only `system.pa` (daemon.conf/client.conf = image defaults).
+  - Default sample spec s16le 2ch 44100 Hz; the sink runs at 48000.
+- **`system.pa` (k8s ConfigMap), NOT the repo's udev-detect one:**
+  ```
+  load-module module-alsa-card device_id="CODEC" name="my-usb-soundcard" card_name="alsa_card.my-usb-soundcard" namereg_fail=false tsched=yes fixed_latency_range=no ignore_dB=no deferred_volume=yes use_ucm=yes
+  set-card-profile alsa_card.my-usb-soundcard output:analog-stereo
+  set-default-sink alsa_output.my-usb-soundcard.analog-stereo
+  set-sink-volume alsa_output.my-usb-soundcard.analog-stereo 65536
+  set-sink-mute alsa_output.my-usb-soundcard.analog-stereo 0
+  load-module module-native-protocol-unix auth-anonymous=1
+  load-module module-native-protocol-tcp auth-anonymous=1
+  ```
+  - **No module-udev-detect: PulseAudio does NOT see the ARC card.** So the daemon must load the ARC source itself (no conflict with an auto-created one).
+  - There is no `module-suspend-on-idle`, `module-stream-restore` or `module-default-device-restore` either. The USB sink is never suspended (ALSA `stream0` shows `Status: Running` at 48 kHz while PA is idle), and **sink-input volumes are not restored across restarts**: the daemon must persist and re-apply the ARC loopback volume itself.
+  - Sink `alsa_output.my-usb-soundcard.analog-stereo`: s16le 2ch 48 kHz, 100 % / 0 dB, unmuted. Idle latency 1.15 s (tsched, configured 1.84 s; PA shrinks it when a low-latency stream connects). Source `....monitor`. Only card `alsa_card.my-usb-soundcard`.
+- **USB sound card:**
+  - **TI PCM2900C** (`08bb:29c0`, "BurrBrown from Texas Instruments USB AUDIO CODEC"), `snd-usb-audio`, ALSA id **`CODEC`**, on `usb-xhci-hcd.12.auto-1.4` (USB 1.1 full speed, 12M).
+  - `/dev/snd/by-id/usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00`.
+  - Playback **S16_LE only** (also S8 / mono altsets), **32/44.1/48 kHz**, **ADAPTIVE** endpoint (it follows the board's USB clock). Mixer `PCM`.
+- **Clock domains:** ARC audio arrives on the TV's clock (S/PDIF recovered by SPDIF_RX); the USB sink runs on the board's clock. They drift, so `module-loopback`'s adaptive resampling is required (it's the default; keep `adjust_time` enabled).
+- **Format path:** ARC ALSA S24_LE (= PA **`s24-32le`**) 48 kHz → PA resample/convert → USB s16le 48 kHz. Same rate: only bit-depth conversion plus drift correction.
+- **ARC source module, for this deployment:** `load-module module-alsa-source device=hw:CARD=rockchiphdmi1ar,DEV=0 source_name=tv_arc format=s24-32le rate=48000 channels=2 tsched=yes`. The pulse container already has `/dev` mounted, so it sees the ARC card. Then `module-loopback source=tv_arc sink=alsa_output.my-usb-soundcard.analog-stereo latency_msec=... source_dont_move=true sink_dont_move=true`.
+  - **Not tested through PA yet**, only arecord. Test it when the user allows writes on this box.
+- **Also on the box:** a TopSeed eHome IR receiver (`1784:0008`, MCE), used by the irkeymap container. `/dev/cec0` + `/dev/cec1` are visible inside the pulse container through `/dev` (irrelevant to PA, but the daemon's container will look the same).
+- **Daemon deployment on this cluster:**
+  - a pod in `kodi-rockchip`, hostPath `/dev` (cec + snd for the SYNC STATUS kcontrol) and hostPath `/run/pulse` (or `/run`);
+  - `PULSE_SERVER=unix:/run/pulse/native`;
+  - Kodi JSON-RPC on the node IP / localhost:9090, so hostNetwork, or reach the Kodi pod via its service.
+  - Ask the user how Kodi's pod networking is set up.
+
 ## Architecture
 
 ```
