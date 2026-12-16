@@ -93,6 +93,14 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - c76c90f43e225 Blade 3 DT opt-ins.
 - Boot result: `ARC: active (legacy HDMI 1.4b ARC)` about 0.26 s after the sideband comes up, sao_sel 1, h14arc 1, with no debugfs writes. Only the CEC handshake (userspace) remains.
 - **CEC pitfall: System Audio Mode ping-pong.** `cec-follower -s` plus my broadcast `--set-system-audio-mode on` sent the TV into an endless on/off loop (184 toggles). That made ARC unstable: arecord overruns, then EIO. With cec-follower killed and only `--initiate-arc`, a 6 s capture was clean. **The daemon must answer the TV's System Audio Mode requests consistently and never fight its state.**
+- **Mode change** (modetest 4K → 1080p → 4K): each switch logs `ARC: off` → sideband init → `ARC: active` (about 0.3 s gap). The TV keeps ARC running; capture is fine afterwards.
+- **TV standby → on** (2026-12-16, no cec-follower, only a `cec-ctl -M` monitor): the kernel saw one HDMI re-enable (`ARC: off` / `active`), re-armed by itself. The DRM connector stayed "connected".
+  - CEC from the TV:
+    - standby: `REQUEST_ARC_TERMINATION`, then `STANDBY` broadcast;
+    - power-on: polls + `GIVE_DEVICE_POWER_STATUS` to 5, `GIVE_OSD_NAME` / `GIVE_DEVICE_VENDOR_ID` / `GIVE_PHYSICAL_ADDR`, `SYSTEM_AUDIO_MODE_REQUEST`, `GIVE_SYSTEM_AUDIO_MODE_STATUS`, `REQUEST_SHORT_AUDIO_DESCRIPTOR`, **`REQUEST_ARC_INITIATION`**, `ROUTING_CHANGE` / `SET_STREAM_PATH` / `REQUEST_ACTIVE_SOURCE`.
+  - The Fire TV (LA 8) also queries the audio system: `GIVE_SYSTEM_AUDIO_MODE_STATUS`, `GIVE_DEVICE_POWER_STATUS`, ...
+  - Nobody answered (no daemon), so ARC stayed off until a manual `--initiate-arc`; after that, capture was clean.
+  - **The daemon must answer all of these.** Re-initiating ARC on `REQUEST_ARC_INITIATION` is the "re-claim at TV power-on".
 - Gotcha: `pkill -f <pattern>` inside an `ssh host '...'` command also kills the ssh's own remote shell when the command line contains the pattern (exit 255).
 
 ## Product goal and design (user, 2026-12-16)
