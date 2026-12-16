@@ -177,7 +177,16 @@ The user's actual stack on the reComputer (pulse + avahi + sendspin + kodi-rkmpp
 - **Clock domains:** ARC audio arrives on the TV's clock (S/PDIF recovered by SPDIF_RX); the USB sink runs on the board's clock. They drift, so `module-loopback`'s adaptive resampling is required (it's the default; keep `adjust_time` enabled).
 - **Format path:** ARC ALSA S24_LE (= PA **`s24-32le`**) 48 kHz → PA resample/convert → USB s16le 48 kHz. Same rate: only bit-depth conversion plus drift correction.
 - **ARC source module, for this deployment:** `load-module module-alsa-source device=hw:CARD=rockchiphdmi1ar,DEV=0 source_name=tv_arc format=s24-32le rate=48000 channels=2 tsched=yes`. The pulse container already has `/dev` mounted, so it sees the ARC card. Then `module-loopback source=tv_arc sink=alsa_output.my-usb-soundcard.analog-stereo latency_msec=... source_dont_move=true sink_dont_move=true`.
-  - **Not tested through PA yet**, only arecord. Test it when the user allows writes on this box.
+  - **TESTED through PA on the reComputer (2026-12-16, with the user's OK): works, and the user heard the TV audio on the USB speakers ("awesome. works.").**
+    - Loaded into the running pulse pod with `crictl exec <pulse> pactl load-module ...`:
+      - `module-alsa-source device=hw:CARD=rockchiphdmi1ar,DEV=0 source_name=tv_arc format=s24-32le rate=48000 channels=2 tsched=yes`
+      - `module-loopback source=tv_arc sink=alsa_output.my-usb-soundcard.analog-stereo latency_msec=60 source_dont_move=true sink_dont_move=true sink_input_properties=media.name=TV-ARC`
+    - Source `tv_arc` s24-32le 2ch 48 kHz RUNNING; the sink-input carries s24-32le, and PA converts to the s16le sink.
+    - **Latency, stable over 60 s:** buffer about 35 ms + sink about 22-23 ms = **about 57-59 ms end to end** (latency_msec=60). The first sample was 28.6 + 25.7 ms.
+    - **Only 1 `Overrun!`** on the alsa-source, right at start (`check_left_to_record()`), then none.
+    - Unloaded afterwards; PA is back to its 3 base modules and the sink is IDLE.
+    - Gotcha: `pactl list short sink-inputs` has no module column (index, sink, client, driver, spec). To find the loopback's sink-input, match `Owner Module: <idx>` in `pactl list sink-inputs`, or use pulsectl.
+    - The loopback ran at 100 % volume (my set-volume failed because of that gotcha); level was fine with the sink at 100 %.
 - **Also on the box:** a TopSeed eHome IR receiver (`1784:0008`, MCE), used by the irkeymap container. `/dev/cec0` + `/dev/cec1` are visible inside the pulse container through `/dev` (irrelevant to PA, but the daemon's container will look the same).
 - **Daemon deployment on this cluster:**
   - a pod in `kodi-rockchip`, hostPath `/dev` (cec + snd for the SYNC STATUS kcontrol) and hostPath `/run/pulse` (or `/run`);
