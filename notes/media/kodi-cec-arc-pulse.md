@@ -213,7 +213,10 @@ Answers from repo files only: rk3588ng is **production**, and even read-only clu
   - `/root/.kodi` is PVC `kodi-rockchip` (persistence "kodi-data", forceRename, longhorn, `KODI_ROCKCHIP_DATA_SIZE` = 15Gi, RWO), mounted only in kodi + its seed-skeleton initContainer. **The daemon can't mount it.**
   - The repo-native way: the **userdata skeleton** `kodi-rockchip/skeleton/userdata/...` → Secret `kodi-skeleton` → copied by the `seed-skeleton` initContainer.
   - But it's **only seeded when `userdata/` doesn't exist**, unless `KODI_ROCKCHIP_SKELETON_OVERWRITE=true`, which makes Jellyfin rescan everything.
-  - **OPEN (ask the user):** add `userdata/peripheral_data/<cec adapter>.xml` to the skeleton (fresh installs only), plus a one-off/initContainer in the kodi pod for the existing install? Or have the user flip it in the Kodi GUI once?
+  - **DECIDED (user, 2026-12-16): option B.** A step in the kodi pod (initContainer, next to seed-skeleton, mounting the kodi-data PVC) **turns Kodi's own CEC off or on according to a user toggle in the main cluster YAML**, eg. `KODI_ROCKCHIP_KODI_CEC_ENABLED: "false"` (default off when `KODI_ROCKCHIP_CEC_ARC_PULSE_ENABLED` is true).
+    - It edits/creates `userdata/peripheral_data/<cec adapter file>.xml`, setting `<setting id="enabled" value="false|true" />`, on every pod start (idempotent), so existing installs get it too.
+    - Find the exact file name of the Linux CEC adapter's peripheral_data on a real install first (Kodi names it after the bus/vendor/product, eg. `cec_CEC_Adapter.xml`).
+    - Add the hash of the toggle to the pod annotations so a change restarts kodi.
 - **Conventions (kohntarkosz-clusters/AGENTS.md):**
   - Pod label `app.kubernetes.io/app: <name>` (Hubble flow naming).
   - `resources.requests.memory` with a basis comment ("24h peak working set +25% (date)" or "a guess, not measured yet").
