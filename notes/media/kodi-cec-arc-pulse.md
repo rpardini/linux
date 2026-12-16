@@ -1,0 +1,327 @@
+# kodi-cec-arc-pulse: TV audio (HDMI ARC) → PulseAudio → USB speakers, plus CEC for Kodi
+
+Design notes for continuing later. Written 2026-12-16, after the vendor-kernel ARC work on blade3a.
+Nothing of the daemon exists yet: this file is the spec.
+
+- **Kernel / hardware side:** `notes/kernel/rockchip-hdmi-arc-earc.md`. It covers research, TRM register facts, debug history, and the "Automatic ARC in the vendor kernel" / "Product goal and design" sections.
+- **kodi-rockchip-deb repo:** `le-media-kodi-vdec/kodi-rockchip-deb/`. Always commit on `main` there, no feature branches; CI builds after the user pushes.
+- **Media project notes:** `notes/media/`.
+
+## Resume here
+
+- **State:** the kernel side works on blade3a. Legacy ARC comes up automatically on boot, mode changes and TV power cycles.
+- **Daemon:** not started. All decisions below are confirmed by the user unless marked **OPEN**.
+- **First steps when resuming:**
+  1. Check that blade3a still runs the debug/ARC kernel: `dmesg | grep "ARC: active"`.
+  2. If the kernel simplification (drop the eARC controller dance, see "Kernel interface") has landed, re-check the card and controls.
+  3. Write the CEC core of the daemon (Python, ioctls) with a `--dry-run` / log-only mode, and test it on blade3a against the TCL TV **before** touching PulseAudio or Kodi.
+  4. Then PulseAudio loopback + volume, then Kodi JSON-RPC (wake/standby/keys), then Dockerfile + GHA + compose.
+- **Never** leave `cec-follower` running alongside the daemon, and never broadcast `Set System Audio Mode` by hand. See "Pitfalls" (System Audio Mode ping-pong).
+
+## Goal (user, 2026-12-16)
+
+- An RK3588 board sits next to the TV: Mixtile Blade 3 now. A Meko R58X-Pro is a candidate, but it has no schematic; test its ARC wiring later.
+- A USB sound card on the board drives big speakers.
+- The board runs **kodi-rockchip-gbm** + **PulseAudio (system mode)** + **sendspin**, all in containers (docker compose now, Kubernetes too: the board is a k8s node). It is always on, never suspends, and is always ready to play sendspin audio.
+- **HDMI is video only.** Kodi and sendspin play to PulseAudio, and PulseAudio outputs to the USB speakers.
+- **New:** the TV's own audio (YouTube / Netflix / whatever runs on the TV or on its other inputs, eg. the Fire TV Stick on HDMI1) must come out of the big speakers too. Path: TV → HDMI ARC (back over the Blade's HDMI TX cable) → SoC SPDIF_RX0 → ALSA capture card → PulseAudio loopback → USB sink.
+- **Stereo only.** The user only cares about 2ch; LPCM is enough. No Dolby/DTS passthrough, no IEC61937.
+
+## Decisions (user answers, 2026-12-16)
+
+| # | Topic | Decision |
+|---|---|---|
+| A | CEC ownership | **Option 1:** one daemon owns `/dev/cec0`, with Playback + Audio System addresses. Kodi's own CEC is switched off and the daemon takes over Kodi's CEC duties |
+| A+ | Extra CEC duties | Turn the TV **off** after Kodi's screensaver has been on for X minutes. Turn the TV **on** when Kodi wakes / the screensaver stops, AND **reliably switch the TV to HDMI3** (the Blade's input). Forward the TV remote's CEC keys to Kodi (the user's remote doesn't send CEC keys, but some users' do) |
+| B | Board lifecycle | Always on, k8s node, never suspends. Kodi waking powers on the TV + switches to HDMI3 (standard Kodi CEC behaviour, now done by the daemon) |
+| 1b | Kodi's own audio | Kodi plays straight to PulseAudio → USB. The TV echoes the active input's audio back over ARC, so when the Blade is the TV's **active source**, the ARC loopback must be **muted**, or Kodi's sound plays twice (direct + delayed via ARC) |
+| C | PulseAudio | The PulseAudio container from kodi-rockchip-deb (`Dockerfile.pulseaudio`), `--system` mode, native socket `/run/pulse/native`, shared via the `run-pulse` volume, plus TCP anonymous (`module-native-protocol-tcp auth-anonymous=1` in `pulseaudio/system.pa`) |
+| D | TV-remote volume | **Only the ARC loopback stream's volume**, not the whole USB sink. The Kodi remote changes Kodi's own stream; the TV remote changes the TV audio stream |
+| E | Kernel | Automatic ARC enablement with a DT opt-in; an off switch; userspace does only CEC. **Done** (see "Kernel interface") |
+| F | Where / language | In **kodi-rockchip-deb**, separate `Dockerfile.kodi-cec-arc-pulse`. **Python, installed with uv** like `Dockerfile.sendspin`. CEC through direct ioctls on `/dev/cec0` (no libcec). PulseAudio through `pulsectl`. Kodi through raw JSON-RPC TCP :9090. **All configuration through environment variables** (docker compose + k8s) |
+| G | Name | **`kodi-cec-arc-pulse`**: image, Dockerfile suffix, compose service, GHA workflow |
+| 3 | Standby rule | X minutes configurable. "Only standby the TV when the Blade is the TV's active source" is **configurable** too. Default on: don't kill the TV while someone watches Netflix on it with Kodi's screensaver running in the background |
+| 4 | Remote keys | Forward now (not later) |
+| 5 | Kodi's CEC off | The user turns it off later. Explained: the daemon holds `/dev/cec0` exclusively, so Kodi's libcec gets EBUSY and logs an error. Harmless, but it must be off for a clean log (see "Kodi CEC must be disabled") |
+| 7 | TV standby / power-on | Re-claim ARC when the TV powers on. **No** power-off of the USB amp/speakers |
+| 8 | Audio format | Announce **LPCM 2ch only** in Short Audio Descriptors. Then test what the TV actually sends. With TV output format "auto" it sent 48 kHz PCM. The user can set the TV's output format to "PCM" |
+| 6 | Order | Kernel first (done), then the daemon |
+
+## Hardware / TV facts (blade3a + TCL TV)
+
+- **Board:** blade3a = Mixtile Blade 3, `root@192.168.66.145`.
+  - Armbian trixie, vendor kernel `6.1.172-vendor-rk35xx` on NVMe, mainline U-Boot on eMMC.
+  - The kernel on it is a hand-built debug+ARC kernel from `kernel-rk61-fixes/.build-blade3`. The original Armbian kernel/dtb are kept as `/boot/vmlinuz-6.1.172-vendor-rk35xx.orig` and `/boot/dtb/rockchip/rk3588-mixtile-blade3.dtb.orig`. The next Armbian build from the pushed fork branch replaces this hand-built kernel.
+- **HDMI:** HDMI0 is the only HDMI TX. ARC pins 14/19 are AC-coupled to the HDPTX0 sideband (C440/C441, which are fitted, proven by working ARC).
+- **TV:** TCL; EDID "Beyond TV", mfg "XXX"; CEC OSD "Living room TV", vendor ID 0x6d746b ("mtk", MediaTek SoC), **CEC 1.4**.
+  - It gives no CEC 2.0 `REPORT_FEATURES`, so ARC support must be probed by trying.
+- **Topology:** TV = 0.0.0.0 (LA 0). Fire TV Stick = 1.0.0.0 (LA 8, Playback Device 2, vendor 0x000ce7 "Toshiba" ID, OSD "Fire TV Stick"). **Blade = 3.0.0.0** (TV HDMI3, the ARC-marked port).
+- **TV settings:**
+  - Sound output: was "auto", now forced to **"ARC"** (on "auto" it never sent ARC audio).
+  - Output format "auto" (not PCM).
+  - eARC on/off is a separate setting under Inputs. ARC works with TV eARC **on or off**: the TV falls back to ARC.
+  - The TV has an audio delay / lip-sync setting (user).
+- **EDID audio** (sink capabilities, not relevant for ARC RX but logged): LPCM 2ch 32/44.1/48 kHz 16/20/24 bit, AC-3 6ch, E-AC-3 6ch, MAT/TrueHD 8ch.
+- **The TV's CEC sequences, observed with `cec-ctl -M`:**
+  - TV going to **standby**: `REQUEST_ARC_TERMINATION` (0xc4) to LA 5, then `STANDBY` (0x36) broadcast.
+  - TV **power-on**:
+    - polls LA 5, `GIVE_DEVICE_POWER_STATUS` (0x8f) to 5, repeated while unanswered;
+    - `GIVE_OSD_NAME` / `GIVE_DEVICE_VENDOR_ID` / `GIVE_PHYSICAL_ADDR` (the kernel answers these);
+    - `SYSTEM_AUDIO_MODE_REQUEST` (0x70), `GIVE_SYSTEM_AUDIO_MODE_STATUS` (0x7d), `REQUEST_SHORT_AUDIO_DESCRIPTOR` (0xa4), **`REQUEST_ARC_INITIATION` (0xc3)**;
+    - `ROUTING_CHANGE` (0x80), `SET_STREAM_PATH` (0x86), `REQUEST_ACTIVE_SOURCE` (0x85).
+  - The **Fire TV (LA 8)** also talks to LA 5: `GIVE_SYSTEM_AUDIO_MODE_STATUS`, `GIVE_DEVICE_POWER_STATUS`, `GIVE_OSD_NAME` / `VENDOR_ID` / `PHYSICAL_ADDR` / `GET_CEC_VERSION`. It sends a `FEATURE_ABORT` when unhappy, plus `ACTIVE_SOURCE` broadcasts (1.0.0.0) when it becomes active.
+  - The first `cec-follower` session (as audio system): the TV requested SADs for **AC-3, AAC LC, DTS, E-AC-3**, and ARC initiation was requested and completed ("ARC is initiated").
+  - **TV remote volume keys arrive as CEC `USER_CONTROL_PRESSED` volume-up/down/mute to LA 5** while system audio mode was on (seen by cec-follower: "Button press: volume-up", "Volume: 51"; plus "mute").
+
+## Kernel interface (what the daemon can rely on)
+
+Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fixes` (the Armbian vendor 6.1 source via `userpatches/common-rpardini.conf` → KERNELBRANCH). Fork remote `kernel-rpardini-armbian-linux-rockchip-rk3588` = github.com/rpardini/armbian-linux-rockchip-rk3588.
+
+**Commits (pushed 2026-12-16; the user PRs them separately later):**
+
+| Commit | Subject | Notes |
+|---|---|---|
+| b95505d423e3b | phy: rockchip: samsung-hdptx: DEBUG: ARC/eARC sideband init via debugfs | `/sys/kernel/debug/dri/0/hdmi0/phy` accepts `arc` / `earc` / `sboff` (plus vendor "reg val" writes). Contains `rk_hdptx_dbg_sb_init()`, which the non-debug commit reuses |
+| 023b413decbb5 | drm/bridge: dw-hdmi-qp: DEBUG: ARC/eARC debugfs control | `/sys/kernel/debug/dri/0/hdmi0/earc`: safe register dump + `sel/selcru/swinit/hpd/h14arc/discover/dmac/off` |
+| a63d0144e269c | arm64: dts: rockchip: rk3588-mixtile-blade3: DEBUG: HDMI0 ARC capture card | `&spdif_rx0` okay + simple-audio-card **`rockchip-hdmi0-arc`** (spdif_rx0 + `rockchip,dummy-codec`) |
+| d07f21ba5446a | ASoC: rockchip: spdifrx: only offer S24_LE without DAT_JOIN | RK3588 SPDIF_RX0 IP version `0x00000100` (< `SPDIFRX_VER_2312`): **capture format is S24_LE only** |
+| 5f413c322922b | phy: rockchip: samsung-hdptx: bring up the sideband for HDMI ARC | DT `rockchip,hdmi-arc` on the PHY node → ARC sideband init after every HDMI power-on |
+| c4aa66f7769d2 | drm/bridge: dw-hdmi-qp: add legacy ARC receive start/stop | discovery → timeout IRQ → `EARCRX_H14BARC_ACTIVE`. **May be dropped**: see the simplification below |
+| 0008452ce6fcd | drm/rockchip: dw_hdmi_qp: enable HDMI ARC receive on rockchip,hdmi-arc | GRF `VO1_CON4/7[7:6]=1` (PHY ARC data → SPDIF_RXn), arc start/stop; module param **`rockchipdrm.hdmi_arc`** |
+| c76c90f43e225 | arm64: dts: rockchip: rk3588-mixtile-blade3: enable HDMI0 ARC | `rockchip,hdmi-arc` on `&hdmi0` + `&hdptxphy0` |
+
+- **ALSA:** card **`rockchip-hdmi0-arc`**, ALSA id `rockchiphdmi0ar`, card 1 on blade3a (the index can change: use the name/id, eg. `hw:CARD=rockchiphdmi0ar,DEV=0`).
+  - Capture only; `S24_LE` only (24-bit right-justified in 32-bit; the upper byte is 0, not sign-extended, which ALSA/PA ignore); 2 ch; rates 8000-192000 advertised. The TV sent 48000.
+  - Controls (the vendor driver's), all `iface=PCM` (amixer: `amixer -c rockchiphdmi0ar cget iface=PCM,name='RK SPDIFRX SYNC STATUS'`):
+    - `RK SPDIFRX SYNC STATUS` (0/1)
+    - `RK SPDIFRX SAMPLE RATE` (2 values)
+    - `RK SPDIFRX SAMPLE WIDTH`
+    - `RK SPDIFRX LINER PCM` (1 = LPCM, 0 = compressed)
+    - `RK SPDIFRX DEBOUNCE TIME` (MIXER)
+    - `RK SPDIFRX USYNC THRESHOLD CNT` (MIXER)
+  - **OPEN: SYNC STATUS seems unreliable or cached while no capture runs.** It read 1 while captures failed with EIO, and 0 during the CEC ping-pong. Don't use it as the only "signal present" indicator without re-testing; maybe it only updates while the stream runs.
+  - **No ARC signal** (TV off, ARC not initiated, TV output not ARC): reads fail with **`EIO`** after a timeout (`arecord: pcm_read: read error: Input/output error`), and the stream stops. The PulseAudio source will see errors: see "PulseAudio" below.
+  - Capture goes through the vendor `rockchip_spdifrx` driver (`sound/soc/rockchip/rockchip_spdifrx.c`), which has its own FS-change / xrun logic. 6.12 has more fixes for it (60a01eeeaa68b cdr count/fifo, 8fc8392266a99 spurious xrun kcontrol, 581a6f3ec5ddf timers → delayed works, cdb007ff0ceeb, d75d18f67bb53, 70d3a43455810). Cherry-pick them if xruns show up in long runs.
+- **Automatic behaviour:**
+  - On every HDMI enable, the kernel brings the ARC receive path up: `ARC: active (legacy HDMI 1.4b ARC)` in dmesg, about 0.26 s after the PHY sideband init; with the simplification, immediately.
+  - On disable (mode change, TV HPD cycle) it logs `ARC: off`, then re-arms. Tested: modetest 4K→1080p→4K, and TV standby→on.
+  - **The kernel does NOT do any CEC.** ARC audio only flows after the CEC handshake (TV ↔ Audio System), which the daemon must do.
+- **Off switch:** `/sys/module/rockchipdrm/parameters/hdmi_arc` (bool, default Y), applied at the next HDMI enable. The daemon doesn't need it.
+- **Debug, while the DEBUG commits are in:**
+  - `cat /sys/kernel/debug/dri/0/hdmi0/earc` (look at `sts5 ... h14arc / sb_rdy`, `con 0x10 ... sao_sel 1`);
+  - `/sys/kernel/debug/dri/0/hdmi0/phy` for the PHY registers (sideband 0x400-0x4a4).
+  - **Never `devmem` the HDMI/eARC block** (two SError panics on 2026-12-16).
+- **eARC:** doesn't work and is parked for good: discovery always times out with bad CMDC packets, and the vendor uses an external ITE IT6621 for eARC. **The daemon is ARC-only.** It must never expect eARC.
+- **Planned kernel simplification (OPEN, asked 2026-12-16):** legacy ARC capture works with the eARC controller completely idle (`CMDC_CONTROL=0x10`, h14arc 0): the PHY ARC override + GRF routing are enough. So the bridge's discovery/H14BARC commit may be dropped, and ARC would then be up at PHY power-on with no 0.26 s wait. This doesn't change the daemon's interface.
+
+## Architecture
+
+```
+TV (LA0) ── CEC ──► /dev/cec0 ◄── kodi-cec-arc-pulse (Playback LA4 + Audio System LA5)
+TV ── ARC (pin14/19) ──► HDPTX0 sideband ──► SPDIF_RX0 ──► ALSA "rockchip-hdmi0-arc" (S24_LE)
+                                                               │
+PulseAudio (system, /run/pulse/native): alsa source ──► module-loopback (sink-input "TV ARC") ──► USB sink ◄── Kodi, sendspin
+kodi-cec-arc-pulse ── pulsectl ──► loads/owns the loopback; volume/mute of that sink-input only
+kodi-cec-arc-pulse ── JSON-RPC TCP :9090 ──► Kodi (screensaver/wake notifications in, Input.* out)
+```
+
+### Threads / event loop
+
+- Python asyncio: a CEC reader on the fd (`select`/`poll` on `/dev/cec0` for `POLLIN` = message, `POLLPRI` = event), the Kodi JSON-RPC TCP client (reconnecting), PulseAudio (pulsectl is sync: run it in an executor, or use `pulsectl-asyncio`), and timers (screensaver standby, power-on retries, ARC re-initiate).
+- A single state object: TV power status, active source physical address, ARC state (`idle` / `requested` / `initiated` / `terminated`), system audio mode, loopback present / muted, volume (0-100) + mute, Kodi screensaver state + since-when.
+
+## CEC: Linux uAPI details (no libcec)
+
+Reference: `include/uapi/linux/cec.h` + `cec-funcs.h` (message builders/parsers in C: a good model for a Python port). Docs: `Documentation/userspace-api/media/cec/*.rst` (kernel tree). `v4l-utils` `cec-ctl` / `cec-follower` / `cec-compliance` are installed on blade3a for comparison.
+
+- **ioctls** (type 'a'):
+
+  | ioctl | Encoding |
+  |---|---|
+  | `CEC_ADAP_G_CAPS` | `_IOWR('a',0,struct cec_caps)` |
+  | `CEC_ADAP_G_PHYS_ADDR` | `_IOR('a',1,__u16)` |
+  | `CEC_ADAP_G_LOG_ADDRS` | `_IOR('a',3,struct cec_log_addrs)` |
+  | `CEC_ADAP_S_LOG_ADDRS` | `_IOWR('a',4,struct cec_log_addrs)` |
+  | `CEC_TRANSMIT` | `_IOWR('a',5,struct cec_msg)` |
+  | `CEC_RECEIVE` | `_IOWR('a',6,struct cec_msg)` |
+  | `CEC_DQEVENT` | `_IOWR('a',7,struct cec_event)` |
+  | `CEC_G_MODE` / `CEC_S_MODE` | `_IOR`/`_IOW('a',8/9,__u32)` |
+  | `CEC_ADAP_G_CONNECTOR_INFO` | `_IOR('a',10,...)` |
+
+- **`struct cec_msg`:** `u64 tx_ts, u64 rx_ts, u32 len, u32 timeout, u32 sequence, u32 flags, u8 msg[16], u8 reply, rx_status, tx_status, tx_arb_lost_cnt, tx_nack_cnt, tx_low_drive_cnt, tx_error_cnt`. That's 55 bytes, padded to 56. Compute ioctl numbers in Python with the `_IOC` formula (dir<<30 | size<<16 | type<<8 | nr), or get sizes with `ctypes.sizeof`.
+- **`struct cec_log_addrs`:** `log_addr[4], log_addr_mask(u16), cec_version, num_log_addrs, vendor_id(u32), flags(u32), osd_name[15], primary_device_type[4], log_addr_type[4], all_device_types[4], features[4][12]`. Check the exact layout and padding against the header with ctypes.
+- **Mode:** `CEC_S_MODE` with `CEC_MODE_EXCL_INITIATOR (0x2) | CEC_MODE_EXCL_FOLLOWER (0x2<<4)`.
+  - Non-passthru follower: **the kernel CEC core still answers** `GET_CEC_VERSION`, `GIVE_PHYSICAL_ADDR`, `GIVE_DEVICE_VENDOR_ID`, `GIVE_OSD_NAME`, `GIVE_FEATURES`, `ABORT` (`drivers/media/cec/core/cec-adap.c` `cec_receive_notify()`).
+  - `GIVE_DEVICE_POWER_STATUS` is **not** answered by the core: the daemon must reply (the TV kept repeating it when nobody did).
+  - `EXCL_FOLLOWER_PASSTHRU` would hand the core's replies to us too; there's no need.
+  - Exclusive modes make Kodi's libcec fail with EBUSY (`cec-ioc-g-mode.rst`, `cec-ioc-adap-g-log-addrs.rst`).
+- **Logical addresses:** claim 2 with one `CEC_ADAP_S_LOG_ADDRS`:
+  - `num_log_addrs=2`;
+  - `log_addr_type = {CEC_LOG_ADDR_TYPE_PLAYBACK(3), CEC_LOG_ADDR_TYPE_AUDIOSYSTEM(4)}`;
+  - `primary_device_type = {CEC_OP_PRIM_DEVTYPE_PLAYBACK(4), CEC_OP_PRIM_DEVTYPE_AUDIOSYSTEM(5)}`;
+  - `all_device_types` matching (`CEC_OP_ALL_DEVTYPE_*`);
+  - `cec_version = CEC_OP_CEC_VERSION_2_0` or 1.4;
+  - `vendor_id`: some choice (cec-ctl used 0x000c03);
+  - `osd_name` from env;
+  - `features[1]`: "Source Supports ARC Rx" (CEC 2.0 `CEC_OP_FEAT_DEV_SOURCE_HAS_ARC_RX`); cec-ctl did this with `--feat-source-has-arc-rx`.
+  - The adapter allows 4 (`Available Logical Addresses: 4`). The result arrives as an `EVENT_STATE_CHANGE`; then read the claimed LAs back (expected LA4 + LA5).
+  - **`CEC_LOG_ADDRS_FL_ALLOW_RC_PASSTHRU`:** see "Remote keys". With it, the core also feeds `USER_CONTROL_PRESSED` to the kernel rc device (`rc-cec` keymap, input "dw_hdmi_qp" on blade3a) **for any destination LA**, including volume keys to LA5.
+- **Events:**
+  - `CEC_EVENT_STATE_CHANGE`: PA / LA changes. The PA becomes `f.f.f.f` when HPD drops: the daemon must handle the adapter becoming unconfigured and reconfigured (the TV HPD cycles at standby/power-on), and re-announce.
+  - `CEC_EVENT_LOST_MSGS`.
+- **Opcodes the daemon must handle** (from LA 0 / other devices; values from `cec.h`):
+
+  | Message | Action |
+  |---|---|
+  | `GIVE_DEVICE_POWER_STATUS` 0x8f (to 4 or 5) | `REPORT_POWER_STATUS` 0x90, operand `CEC_OP_POWER_STATUS_ON` (0) |
+  | `REQUEST_ARC_INITIATION` 0xc3 (to 5) | `INITIATE_ARC` 0xc0 to 0; expect `REPORT_ARC_INITIATED` 0xc1. **This is the TV power-on "re-claim"** |
+  | `REQUEST_ARC_TERMINATION` 0xc4 | `TERMINATE_ARC` 0xc5; expect `REPORT_ARC_TERMINATED` 0xc2 |
+  | `REPORT_ARC_INITIATED` 0xc1 / `REPORT_ARC_TERMINATED` 0xc2 | update state |
+  | `SYSTEM_AUDIO_MODE_REQUEST` 0x70 (to 5) | operand = PA of the source → broadcast `SET_SYSTEM_AUDIO_MODE` 0x72 **on**; no operand → **off**. **Answer the request, never initiate** (ping-pong pitfall) |
+  | `GIVE_SYSTEM_AUDIO_MODE_STATUS` 0x7d | `SYSTEM_AUDIO_MODE_STATUS` 0x7e (current state) to the requester |
+  | `REQUEST_SHORT_AUDIO_DESCRIPTOR` 0xa4 | `REPORT_SHORT_AUDIO_DESCRIPTOR` 0xa3 with **LPCM only**, for the LPCM entry of the request; `FEATURE_ABORT` 0x00 (reason invalid operand 3) when only unsupported formats are asked (the TV asked for AC-3 / AAC / DTS / E-AC-3) |
+  | `GIVE_AUDIO_STATUS` 0x71 | `REPORT_AUDIO_STATUS` 0x7a: bit7 mute, bits 6-0 volume 0-100 (0x7f unknown) |
+  | `USER_CONTROL_PRESSED` 0x44 / `RELEASED` 0x45 to **LA5** | volume up 0x41 / down 0x42 / mute 0x43 (also mute function 0x65 / restore 0x66) → PulseAudio loopback volume, then `REPORT_AUDIO_STATUS` to the TV (it shows the volume bar). Key repeat: the TV resends PRESSED about every 200-500 ms while held |
+  | `USER_CONTROL_PRESSED` to **LA4** | navigation keys → Kodi (see "Remote keys") |
+  | `ACTIVE_SOURCE` 0x82 (broadcast, PA) | active PA = operand → loopback mute = (PA == our PA) |
+  | `ROUTING_CHANGE` 0x80 (orig PA, new PA) / `ROUTING_INFORMATION` 0x81 | track the active path |
+  | `SET_STREAM_PATH` 0x86 (PA) | if == our PA: become active source (broadcast `ACTIVE_SOURCE` with our PA from LA4), wake Kodi?, mute loopback |
+  | `REQUEST_ACTIVE_SOURCE` 0x85 | reply `ACTIVE_SOURCE` only if Kodi is the active source (we believe we're active) |
+  | `STANDBY` 0x36 (broadcast from the TV) | TV going off: keep running (always-on box). Note `tv_power=standby`. **Do not** suspend anything |
+  | `GIVE_DECK_STATUS` 0x1a (to 4) | `DECK_STATUS` 0x1b (eg. stop/play from Kodi's player state) or `FEATURE_ABORT` |
+  | `MENU_REQUEST` 0x8d | `MENU_STATUS` 0x8e activated |
+  | `REPORT_POWER_STATUS` 0x90 from the TV | update TV power state (used by the wake logic) |
+  | anything else directed to us | `FEATURE_ABORT` 0x00 with reason "unrecognized opcode" (0). Follower duty: in exclusive-follower mode the core doesn't do it for us |
+
+- **SAD bytes for LPCM 2ch:** byte0 = (format code 1 << 3) | (channels-1 = 1) = `0x09`; byte1 = sample rates bitmap (32k bit0, 44.1k bit1, 48k bit2) = `0x07`; byte2 = sizes (16 bit0, 20 bit1, 24 bit2) = `0x07`. `REPORT_SHORT_AUDIO_DESCRIPTOR` carries up to 4 SADs of 3 bytes. Double-check against CEA-861 and `cec-follower`'s implementation (`utils/cec-follower/cec-processing.cpp` in v4l-utils) before relying on it.
+
+### TV wake + "reliably switch to HDMI3"
+
+When Kodi wakes (`GUI.OnScreensaverDeactivated`, `GUI.OnDPMSDeactivated`, `System.OnWake`, or Kodi start):
+1. `IMAGE_VIEW_ON` 0x04 to LA0 (or `TEXT_VIEW_ON` 0x0d).
+2. Poll `GIVE_DEVICE_POWER_STATUS` to LA0 until `REPORT_POWER_STATUS` = on (0). Skip "in transition standby→on" (2). Timeout from env (eg. 20 s).
+3. Broadcast `ACTIVE_SOURCE` 0x82 with PA 3.0.0.0 from LA4.
+4. Verify: broadcast `REQUEST_ACTIVE_SOURCE` and see who answers, or watch for `SET_STREAM_PATH`/`ROUTING_CHANGE` to our PA, or for a competing `ACTIVE_SOURCE` from the Fire TV (1.0.0.0). If another device wins or the TV ignored us, retry steps 3-4 N times with a delay (env).
+   - MediaTek TVs are known to ignore Active Source right after waking, hence the retries.
+5. On success: mute the loopback (Kodi is now on screen).
+
+### TV standby on screensaver
+
+- After `GUI.OnScreensaverActivated` (or `GUI.OnDPMSActivated`), start a timer of `X` minutes (env). On expiry:
+  - if `STANDBY_ONLY_IF_ACTIVE_SOURCE` (default true) and our PA is not the active path: do nothing;
+  - else send `STANDBY` 0x36 **directed to LA0** (not broadcast: a broadcast would also put the Fire TV etc. to sleep).
+- Cancel the timer on screensaver deactivation.
+
+### Remote keys (TV remote → Kodi)
+
+Two possible mechanisms. **OPEN, decide when implementing:**
+1. **Daemon → Kodi JSON-RPC:**
+   - Map CEC UI command codes to Kodi:
+     - `Input.Up/Down/Left/Right/Select/Back/Home/ContextMenu/Info/ShowOSD`;
+     - `Input.ExecuteAction` (play/pause/stop/skip/rewind/fastforward/number keys);
+     - or `Input.ButtonEvent {button, keymap:"R1"|"R2"|"KB"|"XG", holdtime}`.
+   - Handles key repeat itself.
+   - Kodi's own CEC mapping for reference: `xbmc/peripherals/devices/PeripheralCecAdapter.cpp` `PushCecKeypress()` (CEC user-control codes → `XINPUT_IR_REMOTE_*`), in `le-media-kodi-vdec/kodi/` (branch mediatek-piers).
+   - Volume keys to LA5 must **not** go to Kodi.
+2. **Kernel rc-cec passthrough:**
+   - Set `CEC_LOG_ADDRS_FL_ALLOW_RC_PASSTHRU`: the CEC core emits Linux input events (rc-cec keymap) on the "dw_hdmi_qp" input device (`/dev/input/eventX`, rc0). Kodi reads it through libinput (the compose stack mounts `/run/udev` for that, and kodi-rockchip-deb already has a `kodi-keymap` ir-keytable container for IR remotes). Zero code.
+   - **Problem:** it applies to all LAs, so the TV's volume keys to LA5 would also become KEY_VOLUMEUP in Kodi and change Kodi's volume. Conflicts with decision D unless Kodi's keymap ignores volume keys from that device.
+   - Leaning to (1).
+
+## PulseAudio
+
+- **Server:** container `kodi-rockchip-pulse`, `pulseaudio --system --disallow-exit --exit-idle-time=-1 --disable-shm --enable-memfd --realtime`; config `pulseaudio/system.pa` (udev-detect, native unix + TCP anonymous).
+  - Socket `/run/pulse/native` on the `run-pulse` named volume. The daemon mounts it like Kodi and sendspin do; `PULSE_SERVER=unix:/run/pulse/native`.
+- **ARC source:**
+  - `module-udev-detect` will auto-create an ALSA card for `rockchip-hdmi0-arc`. Its source name will be something like `alsa_input.platform-hdmi0-arc-sound.*`: **check on the board**.
+  - Alternatively, load `module-alsa-source device=hw:CARD=rockchiphdmi0ar,DEV=0 format=s24le rate=48000 channels=2 source_name=tv_arc` explicitly and keep udev-detect off that card (udev property `PULSE_IGNORE=1`, or a PA card profile `off`).
+  - Format S24_LE only (PA "s24-32le" = S24_LE in 32-bit; PA should negotiate it automatically now that the driver advertises only S24_LE).
+- **Loopback:** `module-loopback source=<arc source> sink=<usb sink> latency_msec=<env, eg. 40-80> source_dont_move=true sink_input_properties=media.name="TV ARC" sink_input_properties=application.name=kodi-cec-arc-pulse`.
+  - The daemon loads it and keeps the module index. It controls **only that sink-input's volume and mute** (decision D) through pulsectl.
+  - The USB sink is the default sink, or set through env (name / regex).
+- **No signal** (TV off / ARC terminated): the capture returns EIO. PA's alsa-source will log errors and may suspend or recover. **OPEN, test it:** whether PA recovers by itself when ARC comes back, or whether the daemon must unload/reload the loopback (and/or source) on `REPORT_ARC_INITIATED` / TV power-on and on `REPORT_ARC_TERMINATED` / TV standby. Safest design: load the loopback after ARC is initiated (plus a small delay), unload it on termination or standby.
+- **Volume mapping:** CEC volume 0-100 ↔ the PA sink-input volume (linear % or cubic: decide; PA's UI uses cubic). Step per key from env. Persist the last volume (file in a volume, or let `module-stream-restore` do it by `media.name`).
+- **Mute for 1b:** mute the loopback sink-input when the active source is our PA; unmute when another PA becomes active (Fire TV, TV tuner = 0.0.0.0, apps on the TV itself typically also "0.0.0.0").
+- **Latency / lip-sync:** capture + loopback adds tens of ms. The TV's audio-delay setting can only delay its audio, not its video, so the goal is to minimise loopback latency. **OPEN:** measure the real end-to-end delay. eARC would have `REPORT_AUDIO_LATENCY`; legacy ARC has nothing.
+
+## Kodi integration
+
+- **JSON-RPC:** raw TCP on port **9090** (host network; Kodi setting "Allow remote control from applications on this/other systems" must be on: `services.esenabled` / `services.esallinterfaces`). The Kodi webserver on the test boards is user `kodi` / password `kodi`; raw :9090 needs no auth.
+  - Notifications (from `xbmc/interfaces/json-rpc/schema/notifications.json`): `GUI.OnScreensaverActivated`, `GUI.OnScreensaverDeactivated`, `GUI.OnDPMSActivated`, `GUI.OnDPMSDeactivated`, `System.OnWake`, `System.OnSleep`, `System.OnQuit`, `System.OnRestart`, `Player.OnPlay/OnPause/OnResume/OnStop/OnAVStart` (for `DECK_STATUS`), `Application.OnVolumeChanged`.
+  - Methods (`methods.json`): `Input.Up/Down/Left/Right/Select/Back/Home/ContextMenu/Info/ShowOSD/ShowCodec/SendText`, `Input.ExecuteAction`, `Input.ButtonEvent`. Plus `XBMC.GetInfoBooleans` (`System.ScreenSaverActive`) for the initial state at connect.
+  - Reconnect forever: Kodi restarts, and the containers start in any order.
+- **Kodi CEC must be disabled:**
+  - Kodi → Settings → System → Input → Peripherals → CEC adapter → "Enabled" off (`system/peripherals.xml` setting key `enabled`). Stored per adapter in `userdata/peripheral_data/*.xml`; **check the exact filename on the board** (KODI_DATA_DIR `/root/.kodi`).
+  - The user does this later; the image could pre-seed it (user said "later").
+  - Kodi's CEC settings the daemon replaces, for reference (same file): `wake_devices`, `standby_devices`, `standby_pc_on_tv_standby` (the box must never suspend), `device_type` (36051 playback).
+- Kodi's upstream CEC volume/amp logic (`PeripheralCecAdapter.cpp`: `SetAmpControlsVolume`, `UpdateAudioSystemStatus`, recent upstream commits by Lars Op den Kamp: 59646a1c62 "let the TV handle volume when no amp does", 29b7205ae2 amp system audio mode) is irrelevant once Kodi's CEC is off. It's a useful reference for how Kodi treats an amp.
+
+## Configuration (env vars, proposal; finalise when implementing)
+
+| Var | Default | Meaning |
+|---|---|---|
+| `KCAP_CEC_DEVICE` | `/dev/cec0` | CEC adapter |
+| `KCAP_OSD_NAME` | `Kodi` | OSD name (max 14 chars) |
+| `KCAP_VENDOR_ID` | `0x000c03` | CEC vendor ID |
+| `KCAP_CEC_VERSION` | `2.0` | 1.4 / 2.0 |
+| `KCAP_ENABLE_ARC` | `true` | Audio System LA + ARC + loopback |
+| `KCAP_ENABLE_PLAYBACK` | `true` | Playback LA + Kodi wake/standby/keys |
+| `KCAP_TV_LA` | `0` | TV logical address |
+| `KCAP_PULSE_SERVER` | `unix:/run/pulse/native` | |
+| `KCAP_ARC_SOURCE` | auto (card `rockchiphdmi0ar`) | PA source name, or ALSA device for module-alsa-source |
+| `KCAP_SINK` | default sink | USB sink name / regex |
+| `KCAP_LOOPBACK_LATENCY_MS` | `60` | module-loopback latency_msec |
+| `KCAP_VOLUME_STEP` | `2` | % per CEC volume key |
+| `KCAP_VOLUME_INITIAL` | `50` | if nothing restored |
+| `KCAP_MUTE_WHEN_ACTIVE_SOURCE` | `true` | decision 1b |
+| `KCAP_KODI_HOST` / `KCAP_KODI_PORT` | `127.0.0.1` / `9090` | JSON-RPC |
+| `KCAP_WAKE_TV_ON_KODI_WAKE` | `true` | Image View On + Active Source |
+| `KCAP_ACTIVE_SOURCE_RETRIES` / `_RETRY_DELAY_S` | `5` / `3` | "reliably switch to HDMI3" |
+| `KCAP_TV_POWERON_TIMEOUT_S` | `20` | |
+| `KCAP_STANDBY_AFTER_SCREENSAVER_MIN` | `0` (off) | X minutes |
+| `KCAP_STANDBY_ONLY_IF_ACTIVE_SOURCE` | `true` | decision 3 |
+| `KCAP_FORWARD_KEYS` | `true` | TV remote → Kodi |
+| `KCAP_DRY_RUN` | `false` | log what it would send, don't transmit |
+| `KCAP_LOG_LEVEL` | `INFO` | |
+
+(Prefix `KCAP_` = Kodi-Cec-Arc-Pulse; **OPEN:** ask the user about the prefix.)
+
+## Packaging (kodi-rockchip-deb conventions)
+
+- **`Dockerfile.kodi-cec-arc-pulse`**, modelled on `Dockerfile.sendspin`:
+  - `debian:trixie` base;
+  - `apt-get install --no-install-recommends ca-certificates libpulse0 pulseaudio-utils alsa-utils v4l-utils` (cec-ctl for debugging);
+  - `COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/`, then the uv-managed CPython 3.13;
+  - project source in a new dir `kodi-cec-arc-pulse/` (pyproject.toml, deps: `pulsectl`), `uv tool install` or `uv sync`;
+  - `ARG PACKAGE_VERSION`, OCI labels like sendspin's;
+  - `ENTRYPOINT ["kodi-cec-arc-pulse"]`.
+- **GHA:** `.github/workflows/kodi-cec-arc-pulse-latest.yml`, copied from `sendspin-latest.yml`. Image `ghcr.io/armsurvivors/kodi-rockchip-deb/kodi-cec-arc-pulse:trixie-latest`.
+- **Compose:** a service in `deploy/docker-compose/kodi-avahi-dbus-pulse-irkeymap-sendspin/` and `kodi-pulse-irkeymap-sendspin/` (and the `.env.example`s):
+  - `<<: *common` (host network, privileged, `/dev`);
+  - `run-pulse:/run/pulse`;
+  - `depends_on: pulse healthy`;
+  - env from `.env`.
+- **k8s:** `hostNetwork: true`, privileged (or a device plugin for `/dev/cec0` + `/dev/snd`), hostPath `/dev`; the pulse socket via a shared volume or the pulse TCP port (`module-native-protocol-tcp` is loaded, anonymous).
+- **README:** the env table, "disable Kodi's CEC", the TV settings (sound output ARC, format PCM), and the kernel requirement (vendor 6.1 with the fork commits + DT opt-in).
+
+## Test plan
+
+1. **CEC core only** (no PA, no Kodi), on blade3a; first stop any `cec-follower` / `cec-ctl -M`.
+   - Claim LA4+5 and check them with `cec-ctl -d0` from another shell (non-exclusive read is OK).
+   - TV standby → on: the daemon must answer power status, SAM, SAD, and `REQUEST_ARC_INITIATION` → `INITIATE_ARC`, and then see `REPORT_ARC_INITIATED`.
+   - Verify audio with `arecord -D hw:CARD=rockchiphdmi0ar -f S24_LE -r 48000 -c 2 -d 5 x.wav`. No xruns expected; xruns mean a CEC loop (see Pitfalls).
+   - Watch for SAM toggling: count `SET_SYSTEM_AUDIO_MODE` per minute; it must be ~0 in steady state.
+2. **PulseAudio:** loopback to the USB sink (any USB card on blade3a, or the board's own output for a first test). TV remote volume → loopback volume; the TV shows the volume bar.
+3. **Kodi:** screensaver → standby after X; wake → TV on + HDMI3 (from TV-off state and from TV-on-other-input state); remote keys; loopback muted while Kodi is the active source.
+4. **Long run:** hours of YouTube on the TV; check xruns and drift (PA loopback adapts the rate).
+
+## Pitfalls already hit
+
+- **System Audio Mode ping-pong** (2026-12-16): `cec-follower -d0 -s` (emulating an audio system) together with a manual broadcast `cec-ctl --set-system-audio-mode sys-aud-status=on` drove the TV into an endless on/off loop: **184 toggles** in a few minutes. Each toggle disturbed ARC, giving `arecord` overruns, then EIO.
+  - With cec-follower killed and only `--initiate-arc` sent, the capture was clean.
+  - Rule: only answer the TV's `SYSTEM_AUDIO_MODE_REQUEST`, consistently; never broadcast SAM on our own initiative; one CEC owner only.
+- `cec-follower` started with `timeout 60/900` silently disappears; ARC then stops after the next TV event, because nobody answers.
+- `pkill -f <pattern>` inside `ssh host '...'` kills the ssh's own remote shell if the command line contains the pattern (exit 255). Use `pkill -x name`, or a pattern that can't match itself.
+- **devmem on RK3588 HDMI/eARC registers panics the board** (SError): use the debugfs files.
+- ARC needs the TV's **sound output set to "ARC"**: on "auto" the TV never sent ARC audio.
+- The vendor spdifrx gives S24_LE data; before d07f21ba5446a, S16/S32 captures were garbage or quiet.
