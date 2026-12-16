@@ -1,7 +1,7 @@
 # kodi-cec-arc-pulse: TV audio (HDMI ARC) → PulseAudio → USB speakers, plus CEC for Kodi
 
 Design notes for continuing later. Written 2026-12-16, after the vendor-kernel ARC work on blade3a.
-Nothing of the daemon exists yet: this file is the spec.
+This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/` (since 2026-12-16).
 
 - **Kernel / hardware side:** `notes/kernel/rockchip-hdmi-arc-earc.md`. It covers research, TRM register facts, debug history, and the "Automatic ARC in the vendor kernel" / "Product goal and design" sections.
 - **kodi-rockchip-deb repo:** `le-media-kodi-vdec/kodi-rockchip-deb/`. Always commit on `main` there, no feature branches; CI builds after the user pushes.
@@ -15,8 +15,17 @@ Nothing of the daemon exists yet: this file is the spec.
   - **CEC handshake:** proven by hand with cec-ctl.
   - **PulseAudio loopback:** proven by hand on the reComputer's k8s pulse pod, about 58 ms, user heard it.
   - **The daemon `kodi-cec-arc-pulse`: no code exists yet.** Everything below is the spec. Decisions are confirmed by the user unless marked **OPEN**.
+- **Implementation (2026-12-16, session "arc-pulse-cec-daemon-implementation"):**
+  - Phase 1 (CEC core) written: `kodi-rockchip-deb/kodi-cec-arc-pulse/` (`src/kodi_cec_arc_pulse/`: `cec_uapi.py` ctypes structs + ioctls, `cec_adapter.py`, `cec_msgs.py`, `core.py` follower/ARC/SAM logic, `portsel.py`, `config.py`, `main.py`). Stdlib only. 37 pytest tests (`uv run --python 3.13 --group dev pytest`).
+  - Struct sizes / ioctl numbers checked against the kernel header with a C program: cec_msg 56, cec_log_addrs 92, cec_caps 76, cec_event 80.
+  - Not tested on a board yet.
+- **New decisions (user, 2026-12-16):**
+  - **blade3a is OFF-LIMITS** for this work (it was also moved to TV HDMI2: PA 2.0.0.0 now). **All board tests run on the reComputer** (`root@192.168.66.178`, TX1, `/dev/cec1`, `rockchiphdmi1ar`, host Python 3.13.5, cec-ctl installed), with the user's OK before every run or write.
+  - `--dry-run` = exclusive open + claim LA4/LA5 (the kernel core still answers OSD name/PA/vendor/version), log every message and what would be sent, transmit nothing.
+  - Remote keys: **daemon → Kodi JSON-RPC** (option 1). No `ALLOW_RC_PASSTHRU`.
+  - Env prefix: **`KCAP_`** (final).
 - **Next:**
-  1. Write the CEC core (Python + ioctls, `--dry-run`) and test it on **blade3a** (free to use, `root@192.168.66.145`) against the TCL TV.
+  1. Test the CEC core (`--dry-run`, then real) on the **reComputer** (with the user's OK) against the TCL TV.
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
   3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
   4. Packaging in kodi-rockchip-deb (`main` branch): Dockerfile, GHA with `trixie-YYYYMMDD-HHMM` tags, compose.
@@ -363,7 +372,7 @@ Two possible mechanisms. **OPEN, decide when implementing:**
 2. **Kernel rc-cec passthrough:**
    - Set `CEC_LOG_ADDRS_FL_ALLOW_RC_PASSTHRU`: the CEC core emits Linux input events (rc-cec keymap) on the "dw_hdmi_qp" input device (`/dev/input/eventX`, rc0). Kodi reads it through libinput (the compose stack mounts `/run/udev` for that, and kodi-rockchip-deb already has a `kodi-keymap` ir-keytable container for IR remotes). Zero code.
    - **Problem:** it applies to all LAs, so the TV's volume keys to LA5 would also become KEY_VOLUMEUP in Kodi and change Kodi's volume. Conflicts with decision D unless Kodi's keymap ignores volume keys from that device.
-   - Leaning to (1).
+   - **DECIDED (user, 2026-12-16): (1).**
 
 ## PulseAudio
 
@@ -423,7 +432,7 @@ Two possible mechanisms. **OPEN, decide when implementing:**
 | `KCAP_DRY_RUN` | `false` | log what it would send, don't transmit |
 | `KCAP_LOG_LEVEL` | `INFO` | |
 
-(Prefix `KCAP_` = Kodi-Cec-Arc-Pulse; **OPEN:** ask the user about the prefix.)
+(Prefix `KCAP_` = Kodi-Cec-Arc-Pulse: confirmed by the user 2026-12-16. Also added: `KCAP_INITIATE_ARC_ON_START` (default true): at start / re-configuration, ask the TV's power status and send `INITIATE_ARC` if it's on.)
 
 ## Packaging (kodi-rockchip-deb conventions)
 
