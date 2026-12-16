@@ -567,6 +567,6 @@ Log: `dumps/recomputer-rk3588/logs-arc-daemon/cec-arc-pulse-2026-12-16T15-59-47-
   - claim watchdog (`claimwatch.py`): valid PA but a wanted LA missing → re-claim after 3 s, then 10 s / 30 s / every 60 s; a 60 s self-check re-reads PA + LAs. After the re-claim the startup sequence asks the TV's power and sends INITIATE_ARC if it's on.
   - mute: at TV standby→on, clear the TV's mute and ignore TV mute toggles for 10 s (user's choice over "clear mute on standby"). ARC/SAM requests from a TV believed in standby mark it on.
   - 61 tests. **Not yet verified on the board.**
-- The peer was asked to bump the versions entry to `trixie-20261216-1607` (no deploy). The user chose to wait for the fixed image rather than restart the pod.
+- The peer bumped the versions entry to `trixie-20261216-1607` (uncommitted; `./run.sh test rk3588ng` unchanged: 15/18, the same 3 stale tests fail). The DaemonSet itself is already committed in kohntarkosz-clusters at the user's request: **e7cef08** (added, switched off) + **7b2290f** (switched on for rk3588ng). Committing the bump and deploying = the user's call. The user chose to wait for the fixed image rather than restart the pod.
 - Unrelated observation: `rx 15(Bcast) -> 5: FEATURE_ABORT [...]` from initiator 15 (an unregistered device) now and then. Harmless.
 
