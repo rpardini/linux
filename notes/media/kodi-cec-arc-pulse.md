@@ -555,3 +555,18 @@ Implemented in kohntarkosz-clusters, **uncommitted, nothing deployed, the cluste
 - **Next deploy would change (namespace kodi-rockchip only):** new DaemonSet `kodi-cec-arc-pulse` on rek3588; kodi Deployment gets the init container + annotation → kodi restarts once, Kodi's CEC off in `cec__dev_cec0.xml`, `cec__dev_cec1.xml` created with enabled=0.
 - **Commit split (their AGENTS.md):** 1) mechanism (template + test) with the controller disabled; 2) the rk3588ng vars that turn it on. Currently both live in the same uncommitted yaml. Commits + deploy = the user's call.
 
+## Real rk3588ng run: no audio after a Fire TV wake (2026-12-16 16:48-17:02) and the fix
+
+Log: `dumps/recomputer-rk3588/logs-arc-daemon/cec-arc-pulse-2026-12-16T15-59-47-658Z.log` (the k8s pod, image trixie-20261216-1527, standby 5 min).
+
+- 16:48:50 screensaver standby worked (TV: mute toggle, ARC request + termination, STANDBY; loopback unloaded).
+- While in standby **the TV bounces HPD about once a minute** (16:49:41, 16:50:46, ...); each time the kernel re-claimed LA4+LA5 fine.
+- 16:57:20 **the user woke the Fire TV (not Kodi)**, which woke the TV. HPD bounced on a busy bus; dmesg `cec-dw_hdmi_qp: message 44 timed out` (16:57:31) = the claim poll for LA4. **The kernel CEC core unconfigures on a timed-out claim poll and never retries** (`cec_config_thread_func()` → `cec_config_log_addr()` -EINTR → `goto unconfigure`; only the next PA change re-claims). Left with PA 3.0.0.0 and no LAs (still so at 17:02, `cec-ctl -d1`). The TV's ARC request went to an unclaimed LA5 → no ARC → no audio.
+- Also stale: `vol 56 muted (user)` from the TV's pre-standby mute. **The TV's mute pattern (from all logs):** before standby it sends mute, then GIVE_AUDIO_STATUS; at power-on it sends GIVE_AUDIO_STATUS and, seeing "muted", mute again to undo it. That power-on exchange was lost too.
+- **Fix (user-approved, kodi-rockchip-deb 35f77cf, pushed; image `trixie-20261216-1607`):**
+  - claim watchdog (`claimwatch.py`): valid PA but a wanted LA missing → re-claim after 3 s, then 10 s / 30 s / every 60 s; a 60 s self-check re-reads PA + LAs. After the re-claim the startup sequence asks the TV's power and sends INITIATE_ARC if it's on.
+  - mute: at TV standby→on, clear the TV's mute and ignore TV mute toggles for 10 s (user's choice over "clear mute on standby"). ARC/SAM requests from a TV believed in standby mark it on.
+  - 61 tests. **Not yet verified on the board.**
+- The peer was asked to bump the versions entry to `trixie-20261216-1607` (no deploy). The user chose to wait for the fixed image rather than restart the pod.
+- Unrelated observation: `rx 15(Bcast) -> 5: FEATURE_ABORT [...]` from initiator 15 (an unregistered device) now and then. Harmless.
+
