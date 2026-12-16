@@ -18,7 +18,13 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
 - **Implementation (2026-12-16, session "arc-pulse-cec-daemon-implementation"):**
   - Phase 1 (CEC core) written: `kodi-rockchip-deb/kodi-cec-arc-pulse/` (`src/kodi_cec_arc_pulse/`: `cec_uapi.py` ctypes structs + ioctls, `cec_adapter.py`, `cec_msgs.py`, `core.py` follower/ARC/SAM logic, `portsel.py`, `config.py`, `main.py`). Stdlib only. 37 pytest tests (`uv run --python 3.13 --group dev pytest`).
   - Struct sizes / ioctl numbers checked against the kernel header with a C program: cec_msg 56, cec_log_addrs 92, cec_caps 76, cec_event 80.
-  - Not tested on a board yet.
+  - **Dry run on the reComputer (2026-12-16 15:51, user's OK; log `runs/kcap-recomputer-dryrun-20261216-155128.log`):**
+    - Auto-selection picked `/dev/cec1` (TX1, PA 3.0.0.0), cec0 untouched (PA f.f.f.f). Claimed LA4 + LA5.
+    - The TV polls `GIVE_DEVICE_POWER_STATUS` to both LA4 and LA5 every 5 s until answered. The Fire TV (LA8) also polls LA4 and sends LA5 a `VENDOR_COMMAND` (0x10), which we abort.
+    - TV standby: `ACTIVE_SOURCE 0.0.0.0`, `REQUEST_ARC_INITIATION`, then `REQUEST_ARC_TERMINATION` 120 ms later, then `STANDBY`. HPD dropped ~10 s later (PA f.f.f.f), and came back on TV power-on.
+    - **On re-claim we only got LA4: LA5 was taken by blade3a** (PA 2.0.0.0, TV HDMI2): its `/dev/cec0` still holds the Audio System config from the manual cec-ctl test, and it re-claimed LA5 first. The TV then asks blade3a for ARC. **Only one Audio System can exist on a CEC bus (LA5 is its only address).**
+    - Fix in the daemon: detect a partial claim, log an error, re-claim every 60 s.
+    - Gotcha: an ssh without a tty doesn't SIGHUP the remote process; use `ssh -tt` for board runs (or SIGTERM the PID: the daemon then releases its LAs, checked).
 - **New decisions (user, 2026-12-16):**
   - **blade3a is OFF-LIMITS** for this work (it was also moved to TV HDMI2: PA 2.0.0.0 now). **All board tests run on the reComputer** (`root@192.168.66.178`, TX1, `/dev/cec1`, `rockchiphdmi1ar`, host Python 3.13.5, cec-ctl installed), with the user's OK before every run or write.
   - `--dry-run` = exclusive open + claim LA4/LA5 (the kernel core still answers OSD name/PA/vendor/version), log every message and what would be sent, transmit nothing.
