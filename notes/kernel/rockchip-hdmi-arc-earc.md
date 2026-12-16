@@ -48,6 +48,21 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - The `clk_hdmitx0_earc` clock **is** enabled at boot (held as "earc" by fde80000.hdmi).
 - **VO1_GRF reads 0 and ignores writes from userspace:** its `pclk_vo1_grf` gate is enabled by syscon only around each regmap access. So `CON4`=0 / `STS5`=0 above mean nothing; read and write it from kernel code (or keep the clock on).
 
+### Debug kernel on blade3a (2026-12-16)
+
+- Code: uncommitted changes in `kernel-rk61-fixes/` (branch `nyanmisaka-rk-6.1-rkr7.2-fixes` @746a1a622a0c8), build dir `.build-blade3` (board `/boot/config`, `LOCALVERSION=-vendor-rk35xx`, `DTC_FLAGS=-@`). Installed as `/boot/vmlinuz-6.1.172-vendor-rk35xx` + `rk3588-mixtile-blade3.dtb`; originals kept as `*.orig`.
+  - PHY (`phy-rockchip-samsung-hdptx.c`): the existing vendor debugfs `/sys/kernel/debug/dri/0/hdmi0/phy` (dump + raw "reg val" writes) also takes `arc` / `earc` / `sboff`. Sideband init in HDMI mode = `rk_hdptx_dp_aux_init()` minus AUX, plus ARC (SB_REG0104[3:2], SB_REG011F[0]) or eARC (Table 27-6: SB_REG0109=5, SB_REG0120[1:0], pwm_afc 0xc).
+  - Bridge (`dw-hdmi-qp.c`): `/sys/kernel/debug/dri/0/hdmi0/earc`. Read = safe dump (vendor-table offsets only) + VO1 GRF CON4 / STS5 through syscon. Write = `sel N`, `selcru N`, `swinit`, `hpd N`, `h14arc N`, `discover`, `dmac [force]`, `off`. The eARC IRQ thread logs EARCRX_0_INT_STATUS.
+  - DT: `&spdif_rx0` okay, plus card `rockchip-hdmi0-arc` (simple-audio-card, spdif_rx0 + rockchip,dummy-codec), ALSA card 1.
+- Facts:
+  - **In HDMI mode the vendor PHY never brings the sideband up** (SB_REG0104=0, sb_rdy=0). `echo arc > phy` brings it up: sb_rdy=1, video unaffected.
+  - **`EARCRX_CMDC_CONTROL` bit 0 = `EARCRX_H14BARC_ACTIVE`** (TRM). Legacy ARC = sideband up + `sel 1` + discovery (timeout) + `h14arc 1`: STS5 then shows h14arc=1.
+  - `discover` produced EARCRX_0_INT_STATUS 0x200 (DISCOVERY_TIMEOUT) almost immediately, with the TV's eARC setting unknown. The IRQ path works.
+  - The vendor `dw_hdmi_qp_set_earc()` writes `EARCRX_CMDC_SWINIT_P` (BIT 27 of GLOBAL_SWRESET_REQUEST 0x40) into EARCRX_CMDC_CONFIG0: a vendor bug.
+  - `RESET_MANAGER_STATUS0` (0x50) has the EARCRX clock-domain init bits (bit 20 = DMAC earc_bpclk). It reads 0 throughout. DMAC regs past 0x1c00 likely fault until it's 1.
+  - CEC (`cec-ctl --audio --feat-source-has-arc-rx` + `cec-follower`, `--initiate-arc`): the TV requested SADs (AC-3, AAC, DTS, E-AC-3), "ARC is initiated", System Audio Mode on then off.
+  - **But no S/PDIF lock**: SPDIFRX SYNC STATUS 0, and `arecord -D hw:1,0` fails with EIO. Unknown yet: is the TV transmitting (audio output setting, content playing), is the PHY RX right, are C440/C441 fitted.
+
 ## Sources and revisions
 
 - **Kernel trees** (all in `kernel/`; read with `git grep <rev>` / `git show <rev>:<path>`, no checkout needed):
