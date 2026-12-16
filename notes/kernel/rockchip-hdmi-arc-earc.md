@@ -4,7 +4,7 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
 
 ## Resume here
 
-- **State (2026-12-16): legacy ARC capture WORKS on blade3a with a vendor 6.1 debug kernel** (see "Debug kernel on blade3a"). eARC not tried yet.
+- **State (2026-12-16): legacy ARC capture WORKS on blade3a with a vendor 6.1 debug kernel** (see "Debug kernel on blade3a"). eARC tried: discovery never completes (bad CMDC packets), parked. Next: clean up the debug patches into a proper ARC enablement (PHY sideband ARC mode, controller h14arc + GRF select, CEC-driven), and fix the spdifrx sample format.
 - **Answer so far:**
   - The HW is there on RK3588/RK3576 (and RK3538).
   - **But the board reference circuit is "ARC yes, eARC no"** (the Seeed reComputer RK3588 schematic note, see Boards), so **legacy ARC is the realistic first target.**
@@ -70,7 +70,18 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
     3. `cec-ctl -d0 --audio --osd-name blade3a --feat-source-has-arc-rx`, then `cec-follower -d0 -s &`, `cec-ctl -d0 -t0 --initiate-arc`, `cec-ctl -d0 -t15 --set-system-audio-mode sys-aud-status=on`
   - **Sample format:** the vendor spdifrx DMA delivers **24-bit right-justified in 32-bit** (`0x00XXXXXX`, low byte 0 for 16-bit sources) whatever format is asked for. Asking for S16_LE gives pairs of half-words. Sign-extend the low 24 bits to get real levels: peak 0.85 FS, RMS 0.106 FS.
   - Capture saved: `dumps/mixtile-blade3/arc/arc-capture-2026-12-16.wav` (8 s, 24-bit, 48 kHz stereo).
-  - Next: listen to confirm; fix the format (driver: S24_LE / S32 MSB-justified); test IEC61937 passthrough (TV output format "auto" sent PCM here); then eARC.
+  - **The user listened to the WAV and confirmed it's the correct audio.**
+  - Debug patches committed (local, not pushed) on `nyanmisaka-rk-6.1-rkr7.2-fixes`, subjects marked DEBUG, to clean up later: b95505d423e3b (PHY), 023b413decbb5 (bridge), a63d0144e269c (DT). Backup branch `backup/nyanmisaka-rk-6.1-rkr7.2-fixes-pre-arc-20261216`.
+  - The user wants **stereo only** (2ch LPCM over ARC is enough), no Dolby/IEC61937. The TV's output format can be forced to "PCM".
+  - **Legacy ARC still works with the TV's eARC setting ON** (the TV falls back to ARC): lock at 48k, real audio.
+- **eARC (2026-12-16): no luck, parked.**
+  - Setup: `echo earc > phy` (sb_rdy ok), `sel 0`, then `hpd 0` + `discover` re-armed every 2 s (`/root/earc-loop.sh`). The TV's eARC was switched on (HPD toggled around then).
+  - Every discovery fails with DISCOVERY_TIMEOUT about 250 ms after arming. EARCRX_0_INT_STATUS is 0xe200 (sometimes 0x8200): bits 13-15 = CMDC RXPKT_BADPREAMBLE / BADSYNC / INCOMPLETE. The same happened **before** the TV's eARC was on, so it's probably line noise or our own echo, not TV traffic.
+  - STS5 `cmdc_dataout_drv_en` was never 1: we may never drive the common-mode line.
+  - No change with `selcru 1`, with SB_REG0105 |= 0x18 (ovrd + earc_cmtx_en), or with SB_REG0123 = 0xc3 (earc_rx_mode / dmac_en overrides).
+  - RESET_MANAGER_STATUS0 (0x50) stays 0 throughout.
+  - Hints that on-chip eARC isn't supported by Rockchip: the vendor 6.12 tree ships an **ITE IT6621** external eARC RX codec driver (`sound/soc/codecs/it6621/`) and has no on-chip eARC user; the Seeed RK3588 reference note says "Not support eARC, but supports ARC"; the Blade 3 HPD level shifter loads pin 19 (HEAC-).
+  - Ideas if it's ever resumed: decode the CMDC packet errors with a scope on pins 14/19; find the IT6621 reference boards; ask Rockchip.
 
 ## Sources and revisions
 
