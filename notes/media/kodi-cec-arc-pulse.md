@@ -9,7 +9,7 @@ Nothing of the daemon exists yet: this file is the spec.
 
 ## Resume here
 
-- **State:** the kernel side works on blade3a. Legacy ARC comes up automatically on boot, mode changes and TV power cycles.
+- **State:** the kernel side works on blade3a (TX0) and on the reComputer RK3588 (TX1; its TX0 has no EDID). Legacy ARC comes up automatically on boot, mode changes and TV power cycles.
 - **Daemon:** not started. All decisions below are confirmed by the user unless marked **OPEN**.
 - **First steps when resuming:**
   1. Check that blade3a still runs the debug/ARC kernel: `dmesg | grep "ARC: active"`.
@@ -91,7 +91,7 @@ Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fix
 | c76c90f43e225 | arm64: dts: rockchip: rk3588-mixtile-blade3: enable HDMI0 ARC | `rockchip,hdmi-arc` on `&hdmi0` + `&hdptxphy0` |
 | 0d206bea04b72 | drm/rockchip: dw_hdmi_qp: ARC: drop the eARC controller handling | reverts c4aa66f7769d2 and drops the start/stop calls from the glue: the eARC controller stays idle. ARC = PHY sideband + GRF routing only, ready at PHY power-on |
 
-- **ALSA:** card **`rockchip-hdmi0-arc`**, ALSA id `rockchiphdmi0ar`, card 1 on blade3a (the index can change: use the name/id, eg. `hw:CARD=rockchiphdmi0ar,DEV=0`).
+- **ALSA:** card **`rockchip-hdmi<N>-arc`** per HDMI TX port N, ALSA id `rockchiphdmi<N>ar` (blade3a: `rockchiphdmi0ar`, card 1; reComputer: `rockchiphdmi0ar` card 5 + `rockchiphdmi1ar` card 6). Index numbers vary: always use the id, eg. `hw:CARD=rockchiphdmi1ar,DEV=0`. See "Boards, multiple HDMI ports".
   - Capture only; `S24_LE` only (24-bit right-justified in 32-bit; the upper byte is 0, not sign-extended, which ALSA/PA ignore); 2 ch; rates 8000-192000 advertised. The TV sent 48000.
   - Controls (the vendor driver's), all `iface=PCM` (amixer: `amixer -c rockchiphdmi0ar cget iface=PCM,name='RK SPDIFRX SYNC STATUS'`):
     - `RK SPDIFRX SYNC STATUS` (0/1)
@@ -115,6 +115,37 @@ Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fix
 - **eARC:** doesn't work and is parked for good: discovery always times out with bad CMDC packets, and the vendor uses an external ITE IT6621 for eARC. **The daemon is ARC-only.** It must never expect eARC.
 - **Kernel simplification: done** (0d206bea04b72, pushed 2026-12-16, on top; the user squashes/cleans up later; the DEBUG commits stay for now). Legacy ARC works with the eARC controller idle (`CMDC_CONTROL=0x10`, h14arc 0).
 - **ARC lives in the HDMI PHY: when the HDMI output is disabled, the PHY powers off and ARC dies.** So **Kodi's display sleep / DPMS ("put display to sleep when idle") must be OFF** (user, 2026-12-16: option (a)). Kodi uses a (black) screensaver, and the daemon turns the TV off over CEC after X minutes of screensaver. TV standby itself is fine: the DRM connector stayed connected and the PHY stayed powered in the test. The alternative (b), keeping the PHY sideband powered while TMDS is off, was rejected as too much PHY work. Put this in the README.
+
+## Boards, multiple HDMI ports, port selection (added 2026-12-16)
+
+**Boards with working ARC on the vendor 6.1 kernel:**
+
+| Board | Host | HDMI TX ports | Port with ARC | Notes |
+|---|---|---|---|---|
+| Mixtile Blade 3 (blade3a) | `root@192.168.66.145` | 1 (TX0) | TX0 | `/dev/cec0`, card `rockchiphdmi0ar` |
+| Seeed reComputer RK3588 devkit | `root@192.168.66.178`, **k8s node: changes only with the user's OK** | 2 (TX0, TX1) | **TX1** (TX0's DDC is dead on this unit: no EDID → CEC PA f.f.f.f) | `/dev/cec1` + card `rockchiphdmi1ar`; both cards exist. ARC worked on TX1 (DT 80fdc2a164cae + 29e11d407bdf4) |
+| Meko R58X-Pro | - | ? | ? | untested, no schematic |
+
+- **One CEC adapter, one ARC card and one PA per HDMI TX port.** The daemon must use **the same port** for all three, plus Kodi's display:
+  - **CEC adapter ↔ HDMI controller:** `/dev/cecN` → `readlink -f /sys/dev/char/<major>:<minor>` → `/sys/devices/platform/<addr>.hdmi/cecN`. There is no `/sys/class/cec`; `cec-ctl` shows `Connector Info: None` (the vendor driver doesn't fill in CEC connector info), and the adapter name is always `dw_hdmi_qp`.
+  - RK3588: `fde80000.hdmi` = HDMI TX0, `fdea0000.hdmi` = HDMI TX1. RK3576 has one TX (`27da0000.hdmi`?): check when it matters.
+  - **ARC card ↔ port:** by DT naming convention only. The card name is `rockchip-hdmi<N>-arc` (ALSA id `rockchiphdmi<N>ar`; the id is truncated to 15 chars); the platform device is `hdmi<N>-arc-sound`. There is no machine-readable link from the card to the HDMI controller; spdif_rx0/1 are hard-wired to TX0/TX1 on RK3588.
+  - **DRM connector:** `card0-HDMI-A-1` / `-2` follow probe order (A-1 = TX0, A-2 = TX1 on both boards). Kodi displays on whichever is connected.
+- **Auto-selection** (proposal):
+  1. List `/dev/cec*`, resolve each to its HDMI controller → port N.
+  2. Keep ports whose ARC card `rockchiphdmi<N>ar` exists (DT opt-in).
+  3. Keep adapters with a valid PA (`CEC_ADAP_G_PHYS_ADDR` != 0xffff, ie. a sink with an EDID is connected).
+  4. If exactly one is left, use it; if none, wait and re-check on `CEC_EVENT_STATE_CHANGE` (hot-plug / cable moved); if several, require `KCAP_HDMI_PORT`.
+  - Overrides: `KCAP_HDMI_PORT=auto|0|1`, or explicit `KCAP_CEC_DEVICE` + `KCAP_ARC_ALSA_CARD`.
+  - Re-run the selection when the PA changes (STATE_CHANGE), because the user may move the cable (the reComputer test moved the TV from TX0 to TX1).
+  - The non-selected adapters stay untouched: never claim LAs on them.
+- **Kodi's display = the TV port.** "Active Source" must carry the PA of the port Kodi actually shows on. If the TV sits on TX1 while TX0 drives another monitor, Kodi must output on TX1 (Kodi's own display setting); the daemon only uses the PA of the selected adapter.
+- **No-signal behaviour differs by case** (both seen):
+  - blade3a with ARC not (or no longer) initiated by the TV: arecord **EIO** after a timeout;
+  - reComputer with ARC initiated but **nothing playing** on the TV: SYNC STATUS 0, yet arecord returned **all-zero frames for the full 5 s**, no EIO.
+
+  The PA source must survive both: zeros are harmless; EIO needs the reload/recovery handling (see PulseAudio).
+- **When nobody follows CEC** (`cec-ctl` sets addresses but no follower runs), the kernel core sends `FEATURE_ABORT` to the TV's `GIVE_DEVICE_POWER_STATUS`. The daemon, as exclusive follower, receives such messages instead and **must** answer power status (already in the opcode table).
 
 ## Architecture
 
@@ -262,7 +293,9 @@ Two possible mechanisms. **OPEN, decide when implementing:**
 
 | Var | Default | Meaning |
 |---|---|---|
-| `KCAP_CEC_DEVICE` | `/dev/cec0` | CEC adapter |
+| `KCAP_HDMI_PORT` | `auto` | `auto` / `0` / `1`: selects the CEC adapter + ARC card pair (see "Boards, multiple HDMI ports") |
+| `KCAP_CEC_DEVICE` | auto | explicit CEC adapter (overrides the port auto-selection) |
+| `KCAP_ARC_ALSA_CARD` | auto | explicit ALSA card id, eg. `rockchiphdmi1ar` |
 | `KCAP_OSD_NAME` | `Kodi` | OSD name (max 14 chars) |
 | `KCAP_VENDOR_ID` | `0x000c03` | CEC vendor ID |
 | `KCAP_CEC_VERSION` | `2.0` | 1.4 / 2.0 |
@@ -270,7 +303,7 @@ Two possible mechanisms. **OPEN, decide when implementing:**
 | `KCAP_ENABLE_PLAYBACK` | `true` | Playback LA + Kodi wake/standby/keys |
 | `KCAP_TV_LA` | `0` | TV logical address |
 | `KCAP_PULSE_SERVER` | `unix:/run/pulse/native` | |
-| `KCAP_ARC_SOURCE` | auto (card `rockchiphdmi0ar`) | PA source name, or ALSA device for module-alsa-source |
+| `KCAP_ARC_SOURCE` | auto (from the selected card) | PA source name, or ALSA device for module-alsa-source |
 | `KCAP_SINK` | default sink | USB sink name / regex |
 | `KCAP_LOOPBACK_LATENCY_MS` | `60` | module-loopback latency_msec |
 | `KCAP_VOLUME_STEP` | `2` | % per CEC volume key |
@@ -308,7 +341,7 @@ Two possible mechanisms. **OPEN, decide when implementing:**
 
 ## Test plan
 
-1. **CEC core only** (no PA, no Kodi), on blade3a; first stop any `cec-follower` / `cec-ctl -M`.
+1. **CEC core only** (no PA, no Kodi), on blade3a (single port), then on the reComputer (two adapters: auto-selection must pick cec1/TX1; **ask the user first, it is a k8s node**); first stop any `cec-follower` / `cec-ctl -M`.
    - Claim LA4+5 and check them with `cec-ctl -d0` from another shell (non-exclusive read is OK).
    - TV standby → on: the daemon must answer power status, SAM, SAD, and `REQUEST_ARC_INITIATION` → `INITIATE_ARC`, and then see `REPORT_ARC_INITIATED`.
    - Verify audio with `arecord -D hw:CARD=rockchiphdmi0ar -f S24_LE -r 48000 -c 2 -d 5 x.wav`. No xruns expected; xruns mean a CEC loop (see Pitfalls).
