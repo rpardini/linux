@@ -48,8 +48,17 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
   - Volume mapping **cubic** (PA's own percentages, like pavucontrol: pulsectl flat value = CEC volume / 100).
   - Volume persisted in **host `/run`**: `/run/kodi-cec-arc-pulse/state.json` (survives container restarts, reset on reboot). Mute is not persisted (the TV drives it, see above).
   - The reComputer host has no libpulse and no python venv/ensurepip: a phase 2 board test needs the container image or a host package (ask).
+- **PHASE 2 DONE (2026-12-16 16:05-16:08, reComputer; log `runs/kcap-recomputer-real-20261216-160541.log`):**
+  - The user installed `python3-pulsectl` (24.12.0, pulls libpulse0) on the reComputer host for the test.
+  - ARC initiated → 1 s → `module-alsa-source` + `module-loopback` loaded into the k8s pulse pod (modules #5/#6); source `tv_arc` RUNNING; sink-input "TV ARC" ~29 + 25 ms ≈ 54 ms latency. **The user heard the TV on the USB speakers: "all works".**
+  - Volume keys 50→96→82…, mute/unmute: the sink-input followed every key; state file written.
+  - TV standby: unloaded on `REQUEST_ARC_TERMINATION`; power-on: re-loaded 1 s after `REPORT_ARC_INITIATED` (modules #7/#8). It loaded muted (the TV's pre-standby mute toggle), then the TV's post-power-on mute toggle unmuted it.
+    - **Edge case (not handled):** the mute model is a toggle. If the user had muted before standby, the TV's two toggles leave it inverted (unmuted while off, muted after power-on). The TV sends `GIVE_AUDIO_STATUS` afterwards, so it knows our state. Revisit if it bites.
+  - PA log: only 2 debug-level "Found underrun" lines on the USB sink around load/unload.
+  - Committed on kodi-rockchip-deb `main`: 58b767a (not pushed).
 - **Next:**
   1. ~~Test the CEC core on the reComputer~~ done (see above).
+  2. ~~PulseAudio~~ done (see above).
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
   3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
   4. Packaging in kodi-rockchip-deb (`main` branch): Dockerfile, GHA with `trixie-YYYYMMDD-HHMM` tags, compose.
