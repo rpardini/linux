@@ -42,6 +42,12 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
   - `--dry-run` = exclusive open + claim LA4/LA5 (the kernel core still answers OSD name/PA/vendor/version), log every message and what would be sent, transmit nothing.
   - Remote keys: **daemon → Kodi JSON-RPC** (option 1). No `ALLOW_RC_PASSTHRU`.
   - Env prefix: **`KCAP_`** (final).
+- **TV volume overlay (user, 2026-12-16):** on volume keys the TV shows an overlay "Kodi" (our OSD name) with "+", "-" or a mute icon, **no value**.
+- **Phase 2 decisions (user, 2026-12-16):**
+  - ARC source + loopback are loaded **only while ARC is up**: after `REPORT_ARC_INITIATED` (+ a short delay), unloaded on ARC termination / TV standby / HPD loss.
+  - Volume mapping **cubic** (PA's own percentages, like pavucontrol: pulsectl flat value = CEC volume / 100).
+  - Volume persisted in **host `/run`**: `/run/kodi-cec-arc-pulse/state.json` (survives container restarts, reset on reboot). Mute is not persisted (the TV drives it, see above).
+  - The reComputer host has no libpulse and no python venv/ensurepip: a phase 2 board test needs the container image or a host package (ask).
 - **Next:**
   1. ~~Test the CEC core on the reComputer~~ done (see above).
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
