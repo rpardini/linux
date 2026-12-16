@@ -206,7 +206,7 @@ SATA/mSATA:
 - **Suggested Cc:**
   - Jonas Karlman <jonas@kwiboo.se>, who did the Rockchip `dwc_ahci` and
     Rock 5B AHCI work.
-  - Kever Yang <kever.yang@rock-chips.com>, Rockchip custodian.
+  - Kever Yang <kever.yang@rock-chips.com>, Rockchip custodian at the time (removed 2026-11-09, `07fac80ab48`; now Quentin Schulz `u-boot@0leil.net`).
 - **Commit message:** rewrite it in prose for upstream, and add a `Fixes:`
   tag. A candidate is `74273f1d9c8`, the first RK3588 DT with SATA nodes.
 - **Testing:** worth asking other RK3588 owners with an on-board SATA port to

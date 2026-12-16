@@ -109,4 +109,4 @@ Cover: "rockchip: fix on-board SATA on RK3588 and RK356x" (retitled 2026-11-09, 
 
 - v2 review (checked 2026-12-01): Quentin Schulz R-b on 1/4 (`<05416c2e-a62d-4bd2-af9f-094efbb3e7ef@cherry.de>`) and 2/4 (`<93a0cc9d-4705-4fba-b55e-074aaa66f701@cherry.de>`), both 2026-11-27, no comments. 3/4 and 4/4 carry his v1 R-b. So all 4 patches are reviewed; nothing from Kever yet.
 
-**Resume here:** wait for v2 apply (Kever); on replies, `20-lore.sh all U1`. When K9 is merged, consider Yifeng's authorship on 4/4 (as in K9 v2).
+**Resume here:** wait for v2 apply by Quentin (Quentin Schulz is the sole U-Boot Rockchip custodian (`u-boot@0leil.net`; added 2026-07-07 `275e9e48275`, Kever removed 2026-11-09 `07fac80ab48`; stale `uboot-upstream/master` still lists Kever); his R-b is on all 4); on replies, `20-lore.sh all U1`. When K9 is merged, consider Yifeng's authorship on 4/4 (as in K9 v2).
