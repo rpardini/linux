@@ -83,6 +83,30 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - Hints that on-chip eARC isn't supported by Rockchip: the vendor 6.12 tree ships an **ITE IT6621** external eARC RX codec driver (`sound/soc/codecs/it6621/`) and has no on-chip eARC user; the Seeed RK3588 reference note says "Not support eARC, but supports ARC"; the Blade 3 HPD level shifter loads pin 19 (HEAC-).
   - Ideas if it's ever resumed: decode the CMDC packet errors with a scope on pins 14/19; find the IT6621 reference boards; ask Rockchip.
 
+## Product goal and design (user, 2026-12-16)
+
+- **Goal:** the TV's audio (YouTube, Netflix, ... on the TV itself) plays out of big speakers on a USB sound card attached to an RK3588 board (Blade 3, or later a Meko R58X-Pro, wiring untested, no schematic). The board runs kodi-rockchip-gbm + PulseAudio (system mode) + sendspin in containers (compose or k8s), is always on, and never suspends. HDMI carries video only; Kodi and sendspin play to PulseAudio → USB speakers.
+- **Kodi's own audio (option 1b):** Kodi plays straight to USB. The ARC loopback is muted while the Blade is the TV's active input, so Kodi's sound (which the TV echoes back over ARC) isn't doubled.
+- **Kernel** (on `nyanmisaka-rk-6.1-rkr7.2-fixes`, pushed for Armbian builds; the user PRs it separately later):
+  - With a DT opt-in, the ARC hardware path comes up by itself when HDMI is up: PHY sideband ARC, GRF sel 1, discovery timeout → h14arc. Redone after every mode change and hot-plug.
+  - An off switch (ALSA control or similar).
+  - Fix the spdifrx sample format.
+  - Userspace does only CEC.
+- **Daemon `kodi-cec-arc-pulse`:** in kodi-rockchip-deb, `Dockerfile.kodi-cec-arc-pulse`, GHA workflow, compose service. Python via uv (like sendspin), CEC through direct ioctls (no libcec), pulsectl, Kodi raw JSON-RPC :9090. **All configuration through env vars.**
+  - Owns `/dev/cec0` (exclusive initiator + follower) with Playback (4) + Audio System (5) addresses. **Kodi's own CEC must be disabled** (libcec would get EBUSY); the user turns it off later.
+  - Replaces Kodi's CEC:
+    - Kodi wake / screensaver off → Image View On + Active Source, verified to land on HDMI 3 (with retries).
+    - Screensaver on for X minutes → TV Standby. X configurable; "only when the Blade is the active source" configurable.
+    - TV-remote keys forwarded to Kodi (now).
+  - ARC:
+    - answers Request ARC Initiation / System Audio Mode;
+    - announces LPCM 2ch only (test the actual format);
+    - re-claims ARC when the TV powers on.
+  - TV-remote volume/mute changes **only the ARC loopback stream's** volume; reports Audio Status to the TV.
+  - Loads `module-loopback` (ARC card → USB sink) itself; mutes it while the Blade is the active source.
+  - The TV has an audio delay setting, for lip-sync.
+- **Order:** kernel first, then the daemon (test with `--dry-run` + cec-ctl on blade3a before involving Kodi).
+
 ## Sources and revisions
 
 - **Kernel trees** (all in `kernel/`; read with `git grep <rev>` / `git show <rev>:<path>`, no checkout needed):
