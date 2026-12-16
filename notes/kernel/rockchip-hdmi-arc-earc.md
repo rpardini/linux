@@ -4,7 +4,7 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
 
 ## Resume here
 
-- **State:** research done (SoC, boards, vendor, mainline, lore). No code and no board test yet.
+- **State (2026-12-16): legacy ARC capture WORKS on blade3a with a vendor 6.1 debug kernel** (see "Debug kernel on blade3a"). eARC not tried yet.
 - **Answer so far:**
   - The HW is there on RK3588/RK3576 (and RK3538).
   - **But the board reference circuit is "ARC yes, eARC no"** (the Seeed reComputer RK3588 schematic note, see Boards), so **legacy ARC is the realistic first target.**
@@ -62,6 +62,15 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - `RESET_MANAGER_STATUS0` (0x50) has the EARCRX clock-domain init bits (bit 20 = DMAC earc_bpclk). It reads 0 throughout. DMAC regs past 0x1c00 likely fault until it's 1.
   - CEC (`cec-ctl --audio --feat-source-has-arc-rx` + `cec-follower`, `--initiate-arc`): the TV requested SADs (AC-3, AAC, DTS, E-AC-3), "ARC is initiated", System Audio Mode on then off.
   - **But no S/PDIF lock**: SPDIFRX SYNC STATUS 0, and `arecord -D hw:1,0` fails with EIO. Unknown yet: is the TV transmitting (audio output setting, content playing), is the PHY RX right, are C440/C441 fitted.
+- **LEGACY ARC WORKS on blade3a (2026-12-16)**, with the TV's sound output forced to "ARC" (it was "auto"; output format "auto"; eARC is a separate setting under Inputs, off) and the Fire TV playing YouTube. So C440/C441 are fitted.
+  - SPDIFRX: SYNC STATUS 1, SAMPLE RATE 48000, LINER PCM 1. `arecord -D hw:1,0 -c 2 -r 48000` works.
+  - Recipe (after boot):
+    1. `echo arc > /sys/kernel/debug/dri/0/hdmi0/phy`
+    2. `E=/sys/kernel/debug/dri/0/hdmi0/earc; echo "sel 1" > $E; echo discover > $E` (timeout), then `echo "h14arc 1" > $E`
+    3. `cec-ctl -d0 --audio --osd-name blade3a --feat-source-has-arc-rx`, then `cec-follower -d0 -s &`, `cec-ctl -d0 -t0 --initiate-arc`, `cec-ctl -d0 -t15 --set-system-audio-mode sys-aud-status=on`
+  - **Sample format:** the vendor spdifrx DMA delivers **24-bit right-justified in 32-bit** (`0x00XXXXXX`, low byte 0 for 16-bit sources) whatever format is asked for. Asking for S16_LE gives pairs of half-words. Sign-extend the low 24 bits to get real levels: peak 0.85 FS, RMS 0.106 FS.
+  - Capture saved: `dumps/mixtile-blade3/arc/arc-capture-2026-12-16.wav` (8 s, 24-bit, 48 kHz stereo).
+  - Next: listen to confirm; fix the format (driver: S24_LE / S32 MSB-justified); test IEC61937 passthrough (TV output format "auto" sent PCM here); then eARC.
 
 ## Sources and revisions
 
