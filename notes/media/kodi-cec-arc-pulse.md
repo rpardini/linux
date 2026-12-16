@@ -68,7 +68,10 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
   2. ~~PulseAudio~~ done (see above).
   3. ~~Board-test phase 3~~ done (see below).
   4. ~~Packaging~~ done (see below).
-  5. Kubernetes via the peer session `kubernetes-clusters-remote` (cluster rk3588ng).
+  5. Kubernetes via the peer session `kubernetes-clusters-remote` (cluster rk3588ng): request sent, waiting for its report.
+- **Push + image (2026-12-16, user's OK):** kodi-rockchip-deb `main` pushed 8773f81..7273fe7. GHA run 49832821223 (push trigger) green for trixie + forky. First tag **`ghcr.io/armsurvivors/kodi-rockchip-deb/kodi-cec-arc-pulse:trixie-20261216-1527`** (+ `trixie-latest`); anonymous pull works (public).
+- **rk3588ng values (user, 2026-12-16):** `KCAP_HDMI_PORT=1`, **`KCAP_STANDBY_AFTER_SCREENSAVER_MIN=5`**, Kodi's own CEC off by default when the daemon is enabled. Test leftovers on the reComputer: keep (user).
+- **Phase 5 request sent to `kubernetes-clusters-remote` (2026-12-16 ~16:35):** cluster rk3588ng; image/tags + versions/varsFromVersions entry; privileged + hostNetwork, `/dev` + `/run` hostPaths, wait-for-pulse initContainer, 64Mi "a guess" memory request; DaemonSet pinned like pulse behind `KODI_ROCKCHIP_CEC_ARC_PULSE_ENABLED`; env mapping from `KODI_ROCKCHIP_*`; option-B Kodi-CEC toggle step (every `cec_*.xml` + create `cec__dev_cec<N>.xml` per adapter, hash annotation); groovy test in `066.tests/rk3588ng/`; validate with `./run.sh test`. Told explicitly: no deploy / upgrade (user's call).
 - **PHASE 3 board test (2026-12-16 16:16-16:20, reComputer + Kodi on rk3588ng; log `runs/kcap-recomputer-real-20261216-161619.log`; test env `KCAP_STANDBY_AFTER_SCREENSAVER_MIN=1`):**
   - Connected to Kodi :9090; screensaver already on at connect → timer started; no wake on the daemon's first connection (by design).
   - Timer expired while the Fire TV (1.0.0.0) was on screen → "not putting it to standby" (only-if-active-source works).
