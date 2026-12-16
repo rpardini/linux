@@ -108,6 +108,15 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
 - 80fdc2a164cae (pushed): `rk3588-recomputer-rk3588-devkit.dts` gets `rockchip,hdmi-arc` on hdmi0/hdmi1 + hdptxphy0/1, `spdif_rx0/1` okay, cards `rockchip-hdmi0-arc` (TX0 → spdif_rx0) and `rockchip-hdmi1-arc` (TX1 → spdif_rx1). The dtb builds; untested.
 - The user builds in CI and tests it themselves: **the board is in a k8s cluster, never touch it.**
 - Risk: the schematic note says the ARC caps (TX0 C192/C193, TX1 C203/C205) "need to be stuffed" for ARC, so they may be DNP. If there's no lock, check those caps.
+- **Board facts (2026-12-16, read-only checks; board `root@192.168.66.178`, k8s node: read-only unless the user says otherwise):** vendor 6.1 kernel (Armbian, with the ARC commits) + mainline U-Boot.
+  - 29e11d407bdf4 fixes my bug: a shared dummy codec meant `rockchip-hdmi1-arc` failed (-19, "already bound"). Needs the next CI build.
+  - **HDMI0 DDC is dead on this unit.** Every controller I2C transfer times out; `i2cget -y 9 0x50` returns zeros; `EDID block 0 is all zeroes`. HPD works. The same TV cable/port works on the T6 and Blade 3.
+    - Ruled out: pinmux (HDMI0 CEC/HPD/SCL/SDA on GPIO4_C1/B5/B7/C0 = schematic), enable GPIO / switched 5 V (none in the schematic), IO voltage (RK3588 hardware-selected, VCCIO6 = 3.3 V), clocks (identical to Blade 3).
+    - Schematic DDC: 2SK3018 Q20/Q21, 10K to VCC_3V3_S0, 1.5K to VCC_5V0 via B5819WS D61; pin 18 from VCC_5V0 via D60, no switch. `HDMI0_TX_ON_H` (GPIO4_B1) only switches the TMDS 590R level-shift FETs Q25-Q28.
+    - Only DT difference vs Blade 3: `ddc-i2c-scl-high/low-time-ns = 9625/10000`, a slower bus (unlikely cause).
+    - Suspect HDMI0 DDC hardware on this unit.
+    - Without an EDID there's no CEC physical address, so no ARC on HDMI0.
+  - **HDMI1 works:** 256-byte EDID, `i2cget -y 10 0x50` = 0x00 0xff. The HDMI1 PHY sideband comes up in ARC mode automatically (`fed70000.phy`, sb_rdy ok). The ARC test on HDMI1 waits for the CI build with 29e11d407bdf4 (card `rockchip-hdmi1-arc` → spdif_rx1) and needs C203/C205 fitted. CEC for HDMI1 = /dev/cec1 probably. cec-ctl isn't installed (read-only box).
 - Test recipe for the user: CEC handshake (`cec-ctl -d<N> --audio --feat-source-has-arc-rx`, `cec-ctl -t0 --initiate-arc`; no cec-follower, no manual SAM broadcast), TV sound output = ARC, then `arecord -D hw:CARD=rockchiphdmi0ar,DEV=0 -f S24_LE -r 48000 -c 2 -d 5 x.wav` (or `rockchiphdmi1ar` for TX1). The cec device for HDMI1 is probably /dev/cec1.
 
 ## Product goal and design (user, 2026-12-16)
