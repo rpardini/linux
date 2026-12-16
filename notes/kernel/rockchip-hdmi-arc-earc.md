@@ -4,6 +4,7 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
 
 ## Resume here
 
+- **History consolidated 2026-12-16** into 6 commits (spdifrx, PHY, glue, Blade 3 DT, reComputer HDMI1-only DT, one PHY DEBUG commit); hashes below are pre-consolidation, kept on `backup/nyanmisaka-rk-6.1-rkr7.2-fixes-pre-consolidate-20261216`. Current list: `notes/media/kodi-cec-arc-pulse.md`.
 - **State (2026-12-16): legacy ARC capture WORKS on blade3a with a vendor 6.1 debug kernel** (see "Debug kernel on blade3a"). eARC tried: discovery never completes (bad CMDC packets), parked. Next: clean up the debug patches into a proper ARC enablement (PHY sideband ARC mode, controller h14arc + GRF select, CEC-driven), and fix the spdifrx sample format.
 - **Answer so far:**
   - The HW is there on RK3588/RK3576 (and RK3538).
