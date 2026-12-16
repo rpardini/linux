@@ -117,6 +117,13 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
     - Suspect HDMI0 DDC hardware on this unit.
     - Without an EDID there's no CEC physical address, so no ARC on HDMI0.
   - **HDMI1 works:** 256-byte EDID, `i2cget -y 10 0x50` = 0x00 0xff. The HDMI1 PHY sideband comes up in ARC mode automatically (`fed70000.phy`, sb_rdy ok). The ARC test on HDMI1 waits for the CI build with 29e11d407bdf4 (card `rockchip-hdmi1-arc` → spdif_rx1) and needs C203/C205 fitted. CEC for HDMI1 = /dev/cec1 probably. cec-ctl isn't installed (read-only box).
+- **ARC WORKS on reComputer RK3588 HDMI1 (2026-12-16)**, with a new CI kernel (incl. 29e11d407bdf4) + "edge" mainline U-Boot in MTD.
+  - Both cards register: `rockchiphdmi0ar` (card 5) and `rockchiphdmi1ar` (card 6). `/dev/cec1` = HDMI1, PA 3.0.0.0; `/dev/cec0` (HDMI0) has PA f.f.f.f (no EDID).
+  - `cec-ctl -d1 --audio --osd-name recomputer --feat-source-has-arc-rx`, then `cec-ctl -d1 -t0 --initiate-arc` → TV `REPORT_ARC_INITIATED`.
+  - SPDIFRX sync 1, 48 kHz, LPCM; a 5 s S24_LE capture holds real audio (peak 0.25 FS). So C203/C205 are fitted on this unit, or ARC doesn't need them.
+  - Capture: `dumps/recomputer-rk3588/arc/arc-capture-hdmi1-2026-12-16-s24le.wav` (S24_LE in 32-bit WAV; most players read it fine, sox shows it 48 dB low).
+  - With nothing playing on the TV: sync 0, and arecord returned all zeros (no EIO this time).
+  - Without a follower, the CEC core sent FEATURE_ABORT to the TV's GIVE_DEVICE_POWER_STATUS: the daemon must answer it.
 - Test recipe for the user: CEC handshake (`cec-ctl -d<N> --audio --feat-source-has-arc-rx`, `cec-ctl -t0 --initiate-arc`; no cec-follower, no manual SAM broadcast), TV sound output = ARC, then `arecord -D hw:CARD=rockchiphdmi0ar,DEV=0 -f S24_LE -r 48000 -c 2 -d 5 x.wav` (or `rockchiphdmi1ar` for TX1). The cec device for HDMI1 is probably /dev/cec1.
 
 ## Product goal and design (user, 2026-12-16)
