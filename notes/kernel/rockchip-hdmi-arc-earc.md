@@ -83,6 +83,18 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - Hints that on-chip eARC isn't supported by Rockchip: the vendor 6.12 tree ships an **ITE IT6621** external eARC RX codec driver (`sound/soc/codecs/it6621/`) and has no on-chip eARC user; the Seeed RK3588 reference note says "Not support eARC, but supports ARC"; the Blade 3 HPD level shifter loads pin 19 (HEAC-).
   - Ideas if it's ever resumed: decode the CMDC packet errors with a scope on pins 14/19; find the IT6621 reference boards; ask Rockchip.
 
+### Automatic ARC in the vendor kernel (2026-12-16)
+
+- Commits on `nyanmisaka-rk-6.1-rkr7.2-fixes` (after the 3 DEBUG ones; the user PRs separately later):
+  - d07f21ba5446a spdifrx: S24_LE only when the IP version is below 0x23123506. RK3588 SPDIF_RX0 reports version `0x00000100`.
+  - 5f413c322922b PHY: `rockchip,hdmi-arc` → sideband ARC init after every HDMI power-on.
+  - c4aa66f7769d2 bridge: `dw_hdmi_qp_arc_start/stop()`; the IRQ thread sets H14BARC on discovery timeout.
+  - 0008452ce6fcd glue: `rockchip,hdmi-arc` on the hdmi node → GRF sel 1 + arc start after PHY on, stop before PHY off. Off switch `/sys/module/rockchipdrm/parameters/hdmi_arc`. Fixed a HIWORD_UPDATE() precedence bug: it doesn't parenthesize its value.
+  - c76c90f43e225 Blade 3 DT opt-ins.
+- Boot result: `ARC: active (legacy HDMI 1.4b ARC)` about 0.26 s after the sideband comes up, sao_sel 1, h14arc 1, with no debugfs writes. Only the CEC handshake (userspace) remains.
+- **CEC pitfall: System Audio Mode ping-pong.** `cec-follower -s` plus my broadcast `--set-system-audio-mode on` sent the TV into an endless on/off loop (184 toggles). That made ARC unstable: arecord overruns, then EIO. With cec-follower killed and only `--initiate-arc`, a 6 s capture was clean. **The daemon must answer the TV's System Audio Mode requests consistently and never fight its state.**
+- Gotcha: `pkill -f <pattern>` inside an `ssh host '...'` command also kills the ssh's own remote shell when the command line contains the pattern (exit 255).
+
 ## Product goal and design (user, 2026-12-16)
 
 - **Goal:** the TV's audio (YouTube, Netflix, ... on the TV itself) plays out of big speakers on a USB sound card attached to an RK3588 board (Blade 3, or later a Meko R58X-Pro, wiring untested, no schematic). The board runs kodi-rockchip-gbm + PulseAudio (system mode) + sendspin in containers (compose or k8s), is always on, and never suspends. HDMI carries video only; Kodi and sendspin play to PulseAudio → USB speakers.
