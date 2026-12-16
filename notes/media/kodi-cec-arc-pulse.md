@@ -86,9 +86,10 @@ Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fix
 | a63d0144e269c | arm64: dts: rockchip: rk3588-mixtile-blade3: DEBUG: HDMI0 ARC capture card | `&spdif_rx0` okay + simple-audio-card **`rockchip-hdmi0-arc`** (spdif_rx0 + `rockchip,dummy-codec`) |
 | d07f21ba5446a | ASoC: rockchip: spdifrx: only offer S24_LE without DAT_JOIN | RK3588 SPDIF_RX0 IP version `0x00000100` (< `SPDIFRX_VER_2312`): **capture format is S24_LE only** |
 | 5f413c322922b | phy: rockchip: samsung-hdptx: bring up the sideband for HDMI ARC | DT `rockchip,hdmi-arc` on the PHY node → ARC sideband init after every HDMI power-on |
-| c4aa66f7769d2 | drm/bridge: dw-hdmi-qp: add legacy ARC receive start/stop | discovery → timeout IRQ → `EARCRX_H14BARC_ACTIVE`. **May be dropped**: see the simplification below |
+| c4aa66f7769d2 | drm/bridge: dw-hdmi-qp: add legacy ARC receive start/stop | discovery → timeout IRQ → `EARCRX_H14BARC_ACTIVE`. **Reverted by 0d206bea04b72** |
 | 0008452ce6fcd | drm/rockchip: dw_hdmi_qp: enable HDMI ARC receive on rockchip,hdmi-arc | GRF `VO1_CON4/7[7:6]=1` (PHY ARC data → SPDIF_RXn), arc start/stop; module param **`rockchipdrm.hdmi_arc`** |
 | c76c90f43e225 | arm64: dts: rockchip: rk3588-mixtile-blade3: enable HDMI0 ARC | `rockchip,hdmi-arc` on `&hdmi0` + `&hdptxphy0` |
+| 0d206bea04b72 | drm/rockchip: dw_hdmi_qp: ARC: drop the eARC controller handling | reverts c4aa66f7769d2 and drops the start/stop calls from the glue: the eARC controller stays idle. ARC = PHY sideband + GRF routing only, ready at PHY power-on |
 
 - **ALSA:** card **`rockchip-hdmi0-arc`**, ALSA id `rockchiphdmi0ar`, card 1 on blade3a (the index can change: use the name/id, eg. `hw:CARD=rockchiphdmi0ar,DEV=0`).
   - Capture only; `S24_LE` only (24-bit right-justified in 32-bit; the upper byte is 0, not sign-extended, which ALSA/PA ignore); 2 ch; rates 8000-192000 advertised. The TV sent 48000.
@@ -103,8 +104,8 @@ Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fix
   - **No ARC signal** (TV off, ARC not initiated, TV output not ARC): reads fail with **`EIO`** after a timeout (`arecord: pcm_read: read error: Input/output error`), and the stream stops. The PulseAudio source will see errors: see "PulseAudio" below.
   - Capture goes through the vendor `rockchip_spdifrx` driver (`sound/soc/rockchip/rockchip_spdifrx.c`), which has its own FS-change / xrun logic. 6.12 has more fixes for it (60a01eeeaa68b cdr count/fifo, 8fc8392266a99 spurious xrun kcontrol, 581a6f3ec5ddf timers → delayed works, cdb007ff0ceeb, d75d18f67bb53, 70d3a43455810). Cherry-pick them if xruns show up in long runs.
 - **Automatic behaviour:**
-  - On every HDMI enable, the kernel brings the ARC receive path up: `ARC: active (legacy HDMI 1.4b ARC)` in dmesg, about 0.26 s after the PHY sideband init; with the simplification, immediately.
-  - On disable (mode change, TV HPD cycle) it logs `ARC: off`, then re-arms. Tested: modetest 4K→1080p→4K, and TV standby→on.
+  - On every HDMI enable (PHY power-on), the kernel brings the ARC receive path up: the PHY logs `debug: sideband init, ARC mode`, and the glue sets the GRF route. Since 0d206bea04b72 there is **no `ARC: active` / `ARC: off` line** any more (that came from the dropped controller code).
+  - Mode changes and TV HPD cycles re-run it (tested with the controller version: modetest 4K→1080p→4K, TV standby→on; re-tested after a fresh boot with the simplified version).
   - **The kernel does NOT do any CEC.** ARC audio only flows after the CEC handshake (TV ↔ Audio System), which the daemon must do.
 - **Off switch:** `/sys/module/rockchipdrm/parameters/hdmi_arc` (bool, default Y), applied at the next HDMI enable. The daemon doesn't need it.
 - **Debug, while the DEBUG commits are in:**
@@ -112,7 +113,8 @@ Kernel tree: `kernel-rk61-fixes/` worktree, branch `nyanmisaka-rk-6.1-rkr7.2-fix
   - `/sys/kernel/debug/dri/0/hdmi0/phy` for the PHY registers (sideband 0x400-0x4a4).
   - **Never `devmem` the HDMI/eARC block** (two SError panics on 2026-12-16).
 - **eARC:** doesn't work and is parked for good: discovery always times out with bad CMDC packets, and the vendor uses an external ITE IT6621 for eARC. **The daemon is ARC-only.** It must never expect eARC.
-- **Planned kernel simplification (OPEN, asked 2026-12-16):** legacy ARC capture works with the eARC controller completely idle (`CMDC_CONTROL=0x10`, h14arc 0): the PHY ARC override + GRF routing are enough. So the bridge's discovery/H14BARC commit may be dropped, and ARC would then be up at PHY power-on with no 0.26 s wait. This doesn't change the daemon's interface.
+- **Kernel simplification: done** (0d206bea04b72, pushed 2026-12-16, on top; the user squashes/cleans up later; the DEBUG commits stay for now). Legacy ARC works with the eARC controller idle (`CMDC_CONTROL=0x10`, h14arc 0).
+- **ARC lives in the HDMI PHY: when the HDMI output is disabled, the PHY powers off and ARC dies.** So **Kodi's display sleep / DPMS ("put display to sleep when idle") must be OFF** (user, 2026-12-16: option (a)). Kodi uses a (black) screensaver, and the daemon turns the TV off over CEC after X minutes of screensaver. TV standby itself is fine: the DRM connector stayed connected and the PHY stayed powered in the test. The alternative (b), keeping the PHY sideband powered while TMDS is off, was rejected as too much PHY work. Put this in the README.
 
 ## Architecture
 
