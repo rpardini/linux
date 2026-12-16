@@ -25,13 +25,25 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
     - **On re-claim we only got LA4: LA5 was taken by blade3a** (PA 2.0.0.0, TV HDMI2): its `/dev/cec0` still holds the Audio System config from the manual cec-ctl test, and it re-claimed LA5 first. The TV then asks blade3a for ARC. **Only one Audio System can exist on a CEC bus (LA5 is its only address).**
     - Fix in the daemon: detect a partial claim, log an error, re-claim every 60 s.
     - Gotcha: an ssh without a tty doesn't SIGHUP the remote process; use `ssh -tt` for board runs (or SIGTERM the PID: the daemon then releases its LAs, checked).
+  - blade3a's leftover config cleared with `cec-ctl -d0 --clear` (user's OK for exactly that command, 2026-12-16 15:54).
+  - **Real run on the reComputer, PHASE 1 DONE (2026-12-16 15:54-15:58; logs `runs/kcap-recomputer-real-20261216-155425.log` and `-155845.log`):**
+    - Start with the TV on: power query → `INITIATE_ARC` → `REPORT_ARC_INITIATED`. The TV then asks SAM status, SADs (AC-3/AAC/DTS/E-AC-3 → we abort), `REQUEST_ARC_INITIATION` (answered again), `SYSTEM_AUDIO_MODE_REQUEST [1.0.0.0]` → we broadcast SAM on, `GIVE_AUDIO_STATUS`.
+    - TV standby → on (once): standby = `mute` UCP, `ACTIVE_SOURCE 0.0.0.0`, `REQUEST_ARC_INITIATION`, `REQUEST_ARC_TERMINATION`, `STANDBY`; two HPD cycles; power-on = full handshake again, **ARC re-initiated, SAM on**.
+    - **4 `SET_SYSTEM_AUDIO_MODE` broadcasts in 4 min, all "on", each answering a TV request: no ping-pong.**
+    - `arecord` 5 s S24_LE from `rockchiphdmi1ar` before and after the TV cycle: complete, sync 1, 48 kHz, peak 0.62/0.67 FS.
+    - **TV remote volume keys arrive at LA5**: `USER_CONTROL_PRESSED` 0x41/0x42/0x43 + RELEASED; we report the volume each time.
+    - **The TV toggles mute (0x43) right before standby and again after power-on.** The toggle model follows it (muted while off, unmuted after). Phase 2: user-mute is TV-driven; don't persist it as sticky.
+    - The TV polls `GIVE_DEVICE_POWER_STATUS` to LA4 and LA5 every 5 s forever, even when answered (MediaTek keepalive?). Harmless.
+    - Fixed after the first run: the startup power query used a CEC_TRANSMIT reply-wait, which held the single tx thread and delayed other answers by up to 2 s. Now the reply comes through the rx path (an event, 1.5 s timeout). Right after a claim the bus is busy (kernel announcements + Fire TV), so the first transmits still take ~0.3-1 s; steady state ~90 ms per reply.
+    - Committed on kodi-rockchip-deb `main`: 856ddd7 (not pushed).
+    - The daemon was left running on the reComputer from `/root/kcap-test` (tmux window `kcap-recomputer-real` here) until the user says otherwise.
 - **New decisions (user, 2026-12-16):**
   - **blade3a is OFF-LIMITS** for this work (it was also moved to TV HDMI2: PA 2.0.0.0 now). **All board tests run on the reComputer** (`root@192.168.66.178`, TX1, `/dev/cec1`, `rockchiphdmi1ar`, host Python 3.13.5, cec-ctl installed), with the user's OK before every run or write.
   - `--dry-run` = exclusive open + claim LA4/LA5 (the kernel core still answers OSD name/PA/vendor/version), log every message and what would be sent, transmit nothing.
   - Remote keys: **daemon → Kodi JSON-RPC** (option 1). No `ALLOW_RC_PASSTHRU`.
   - Env prefix: **`KCAP_`** (final).
 - **Next:**
-  1. Test the CEC core (`--dry-run`, then real) on the **reComputer** (with the user's OK) against the TCL TV.
+  1. ~~Test the CEC core on the reComputer~~ done (see above).
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
   3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
   4. Packaging in kodi-rockchip-deb (`main` branch): Dockerfile, GHA with `trixie-YYYYMMDD-HHMM` tags, compose.
