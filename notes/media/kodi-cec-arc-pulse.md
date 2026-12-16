@@ -56,9 +56,17 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
     - **Edge case (not handled):** the mute model is a toggle. If the user had muted before standby, the TV's two toggles leave it inverted (unmuted while off, muted after power-on). The TV sends `GIVE_AUDIO_STATUS` afterwards, so it knows our state. Revisit if it bites.
   - PA log: only 2 debug-level "Found underrun" lines on the USB sink around load/unload.
   - Committed on kodi-rockchip-deb `main`: 58b767a (not pushed).
+- **Phase 3 (Kodi JSON-RPC) written 2026-12-16, not board-tested yet:** `kodi.py` (raw TCP :9090 client, raw_decode framing, reconnect, one log line per outage), `duties.py` (wake: IMAGE_VIEW_ON → poll power → ACTIVE_SOURCE until the TV confirms with SET_STREAM_PATH/ROUTING_* to our PA, up to N tries; standby after N min of screensaver, directed to LA0, only-if-active-source; TV keys to LA4 → `Input.ButtonEvent` keymap `R1` with Kodi's own CEC mapping (power + volume not forwarded); deck status from Player.* notifications). Kodi (re)start wakes the TV, but the daemon's own first connection doesn't. 54 tests.
+  - The user scaled Kodi up on rk3588ng (2026-12-16 ~16:12): `kodi-gbm` listens on 8080/9090 on the node.
+- **Kodi peripheral_data (read-only look on the reComputer's Kodi, 2026-12-16):**
+  - Files: `application_Keyboard.xml`, `application_Mouse.xml`, **`cec__dev_cec0.xml`**. The name is `cec_` + the adapter's location with `/` → `_`, ie. `cec__dev_cec<N>.xml`.
+  - **Kodi registered only ONE CEC adapter, `/dev/cec0`** (log: "new cec device registered on cec->Linux: CEC Adapter (0000:0000)"), and that is TX0 with no sink on this board. So Kodi's own CEC never touched cec1 (the TV port) here, and it didn't collide with the daemon's exclusive hold.
+  - Contents: `<setting id="enabled" value="1"/>` among ~27 settings (`device_type` 36051, `cec_hdmi_port` 3, `physical_address` 3000, `wake_devices` 36037, `standby_devices` 231, `cec_standby_screensaver` 0, `cec_wake_screensaver` 1, ...).
+  - **For option B:** the initContainer must set `enabled` in **every** `userdata/peripheral_data/cec_*.xml`, and create `cec__dev_cec<N>.xml` (with just the `enabled` setting; Kodi fills in defaults, CHECK) for each `/dev/cec<N>` on the node when it's missing, because which adapter Kodi picks depends on the board.
 - **Next:**
   1. ~~Test the CEC core on the reComputer~~ done (see above).
   2. ~~PulseAudio~~ done (see above).
+  3. Board-test phase 3 against the running Kodi.
   2. Add PulseAudio (loopback + ARC volume + mute-when-active-source).
   3. Add Kodi JSON-RPC (wake/HDMI3, standby after screensaver, remote keys).
   4. Packaging in kodi-rockchip-deb (`main` branch): Dockerfile, GHA with `trixie-YYYYMMDD-HHMM` tags, compose.
