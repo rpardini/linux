@@ -48,3 +48,8 @@ le-media-kodi-vdec/mpp	mpp-nyanmisaka	https://github.com/nyanmisaka/mpp.git	y
 le-media-kodi-vdec/mpp	mpp-upstream	https://github.com/rockchip-linux/mpp.git	y
 le-media-kodi-vdec/mpp	mpp-armsurvivors	git@github.com:armsurvivors/mpp.git	y
 le-media-kodi-vdec/ffmpeg	ffmpeg-nyanmisaka	https://github.com/nyanmisaka/ffmpeg-rockchip.git	y
+# kaiT2en-armbian/*: T2 Mac (Intel + Apple T2) userspace/kernel bits from github.com/kaiT2en, reference for Armbian BOARD=mac-x86-t2
+kaiT2en-armbian/KaiT2en-Fedora	kait2en-upstream	https://github.com/kaiT2en/KaiT2en-Fedora.git	y
+kaiT2en-armbian/KaiT2en-Arch	kait2en-upstream	https://github.com/kaiT2en/KaiT2en-Arch.git	y
+kaiT2en-armbian/KaiT2en-NixOS	kait2en-upstream	https://github.com/kaiT2en/KaiT2en-NixOS.git	y
+kaiT2en-armbian/kait2en.github.io	kait2en-upstream	https://github.com/kaiT2en/kait2en.github.io.git	y
