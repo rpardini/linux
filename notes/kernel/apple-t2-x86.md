@@ -140,6 +140,9 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
     255-byte HCI reply takes 0.76 ms longer than a 10-byte one (115200 would be 21 ms).
   - bluez installed on the Mac: LE scan finds 9 devices. Pairing and audio not tested (no device at hand).
   - KaiT2en's wireless 0002 (ACL priority, audio) and 0012 (LE reconnect) are already in our kernel.
+- Decided 2026-12-17: bluez in the image (committed); no PipeWire on the CLI image, the user builds a desktop image
+  later for full tests (Bluetooth audio, sound, touch bar); the false baudrate error stays as it is.
+- NEXT: the user reboots the Mac (normal entry); then check that Wi-Fi comes up by itself. After that, wait for the user.
 - The user reboots the Mac (Option key needed), never us. Read-only mounts of its internal disk are OK.
 - Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
