@@ -106,7 +106,8 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
     (`EFI/BOOT/kait2en/kait2en-wifi-initramfs.img`). Never ship it; the plan is to take it from the macOS partition.
 - Image tested in QEMU (OVMF, USB disk, emulated FTDI): menu, `extra`, serial root shell, `/boot/efi`, no failed units.
   Written to the SSD 2026-12-17 (streamed over ssh to the x13s, not verified on purpose).
-- armbian-build changes are uncommitted until the user OKs.
+- Committed on armbian-build `extensions` 2026-12-17, 5 commits (`uefi-x86-apple-t2: patches.local: …` to
+  `apple-t2-x86: GRUB: …`).
 - NEXT: user boots it on the Mac. Normal entry first, then the debug ones.
 - Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
