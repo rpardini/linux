@@ -57,9 +57,14 @@ Contract, by hook:
   `custom_apt_repo`).
 - Only present when at least one of those hooks is implemented: every existing rootfs keeps its version (no global
   rebuild upstream). Also in `artifact_input_variables` (config dump shows it).
-- Open: values coming from outside the bodies (a `${X:-default}` set on the cmdline or in userpatches) and file
-  contents (key files, package-list files) are not in the bodies. Proposal for values: the core diffs `declare -p`
-  around `rootfs_declare` and hashes the variables it set, automatically (no extension calls).
+- Values from outside the bodies (a `${X:-default}` set on the cmdline or in userpatches): decided (user, 2026-12-18),
+  automatic. The core diffs `declare -p` before/after calling `rootfs_declare` (all implementations, in order) and
+  hashes every variable it created or changed (scalars, arrays, assoc; sorted `declare -p` lines). No extension calls.
+  Variables the core itself changes while calling hooks (bookkeeping) are excluded by name.
+- File contents: decided (user, 2026-12-18), declared via a helper called in `rootfs_declare`, eg.
+  `rootfs_hash_files <path...>` (sha256 of each file's content, plus its path relative to the extension/`SRC`; a
+  directory = all files in it, sorted). A declared file that's missing is an error. Typical: key files, package-list
+  files, config files copied into the rootfs.
 
 ### Repo helper (optional; shape to be decided)
 
@@ -94,7 +99,6 @@ Contract, by hook:
 
 1. Hook names; a fourth hook (`rootfs_pre_install`) yes/no.
 2. Hook bodies only vs. warning when a hook calls a function defined by an extension (not hashed).
-2b. Outside values and file contents (see Hashing): automatic `declare -p` diff of `rootfs_declare`? Files?
 3. Placement and names of the image options; `full-upgrade` vs `upgrade`.
 4. Repo helper shape (declarative call vs. plain hook); keys: file and/or URL+fingerprint.
 5. Cache name: (a), (b) or (c).
