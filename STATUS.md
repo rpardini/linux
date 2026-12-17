@@ -145,7 +145,7 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 | KA4 | `armbian-tree/sc8280xp-7.3-20261104-x13s` | K19 + claude notes |
 | KA5 | `armbian-tree/meson64-7.2-20260923-t95z` | K20, K22 |
 | KA6 | `armbian-tree/rk3576-npu-v17-v7.4-rc4` (worktree `kernel-rk3576-npu`) | v7.4-rc4 + Lausen GPU domain supply + Jiaxing Hu's rocket v17 5–12 rebased (1–4 landed in rc4); source of armbian `rockchip64-7.4/rk3576-npu-v17-rocket-rebased-fixed.patch`; notes [`notes/kernel/rk3576-npu.md`](notes/kernel/rk3576-npu.md) |
-| KA7 | armbian-build `extensions` (no topic branch; slug `kaiT2en-armbian`) | wip: Apple T2 Macs (`BOARD=apple-t2-x86`, `LINUXFAMILY=x86-t2`, `BRANCH=fedora`) following KaiT2en-Fedora + Fedora dist-git via a lock + sync/bump; notes [`notes/kernel/apple-t2-x86.md`](notes/kernel/apple-t2-x86.md) |
+| KA7 | armbian-build `extensions` (no topic branch; slug `kaiT2en-armbian`) | wip: Apple T2 Macs (`BOARD=apple-t2-x86`, `LINUXFAMILY=x86-t2`, `BRANCH=fedora`) following KaiT2en-Fedora + Fedora dist-git via a lock + sync/bump; boots on the MacBookPro16,1 (Wi-Fi, both GPUs, external monitor), next: desktop image for audio/Touch Bar/suspend; notes [`notes/kernel/apple-t2-x86.md`](notes/kernel/apple-t2-x86.md) |
 
 ## Rockchip vendor 6.1 (RK; rkr7.2 / rkr5.1) → armbian/linux-rockchip
 
