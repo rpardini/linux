@@ -156,6 +156,10 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   later for full tests (Bluetooth audio, sound, touch bar); the false baudrate error stays as it is.
 - NEXT: the user reboots the Mac (normal entry); then check that Wi-Fi comes up by itself. After that, wait for the user.
 - The user reboots the Mac (Option key needed), never us. Read-only mounts of its internal disk are OK.
-- Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
+- `softdep amdgpu pre: t2gmux` (2026-12-17, committed, installed on the Mac): extracted by the sync to `modprobe.conf`,
+  shipped in the kernel package. The order was right in all boots before it too (~6 s apart).
+- A sync resets the kernel tree, so the next build recompiles all patched files (~5 min); later ones are fast. The user
+  wants `kernel-preserve-mtimes` left alone.
+- The user doesn't want to report the brcmfmac AWDL Oops for now, and no push yet.
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
   user talks to KaiT2en about a T2 profile fragment file.
