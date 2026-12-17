@@ -140,6 +140,14 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
     255-byte HCI reply takes 0.76 ms longer than a 10-byte one (115200 would be 21 ms).
   - bluez installed on the Mac: LE scan finds 9 devices. Pairing and audio not tested (no device at hand).
   - KaiT2en's wireless 0002 (ACL priority, audio) and 0012 (LE reconnect) are already in our kernel.
+- Firmware trim (2026-12-17, committed): T2 family only, image only; 6.6 -> 4.4 GB; no `firmware-sof-signed`. Generic
+  UEFI must ALWAYS stay untouched by T2 work (user).
+- Text console larger than the panel (2026-12-17): i915 re-uses Apple's 3584x2240 framebuffer, the panel is 3072x1920:
+  140 rows, 120 visible. Fix: `patches.local/0003`, from
+  https://lore.kernel.org/r/e1823bda-ff83-4e9e-8e81-b2d0ea5c05ac@gmail.com (no human review yet). Not tested yet.
+  `Tested-by` draft (only after a good test; the user sends): [`apple-t2-i915-fbdev-tested-by.txt`](apple-t2-i915-fbdev-tested-by.txt)
+- Console font too small: wanted automatic, no kernel patch. Design being discussed (kernel's own choice with
+  `FONT_TER16x32` + console-setup left alone).
 - Decided 2026-12-17: bluez in the image (committed); no PipeWire on the CLI image, the user builds a desktop image
   later for full tests (Bluetooth audio, sound, touch bar); the false baudrate error stays as it is.
 - NEXT: the user reboots the Mac (normal entry); then check that Wi-Fi comes up by itself. After that, wait for the user.
