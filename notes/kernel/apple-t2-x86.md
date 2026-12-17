@@ -84,7 +84,30 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
     `lan` (bridge, .19) and Wi-Fi (.144) share the /24: ARP flux sent inbound traffic over Wi-Fi; fixed for the
     session with `arp_ignore=1`/`arp_announce=2` + a gratuitous ARP from `lan` (python raw socket, no arping);
     not persistent.
-- NEXT (tests planned 2026-12-18): user boots it on the MacBookPro16,1 (Secure Boot "No Security" + external boot allowed; Option key →
-  "EFI Boot"); check keyboard, trackpad, Touch Bar, Wi-Fi, audio by asking.
+- First boots on the MacBookPro16,1 (2026-12-17) looked like an `amdgpu` hang; the SSD's journal says otherwise:
+  `amdgpu` and `i915` initialize fine, the kernel lives on until power-off. Two other bugs:
+  - Fedora's `CONFIG_MODPROBE_PATH="/usr/bin/modprobe"` (merged sbin) does not exist on Debian: no module loading on
+    demand, so no `vfat`, `/boot/efi` fails, emergency mode (root is locked: no shell). Fixed in the Armbian fragment.
+  - No Apple Wi-Fi firmware (`brcm/brcmfmac4364b3-pcie.bin`, not in linux-firmware): KaiT2en's AWDL patch cancels works
+    that were never initialized, Oops with RTNL held, networking dead. Fixed by `patches.local/0002` (ours, untested on
+    the Mac). The WARNING just before it: `patches.local/0001`, Vitor Soares
+    https://lore.kernel.org/r/20261020203916.381637-2-ivitro@gmail.com (in the 7.3 stable-rc of 2026-12-16).
+  - AWDL v4 on the list has the same bug, not reported by anybody (checked 2026-12-17); Arend acked 3/6 on 2026-12-16:
+    https://lore.kernel.org/r/20261208122902.176043-1-dev@deq.rocks . Reporting it to KaiT2en / the list is the user's.
+  - Seen in the code, not tested: `awdl->detached` is never cleared, so AWDL may stay dead after a bus reset.
+- `patches.local/` (new): own fixes on top of KaiT2en's runtime sets; the sync keeps them and drops them from
+  `series.conf` once the kernel or KaiT2en has them.
+- GRUB (board file): menu always shown, 15 s. Ctrl-X/F10 don't reach GRUB on these Macs, so: `c`,
+  `set extra="foo=1 bar"`, Enter, Esc, pick an entry. Debug entries: verbose; no amdgpu (`modprobe.blacklist=`, so
+  `modprobe amdgpu` by hand works); USB serial console; both. They give a root shell without password.
+  - No serial gadget: the Mac has 3 xHCI hosts and no device controller. Serial = USB adapter on the Mac
+    (FTDI/CP210x/CH341/PL2303, built in), `ttyUSB0` 115200 8N1.
+  - The x13s has the KaiT2en boot partition backup with this Mac's Wi-Fi firmware
+    (`EFI/BOOT/kait2en/kait2en-wifi-initramfs.img`). Never ship it; the plan is to take it from the macOS partition.
+- Image tested in QEMU (OVMF, USB disk, emulated FTDI): menu, `extra`, serial root shell, `/boot/efi`, no failed units.
+  Written to the SSD 2026-12-17 (streamed over ssh to the x13s, not verified on purpose).
+- armbian-build changes are uncommitted until the user OKs.
+- NEXT: user boots it on the Mac. Normal entry first, then the debug ones.
+- Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
   user talks to KaiT2en about a T2 profile fragment file.
