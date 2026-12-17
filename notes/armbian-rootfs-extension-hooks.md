@@ -22,7 +22,6 @@ upstream. Nothing implemented. Open questions at the end.
 - The tarball keeps `/etc/apt/sources.list.d` and the keyrings. `image-early` rewrites only `debian.sources` /
   `armbian.sources` and calls `custom_apt_repo` again. The image's only `apt-get update` is late, errors not fatal.
 - Images never `apt upgrade`: they ship the cached rootfs (up to a month old: `YYYYMM` in the version).
-- Precedent: kernel config hooks run once at version time with no `.config`, filling `kernel_config_modifying_hashes`.
 
 ## Proposal
 
@@ -30,15 +29,15 @@ upstream. Nothing implemented. Open questions at the end.
 
 | Hook | When | Chroot | Runs on cache hit | Purpose |
 |---|---|---|---|---|
-| `rootfs_declare` | config time, while computing the rootfs version (also `CONFIG_DEFS_ONLY`, json-info) | no | yes | set the variables the other hooks use; call helpers that record hash inputs |
+| `rootfs_declare` | config time, while computing the rootfs version (also `CONFIG_DEFS_ONLY`, json-info) | no | yes | the common variable-setting hook: sets the variables the other hooks use |
 | `rootfs_apt_sources` | after `add_apt_sources`, before the build's `apt update`; again at `image-early` after the cache is extracted | yes | yes (image run) | write the extension's `.sources` + keyring |
 | `rootfs_pre_install` | before the main package install | yes | no | debconf preseed, diverts, files packages need at install time |
 | `rootfs_customize` | after the main install (and after configng's desktop install), before `apt clean` and the tarball | yes | no | anything: packages from the extension's repos, files, units, users' skel, debconf |
 
 Contract, by hook:
 
-- `rootfs_declare`: no side effects. Only `declare -g` of variables, `add_packages_to_rootfs` / `remove_packages`, and the
-  recording helpers below. No network, no chroot, no files written. It runs on every build, cache hit or not.
+- `rootfs_declare`: no side effects. Only `declare -g` of variables and `add_packages_to_rootfs` / `remove_packages`.
+  No network, no chroot, no files written. It runs on every build, cache hit or not.
 - The other three read only what `rootfs_declare` set (plus core variables already in the version: `RELEASE`, `ARCH`,
   ...). Logic that affects the rootfs lives in their bodies. Bodies of helper functions they call are not hashed: the
   contract says so, and the docs say to move such logic into the hook bodies or into data declared in `rootfs_declare`.
@@ -52,20 +51,21 @@ Contract, by hook:
 
 ### Hashing
 
+- User, 2026-12-18: hash the hooks, no `kernel_config_modifying_hashes`-style recording by extensions.
 - New version segment `-R<hash>`: sha256 of the bodies of all `rootfs_declare`, `rootfs_apt_sources`,
   `rootfs_pre_install`, `rootfs_customize` implementations (as `dump_extension_method_sources_functions` does for
-  `custom_apt_repo`) + the recorded inputs (sorted `name=value` lines).
+  `custom_apt_repo`).
 - Only present when at least one of those hooks is implemented: every existing rootfs keeps its version (no global
-  rebuild upstream). The list also goes into `artifact_input_variables` (config dump shows it).
-- Recording helpers for `rootfs_declare`: `rootfs_hash_var <VAR...>` (name=value of variables set from outside the
-  bodies: userpatches, cmdline), `rootfs_hash_file <path...>` (content hash: keyrings, package list files, configs
-  copied in). Variables the hook sets as literals are already in its body.
+  rebuild upstream). Also in `artifact_input_variables` (config dump shows it).
+- Open: values coming from outside the bodies (a `${X:-default}` set on the cmdline or in userpatches) and file
+  contents (key files, package-list files) are not in the bodies. Proposal for values: the core diffs `declare -p`
+  around `rootfs_declare` and hashes the variables it set, automatically (no extension calls).
 
 ### Repo helper (optional; shape to be decided)
 
 - `rootfs_add_apt_source name=… uris=… suites=… components=… [architectures=…] key-file=<path> | key-url=<url>
-  key-fingerprint=<fpr>`, called in `rootfs_declare`. It records itself (all args, key file content or fingerprint)
-  and a core `rootfs_apt_sources` implementation writes the files in both phases. The key URL is downloaded in the
+  key-fingerprint=<fpr>`, called in `rootfs_declare` (its args are in that body, so hashed) and a core
+  `rootfs_apt_sources` implementation writes the files in both phases. The key URL is downloaded in the
   chroot phase only, checked against the fingerprint.
 - Hand-written `rootfs_apt_sources` hooks keep working for odd cases.
 
@@ -85,7 +85,7 @@ Contract, by hook:
 
 ### desktop-simple-kde on top (sketch)
 
-- `rootfs_declare`: package lists (common + small trixie/forky deltas), browser choice variable (`rootfs_hash_var`),
+- `rootfs_declare`: package lists (common + small trixie/forky deltas), browser choice variable,
   Chrome repo through the helper when chosen.
 - `rootfs_pre_install`: debconf for the display manager. `rootfs_customize`: login manager, Wayland session, defaults.
 - No `BUILD_DESKTOP`: it's a CLI build plus the extension, so configng never runs.
@@ -94,6 +94,7 @@ Contract, by hook:
 
 1. Hook names; a fourth hook (`rootfs_pre_install`) yes/no.
 2. Hook bodies only vs. warning when a hook calls a function defined by an extension (not hashed).
+2b. Outside values and file contents (see Hashing): automatic `declare -p` diff of `rootfs_declare`? Files?
 3. Placement and names of the image options; `full-upgrade` vs `upgrade`.
 4. Repo helper shape (declarative call vs. plain hook); keys: file and/or URL+fingerprint.
 5. Cache name: (a), (b) or (c).
