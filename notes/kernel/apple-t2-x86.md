@@ -132,8 +132,13 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 - Bluetooth on the MBP16,1 (BCM4364B3 on UART, `hci_uart_bcm`): no firmware needed, it runs its built-in one.
   - Do NOT load macOS's `BCM4364B3-MiniDriver-uart.hex` / `-Updater.hex` as `.hcd`: one user report of an unusable
     adapter (https://github.com/omacom/omarchy/issues/10119); they look like a flash updater (our guess).
-  - Open: `failed to write update baudrate (-16)`: the chip refuses the higher UART speed, so probably 115200 baud:
-    slow files, stuttering audio. Reported 2022, no fix: https://lkml.iu.edu/hypermail/linux/kernel/2201.1/03489.html
+  - `failed to write update baudrate (-16)` is harmless here: the link already runs at 3 Mbaud. As Marcel Holtmann
+    guessed in 2022 (https://lkml.iu.edu/hypermail/linux/kernel/2201.1/03489.html), ACPI has the speed and the chip
+    starts with it: `BLTH` `_DSM` `"baud"` = 0x2DC6C0 = 3000000 -> `init_speed`. Without a reset GPIO `hci_bcm` sets
+    `oper_speed = init_speed` and asks the chip for the speed it already has; the chip refuses; the driver goes on.
+    The `115200` in `_CRS` (`UartSerialBusV2`) is for other OSes. Measured: UART clock 48 MHz (16 x 3 M), and a
+    255-byte HCI reply takes 0.76 ms longer than a 10-byte one (115200 would be 21 ms).
+  - bluez installed on the Mac: LE scan finds 9 devices. Pairing and audio not tested (no device at hand).
   - KaiT2en's wireless 0002 (ACL priority, audio) and 0012 (LE reconnect) are already in our kernel.
 - The user reboots the Mac (Option key needed), never us. Read-only mounts of its internal disk are OK.
 - Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
