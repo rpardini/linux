@@ -39,13 +39,13 @@ Contract, by hook:
 - `rootfs_declare`: no side effects. Only `declare -g` of variables and `add_packages_to_rootfs` / `remove_packages`.
   No network, no chroot, no files written. It runs on every build, cache hit or not.
 - The other three read only what `rootfs_declare` set (plus core variables already in the version: `RELEASE`, `ARCH`,
-  ...). Logic that affects the rootfs lives in their bodies. Bodies of helper functions they call are not hashed: the
-  contract says so, and the docs say to move such logic into the hook bodies or into data declared in `rootfs_declare`.
+  ...). Logic that affects the rootfs lives in their bodies. Functions they call are hashed only when declared with
+  `rootfs_hash_functions` (below).
 - `rootfs_apt_sources` is idempotent and writes the whole state: it runs twice per cached image (rootfs build once,
   every image). `ROOTFS_HOOK_PHASE=rootfs|image` says which; most implementations ignore it. The image run keeps a cached
   rootfs and a fresh one identical, and checks that the repo still works (with the strict update below).
-- Files: deb822 `/etc/apt/sources.list.d/<name>.sources` + `/usr/share/keyrings/<name>.gpg` (Signed-By). They stay in
-  the image; nothing in core removes them. `image-late` does not touch them.
+- Files: deb822 `/etc/apt/sources.list.d/<name>.sources` (key inline in `Signed-By`, or `/usr/share/keyrings/<name>.gpg`).
+  They stay in the image; nothing in core removes them. `image-late` does not touch them.
 - The Armbian repo may or may not be enabled during these hooks (`SKIP_ARMBIAN_REPO`, configng desktops): never needed.
 - The local apt cache is mounted during the chroot hooks, as in `customize_image`.
 
@@ -61,32 +61,74 @@ Contract, by hook:
   automatic. The core diffs `declare -p` before/after calling `rootfs_declare` (all implementations, in order) and
   hashes every variable it created or changed (scalars, arrays, assoc; sorted `declare -p` lines). No extension calls.
   Variables the core itself changes while calling hooks (bookkeeping) are excluded by name.
-- File contents: decided (user, 2026-12-18), declared via a helper called in `rootfs_declare`, eg.
-  `rootfs_hash_files <path...>` (sha256 of each file's content, plus its path relative to the extension/`SRC`; a
-  directory = all files in it, sorted). A declared file that's missing is an error. Typical: key files, package-list
-  files, config files copied into the rootfs.
+- Prefer heredocs to files (user, 2026-12-18): data inline in hook bodies (package lists, deb822 stanzas, armored
+  keys, config snippets) is hashed for free. Files only where a heredoc makes no sense (binary, big).
+- Helpers, called in `rootfs_declare`; each one only stores into core globals, so the `declare -p` diff hashes what
+  they store, no separate mechanism:
+  - `rootfs_hash_files <path...>`: stores sha256 + path relative to `SRC` (a directory = its files, sorted). A missing
+    file is an error.
+  - `rootfs_hash_functions <fn...>`: stores `declare -f` of functions the hooks call (extension helpers).
+    Undefined function = error.
 
-### Repo helper (optional; shape to be decided)
+### Repo helper (shape proposed, to confirm)
 
-- `rootfs_add_apt_source name=… uris=… suites=… components=… [architectures=…] key-file=<path> | key-url=<url>
-  key-fingerprint=<fpr>`, called in `rootfs_declare` (its args are in that body, so hashed) and a core
-  `rootfs_apt_sources` implementation writes the files in both phases. The key URL is downloaded in the
-  chroot phase only, checked against the fingerprint.
+User, 2026-12-18: a helper, but no long positional lists. Proposal: the stanza is deb822 itself (apt's own format, no
+parameters to invent), the key is a second helper with two forms. Both called in `rootfs_declare`; they store into
+core assoc arrays (hashed by the diff); a core `rootfs_apt_sources` implementation writes the files in both phases.
+
+```bash
+function rootfs_declare__desktop_simple_kde() {
+	declare -g DSK_BROWSER="${DSK_BROWSER:-chromium}" # chromium | google-chrome | none
+	add_packages_to_rootfs plasma-desktop plasma-workspace kwin-wayland ...
+	[[ "${DSK_BROWSER}" == "google-chrome" ]] || return 0
+
+	rootfs_apt_source google-chrome <<- SOURCES   # unquoted: ${ARCH} etc. expand; Signed-By added by core
+		Types: deb
+		URIs: https://dl.google.com/linux/chrome/deb/
+		Suites: stable
+		Components: main
+		Architectures: ${ARCH}
+	SOURCES
+
+	# key, form 1: armored key inline (hashed as part of this body), goes into Signed-By inline
+	rootfs_apt_key google-chrome <<- 'KEY'
+		-----BEGIN PGP PUBLIC KEY BLOCK-----
+		...
+	KEY
+	# key, form 2: downloaded in the chroot phase, checked against the fingerprint(s); one-shot env vars
+	# APT_KEY_URL=https://dl.google.com/linux/linux_signing_key.pub APT_KEY_FINGERPRINT=EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796 \
+	#	rootfs_apt_key google-chrome
+
+	add_packages_to_rootfs_from_source google-chrome google-chrome-stable # installed after the source exists (rootfs_customize stage)
+}
+```
+
+- `rootfs_apt_source <name>` reads the stanza from stdin; `Signed-By` is added by the core from `rootfs_apt_key <name>`
+  (inline armored key: apt >= 2.3.10, so trixie/forky/bookworm/jammy+). A stanza with its own `Signed-By` is kept as is.
+- Packages from such a source can't go into `AGGREGATED_PACKAGES_ROOTFS` (installed before the hook writes the source).
+  So a second list, eg. `add_packages_to_rootfs_from_source <name> <pkg...>`, installed by the core right after the
+  main install, in the `rootfs_customize` stage; hashed by the diff like the rest.
+- Alternative considered: one-shot env vars for everything (`APT_URIS=… APT_SUITES=… rootfs_apt_source name`). Kept only
+  for the key download (two values), since deb822 already names every field.
 - Hand-written `rootfs_apt_sources` hooks keep working for odd cases.
+- Chrome caveat for later: its package adds its own `/etc/apt/sources.list.d/google-chrome.list` (cron/postinst)
+  unless told not to; two entries with different `Signed-By` break apt. The extension has to handle that.
 
 ### Image side (optional, off by default)
 
-- `IMAGE_APT_UPDATE_STRICT=yes` (name TBD): right after `image-early` sources (core + `rootfs_apt_sources`), one
+- `IMAGE_APT_UPDATE_STRICT=yes` (name OK'd): right after `image-early` sources (core + `rootfs_apt_sources`), one
   `apt-get update -o APT::Update::Error-Mode=any`: a dead or unsigned repo fails the build. Settable from cmdline or
   userpatches config, like any variable.
-- `IMAGE_APT_UPGRADE=yes` (name TBD): `apt-get full-upgrade` once in the image, with the same sources, before the
+- `IMAGE_APT_UPGRADE=yes` (name OK'd): `apt-get full-upgrade` once in the image, with the same sources, before the
   kernel/BSP/board packages are installed. Implies the strict update (or a normal one). Doesn't change the rootfs version.
 
 ### Cache name
 
-- Options: (a) automatic: one `-<suffix>` per extension implementing a `rootfs_*` hook, taken from the function name
-  after `__` (eg. `rootfs_declare__desktop_simple_kde`), sorted; (b) a helper `rootfs_cache_name_suffix <x>` in
-  `rootfs_declare`; (c) `EXTRA_ROOTFS_NAME` by hand, as today. Not decided.
+- Decided (user, 2026-12-18): automatic, one `-<suffix>` per extension implementing a `rootfs_*` hook, from the function
+  name after `__` (eg. `rootfs_declare__desktop_simple_kde` → `-desktop_simple_kde`, deduplicated, sorted), with an
+  opt-out; `EXTRA_ROOTFS_NAME` by hand keeps working (appended as today).
+- Opt-out proposal: `ROOTFS_AUTO_NAME=no` (global, eg. userpatches) and per extension
+  `ROOTFS_AUTO_NAME_SKIP+=(desktop_simple_kde)` set in its `rootfs_declare`; then it can set `EXTRA_ROOTFS_NAME`.
 
 ### desktop-simple-kde on top (sketch)
 
@@ -95,10 +137,13 @@ Contract, by hook:
 - `rootfs_pre_install`: debconf for the display manager. `rootfs_customize`: login manager, Wayland session, defaults.
 - No `BUILD_DESKTOP`: it's a CLI build plus the extension, so configng never runs.
 
+## Decided so far (user, 2026-12-18)
+
+- Hook names as in the table, incl. `rootfs_pre_install`. Image option names; `full-upgrade`, early.
+- Hash hook bodies + auto `declare -p` diff of `rootfs_declare`; files and functions via helpers; heredocs over files.
+- Cache name automatic with opt-out; `EXTRA_ROOTFS_NAME` keeps working.
+
 ## Open questions
 
-1. Hook names; a fourth hook (`rootfs_pre_install`) yes/no.
-2. Hook bodies only vs. warning when a hook calls a function defined by an extension (not hashed).
-3. Placement and names of the image options; `full-upgrade` vs `upgrade`.
-4. Repo helper shape (declarative call vs. plain hook); keys: file and/or URL+fingerprint.
-5. Cache name: (a), (b) or (c).
+1. Repo helper: deb822-heredoc + key helper (above)? `add_packages_to_rootfs_from_source`?
+2. Cache name opt-out shape.
