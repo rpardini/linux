@@ -126,7 +126,15 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   - Into `/lib/firmware/updates/brcm`. Tested on the Mac without a reboot (new `apfs.ko` + tool from `/run`): macOS
     26.7.3, Wi-Fi up as `wlp5s0`, scan finds networks; files identical to what KaiT2en installed in the Fedora there.
 - GRUB debug entries are now 8: {verbose, no amdgpu, no Wi-Fi, both} x {screen, USB serial}.
-- Third image built with all this, not written to the SSD yet. armbian-build changes uncommitted.
+- Committed on `extensions` 2026-12-17 (3 commits: APFS sync, the tool, no Wi-Fi entries). Installed on the running
+  Mac as packages + the new `/etc/grub.d/11_armbian-apple-t2-debug` (not packaged: board config writes it into the
+  image only), waiting for the user's reboot. No new image on the SSD.
+- Bluetooth on the MBP16,1 (BCM4364B3 on UART, `hci_uart_bcm`): no firmware needed, it runs its built-in one.
+  - Do NOT load macOS's `BCM4364B3-MiniDriver-uart.hex` / `-Updater.hex` as `.hcd`: one user report of an unusable
+    adapter (https://github.com/omacom/omarchy/issues/10119); they look like a flash updater (our guess).
+  - Open: `failed to write update baudrate (-16)`: the chip refuses the higher UART speed, so probably 115200 baud:
+    slow files, stuttering audio. Reported 2022, no fix: https://lkml.iu.edu/hypermail/linux/kernel/2201.1/03489.html
+  - KaiT2en's wireless 0002 (ACL priority, audio) and 0012 (LE reconnect) are already in our kernel.
 - The user reboots the Mac (Option key needed), never us. Read-only mounts of its internal disk are OK.
 - Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
