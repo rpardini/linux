@@ -117,7 +117,17 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
     `02:00.0` are `on`), cause unknown; two `Fence fallback timer expired on ring sdma0` at each amdgpu probe (~1 s);
     Bluetooth works without its patch file (`brcm/BCM.hcd`); no UCM profile for the T2 audio.
   - Internal NVMe: macOS (APFS) plus a Fedora (btrfs). Don't touch.
-- NEXT: ask the user (hands-on checks, what to do first).
+- Normal GRUB entry boots too; no failed units once the c-i server was back. CLI image, looks good (user).
+- `armbian-apple-firmware` (2026-12-17; family code, shipped in the BSP, always run by hand, no hints, no download):
+  - The macOS System volume (macOS 11+) is sealed, not encrypted; only Data is. So no password, FileVault or not.
+  - APFS driver: KaiT2en's `third-party/linux-apfs-rw`, imported by the sync like its modules (same lock).
+  - Board from ACPI (`module-instance`, `bali` on the MBP16,1), all its antenna/module variants, the driver picks;
+    unknown board: all boards of the chip. BCM4377 Bluetooth as KaiT2en does, untested (no such Mac).
+  - Into `/lib/firmware/updates/brcm`. Tested on the Mac without a reboot (new `apfs.ko` + tool from `/run`): macOS
+    26.7.3, Wi-Fi up as `wlp5s0`, scan finds networks; files identical to what KaiT2en installed in the Fedora there.
+- GRUB debug entries are now 8: {verbose, no amdgpu, no Wi-Fi, both} x {screen, USB serial}.
+- Third image built with all this, not written to the SSD yet. armbian-build changes uncommitted.
+- The user reboots the Mac (Option key needed), never us. Read-only mounts of its internal disk are OK.
 - Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
   user talks to KaiT2en about a T2 profile fragment file.
