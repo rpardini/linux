@@ -50,6 +50,30 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 - Daily bump job (same code path) opens PRs; the user will run it on self-hosted runners.
   Talking to KaiT2en (org repo, fragment file) is the user's job.
 
+## Implementation (2026-12-17, armbian-build `extensions`, uncommitted until the user OKs)
+
+- `config/sources/families/uefi-x86-apple-t2.conf` (all logic), `config/boards/apple-t2-x86.conf` (cmdline),
+  generated `patch/kernel/archive/uefi-x86-t2-fedora/` (`kait2en.lock`, `series.conf`, `patches.runtime/<set>/`,
+  `patches.modules/`, `patches.armbian/kait2en-glue.patch`, `t2-profile.config`, `kernel-args.conf`),
+  `config/kernel/linux-uefi-x86-t2-fedora.config`.
+- First lock: Fedora f45 `7.3.9-300` (dist-git `1d0e057d3a1d`) → `tag:v7.3.9`; KaiT2en `1cda9f9dd576` (2026-12-14).
+  43 runtime patches kept, 1 refreshed (i915-0003: 7.3.9 added `QUIRK_ENABLE_DPCD_BACKLIGHT` next to its hunk;
+  KaiT2en applies with `patch --fuzz=3`, the sync does the same and writes a refreshed patch), 0 dropped.
+- Lessons baked into the code:
+  - series.conf entries must live in subdirs (Armbian also applies loose top-level `*.patch` → applied twice).
+  - Module commit bodies must not start a line with "From " (mbox split).
+  - KaiT2en runtime patches have no mbox `From ` line / `Date:` (some no `From:`): wrapped as proper mails, dated
+    from KaiT2en git, else Armbian's parser makes them `From: None`, date = now (not reproducible).
+  - `GIT_ARCHEOLOGY=no` in the family (user's idea): archeology would pull authors from armbian-build history.
+  - Extractor accepts only known `build.sh` conditions (`.prepared` = true, stale-tree repair = false).
+- Verified: rewrite twice from the lock = byte-identical; `rewrite-kernel-config` OK (4571 lines, T2 symbols =m);
+  kernel built (`linux-image-fedora-x86-t2` 7.3.9, all 18 kait2en modules incl. t2-ave/t2-sidecar, D0000);
+  kernel artifact versions of uefi-x86 edge/current and mekotronics-r58x-pro edge identical with/without the change.
+
 ## Resume here
 
-- Implementation not started yet.
+- User to OK the two armbian-build commits (family+board; generated import).
+- Then image build (`./compile.sh rpardini-generic build BOARD=apple-t2-x86 BRANCH=fedora RELEASE=trixie`) and
+  boot test on the MacBookPro16,1 (keyboard, trackpad, Wi-Fi, audio, by asking).
+- Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
+  user talks to KaiT2en about a T2 profile fragment file.
