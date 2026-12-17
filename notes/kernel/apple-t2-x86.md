@@ -108,7 +108,16 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   Written to the SSD 2026-12-17 (streamed over ssh to the x13s, not verified on purpose).
 - Committed on armbian-build `extensions` 2026-12-17, 5 commits (`uefi-x86-apple-t2: patches.local: …` to
   `apple-t2-x86: GRUB: …`).
-- NEXT: user boots it on the Mac. Normal entry first, then the debug ones.
+- BOOTED on the MacBookPro16,1 2026-12-17 (`debug: verbose` entry, wired USB Ethernet, DHCP; checked over ssh, read-only):
+  - `patches.local/0001`+`0002` confirmed: firmware request fails with -2, then no WARNING and no Oops.
+  - `modprobe` fix confirmed (`/boot/efi` mounted). No failed units but cloud-init (the user's c-i server was down, 502).
+  - Panel on i915 `eDP-1` 3072x1920; amdgpu up, "Using Apple GMUX for runtime pm". T2 bridge, keyboard, trackpad,
+    Touch Bar, camera, battery, backlights and the audio card all have their drivers. Not tested by hand yet.
+  - Open: dGPU never runtime-suspended in the first 2+ min (`0000:03:00.0` `auto`, its parents `0000:00:01.0`, `01:00.0`,
+    `02:00.0` are `on`), cause unknown; two `Fence fallback timer expired on ring sdma0` at each amdgpu probe (~1 s);
+    Bluetooth works without its patch file (`brcm/BCM.hcd`); no UCM profile for the T2 audio.
+  - Internal NVMe: macOS (APFS) plus a Fedora (btrfs). Don't touch.
+- NEXT: ask the user (hands-on checks, what to do first).
 - Idea: KaiT2en ships `softdep amdgpu pre: t2gmux`; our image does not (the order was right by luck in both boots).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
   user talks to KaiT2en about a T2 profile fragment file.
