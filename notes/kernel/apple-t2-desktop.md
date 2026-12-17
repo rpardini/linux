@@ -36,6 +36,8 @@ Part of KA7 ([apple-t2-x86.md](apple-t2-x86.md)). Started 2026-12-17. Nothing de
 - So: trixie can only use SDDM; forky has both SDDM and Plasma Login Manager. No Plasma in trixie-backports.
 - Fedora 45 KDE (the KaiT2en install on the Mac): `plasmalogin.service` as display manager.
 
+Core hooks design for this: [../armbian-rootfs-extension-hooks.md](../armbian-rootfs-extension-hooks.md).
+
 ## Reference install: Fedora 45 KDE + KaiT2en on the MBP16,1 internal NVMe
 
 - Reached by EFI `BootNext` from Armbian (see the EFI boot section in apple-t2-x86.md); ssh `rpardini@`, our key.
