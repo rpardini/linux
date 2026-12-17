@@ -8,8 +8,17 @@ Part of KA7 ([apple-t2-x86.md](apple-t2-x86.md)). Started 2026-12-17. Nothing de
   T2 bits in the family or a "t2-userspace" piece). Ask again.
 - Debian trixie and forky; package list differences kept minimal. Ubuntu maybe later, by someone else.
 - Minimal package set preferred. Google Chrome wanted; others may prefer Debian's chromium.
-- Wayland only preferred (to confirm after looking at Fedora).
-- Maybe no re-flash: the same code could "transform" an existing CLI install into a desktop. Ask again.
+- Wayland only, on trixie and forky (no `kwin-x11`, no X11 session). Fedora 45 KDE is Wayland only too (user, 2026-12-18).
+- Login manager: Plasma Login Manager on forky, SDDM on trixie (none in trixie) (user, 2026-12-18).
+- `desktop-simple-kde` stays generic; T2 bits (GSK_RENDERER, DSP, Touch Bar, ...) go to the family or a T2 userspace
+  piece (user, 2026-12-18).
+- Browser: separate extension `desktop-chrome-chromium` (choice variable). All desktop extensions: prefix `desktop-`.
+- Same code turns a CLI install into a desktop (users start from CLI images): designed in
+  [../armbian-rootfs-extension-hooks.md](../armbian-rootfs-extension-hooks.md), "Live install".
+- Package set, first cut (user OK'd, tune later): `plasma-desktop`, `plasma-workspace`, `kwin-wayland`, `plasma-nm`,
+  `plasma-pa`, `powerdevil`, `kscreen`, `bluedevil`, `xdg-desktop-portal-kde`; `konsole`, `dolphin`, `kate`, `ark`,
+  `spectacle`, `gwenview`, `okular`; PipeWire (`pipewire-pulse`, `wireplumber`), fonts, NetworkManager. No PIM/akonadi,
+  no LibreOffice.
 
 ## Rootfs cache for an extension's packages (armbian-build)
 

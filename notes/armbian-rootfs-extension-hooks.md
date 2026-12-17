@@ -25,7 +25,7 @@ upstream. Nothing implemented. Open questions at the end.
 
 ## Proposal
 
-### Hooks (names are placeholders)
+### Hooks
 
 | Hook | When | Chroot | Runs on cache hit | Purpose |
 |---|---|---|---|---|
@@ -70,15 +70,20 @@ Contract, by hook:
   - `rootfs_hash_functions <fn...>`: stores `declare -f` of functions the hooks call (extension helpers).
     Undefined function = error.
 
-### Repo helper (shape proposed, to confirm)
+### Repo helper (decided, user 2026-12-18)
 
 User, 2026-12-18: a helper, but no long positional lists. Proposal: the stanza is deb822 itself (apt's own format, no
 parameters to invent), the key is a second helper with two forms. Both called in `rootfs_declare`; they store into
 core assoc arrays (hashed by the diff); a core `rootfs_apt_sources` implementation writes the files in both phases.
 
 ```bash
-# extensions/google-chrome.sh (browser = its own extension, user 2026-12-18)
-function rootfs_declare__google_chrome() {
+# extensions/desktop-chrome-chromium.sh (browser = its own extension, user 2026-12-18)
+function rootfs_declare__desktop_chrome_chromium() {
+	declare -g DESKTOP_BROWSER="${DESKTOP_BROWSER:-chromium}" # chromium | google-chrome
+	if [[ "${DESKTOP_BROWSER}" == "chromium" ]]; then
+		add_packages_to_rootfs chromium
+		return 0
+	fi
 	rootfs_apt_source google-chrome <<- SOURCES   # unquoted: ${ARCH} etc. expand; Signed-By added by core
 		Types: deb
 		URIs: https://dl.google.com/linux/chrome/deb/
@@ -111,6 +116,27 @@ function rootfs_declare__google_chrome() {
 - Chrome caveat for later: its package adds its own `/etc/apt/sources.list.d/google-chrome.list` (cron/postinst)
   unless told not to; two entries with different `Signed-By` break apt. The extension has to handle that.
 
+### Live install: the same code turns a CLI install into a desktop (user, 2026-12-18: "very much worth designing for")
+
+Armbian users usually start from a CLI image and add a desktop later. Today that is configng's job. Goal: one source of
+truth, run at build time in the chroot and later on a running system, with the same result.
+
+- **Target functions.** The work that changes the system is written as functions that run *inside* the target: plain
+  paths (`/etc/...`), plain `apt-get`, `systemctl enable`. No `${SDCARD}`, no `chroot_sdcard`, no core helpers. They read
+  only variables set in `rootfs_declare` (package arrays, choices) and `ROOTFS_HOOK_PHASE` (`rootfs|image|live`).
+- **Core runner.** `rootfs_run_in_target <fn...>` (called from the chroot hooks) builds one script: `declare -p` of the
+  variables `rootfs_declare` set (the same set the auto-hash already collects) + `declare -f` of the functions + the
+  calls, and runs it with `chroot_sdcard`. The functions are declared with `rootfs_hash_functions`, so they're hashed.
+- **Shipping for live** (user, 2026-12-18: keep it simple): the build also writes the generated script to
+  `output/` (eg. `output/desktop/<extension>-<release>-<arch>.sh`, self-contained). The user copies it to a CLI install
+  and runs it as root. No package, no artifact type, no removal for now. Packaging can come later.
+- **Package lists.** The desktop's package arrays are declared in `rootfs_declare`. At build time they also go into
+  `add_packages_to_rootfs` (one apt run, cached); live, the target function installs the same arrays.
+- **Repos.** The core's writer for `rootfs_apt_source` / `rootfs_apt_key` is itself a target function, so a live
+  install writes the same `.sources` files (and downloads/checks keys the same way).
+- **Phase differences** stay small and explicit (`ROOTFS_HOOK_PHASE == live`): start the display manager at the end,
+  `apt-get update` first, maybe ask before replacing a running getty/console setup. Build phases never start services.
+
 ### Image side (optional, off by default)
 
 - `IMAGE_APT_UPDATE_STRICT=yes` (name OK'd): right after `image-early` sources (core + `rootfs_apt_sources`), one
@@ -124,13 +150,14 @@ function rootfs_declare__google_chrome() {
 - Decided (user, 2026-12-18): automatic, one `-<suffix>` per extension implementing a `rootfs_*` hook, from the function
   name after `__` (eg. `rootfs_declare__desktop_simple_kde` → `-desktop_simple_kde`, deduplicated, sorted), with an
   opt-out; `EXTRA_ROOTFS_NAME` by hand keeps working (appended as today).
-- Opt-out proposal: `ROOTFS_AUTO_NAME=no` (global, eg. userpatches) and per extension
+- Opt-out (OK'd): `ROOTFS_AUTO_NAME=no` (global, eg. userpatches) and per extension
   `ROOTFS_AUTO_NAME_SKIP+=(desktop_simple_kde)` set in its `rootfs_declare`; then it can set `EXTRA_ROOTFS_NAME`.
 
 ### desktop-simple-kde on top (sketch)
 
 - `rootfs_declare`: package lists (common + small trixie/forky deltas). No browser: that's its own extension
-  (user, 2026-12-18), eg. `google-chrome` (repo via the helper) and/or `chromium` (Debian package).
+  `desktop-chrome-chromium` (one extension, choice variable). All desktop extensions share the `desktop-` prefix
+  (user, 2026-12-18).
 - `rootfs_pre_install`: debconf for the display manager. `rootfs_customize`: login manager, Wayland session, defaults.
 - No `BUILD_DESKTOP`: it's a CLI build plus the extension, so configng never runs.
 
@@ -140,8 +167,10 @@ function rootfs_declare__google_chrome() {
 - Hash hook bodies + auto `declare -p` diff of `rootfs_declare`; files and functions via helpers; heredocs over files.
 - Cache name automatic with opt-out; `EXTRA_ROOTFS_NAME` keeps working.
 
+- Repo helper: deb822 heredoc `rootfs_apt_source` + `rootfs_apt_key` (inline or URL+fingerprint env vars);
+  `add_packages_to_rootfs_from_source`. Opt-out `ROOTFS_AUTO_NAME=no` / `ROOTFS_AUTO_NAME_SKIP`.
+- Extensions: `desktop-simple-kde`, `desktop-chrome-chromium` (prefix `desktop-` for all desktop ones).
+
 ## Open questions
 
-1. Repo helper: deb822-heredoc + key helper (above)? `add_packages_to_rootfs_from_source`?
-3. Browser extensions: `google-chrome` and `chromium` as two, or one `browser` with a choice variable?
-2. Cache name opt-out shape.
+- None for the core design (2026-12-18). Desktop questions: [kernel/apple-t2-desktop.md](kernel/apple-t2-desktop.md).
