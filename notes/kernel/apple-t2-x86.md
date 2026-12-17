@@ -130,7 +130,8 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 
 - Firmware honours UEFI `BootOrder`: the Mac boots Fedora by default through it (`0001` KaiT2en GPU, `0000` Fedora shim);
   no macOS `efi-boot-device` (Startup Disk) var set, which would override it. `Boot0082` = macOS `boot.efi`.
-- `BootNext`: KaiT2en's `boot-macos` (`scripts/fedora/kait2en-multicall`) relies on it; not tested by us yet.
+- `BootNext` works (tested 2026-12-18: Armbian → `BootNext=0001` → Fedora; Fedora reboot → `BootOrder` → Armbian `0002`).
+  KaiT2en's `boot-macos` (`scripts/fedora/kait2en-multicall`) uses it too.
 - Linux can write vars (efivarfs rw, efibootmgr installed), even with "EFI v1.10 runtime services only".
 - No Armbian entry: Armbian boots by the Option picker (`StartupManagerDevice` = USB SSD `HD(2,GPT,25c31440-…)`,
   `\EFI\BOOT\BOOTX64.EFI`, the only file on its ESP).
