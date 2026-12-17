@@ -84,6 +84,7 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   - reboot into the newest kernel (normal entry); then check dGPU sleep again, with and without a monitor plugged in
   - send the `Tested-by` for the i915 patch: [`apple-t2-i915-fbdev-tested-by.txt`](apple-t2-i915-fbdev-tested-by.txt)
   - desktop image for the full tests: which desktop (GNOME/KDE suggested), same SSD or another drive?
+- Desktop research: [apple-t2-desktop.md](apple-t2-desktop.md).
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow; the user
   talks to KaiT2en about a T2 profile fragment file.
 
