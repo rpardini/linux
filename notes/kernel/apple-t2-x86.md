@@ -72,8 +72,11 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 
 ## Resume here
 
-- User to OK the two armbian-build commits (family+board; generated import).
-- Then image build (`./compile.sh rpardini-generic build BOARD=apple-t2-x86 BRANCH=fedora RELEASE=trixie`) and
-  boot test on the MacBookPro16,1 (keyboard, trackpad, Wi-Fi, audio, by asking).
+- Committed on armbian-build `extensions` 2026-12-17: `uefi-x86-apple-t2: Apple T2 Macs, kernel following
+  KaiT2en-Fedora and Fedora` + `uefi-x86-apple-t2: import KaiT2en 1cda9f9dd576 on Fedora 7.3.9-300`.
+- Image built 2026-12-17 (`./compile.sh rpardini-generic build BOARD=apple-t2-x86 BRANCH=fedora RELEASE=trixie`,
+  4.5 min): KaiT2en args verified in `/etc/default/grub.d/98-armbian.cfg` + `grub.cfg`, kait2en modules in rootfs.
+- NEXT: user boots it on the MacBookPro16,1 (Secure Boot "No Security" + external boot allowed; Option key →
+  "EFI Boot"); check keyboard, trackpad, Touch Bar, Wi-Fi, audio by asking.
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
   user talks to KaiT2en about a T2 profile fragment file.
