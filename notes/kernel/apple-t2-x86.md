@@ -76,7 +76,15 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   KaiT2en-Fedora and Fedora` + `uefi-x86-apple-t2: import KaiT2en 1cda9f9dd576 on Fedora 7.3.9-300`.
 - Image built 2026-12-17 (`./compile.sh rpardini-generic build BOARD=apple-t2-x86 BRANCH=fedora RELEASE=trixie`,
   4.5 min): KaiT2en args verified in `/etc/default/grub.d/98-armbian.cfg` + `grub.cfg`, kait2en modules in rootfs.
-- NEXT: user boots it on the MacBookPro16,1 (Secure Boot "No Security" + external boot allowed; Option key →
+- Written 2026-12-17 to the WD SN570 1TB in the RTL9210 USB enclosure, via the x13s (root@192.168.66.19,
+  `/dev/disk/by-id/usb-Realtek_RTL9210_NVME_012345682942-0:0`), sha256 verified (`6f6287e3…`). It held a
+  Fedora-KDE-Live-45 installer before; its 30 MB BOOT partition is saved on the x13s as
+  `/root/sda2-BOOT-fedora-kde-live-45-backup-20261217.img` (may hold the KaiT2en-collected Apple Wi-Fi firmware).
+  - x13s gotchas: the enclosure hangs off a USB 2.0 hub (480M, usb-storage): ~35 MiB/s, use a USB 3 port.
+    `lan` (bridge, .19) and Wi-Fi (.144) share the /24: ARP flux sent inbound traffic over Wi-Fi; fixed for the
+    session with `arp_ignore=1`/`arp_announce=2` + a gratuitous ARP from `lan` (python raw socket, no arping);
+    not persistent.
+- NEXT (tests planned 2026-12-18): user boots it on the MacBookPro16,1 (Secure Boot "No Security" + external boot allowed; Option key →
   "EFI Boot"); check keyboard, trackpad, Touch Bar, Wi-Fi, audio by asking.
 - Later: phase 2 userspace (UCM, t2-services/dsp debs, initramfs keyboard, suspend hook); phase 3 bump workflow;
   user talks to KaiT2en about a T2 profile fragment file.
