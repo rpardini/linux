@@ -77,11 +77,8 @@ parameters to invent), the key is a second helper with two forms. Both called in
 core assoc arrays (hashed by the diff); a core `rootfs_apt_sources` implementation writes the files in both phases.
 
 ```bash
-function rootfs_declare__desktop_simple_kde() {
-	declare -g DSK_BROWSER="${DSK_BROWSER:-chromium}" # chromium | google-chrome | none
-	add_packages_to_rootfs plasma-desktop plasma-workspace kwin-wayland ...
-	[[ "${DSK_BROWSER}" == "google-chrome" ]] || return 0
-
+# extensions/google-chrome.sh (browser = its own extension, user 2026-12-18)
+function rootfs_declare__google_chrome() {
 	rootfs_apt_source google-chrome <<- SOURCES   # unquoted: ${ARCH} etc. expand; Signed-By added by core
 		Types: deb
 		URIs: https://dl.google.com/linux/chrome/deb/
@@ -132,8 +129,8 @@ function rootfs_declare__desktop_simple_kde() {
 
 ### desktop-simple-kde on top (sketch)
 
-- `rootfs_declare`: package lists (common + small trixie/forky deltas), browser choice variable,
-  Chrome repo through the helper when chosen.
+- `rootfs_declare`: package lists (common + small trixie/forky deltas). No browser: that's its own extension
+  (user, 2026-12-18), eg. `google-chrome` (repo via the helper) and/or `chromium` (Debian package).
 - `rootfs_pre_install`: debconf for the display manager. `rootfs_customize`: login manager, Wayland session, defaults.
 - No `BUILD_DESKTOP`: it's a CLI build plus the extension, so configng never runs.
 
@@ -146,4 +143,5 @@ function rootfs_declare__desktop_simple_kde() {
 ## Open questions
 
 1. Repo helper: deb822-heredoc + key helper (above)? `add_packages_to_rootfs_from_source`?
+3. Browser extensions: `google-chrome` and `chromium` as two, or one `browser` with a choice variable?
 2. Cache name opt-out shape.
