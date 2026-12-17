@@ -75,8 +75,8 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 - Everything is committed on armbian-build `extensions`: the two initial commits plus 13, up to `uefi-x86-apple-t2: load
   t2gmux before amdgpu, like KaiT2en`. (`backup/extensions-before-brcmfmac-amend-20261217` there can go.)
 - The user's MacBookPro16,1 runs the second image from the USB SSD (WD SN570 in an RTL9210 enclosure), updated since by
-  packages: newest kernel and BSP, GRUB script and console-setup by hand. root@192.168.66.226 (DHCP, may change; MAC
-  8c:ae:4c:dd:10:78). The newest image is built, but not booted and not on any disk.
+  packages: newest kernel and BSP, GRUB script and console-setup by hand. root@192.168.66.12 (DHCP reservation for MAC
+  8c:ae:4c:dd:10:78, `apple-t2-x86-2gbit-eth-usb.fritz.box`, since 2026-12-17). The newest image is built, but not booted and not on any disk.
 - Works there: normal boot, wired network, Wi-Fi (firmware from macOS; scan only), panel, external monitor over USB-C,
   USB storage, Bluetooth scan, dGPU sleep in the last boot.
 - Not tested: joining a Wi-Fi, Bluetooth pairing/audio, speakers/mic, Touch Bar, suspend, BCM4377 Macs, other models.
@@ -124,6 +124,20 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 - `softdep amdgpu pre: t2gmux` (2026-12-17, committed, installed on the Mac): extracted by the sync to `modprobe.conf`,
   shipped in the kernel package. The order was right in all boots before it too (~6 s apart).
 - A sync resets the kernel tree, so the next build recompiles all patched files (~5 min); later ones are fast.
+
+### EFI boot control (researched 2026-12-17, nothing written yet)
+
+- Firmware honours UEFI `BootOrder`: the Mac boots Fedora by default through it (`0001` KaiT2en GPU, `0000` Fedora shim);
+  no macOS `efi-boot-device` (Startup Disk) var set, which would override it. `Boot0082` = macOS `boot.efi`.
+- `BootNext`: KaiT2en's `boot-macos` (`scripts/fedora/kait2en-multicall`) relies on it; not tested by us yet.
+- Linux can write vars (efivarfs rw, efibootmgr installed), even with "EFI v1.10 runtime services only".
+- No Armbian entry: Armbian boots by the Option picker (`StartupManagerDevice` = USB SSD `HD(2,GPT,25c31440-…)`,
+  `\EFI\BOOT\BOOTX64.EFI`, the only file on its ESP).
+- `t2-gpu-preboot.efi` (entry `0001`): if `gpu-power-prefs` doesn't match `boot-gpu-cf9aa22b-…` (hybrid), rewrites
+  it and warm-resets once; then chainloads the hard-coded `\EFI\fedora\shimx64.efi`. macOS resets the boot GPU on
+  every boot. Relevant later for hybrid graphics on Armbian.
+- Fedora install (read-only look): Fedora 45 KDE, `plasmalogin`, sshd enabled, user `rpardini` (wheel) has our ed25519
+  key; root locked; sudo needs a password (no NOPASSWD). Kernels 7.2.11 + 7.3.8 (fc45), KaiT2en in `/etc/kait2en`.
 
 ### Wi-Fi and Bluetooth
 
