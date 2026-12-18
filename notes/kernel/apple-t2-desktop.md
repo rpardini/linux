@@ -46,6 +46,7 @@ Part of KA7 ([apple-t2-x86.md](apple-t2-x86.md)). Started 2026-12-17. Nothing de
 - Fedora 45 KDE (the KaiT2en install on the Mac): `plasmalogin.service` as display manager.
 
 Core hooks design for this: [../armbian-rootfs-extension-hooks.md](../armbian-rootfs-extension-hooks.md).
+Implementation plan: [../armbian-rootfs-desktop-implementation.md](../armbian-rootfs-desktop-implementation.md).
 
 ## Reference install: Fedora 45 KDE + KaiT2en on the MBP16,1 internal NVMe
 
