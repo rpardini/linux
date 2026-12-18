@@ -82,7 +82,7 @@ Not wrong as such, but `trixie-utils` mixes system packages that override Debian
 ## Asks
 
 1. RPi `+rpt` packages out of `trixie-utils` (or into an RPi-only component): `bluez`, `bluez-firmware`, `firmware-brcm80211`, `raspi-firmware` must not override Debian on non-RPi boards, and nothing RPi on amd64.
-2. One armbian-config source: drop the separate configng repo from images, or at least honor `SKIP_ARMBIAN_REPO` (the fork now has `SKIP_ARMBIAN_CONFIG_REPO`); the armbian-config package must not ship an apt source (or at least as a conffile); put armbian-config into beta.
+2. One armbian-config source: drop the separate configng repo from images, or at least honor `SKIP_ARMBIAN_REPO` (the fork now has `SKIP_ARMBIAN_CONFIG`: no armbian-config and no repo); the armbian-config package must not ship an apt source (or at least as a conffile); put armbian-config into beta.
 3. Beta versioning must sort above stable.
 4. Same package set in beta and stable; mesa/libdrm snapshots only in an opt-in component.
 5. Drop the stale shadows and `hello`.
