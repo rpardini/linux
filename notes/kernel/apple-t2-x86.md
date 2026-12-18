@@ -70,10 +70,15 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   kernel built (`linux-image-fedora-x86-t2` 7.3.9, all 18 kait2en modules incl. t2-ave/t2-sidecar, D0000);
   kernel artifact versions of uefi-x86 edge/current and mekotronics-r58x-pro edge identical with/without the change.
 
-## Resume here (state 2026-12-17, evening)
+## Resume here (state 2026-12-18)
 
-- Everything is committed on armbian-build `extensions`: the two initial commits plus 13, up to `uefi-x86-apple-t2: load
-  t2gmux before amdgpu, like KaiT2en`. (`backup/extensions-before-brcmfmac-amend-20261217` there can go.)
+- History rewritten 2026-12-18 on armbian-build `extensions`: 12 hand commits without any sync output, then ONE sync
+  commit at the end (`uefi-x86-apple-t2: import KaiT2en 1cda9f9dd576 on Fedora 7.3.9-300`, from `KAIT2EN_BUMP=yes`:
+  nothing newer). Keep it that way: hand commits never carry the patch dir (except `patches.local/*.patch`) or the
+  kernel `.config`; a new sync = a new sync commit. Old history: `backup/extensions-pre-ka7-sync-squash-20261218`.
+- Sync output is no longer root-owned: `run_after_build__kait2en_reset_owner` (core `reset_uid_owner`) covers the patch
+  dir, the kernel `.config` (rewrite-kernel-config copies it with `cp -p` as root), the report and the fragment.
+- The re-synced `.config` differs from the old one only in `CONFIG_LSM` (core's AppArmor commit, 2026-12-15).
 - The user's MacBookPro16,1 runs the second image from the USB SSD (WD SN570 in an RTL9210 enclosure), updated since by
   packages: newest kernel and BSP, GRUB script and console-setup by hand. root@192.168.66.12 (DHCP reservation for MAC
   8c:ae:4c:dd:10:78, `apple-t2-x86-2gbit-eth-usb.fritz.box`, since 2026-12-17). The newest image is built, but not booted and not on any disk.
