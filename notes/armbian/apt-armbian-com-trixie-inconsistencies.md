@@ -39,6 +39,10 @@ on every board that has the repo. Snapshot of 2026-12-18; versions change daily.
 
 - The configng repo is added to every rootfs and image, also with `SKIP_ARMBIAN_REPO=yes` (then armbian-config isn't even installed: the install hook only runs with the Armbian repo).
 - Desktop rootfs get the configng build (newest), so the desktop rootfs depends on a repo outside apt.armbian.com.
+- The armbian-config .deb itself ships `/etc/apt/sources.list.d/armbian-config.sources` (`https://github.armbian.com/configng`,
+  `Signed-By: /usr/share/keyrings/armbian.gpg`), both the configng and the apt.armbian.com builds, and not as a conffile.
+  - Installing armbian-config from apt.armbian.com adds the configng repo, and every upgrade restores it: a user can't drop it.
+  - The build's extension writes the same file with `http://` and `Signed-By: ${APT_SIGNING_KEY_FILE}`; the package overwrites it with `https://`.
 
 ## 4. beta.armbian.com is *older* than stable
 
@@ -78,7 +82,7 @@ Not wrong as such, but `trixie-utils` mixes system packages that override Debian
 ## Asks
 
 1. RPi `+rpt` packages out of `trixie-utils` (or into an RPi-only component): `bluez`, `bluez-firmware`, `firmware-brcm80211`, `raspi-firmware` must not override Debian on non-RPi boards, and nothing RPi on amd64.
-2. One armbian-config source: drop the separate configng repo from images, or at least honor `SKIP_ARMBIAN_REPO` (the fork now has `SKIP_ARMBIAN_CONFIG_REPO`); put armbian-config into beta.
+2. One armbian-config source: drop the separate configng repo from images, or at least honor `SKIP_ARMBIAN_REPO` (the fork now has `SKIP_ARMBIAN_CONFIG_REPO`); the armbian-config package must not ship an apt source (or at least as a conffile); put armbian-config into beta.
 3. Beta versioning must sort above stable.
 4. Same package set in beta and stable; mesa/libdrm snapshots only in an opt-in component.
 5. Drop the stale shadows and `hello`.
