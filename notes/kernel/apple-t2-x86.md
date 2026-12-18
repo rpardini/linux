@@ -78,6 +78,10 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   `backup/extensions-pre-ka7-readme-20261218`. Formerly (3) ONE sync commit (`uefi-x86-apple-t2: import KaiT2en 1cda9f9dd576 on Fedora 7.3.9-300`, from `KAIT2EN_BUMP=yes`:
   nothing newer). Keep it that way: hand commits never carry the patch dir (except `patches.local/*.patch`) or the
   kernel `.config`; a new sync = a new sync commit. Old history: `backup/extensions-pre-ka7-sync-squash-20261218` (original), `backup/extensions-pre-ka7-3commits-20261218` (13-commit step).
+- armbian/build PR https://github.com/armbian/build/pull/11955 (all 3 commits, user sent 2026-12-18). Its board-assets
+  bot needs armbian/armbian.github.io PR https://github.com/armbian/armbian.github.io/pull/616 (board image from Apple's
+  MBP16 support photo, whitesmoke Apple logo, `board-instructions/apple-t2-x86.md`); clone `/opt/linuxdev/armbian.github.io`,
+  branch `apple-t2-x86-assets`. After #616 merges: re-run the check on #11955.
 - Sync output is no longer root-owned: `run_after_build__kait2en_reset_owner` (core `reset_uid_owner`) covers the patch
   dir, the kernel `.config` (rewrite-kernel-config copies it with `cp -p` as root), the report and the fragment.
 - The re-synced `.config` differs from the old one only in `CONFIG_LSM` (core's AppArmor commit, 2026-12-15).
