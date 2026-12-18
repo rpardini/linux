@@ -72,8 +72,10 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
 
 ## Resume here (state 2026-12-18)
 
-- History rewritten 2026-12-18 on armbian-build `extensions`: 3 commits: (1) family + board (sync code et al),
-  (2) `patches.local` patches, all together, (3) ONE sync commit (`uefi-x86-apple-t2: import KaiT2en 1cda9f9dd576 on Fedora 7.3.9-300`, from `KAIT2EN_BUMP=yes`:
+- History rewritten 2026-12-18 on armbian-build `extensions`: 2 commits for the PR: (1) family + board (sync code
+  et al, `README.txt` in the patch dir), (2) `patches.local` patches, all together. NO sync output on the branch: the
+  user won't PR it; upstream runs the README commands after merge (one sync commit). Last sync commit (Docker-verified):
+  `backup/extensions-pre-ka7-readme-20261218`. Formerly (3) ONE sync commit (`uefi-x86-apple-t2: import KaiT2en 1cda9f9dd576 on Fedora 7.3.9-300`, from `KAIT2EN_BUMP=yes`:
   nothing newer). Keep it that way: hand commits never carry the patch dir (except `patches.local/*.patch`) or the
   kernel `.config`; a new sync = a new sync commit. Old history: `backup/extensions-pre-ka7-sync-squash-20261218` (original), `backup/extensions-pre-ka7-3commits-20261218` (13-commit step).
 - Sync output is no longer root-owned: `run_after_build__kait2en_reset_owner` (core `reset_uid_owner`) covers the patch
