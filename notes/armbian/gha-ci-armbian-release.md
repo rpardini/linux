@@ -15,7 +15,7 @@ Written 2026-12-13.
 | Artifacts (kernel/u-boot/rootfs/firmware... debs) | OCI, `ghcr.io/armsurvivors/armbian-release/...` (`OCI_PATH` in `config-rpardini-generic.conf`) |
 | Builder Docker images | `ghcr.io/armsurvivors/armbian-release:armbian-<os>-<release>-latest` (from `docker-image-simple.yml`) |
 | Images | GitHub Releases on `armbian-release`, tag `YY.MM.DD-<run_number>`, `*.img.zst` |
-| apt repo | self-hosted runner `debs-to-repo`, reprepro in `/opt/armbian_repo`, nginx on :8081. Images get it as `https://apt-test.next.armbian.com` (`custom_apt_repo__use_new_armbian_next_repo` in `common-rpardini.conf`, `CUSTOM_REPO_WHEN=image-late`); that this hostname fronts the :8081 nginx is my assumption, unconfirmed |
+| apt repo | self-hosted runner `debs-to-repo`, reprepro in `/opt/armbian_repo`, served by an external server (the workflow's own nginx :8081 step is commented out since 2026-12-19). Images get it as `https://apt-test.next.armbian.com` (`custom_apt_repo__use_new_armbian_next_repo` in `common-rpardini.conf`, `CUSTOM_REPO_WHEN=image-late`) |
 
 The `userpatches` live inside armbian-build itself (`USERPATCHES_REPOSITORY` is empty in `gha_config.yaml`), so a change to
 `targets.yaml` takes effect on the next CI run after it's pushed to `armsurvivors/armbian-build` `extensions`.
