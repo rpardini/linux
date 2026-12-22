@@ -77,8 +77,11 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 
 - Fork: https://github.com/armsurvivors/rockchip-vaapi, default branch `bundled-debs` (2 commits on defcom5's main). Release `debs-20261222.2036` (trixie, forky, resolute). Workflow `debs` is on demand only. The releases/latest redirect of a new repo took about a minute and a half to work.
 - armbian-build `extensions`: 3 commits, "rockchip-vaapi:", "desktop-chrome-chromium:", "kiosk-chrome:" new extension. Hooks run in clean trixie/forky/resolute containers; config step OK for vendor kiosk, edge kiosk, vendor GNOME. The trixie result runs on the board. No image built.
-- Not tested: Plymouth handover, first-login start, the kernel with vgem, GNOME, a mainline kiosk. Sound over HDMI and the kiosk picture: OK (user, 2026-12-22); kiosk volume defaults to 100%.
+- Not tested: Plymouth handover, first-login start, a mainline kiosk. Sound over HDMI and the kiosk picture: OK (user, 2026-12-22); kiosk volume defaults to 100%.
 - Mainline kernels: the kiosk should run, but Chrome decodes in software there (this driver needs /dev/mpp_service).
 - RK3539 (Meko R35): `ROCKCHIP_VAAPI=yes` forces the package. pd36's MPP has rk3539 (H.264/HEVC/VP9/AV1 4K). Open: the driver has only run on RK3588; 10-bit repack without RGA3 is the CPU fallback; AV1 deferred refresh is RK3588-only (double decode); Mali-G310 needs Mesa >= 25.2 (now from trixie-backports, desktop-chrome-chromium, tested with 26.1.6 on the R58X-Pro); MPP there is what the Kodi tests used, in our own fork, not pd36.
 - CJK text shows as boxes: `fonts-noto-cjk` left out for now (user).
-- Board: the kiosk was started by hand and shows fluid.pardini.net; not enabled, so a reboot brings KDE back.
+- vgem (2026-12-22): vendor kernel with CONFIG_DRM_VGEM=m built (S7a14...Pcce3) and installed on the board; loads at boot and shifts panthor to renderD131. GNOME, KDE and cage still pick panthor. AV1 pictures are fenced in all three (kiosk: 1547 of 1548), 60 fps, same drops with fences on and off. vgem fences AV1 only: YouTube may start in VP9 (unfenced) and switch. Flicker by eye: not judged yet.
+- GNOME 48 Wayland (gdm3), Chrome 159: all codecs in hardware, 0-2 drops in 9 s of 4K60 10-bit. Installed by hand on the board, not from an image.
+- Check driver logs with `RK_VAAPI_LOG=<file>` in /etc/default/kiosk-chrome.
+- Board: gdm3 (autologin, GNOME) is now the default at boot, sddm disabled; the kiosk was started by hand. Old kernel saved in /root/kernel-old.
