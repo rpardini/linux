@@ -1,0 +1,21 @@
+#!/bin/bash
+# Runs in cage as the kiosk user. Settings: /etc/default/kiosk-chrome
+declare -a flags=(--kiosk --ozone-platform=wayland --user-data-dir="${HOME}/chrome" --no-first-run --no-default-browser-check
+	--password-store=basic --autoplay-policy=no-user-gesture-required --hide-crash-restore-bubble --enable-auto-reload
+	--disable-features=Translate)
+declare -a extra=()
+read -r -a extra <<< "${KIOSK_FLAGS:-}"
+url="${KIOSK_URL:-}"
+if [[ -z "${url}" ]]; then
+	page="${XDG_RUNTIME_DIR}/kiosk-chrome.html"
+	cat > "${page}" <<- PAGE
+		<!doctype html><meta charset="utf-8"><title>kiosk-chrome</title>
+		<body style="background:#111;color:#eee;font:3vh/1.6 sans-serif;padding:8vh">
+		<h1>$(hostname)</h1>
+		<p>Address: <b>$(hostname -I | tr ' ' '\n' | grep -v : | paste -sd ' ')</b></p>
+		<p>No page configured. Set <code>KIOSK_URL</code> in <code>/etc/default/kiosk-chrome</code>, then run
+		<code>systemctl restart kiosk-chrome</code>.</p>
+	PAGE
+	url="file://${page}"
+fi
+exec /usr/bin/google-chrome-stable "${flags[@]}" "${extra[@]}" "${url}"

@@ -53,3 +53,23 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - Chrome is the default browser for both extensions. GNOME for Mike's image.
 - Kiosk uses: Grafana playlists, YouTube, fluid.pardini.net. Starts after the first login, like Kodi.
 - Planned extensions: `rockchip-vaapi`, `desktop-chrome-chromium`, `kiosk-chrome`.
+
+## librga: nyanmisaka, not the PPA (2026-12-22)
+
+- User asked why another fork. nyanmisaka's `jellyfin-rga` (1d330cc) has what the driver needs ("normal: add 10bit compact and endian mode support"). The yi-ding PPA fork adds 10-bit stride changes tied to that author's patched kernel, which we don't run.
+- `Dockerfile.deb` uses nyanmisaka's, pinned by commit, shallow fetch (the repo mirrors several big projects; a BuildKit git ADD timed out). No libdrm needed.
+- Board retest: 11/11 clips bit-exact incl. 4K60 10-bit HEVC + AV1; "the RGA writes P010"; Chrome OK.
+
+## Kiosk prototype (`scripts/media/rkva/kiosk/`, on the board 2026-12-22)
+
+- cage + Chrome as user `kiosk`, `/etc/default/kiosk-chrome`: KIOSK_URL (single), KIOSK_FLAGS. No URL: local page with the address and instructions.
+- Tested: HDMI forced off and back (keeps running), start without a display, Chrome killed (service restarts), site down for 14 s (Chrome's --enable-auto-reload: back 24 s after the site).
+- Sound: PipeWire picked the unconnected DP sink (all sinks have the same priority). `50-prefer-hdmi.conf` for WirePlumber fixes it. Not listened to. GNOME/KDE likely have the same problem.
+- Purging kodi-rockchip-gbm removes an emptied /usr/local/bin.
+- The kiosk user, unit and WirePlumber file are still on the board, showing fluid.pardini.net; sddm is stopped, but enabled.
+
+## Decisions (user, 2026-12-22, third round)
+
+- No PRs to upstream for now. No fork for librga.
+- Kodi or kiosk, not both; the extension only notes it, no check. Single URL. Landing page without URL: yes. Input: small wireless keyboard.
+- GNOME image: the user builds it later.
