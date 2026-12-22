@@ -9,6 +9,7 @@
 
 ## Resume here (sent v4 2026-12-08)
 
+- **2026-12-22 vendor image:** GNOME + Chrome with hardware decoding, tested OK by the user; Plymouth now enabled in the board file. See [rockchip-vaapi + Chrome](../media/rockchip-vaapi-chrome.md).
 - **2026-12-16 lore check:** no replies on v4; Sashiko v4 still unknown (Pending on 2026-12-08, HTTP 429 on re-fetch).
 - **U-Boot Recovery key → MaskROM (2026-12-14): built, idle reading OK; key held → boot loop, fixed by U8 (SOC_CON1 + recovery-button), board-tested OK 2026-12-14 (RAMBOOT); board default = Mask ROM, ums action commented out in the -u-boot.dtsi (tested).** See "U-Boot Recovery key" under Armbian.
 - **Sent v4 2026-12-08** by the user: `<20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be@pardini.net>`, tag `sent/20261118-rk3588-mekotronics-r58x-pro-54cfda4bd8a4-v4` (= local tree); b4 now at revision 5. v4 = v3 + krzk Acks on 1/3, 2/3 + dial `pcfg_pull_none` (Sashiko v3). Sashiko v4 pending at first fetch; re-run `scripts/20-lore.sh all K30`.

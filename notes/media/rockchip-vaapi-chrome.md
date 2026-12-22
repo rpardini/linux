@@ -75,19 +75,31 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 
 ## Resume here (2026-12-22, end of session)
 
-- Fork: https://github.com/armsurvivors/rockchip-vaapi, default branch `bundled-debs` (2 commits on defcom5's main). Release `debs-20261222.2036` (trixie, forky, resolute). Workflow `debs` is on demand only. The releases/latest redirect of a new repo took about a minute and a half to work.
-- armbian-build `extensions`: 3 commits, "rockchip-vaapi:", "desktop-chrome-chromium:", "kiosk-chrome:" new extension. Hooks run in clean trixie/forky/resolute containers; config step OK for vendor kiosk, edge kiosk, vendor GNOME. The trixie result runs on the board. No image built.
-- Not tested: Plymouth handover, first-login start, a mainline kiosk. Sound over HDMI and the kiosk picture: OK (user, 2026-12-22); kiosk volume defaults to 100%.
-- Mainline kernels: the kiosk should run, but Chrome decodes in software there (this driver needs /dev/mpp_service).
-- RK3539 (Meko R35): `ROCKCHIP_VAAPI=yes` forces the package. pd36's MPP has rk3539 (H.264/HEVC/VP9/AV1 4K). Open: the driver has only run on RK3588; 10-bit repack without RGA3 is the CPU fallback; AV1 deferred refresh is RK3588-only (double decode); Mali-G310 needs Mesa >= 25.2 (now from trixie-backports, desktop-chrome-chromium, tested with 26.1.6 on the R58X-Pro); MPP there is what the Kodi tests used, in our own fork, not pd36.
+**State:** Chrome decodes video in hardware on the R58X-Pro (image tested by the user: "works perfectly") and on the R35 (after a udev fix).
+
+- Fork: https://github.com/armsurvivors/rockchip-vaapi, default branch `bundled-debs`. Release `debs-20261222.2036` (trixie, forky, resolute); workflow `debs` on demand only. A new repo's releases/latest redirect took about a minute and a half to work.
+- armbian-build `extensions`, by subject:
+  - "rk35xx-vendor: enable CONFIG_DRM_VGEM (module)"
+  - "rockchip-vaapi:", "desktop-chrome-chromium:", "kiosk-chrome:" new extension (squashed to one commit each)
+  - "rockchip-vaapi: udev rule for the decoder, where the BSP has none" (the R35 fix)
+  - "mekotronics-r58x-pro: enable Plymouth" (user: just drop `PLYMOUTH="no"`)
+  - targets: Mike's profile has R35 Kodi, R58X-Pro GNOME + Chrome, R35 GNOME + Chrome (`ROCKCHIP_VAAPI=yes`: automatic only on rk3588)
+
+**Next:**
+
+1. Rebuild the R35 GNOME image with the udev fix; user to check YouTube at 1080p, sound, and whether the boot logo shows.
+2. R58X-Pro image with Plymouth on. Desktops use the `armbian` theme, which can crash trixie's Plymouth (no keyboard with LEDs + XKB layout, see the R35 notes); `armbian-line-logo` doesn't.
+3. Kiosk image: never built. First-login start and the Plymouth handover are untested.
+4. CI hasn't built the two GNOME targets yet.
+
+**Facts:**
+
+- Mainline kernels: the kiosk should run, but this driver needs /dev/mpp_service, so software decoding there. Not tested.
+- vgem: loads at boot and shifts the GPU's render node number; GNOME, KDE and cage still pick panthor. AV1 pictures are fenced in all three (kiosk: 1547 of 1548), same drops with fences on and off. AV1 only: YouTube may start in VP9 (unfenced) and switch. No flicker by eye in the author's test video, YouTube enYt0JR6kwo (user).
+- R58X-Pro, GNOME 48 Wayland, Chrome 159: all codecs in hardware, 0-2 drops in 9 s of 4K60 10-bit. Kiosk: picture and HDMI sound OK (user), volume defaults to 100%.
 - CJK text shows as boxes: `fonts-noto-cjk` left out for now (user).
-- vgem (2026-12-22): vendor kernel with CONFIG_DRM_VGEM=m built (S7a14...Pcce3) and installed on the board; loads at boot and shifts panthor to renderD131. GNOME, KDE and cage still pick panthor. AV1 pictures are fenced in all three (kiosk: 1547 of 1548), 60 fps, same drops with fences on and off. vgem fences AV1 only: YouTube may start in VP9 (unfenced) and switch. By eye: no flicker in the author's test video, YouTube enYt0JR6kwo in the kiosk (user, 2026-12-22).
-- GNOME 48 Wayland (gdm3), Chrome 159: all codecs in hardware, 0-2 drops in 9 s of 4K60 10-bit. Installed by hand on the board, not from an image.
-- Check driver logs with `RK_VAAPI_LOG=<file>` in /etc/default/kiosk-chrome.
-- Board: gdm3 (autologin, GNOME) is now the default at boot, sddm disabled; the kiosk was started by hand. Old kernel saved in /root/kernel-old.
-- Mike's profile (2026-12-22): R58X-Pro GNOME minimal on vendor, with desktop-chrome-chromium + rkdvlploader. The user builds the same image on the x13s and writes it to the board's NVMe (U-Boot `ums 0 nvme 0`), replacing the test install.
-- **2026-12-22 (user): Mike's R58X-Pro image (GNOME + Chrome, vendor) built and tested on the board: "works perfectly".** The test install on the NVMe described above is gone. Next: R35 (RK3539) once wired up; a kiosk image (first-login start still untested).
-- R35 (2026-12-22): GNOME + Chrome target added to Mike's profile next to Kodi: as the R58X-Pro plus `ROCKCHIP_VAAPI=yes`; no overlay (panthor is in the board DT). Config step checked, no image built. 2 GB RAM, no RGA3 (RGA2 only): watch memory, and 10-bit (CPU repack).
+- Driver log: `RK_VAAPI_LOG=<file>` in the browser's environment (kiosk: /etc/default/kiosk-chrome).
+- `apt upgrade` may bring Armbian's kernel, without vgem: decoding still works, AV1 may flicker.
 
 ### R35 (RK3539) GNOME image, tested 2026-12-22 (root@192.168.66.24)
 
