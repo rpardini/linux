@@ -85,3 +85,4 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - GNOME 48 Wayland (gdm3), Chrome 159: all codecs in hardware, 0-2 drops in 9 s of 4K60 10-bit. Installed by hand on the board, not from an image.
 - Check driver logs with `RK_VAAPI_LOG=<file>` in /etc/default/kiosk-chrome.
 - Board: gdm3 (autologin, GNOME) is now the default at boot, sddm disabled; the kiosk was started by hand. Old kernel saved in /root/kernel-old.
+- Mike's profile (2026-12-22): R58X-Pro GNOME minimal on vendor, with desktop-chrome-chromium + rkdvlploader. The user builds the same image on the x13s and writes it to the board's NVMe (U-Boot `ums 0 nvme 0`), replacing the test install.

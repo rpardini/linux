@@ -150,6 +150,7 @@ Where:
 
 Profile `mike-mekotronics` (`userpatches/targets-mike-mekotronics.yaml`, release prefix `meko-`):
 - RK17: `rpardini-generic BOARD=mekotronics-r35 BRANCH=vendor RELEASE=trixie ENABLE_EXTENSIONS=kodi-gbm CLOUD_IMAGE=no SKIP_ARMBIAN_REPO=no SKIP_CUSTOM_REPO=yes`
+- K30, since 2026-12-22 (user): `rpardini-generic BOARD=mekotronics-r58x-pro BRANCH=vendor RELEASE=trixie BUILD_DESKTOP=yes BUILD_MINIMAL=no DESKTOP_ENVIRONMENT=gnome DESKTOP_TIER=minimal ENABLE_EXTENSIONS=desktop-chrome-chromium,rkdvlploader CLOUD_IMAGE=no SKIP_ARMBIAN_REPO=no SKIP_CUSTOM_REPO=yes` (Chrome with hardware decoding; no edge image, no kiosk image yet). Before:
 - K30: `rpardini-generic BOARD=mekotronics-r58x-pro BRANCH=edge RELEASE=trixie BUILD_DESKTOP=yes BUILD_MINIMAL=no DESKTOP_ENVIRONMENT=kde-plasma DESKTOP_TIER=mid CLOUD_IMAGE=no SKIP_ARMBIAN_REPO=no SKIP_CUSTOM_REPO=yes`
   (desktop via armbian-config/configng at rootfs time; `common-rpardini.conf` sets `BUILD_DESKTOP=no` but cmdline params are re-applied after the config).
 - `rpardini-generic` stays (VENDOR, OCI path, kernel/firmware forks); YAML anchors don't cross files, so the runner block is duplicated from `targets.yaml`.
