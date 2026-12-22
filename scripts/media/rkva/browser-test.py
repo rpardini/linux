@@ -6,10 +6,11 @@ binary,tag=sys.argv[1:3]; extra=sys.argv[3:]
 secs=5
 if extra[:1]==['--secs']: secs=int(extra[1]); extra=extra[2:]
 unit='brtest-'+tag; prof=f'/home/rpardini/.cache/{unit}'; log=f'/home/rpardini/{unit}.rkva.log'
-shutil.rmtree(prof,ignore_errors=True)
+attach=bool(os.environ.get('ATTACH'))  # use the browser that already listens on :9222
+if not attach: shutil.rmtree(prof,ignore_errors=True)
 if os.path.exists(log): os.unlink(log)
-subprocess.run(['systemctl','--user','stop',unit],stderr=subprocess.DEVNULL)
-subprocess.run(['systemd-run','--user','--collect','-q','--unit='+unit,'--setenv=RK_VAAPI_LOG='+log,binary,'--user-data-dir='+prof,
+if not attach: subprocess.run(['systemctl','--user','stop',unit],stderr=subprocess.DEVNULL)
+if not attach: subprocess.run(['systemd-run','--user','--collect','-q','--unit='+unit,'--setenv=RK_VAAPI_LOG='+log,binary,'--user-data-dir='+prof,
  '--remote-debugging-port=9222','--remote-allow-origins=*','--no-first-run','--no-default-browser-check','--password-store=basic',
  '--autoplay-policy=no-user-gesture-required','--start-maximized',*extra,'about:blank'],check=True)
 def get(p):
@@ -56,4 +57,4 @@ for f in clips:
     if os.environ.get('SHOT'):
         import base64; open(f'/home/rpardini/{unit}-{f}.png','wb').write(base64.b64decode(c('Page.captureScreenshot')['data']))
     c('Media.disable')
-subprocess.run(['systemctl','--user','stop',unit])
+if not attach: subprocess.run(['systemctl','--user','stop',unit])

@@ -37,3 +37,19 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - The pd36 patches do NOT go into armsurvivors/mpp. Kodi's MPP stays private (/usr/local, RUNPATH), so a system librockchip-mpp1 doesn't clash with it.
 - Armbian: an extension with Google's apt repo + the VA-API stack (BUILD_DESKTOP=yes images, for Mike), and a second one, kiosk style (cage + Chrome), similar to kodi-gbm. Design questions open.
 - Chrome arm64 facts: the deb writes google-chrome.sources + key itself and includes Widevine. cage 0.2.0 is in trixie.
+
+## Self-contained .deb (2026-12-22, local branch `bundled-debs`, 2 commits)
+
+- One package: MPP (+pd36 source) and librga (yi-ding PPA source) linked statically into the driver; only `__vaDriverInit_1_20` exported. No librockchip-mpp1 / librga2 dependency. Reason: libva loads drivers with global symbols, so private shared libs could still mix with another MPP in the process.
+- `Dockerfile.deb` built locally for trixie, forky, resolute; installs on a clean image of each. The GHA workflow has not run.
+- Board (trixie deb): 9/9 clips bit-exact while Kodi's ffmpeg decoded 4K60 via rkmpp; with Kodi's MPP LD_PRELOADed the driver still used its own. Kodi's UI itself was not run.
+- `/usr/local/bin/ffmpeg` (Kodi's) shadows Debian's and has no VA-API: use `/usr/bin/ffmpeg` in tests.
+- `LIBVA_*` variables are not needed with panthor (libva finds `panthor_drv_video.so`): debconf `rockchip-vaapi/configure-environment` = false, so Firefox keeps its sandbox. Firefox not tested.
+- Chrome 159 under cage 0.2.0 as a non-root user (systemd unit, PAMName=login, tty1): HW decode, no drops at 4K60; PipeWire session starts. Sound not listened to.
+
+## Decisions (user, 2026-12-22, second round)
+
+- Fork: armsurvivors/rockchip-vaapi; trixie, forky, resolute; show GHA + Dockerfile before pushing anything.
+- Chrome is the default browser for both extensions. GNOME for Mike's image.
+- Kiosk uses: Grafana playlists, YouTube, fluid.pardini.net. Starts after the first login, like Kodi.
+- Planned extensions: `rockchip-vaapi`, `desktop-chrome-chromium`, `kiosk-chrome`.

@@ -1,4 +1,5 @@
 #!/bin/bash
+export PATH=/usr/bin:/bin  # not /usr/local/bin: the Kodi ffmpeg there has no VA-API
 # md5cmp.sh <clip> : first 120 frames, VA-API (rockchip) vs software
 export LIBVA_DRIVER_NAME=rockchip LIBVA_DRIVERS_PATH=/usr/lib/aarch64-linux-gnu/dri
 f=$1; b=$(basename "$f"); D=/dev/dri/renderD130; t=$(mktemp -d)
