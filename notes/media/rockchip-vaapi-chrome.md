@@ -25,7 +25,15 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 
 ## Open
 
-- `vgem`: not in the Armbian vendor kernel (`# CONFIG_DRM_VGEM is not set`). Without it AV1 in Chrome can flash bands of old frames in demanding scenes (KI-16).
+- `vgem`: not in the kernel tested so far; now enabled as a module in the Armbian vendor config ("rk35xx-vendor: enable CONFIG_DRM_VGEM (module)", config checked, kernel not built yet). Without it AV1 in Chrome can flash bands of old frames in demanding scenes (KI-16).
 - MPP: armsurvivors/mpp `jellyfin-mpp-develop-port` lacks pd36 patches 0001-0007 (deferred AV1 refresh), 0010 (tile skip), 0013 (operating point). All nine apply cleanly in order (not built). 0008, 0009, 0011, 0012 are already there (upstream).
 - CMA is 256 MiB; the docs suggest 512 MiB if 4K falls back to software. Not seen here.
 - Packaging: no librockchip-mpp1 / librga2 package in the apt sources of the trixie image.
+
+## Direction (user, 2026-12-22)
+
+- The user confirmed smooth 4K60 AV1 on the screen.
+- Packaging: fork defcom5-rockchip/rockchip-vaapi, add GHA + Dockerfile builds for several distros, contribute them back.
+- The pd36 patches do NOT go into armsurvivors/mpp. Kodi's MPP stays private (/usr/local, RUNPATH), so a system librockchip-mpp1 doesn't clash with it.
+- Armbian: an extension with Google's apt repo + the VA-API stack (BUILD_DESKTOP=yes images, for Mike), and a second one, kiosk style (cage + Chrome), similar to kodi-gbm. Design questions open.
+- Chrome arm64 facts: the deb writes google-chrome.sources + key itself and includes Widevine. cage 0.2.0 is in trixie.
