@@ -53,3 +53,5 @@ kaiT2en-armbian/KaiT2en-Fedora	kait2en-upstream	https://github.com/kaiT2en/KaiT2
 kaiT2en-armbian/KaiT2en-Arch	kait2en-upstream	https://github.com/kaiT2en/KaiT2en-Arch.git	y
 kaiT2en-armbian/KaiT2en-NixOS	kait2en-upstream	https://github.com/kaiT2en/KaiT2en-NixOS.git	y
 kaiT2en-armbian/kait2en.github.io	kait2en-upstream	https://github.com/kaiT2en/kait2en.github.io.git	y
+le-media-kodi-vdec/rockchip-vaapi	rkva-defcom5	https://github.com/defcom5-rockchip/rockchip-vaapi	y
+le-media-kodi-vdec/rockchip-vaapi	rkva-armsurvivors	git@github.com:armsurvivors/rockchip-vaapi.git	y

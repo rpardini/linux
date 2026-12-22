@@ -66,10 +66,19 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - Tested: HDMI forced off and back (keeps running), start without a display, Chrome killed (service restarts), site down for 14 s (Chrome's --enable-auto-reload: back 24 s after the site).
 - Sound: PipeWire picked the unconnected DP sink (all sinks have the same priority). `50-prefer-hdmi.conf` for WirePlumber fixes it. Not listened to. GNOME/KDE likely have the same problem.
 - Purging kodi-rockchip-gbm removes an emptied /usr/local/bin.
-- The kiosk user, unit and WirePlumber file are still on the board, showing fluid.pardini.net; sddm is stopped, but enabled.
 
 ## Decisions (user, 2026-12-22, third round)
 
 - No PRs to upstream for now. No fork for librga.
 - Kodi or kiosk, not both; the extension only notes it, no check. Single URL. Landing page without URL: yes. Input: small wireless keyboard.
 - GNOME image: the user builds it later.
+
+## Resume here (2026-12-22, end of session)
+
+- Fork: https://github.com/armsurvivors/rockchip-vaapi, default branch `bundled-debs` (2 commits on defcom5's main). Release `debs-20261222.2036` (trixie, forky, resolute). Workflow `debs` is on demand only. The releases/latest redirect of a new repo took about a minute and a half to work.
+- armbian-build `extensions`: 3 commits, "rockchip-vaapi:", "desktop-chrome-chromium:", "kiosk-chrome:" new extension. Hooks run in clean trixie/forky/resolute containers; config step OK for vendor kiosk, edge kiosk, vendor GNOME. The trixie result runs on the board. No image built.
+- Not tested: Plymouth handover, first-login start, the kernel with vgem, GNOME, listening to sound, a mainline kiosk.
+- Mainline kernels: the kiosk should run, but Chrome decodes in software there (this driver needs /dev/mpp_service).
+- RK3539 (Meko R35): `ROCKCHIP_VAAPI=yes` forces the package. pd36's MPP has rk3539 (H.264/HEVC/VP9/AV1 4K). Open: the driver has only run on RK3588; 10-bit repack without RGA3 is the CPU fallback; AV1 deferred refresh is RK3588-only (double decode); Mali-G310 needs Mesa >= 25.2, trixie has 25.0.7 (kodi-gbm pins backports, these extensions don't); MPP there is what the Kodi tests used, in our own fork, not pd36.
+- CJK text shows as boxes: `fonts-noto-cjk` is not installed.
+- Board: the kiosk was started by hand and shows fluid.pardini.net; not enabled, so a reboot brings KDE back.
