@@ -36,7 +36,7 @@ c=C(tabs[0]['webSocketDebuggerUrl']); c('Page.enable')
 def irq():
     r={}
     for l in open('/proc/interrupts'):
-        if re.search(r'rkvdec|av1d',l): r['av1d' if 'av1d' in l else 'rkvdec']=r.get('av1d' if 'av1d' in l else 'rkvdec',0)+sum(int(x) for x in l.split()[1:9])
+        if re.search(r'rkvdec|av1d',l): r['av1d' if 'av1d' in l else 'rkvdec']=r.get('av1d' if 'av1d' in l else 'rkvdec',0)+sum(int(x) for x in l.split()[1:1+os.cpu_count()])
     return r
 def cpu():
     f=[int(x) for x in open('/proc/stat').readline().split()[1:9]]; return (sum(f)-f[3]-f[4])*10**7  # system-wide busy, ns (100 = one core)

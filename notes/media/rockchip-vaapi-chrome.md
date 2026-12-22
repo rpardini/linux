@@ -88,3 +88,12 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - Mike's profile (2026-12-22): R58X-Pro GNOME minimal on vendor, with desktop-chrome-chromium + rkdvlploader. The user builds the same image on the x13s and writes it to the board's NVMe (U-Boot `ums 0 nvme 0`), replacing the test install.
 - **2026-12-22 (user): Mike's R58X-Pro image (GNOME + Chrome, vendor) built and tested on the board: "works perfectly".** The test install on the NVMe described above is gone. Next: R35 (RK3539) once wired up; a kiosk image (first-login start still untested).
 - R35 (2026-12-22): GNOME + Chrome target added to Mike's profile next to Kodi: as the R58X-Pro plus `ROCKCHIP_VAAPI=yes`; no overlay (panthor is in the board DT). Config step checked, no image built. 2 GB RAM, no RGA3 (RGA2 only): watch memory, and 10-bit (CPU repack).
+
+### R35 (RK3539) GNOME image, tested 2026-12-22 (root@192.168.66.24)
+
+- User's image boots to GNOME; panthor (Mali-G310, Mesa 26.1.6), vgem loaded, driver autodetected.
+- As shipped: no hardware decoding (`mpp_init FAILED: -1`): /dev/mpp_service, rga and dma_heap root-only, the rk35xx family has no `60-media.rules`. Fixed in the `rockchip-vaapi` extension ("udev rule for the decoder"), and by hand on the board.
+- With it: 7/7 clips bit-exact vs software (H.264, HEVC 8/10, VP9, AV1 10-bit 1080p; H.264 and VP9 2160p30). Chrome uses VaapiVideoDecoder for all.
+- Drops, 1920x1080 screen: 1080p30 0-3 %, 1080p60 0-18 % (varies between runs), 2160p30 1-6 %, 2160p60 10-bit 22-38 %. The decoder keeps up; the CPU copy (3-4 ms per 1080p picture; no RGA3, 10-bit is a CPU repack) and compositing don't. Software: 1080p60 H.264 and AV1 can't keep real time (3.6 s and 1.7 s of video in 5 s).
+- Clips left in /home/rpardini/clips; packages added by hand: python3-websocket, vainfo, ffmpeg. Test trap: stop a leftover Chrome on :9222 before a new run.
+- Not tested: YouTube, sound by ear, a reboot with the rule.
