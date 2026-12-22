@@ -77,7 +77,7 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 
 - Fork: https://github.com/armsurvivors/rockchip-vaapi, default branch `bundled-debs` (2 commits on defcom5's main). Release `debs-20261222.2036` (trixie, forky, resolute). Workflow `debs` is on demand only. The releases/latest redirect of a new repo took about a minute and a half to work.
 - armbian-build `extensions`: 3 commits, "rockchip-vaapi:", "desktop-chrome-chromium:", "kiosk-chrome:" new extension. Hooks run in clean trixie/forky/resolute containers; config step OK for vendor kiosk, edge kiosk, vendor GNOME. The trixie result runs on the board. No image built.
-- Not tested: Plymouth handover, first-login start, the kernel with vgem, GNOME, listening to sound, a mainline kiosk.
+- Not tested: Plymouth handover, first-login start, the kernel with vgem, GNOME, a mainline kiosk. Sound over HDMI and the kiosk picture: OK (user, 2026-12-22); kiosk volume defaults to 100%.
 - Mainline kernels: the kiosk should run, but Chrome decodes in software there (this driver needs /dev/mpp_service).
 - RK3539 (Meko R35): `ROCKCHIP_VAAPI=yes` forces the package. pd36's MPP has rk3539 (H.264/HEVC/VP9/AV1 4K). Open: the driver has only run on RK3588; 10-bit repack without RGA3 is the CPU fallback; AV1 deferred refresh is RK3588-only (double decode); Mali-G310 needs Mesa >= 25.2 (now from trixie-backports, desktop-chrome-chromium, tested with 26.1.6 on the R58X-Pro); MPP there is what the Kodi tests used, in our own fork, not pd36.
 - CJK text shows as boxes: `fonts-noto-cjk` left out for now (user).
