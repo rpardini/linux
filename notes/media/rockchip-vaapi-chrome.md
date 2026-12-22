@@ -79,6 +79,6 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - armbian-build `extensions`: 3 commits, "rockchip-vaapi:", "desktop-chrome-chromium:", "kiosk-chrome:" new extension. Hooks run in clean trixie/forky/resolute containers; config step OK for vendor kiosk, edge kiosk, vendor GNOME. The trixie result runs on the board. No image built.
 - Not tested: Plymouth handover, first-login start, the kernel with vgem, GNOME, listening to sound, a mainline kiosk.
 - Mainline kernels: the kiosk should run, but Chrome decodes in software there (this driver needs /dev/mpp_service).
-- RK3539 (Meko R35): `ROCKCHIP_VAAPI=yes` forces the package. pd36's MPP has rk3539 (H.264/HEVC/VP9/AV1 4K). Open: the driver has only run on RK3588; 10-bit repack without RGA3 is the CPU fallback; AV1 deferred refresh is RK3588-only (double decode); Mali-G310 needs Mesa >= 25.2, trixie has 25.0.7 (kodi-gbm pins backports, these extensions don't); MPP there is what the Kodi tests used, in our own fork, not pd36.
-- CJK text shows as boxes: `fonts-noto-cjk` is not installed.
+- RK3539 (Meko R35): `ROCKCHIP_VAAPI=yes` forces the package. pd36's MPP has rk3539 (H.264/HEVC/VP9/AV1 4K). Open: the driver has only run on RK3588; 10-bit repack without RGA3 is the CPU fallback; AV1 deferred refresh is RK3588-only (double decode); Mali-G310 needs Mesa >= 25.2 (now from trixie-backports, desktop-chrome-chromium, tested with 26.1.6 on the R58X-Pro); MPP there is what the Kodi tests used, in our own fork, not pd36.
+- CJK text shows as boxes: `fonts-noto-cjk` left out for now (user).
 - Board: the kiosk was started by hand and shows fluid.pardini.net; not enabled, so a reboot brings KDE back.
