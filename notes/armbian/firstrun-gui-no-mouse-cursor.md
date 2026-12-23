@@ -1,6 +1,20 @@
-# armbian-firstrun-gui: no mouse cursor (diagnosis, 2026-12-23)
+# armbian-firstrun-gui: mouse cursor, geolocation, Enter key
 
-Diagnosis only (user): no code changed. Clone: `/opt/linuxdev/armbian-external` (remote `armbian-external-rpardini`).
+## Resume here (2026-12-23)
+
+- `/opt/linuxdev/armbian-external` (remote `armbian-external-rpardini`), branch `firstrun-gui-slint-1.19`, 3 signed-off commits:
+  Slint 1.19; no location lookup with `SET_LANG_BASED_ON_LOCATION=n`; Enter goes to the next account field.
+- armbian-build `extensions`, 2 commits: "armbian-firstlogin: no location lookup ...", "armbian-firstrun-gui: FIRSTRUN_GEOLOCATION=no ...".
+  `FIRSTRUN_GEOLOCATION=no` needs a package with the external change in the Armbian repository; 0.1.38 ignores it.
+- Tested: arm64 packages of the Slint commit for trixie, forky, noble, resolute; all three commits on trixie; 82/82 tests.
+  R35: cursor OK (user, trial build).
+- Not tested: Enter key by hand, `FIRSTRUN_GEOLOCATION=no` in an image, text wizard with ratatui 0.30, rotated touch, amd64/riscv64.
+- No version bump or changelog entry: Igor does those in a release commit. Stable needs a newer version.
+- Slint 1.19 turns the console keyboard off (K_OFF) and the wizard's `process::exit` skips the restore. Measured on the R35:
+  still off after a stop, back on when getty starts. So OK in the service flow.
+- `build/armbian-desktopswitch-gui` still uses Slint 1.13 (winit backend, not affected).
+
+# Diagnosis
 
 ## Cause
 
@@ -40,8 +54,9 @@ Software renderer stays (user, 2026-12-23).
   `Cargo.toml` only: slint and slint-build ~1.19, ratatui 0.29 -> 0.30 (unicode-width conflict), rust-version 1.95.
 - `slint-linuxkms-row-pitch.patch`: drop, it's in 1.19.
 - `slint-linuxkms-rotate-input.patch`: still needed, doesn't apply, port it (touch code changed).
-- To check: Slint 1.19 has its own signal handlers on the console (`SLINT_KMS_NO_SIGNAL_HANDLER` opts out); the wizard's
-  SIGTERM handler must keep protecting a running copy.
+- Slint 1.19 has its own signal handlers on the console, but leaves an existing one alone: the wizard's SIGTERM handler
+  keeps protecting a running copy (from the source).
+- Also needs `libfontconfig-dev` at build time.
 - Not tested: the UI on a screen, the cursor, mouse lag, the text wizard with ratatui 0.30, the other releases.
 
 ### Fallback: backport #14197 to 1.13.1
