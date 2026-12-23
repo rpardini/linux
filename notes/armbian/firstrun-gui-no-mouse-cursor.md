@@ -9,7 +9,7 @@
 - Tested: arm64 packages of the Slint commit for trixie, forky, noble, resolute; all three commits on trixie; 82/82 tests.
   R35: cursor and Enter key OK (user, dry run).
 - Not tested: `FIRSTRUN_GEOLOCATION=no` in an image, text wizard with ratatui 0.30, rotated touch, amd64/riscv64.
-- PR text (draft, PR not opened): [firstrun-gui-pr-description.md](firstrun-gui-pr-description.md).
+- PR: [armbian/external#334](https://github.com/armbian/external/pull/334), opened 2026-12-23; text: [firstrun-gui-pr-description.md](firstrun-gui-pr-description.md). Follow CI (amd64, riscv64) and review.
 - No version bump or changelog entry: Igor does those in a release commit. Stable needs a newer version.
 - Slint 1.19 turns the console keyboard off (K_OFF) and the wizard's `process::exit` skips the restore. Measured on the R35:
   still off after a stop, back on when getty starts. So OK in the service flow.
