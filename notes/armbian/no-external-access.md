@@ -20,4 +20,4 @@ Decided 2026-12-23: one setting, Armbian's own scripts only; default stays on, `
 - `e19dea3`: the session handling PR #334 advises a separate follow-up PR, after the armbian/build side is up (user decides).
 - Open gap: the wizard runs `armbian-config --api` at startup (kernel list, desktop list). Its `set_runtime_variables` fetches
   `raw.githubusercontent.com/openzfs/.../META` with `wget` when apt knows a `zfs-dkms` candidate. `EXTERNAL_ACCESS` doesn't cover it;
-  the fix belongs in configng. From reading the code, not measured.
+  from reading the code, not measured. Known and accepted: leave configng alone (user, 2026-12-23).
