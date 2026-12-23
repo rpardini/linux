@@ -17,3 +17,7 @@ Decided 2026-12-23: one setting, Armbian's own scripts only; default stays on, `
 - armbian-external: branch `firstrun-gui-external-access`, on top of `firstrun-gui-slint-1.19` (PR #334), needs the user's SoB.
 - Tested: shell scripts with stubbed `curl`/`ip`, config dump, 84/84 wizard tests in a trixie container.
 - Not tested: an image build, a real login or first login.
+- `e19dea3`: the session handling PR #334 advises a separate follow-up PR, after the armbian/build side is up (user decides).
+- Open gap: the wizard runs `armbian-config --api` at startup (kernel list, desktop list). Its `set_runtime_variables` fetches
+  `raw.githubusercontent.com/openzfs/.../META` with `wget` when apt knows a `zfs-dkms` candidate. `EXTERNAL_ACCESS` doesn't cover it;
+  the fix belongs in configng. From reading the code, not measured.
