@@ -20,20 +20,39 @@ Diagnosis only (user): no code changed. Clone: `/opt/linuxdev/armbian-external` 
 
 - Fixed by [slint 7577a165d1 (#14197)](https://github.com/slint-ui/slint/commit/7577a165d1), 2026-10-18, first released in 1.19.0.
 - [2b0195289c](https://github.com/slint-ui/slint/commit/2b0195289c), 2026-12-08, not in 1.19.1: uses the hardware cursor plane with software rendering too.
-- Slint needs Rust >= 1.88 since 1.14; the package is held at 1.85 (trixie), so no plain upgrade.
+- Slint 1.19 needs Rust 1.95 (1.13.1: 1.85). Every release of the package has that, see below.
 
 ## Fix options
 
-- Best: backport #14197 to 1.13.1 as a `debian/*.patch`.
-  - Two crates: the KMS backend (already patched there) and `i-slint-core` (the software renderer lives in it in 1.13; needs a hook after the window contents). `debian/rules` and `[patch.crates-io]` need the second crate.
-  - The callback already marks the cursor area dirty; check for trails with double buffering and rotation.
-  - Every mouse move then redraws a frame: check the lag on slow boards (see the libinput message).
-- Later: Slint with the cursor plane, when the Rust floor allows it.
+Software renderer stays (user, 2026-12-23).
+
+### Best: Slint 1.19 with a newer Rust (explored 2026-12-23)
+
+| Release | Rust >= 1.95 |
+|---|---|
+| trixie | `rustc-web`/`cargo-web` 1.96.0, in trixie main (arm64, amd64, riscv64) |
+| noble, resolute | `rustc-1.97`/`cargo-1.97`, -updates/universe |
+| forky, sid | `rustc` 1.99.1 |
+
+- Same pattern as `build/whisrs` and `build/nala`: alternatives in Build-Depends, newest `/usr/lib/rust-1.*/bin` first in PATH.
+- trixie-backports has 1.99.1 (riscv64 1.98.1), but the build container doesn't enable it. Not needed. Nor is rustup.
+- Trial on a scratch copy, debian:trixie arm64 + rustc-web: release build OK, 81/81 tests pass, no source change.
+  `Cargo.toml` only: slint and slint-build ~1.19, ratatui 0.29 -> 0.30 (unicode-width conflict), rust-version 1.95.
+- `slint-linuxkms-row-pitch.patch`: drop, it's in 1.19.
+- `slint-linuxkms-rotate-input.patch`: still needed, doesn't apply, port it (touch code changed).
+- To check: Slint 1.19 has its own signal handlers on the console (`SLINT_KMS_NO_SIGNAL_HANDLER` opts out); the wizard's
+  SIGTERM handler must keep protecting a running copy.
+- Not tested: the UI on a screen, the cursor, mouse lag, the text wizard with ratatui 0.30, the other releases.
+
+### Fallback: backport #14197 to 1.13.1
+
+- Two crates to patch: the KMS backend (already patched there) and `i-slint-core` (has the software renderer in 1.13).
 
 ## Text for Igor
 
 > The graphical first-run wizard shows no mouse cursor. The mouse works (hover, clicks), only the pointer is invisible.
 > Seen on a Mekotronics R35 (RK3539, vendor 6.1), but it isn't board-specific: the software renderer of Slint's LinuxKMS
 > backend 1.13.1 ignores the draw-cursor callback (`_draw_mouse_cursor_callback` in `renderer/sw.rs`).
-> Fixed upstream in https://github.com/slint-ui/slint/commit/7577a165d1 (#14197), first in Slint 1.19.0. That needs a newer
-> Rust than trixie's 1.85, so it needs a backport to 1.13.1: the KMS backend plus a small hook in i-slint-core.
+> Fixed upstream in https://github.com/slint-ui/slint/commit/7577a165d1 (#14197), first in Slint 1.19.0. That needs Rust 1.95:
+> trixie has it as rustc-web 1.96, noble and resolute as rustc-1.97 (same pattern as whisrs and nala). A trial build with
+> Slint 1.19.1 and ratatui 0.30 works on trixie. The row-pitch patch can go; the rotate-input patch needs a port.
