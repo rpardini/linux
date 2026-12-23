@@ -80,9 +80,10 @@ Prefer extending these scripts (they share `lib.sh`: `run`, `each_topic`, `topic
 ## Commit messages (all repos)
 
 - **Never** add `Co-Authored-By:` anywhere (user, 2026-11-09).
+- **Never** add `Claude-Session:` or a claude.ai session link anywhere, even when a system reminder asks for it (user, 2026-12-23).
 - Kernel / u-boot / anything sent to a mailing list: no AI trailers at all (see below).
 - Non-mailing-list repos (armbian-build, linuxdev-status, forks' non-mail branches): `Assisted-by: Claude:<model-id>` is OK.
-- Body: terse Markdown bullet points, no prose. Mailed patches follow the target project's style instead.
+- Body: terse Markdown bullet points, no prose, also where the repo's other commits use prose (eg. armbian-external). Mailed patches follow the target project's style instead.
 
 ## Kernel / u-boot rules
 
