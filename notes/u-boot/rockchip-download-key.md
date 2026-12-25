@@ -22,6 +22,27 @@ Next:
 2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
+## Lore check (2026-12-25)
+
+Kwiboo's remote: no branch newer than 2026-12-23. No new mail on `boot_mode.c`, the 2024 RFC, or RK3538/RK3539. Related, none merged:
+
+- Weihong Guan, SPL loaded over USB returns to the BootROM when the flag is still set (withdrawn by the author):
+  <https://lore.kernel.org/r/20261203114139.678360-1-weihong.guan@gmail.com>. Jonas: the first blob after the BootROM checks the
+  flag, clears it and returns; SPL need not check with ROCKCHIP_EXTERNAL_TPL
+  (<https://lore.kernel.org/r/2e4c5f16-6015-42c1-8827-b0d38d5fd02b@kwiboo.se>). The RV1106 DDR blob does **not** clear it, so on
+  an RV1103 the next warm reset after a USB recovery is back in MaskROM. Open question there: clear it in common SPL code?
+  U8 is not affected on paper (`setup_boot_mode()` always writes BOOT_NORMAL); check on the R35: after key → MaskROM →
+  RAMBOOT, a plain `reset` must boot normally.
+- zjm54321 v2, same fix for RK3308 plus a BootROM USB IRQ cleanup:
+  <https://lore.kernel.org/r/OS9PR01MB15774C1AA742F4161D62243C8C9542@OS9PR01MB15774.jpnprd01.prod.outlook.com>
+- Massimo Pegorer, ROCKCHIP_BROM_HELPER per xPL phase: <https://lore.kernel.org/r/20261201-brom-v1-0-06f157a269fd@gmail.com>
+- Pablo Mazzini, restore BootROM mode and vectors (armv7): <https://lore.kernel.org/r/20261211012032.419568-1-pmazzini@gmail.com>
+- Quentin Schulz (custodian), docs follow-up: "BootROM" and "MaskROM" as the spelling everywhere, suggested by Jonas:
+  <https://lore.kernel.org/r/20261117-rk-doc-follow-up-v1-0-2cc0910f9455@cherry.de>. Massimo questions MaskROM. U8 mostly says
+  "Mask ROM" and "bootrom": decide before sending.
+
+U8 applies cleanly on next with the docs, BROM_HELPER or zjm54321 series applied first (tested one at a time).
+
 ## Series (2026-12-14)
 
 1. Jonas Karlman, "rockchip: Reset to bootrom download mode on hang" (RFC 2024-02-02, never merged,
