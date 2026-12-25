@@ -130,3 +130,4 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
   state" with no SD inserted (`boot_targets` has USB before the eMMC, so the USB scan should have run), eMMC HS200, `end0` 100 Mb/s with the U-Boot MAC, `fw_printenv` reads
   the env. `fake-hwclock-load.service` "failed" is harmless: the saved time was 1 s behind the clock.
 - Still open: `mw.l` → MaskROM, step 4 with RAMBOOT, step 5 devices.
+- The board still runs `P7f52`; the later build `P3e47` only changes the ums/rockusb key actions (unused on the R35).
