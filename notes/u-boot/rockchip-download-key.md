@@ -9,7 +9,7 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 ## Resume here (2026-12-25)
 
 - U8 `b4/rockchip-download-key` rebased onto uboot-upstream/next 76e22b74997 (v2027.01-rc5+): 6 patches + cover, range-diff
-  identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, no SoB yet.
+  identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, SoB on all 6. **Ready, the user sends.**
 - UA5 renamed `armbian-tree/v2027.01-rockchip-download-key` (worktree `u-boot-v2027.01-rockchip-download-key`), on v2027.01-rc5.
 - The R35 (UA4) now carries the U8 patches with `/options/u-boot recovery-button`. On Kwiboo's tree the RK3588 SOC_CON1 hook
   needs a small resolution (he dropped the `#ifndef CONFIG_TPL_BUILD` around it).
@@ -18,14 +18,15 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 - U7 is left on Kwiboo's old branch: completely re-thought after this (user, 2026-12-25).
 
 Next:
-1. **R35 key test OK 2026-12-25** (rc5 on the eMMC, key held → `2207:351b`; released → boots). Cover updated with it (user OK).
+1. Board tests done, both boards on v2027.01-rc5. **R35 key test OK 2026-12-25** (rc5 on the eMMC, key held → `2207:351b`; released → boots). Cover updated with it (user OK).
    R58X-Pro on rc5 (UA5), RAMBOOT 2026-12-25 (user), `P6eab`: prompt reached, 16 GiB, env from the eMMC, eth0 + eth1, key `released` OK.
    Linux (vendor 6.1.172, NVMe) from that RAMBOOT: not tainted. Then `P6eab` written to its eMMC over SSH (user asked; read back OK), as the `vendor` deb (`V4ee8`; the image is BRANCH=vendor and the edge deb conflicts; same config as the RAMBOOTed edge build).
    Backup (first 16 MiB, boot0, boot1): `dumps/meko-r58x-pro/uboot-backup-20261225-pre-rc5/`.
    **eMMC boot + key test OK 2026-12-25** (user): `released` → prompt; held at power-on → `pressed`, reset, x13s sees `2207:350b`.
-   Left there: ums action with the simple parser (ideally modern Hush). R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md). R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
+   Left there: ums action with the simple parser (ideally modern Hush). R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md).
 2. SoB done (user, 2026-12-25, all 6), recipients collected, `b4 prep --check` OK (3 `#if` warnings only), dry run written locally. Not sent;
    the ums action is only build-tested since the switch to `cli_simple_run_command()`. User sends.
+   After sending: lore link here and in the Armbian patch/commit texts ("not sent upstream yet").
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
 ## In Armbian upstream (local check of main, 2026-12-25)
