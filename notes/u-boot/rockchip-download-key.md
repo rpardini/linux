@@ -20,6 +20,9 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 Next:
 1. **R35 key test OK 2026-12-25** (rc5 on the eMMC, key held → `2207:351b`; released → boots). Cover updated with it (user OK).
    R58X-Pro on rc5 (UA5), RAMBOOT 2026-12-25 (user), `P6eab`: prompt reached, 16 GiB, env from the eMMC, eth0 + eth1, key `released` OK.
+   Linux (vendor 6.1.172, NVMe) from that RAMBOOT: not tainted. Then `P6eab` written to its eMMC over SSH (user asked; read back OK, not rebooted
+   yet), as the `vendor` deb (`V4ee8`; the image is BRANCH=vendor and the edge deb conflicts; same config as the RAMBOOTed edge build).
+   Backup (first 16 MiB, boot0, boot1): `dumps/meko-r58x-pro/uboot-backup-20261225-pre-rc5/`.
    Left there: key held → `2207:350b`; ums action with the simple parser. R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md). R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
 2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
