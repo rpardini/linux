@@ -128,5 +128,5 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
   `entering download mode`, reset, x13s sees `2207:351b`. No SOC_CON1 clear needed on RK3539.
 - 2026-12-25: **Linux from the eMMC boot OK** (checked over SSH right after boot): DT says U-Boot `P7f52-Hb49e`, not tainted, no "Bad page
   state" with no SD inserted (`boot_targets` has USB before the eMMC, so the USB scan should have run), eMMC HS200, `end0` 100 Mb/s with the U-Boot MAC, `fw_printenv` reads
-  the env. `fake-hwclock-load.service` failed, not looked into.
+  the env. `fake-hwclock-load.service` "failed" is harmless: the saved time was 1 s behind the clock.
 - Still open: `mw.l` → MaskROM, step 4 with RAMBOOT, step 5 devices.
