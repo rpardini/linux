@@ -26,8 +26,11 @@ Next:
 ## In Armbian upstream (local check of main, 2026-12-25)
 
 - Our 5 patches for the R58X-Pro (v2026.10, `rockchip-boot_mode-download-key-to-maskrom.patch`) are merged, committed 2026-12-24
-  (PR branch `pr/mekotronics-r58x-pro-mainline-u-boot-DT-from-v4-front-panel-Recovery-button-gives-Maskrom-mode`; PR number not found
-  locally). The R35 there still has the older SARADC patch. The v2027.01 versions are not upstream.
+  (PR branch `pr/mekotronics-r58x-pro-mainline-u-boot-DT-from-v4-front-panel-Recovery-button-gives-Maskrom-mode`; <https://github.com/armbian/build/pull/11884>,
+  approved by Igor). The R35 there still has the older SARADC patch. The v2027.01 versions are not upstream.
+- **Open review finding on PR 11884** (CodeRabbit, checked in the code: valid): the ums/rockusb actions call `run_command()` from
+  `board_late_init()`, before `cli_init()`; with modern Hush that uses uninitialised parser state. Not hit by our builds (action =
+  bootrom, old Hush). The user answered on the PR: fix it with the v2027.01 bump. Not fixed yet in U8, UA4, UA5.
 - Other boards there carry their own patches for the same problems, more users for U8:
   - `board_eltay-rm66` (Sergey Braumann, 2026-11-24): key on SARADC channel **0**, and the SOC_CON1 clear on RK356x, from Jonas's 2024 RFC.
   - `board_h96-max-v58` (Viktor Oreshkin, 2026-12-03): RK3588, `adc@` name and the 0-30 threshold (reads 37-44 pressed, 4081-4094 released).
