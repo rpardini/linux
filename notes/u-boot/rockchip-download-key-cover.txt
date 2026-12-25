@@ -76,7 +76,8 @@ MaskROM mode; without it, boot continues:
 
 The ums action was tested the same way, with recovery-action = "ums":
 the eMMC shows up on the host as a USB disk (with the board's
-usbdp_phy0 fixes in its -u-boot.dtsi).
+usbdp_phy0 fixes in its -u-boot.dtsi). That was before the switch to
+the simple command parser, which is only build-tested.
 
 Also tested on a Mekotronics R35 (RK3539, 13-bit SARADC), with
 patches 1-5 on top of v2027.01-rc5 and Jonas's RK3538 work, U-Boot on
@@ -93,4 +94,4 @@ version. An earlier version of that code was, on the R35 (91 pressed,
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
 [3] https://lore.kernel.org/r/d1471aa7-dc32-45f6-93d0-e55fb278945b@cherry.de
 
-I used Claude for code review and research of related threads on lore.
+I used Claude for code, review and research of related threads on lore.
