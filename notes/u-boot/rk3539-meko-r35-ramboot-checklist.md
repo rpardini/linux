@@ -32,23 +32,23 @@ mw.l 0xfd181000 0xef08a53c; reset
 
 ## 2. RAMBOOT
 
-On the x13s, one of:
+On the x13s (needs the 3 `extensions` commits pushed and pulled there):
+
+```
+PREFER_DOCKER=no ./compile.sh rpardini-generic uboot BOARD=mekotronics-r35 BRANCH=vendor EXT=rkusbboot ARTIFACT_IGNORE_CACHE=yes
+```
+
+Or with the saved loader:
 
 ```
 sudo rkusbboot r35-ramboot-loader-v2027.01-rc5-P7f52.bin
 sudo rkdeveloptool db r35-ramboot-loader-v2027.01-rc5-P7f52.bin
 ```
 
-Or rebuild and boot there (needs the 3 `extensions` commits pushed first):
-
-```
-PREFER_DOCKER=no ./compile.sh rpardini-generic uboot BOARD=mekotronics-r35 BRANCH=vendor EXT=rkusbboot
-```
-
 - [ ] UART: `dboot start`, DDR init (2048 MB, 1056 MHz), SPL, BL31 v1.04, U-Boot
-- [ ] Banner says `2027.01-rc5` and `P7f52` (otherwise it's the old U-Boot from the eMMC)
-- [ ] `Model: Mekotronics R35`
-- [ ] `download key: button-recovery released`
+- [x] Banner says `2027.01-rc5` and `P7f52` (otherwise it's the old U-Boot from the eMMC)
+- [x] `Model: Mekotronics R35`
+- [x] `download key: button-recovery released`
 - [ ] Stop autoboot
 
 ## 3. Flag cleared, plain reset
@@ -73,7 +73,9 @@ The RV1106 DDR blob leaves the flag set (lore, see the U8 notes); U-Boot proper 
 - [ ] `led list`
 - [ ] `adc single adc@fdda0000 1` → about 8190 released, about 91 pressed
 - [ ] `ums 0 mmc 1` → x13s sees the SD as a disk; Ctrl-C (use the SD, not the eMMC)
-- [ ] `printenv` → loaded from the eMMC, no "bad CRC". No `saveenv`: it writes the eMMC
+- Env: on RAMBOOT it's the built-in default, expected. SPL records "mmc 1" (SD) as the boot device for a RAM boot
+  (`spl_decode_boot_device()`, spl-boot-order.c: anything but MMC1 → 1) and `mmc_get_env_dev()` follows it: with no SD, `-110` +
+  `No block device`. The env in the eMMC boot0/boot1 is only tested in step 8. No `saveenv` here
 
 ## 6. Ethernet
 
@@ -102,6 +104,7 @@ dd if=r35-u-boot-rockchip-idblock-v2027.01-rc5-P7f52.bin of=/dev/mmcblk0 bs=32k 
 
 The idblock goes second, on purpose: it replaces the first part of the first file.
 
+- [ ] `Loading Environment from MMC... OK`: the eMMC env is read again
 - [ ] Power off/on (not just reboot): banner `2027.01-rc5`, Linux boots, not tainted
 - [ ] Button held at power-on → MaskROM
 - [ ] The `mw.l` line → MaskROM
@@ -109,4 +112,5 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
 
 ## Results
 
-(fill in; UART logs go to `dumps/meko-r35/`)
+- 2026-12-25 (user, x13s, `EXT=rkusbboot`, deb hash `P7f52-He3af`): RAMBOOT reaches the autoboot prompt. 2 GiB, RK3539, both MMC
+  controllers, `download key: button-recovery released`, eth0 found. Env warning explained in step 5. Steps 3-8 not reported yet.
