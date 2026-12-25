@@ -55,7 +55,7 @@ K34	kernel	mainline/pcie-ep-ntb-fixes	-	keep	-	-	kernel-rpardini-linux	-	pcie-ep
 K35	kernel	b4/rk3588-cm3588-nas-hdmi-audio	-	keep	-	-	kernel-rpardini-linux	y	rk3588-cm3588-hdmi-audio
 K36	kernel	b4/rk3588-emmc-hs400-txtap	-	keep	-	-	kernel-rpardini-linux	y	rk3588-emmc-hs400-txtap
 K37	kernel	b4/hdmirx-audio-cold-start	-	keep	-	-	kernel-rpardini-linux	y	hdmirx-audio-cold-start
-UA4	u-boot	armbian-tree/v2026.10-rk3538-meko-r35	-	keep	-	-	uboot-rpardini-armbian	-	rk3538-meko-r35
+UA4	u-boot	armbian-tree/v2027.01-rk3538-meko-r35	-	keep	-	-	uboot-rpardini-armbian	-	rk3538-meko-r35
 U7	u-boot	mainline/rk3539-mekotronics-r35	-	keep	-	-	uboot-rpardini-armbian	-	rk3539-meko-r35-kwiboo
 U8	u-boot	b4/rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	y	rockchip-download-key
-UA5	u-boot	armbian-tree/v2026.10-rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	-	v2026.10-rockchip-download-key
+UA5	u-boot	armbian-tree/v2027.01-rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	-	v2027.01-rockchip-download-key

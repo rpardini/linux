@@ -17,7 +17,7 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
   `generic-rk3538`). His GMAC test (HACK `79b72d61f45`) ran on an RK3539 TV box: `gmac1` + integrated FEPHY at addr 2.
 - UART0 M0 = `0xfdc50000` (mainline numbering) = our console.
 
-## UA4 stack (worktree `u-boot-rk3538-meko-r35`, branch `armbian-tree/v2026.10-rk3538-meko-r35`)
+## UA4 stack on v2026.10 (until 2026-12-25; now see "Rebase to v2027.01-rc5")
 
 - Base: v2026.10 + one commit with all of Armbian's common `patch/u-boot/v2026.10/*.patch` (branch
   `base/armbian-v2026.10`). Needed: Armbian's `general-rk3588-always-initialize-clocks-in-spl.patch` = Kwiboo's
@@ -301,3 +301,19 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
 - Board by hand (the image gets it from the extension): `libubootenv-tool` + `/etc/fw_env.config` (boot0/boot1, 0x0,
   0x20000). `fw_printenv` OK (28 vars); `fw_setenv` → copy 1 in boot1 (flag 2); force_ro restored.
 - **Never `fw_setenv` on an empty env**: it would save an env with only that variable (no bootcmd). First save from U-Boot.
+
+## Rebase to v2027.01-rc5 (2026-12-25)
+
+- Kwiboo rebased `rk3562` (f66f1556d34, 2026-12-23) onto uboot-upstream/next (rc5 + 870); `rk3506` is its first 26 commits. The
+  RK3538 commits compared (arch, TPL, board, clk, GMAC, DT) are unchanged by range-diff.
+- UA4 = `armbian-tree/v2027.01-rk3538-meko-r35`, same worktree, on tag v2027.01-rc5:
+  1. `base/armbian-v2027.01`: Armbian's common v2027.01 patches
+  2. `base/armbian-v2027.01-prereq`: 7 upstream commits from next (NanoPi R28S board, rockchip docs), context for his patches
+  3. `mark/kwiboo-106-v2027.01`: 106 of his commits, `cherry-pick -x`, no hand edits. Of the old 108, the RK3506 DT and
+     `ROCKCHIP_SPL_RESERVE_IRAM` ones are gone from his branch under those names
+  4. FEPHY reset fix, U8 patches 1-5 (replace the small SARADC fix), board + `recovery-button`
+- The 4 net backports and the OHCI/EHCI fix are in rc5: dropped.
+- Armbian `extensions`, 3 commits: common patches carried to `v2027.01/`; R35 bump; R58X-Pro bump. Files moved out of `v2026.10/`.
+- Builds OK (Armbian debs: R35 vendor 136/136 patches, R58X-Pro edge 22/22). **Not board-tested yet.**
+- Backups: `backup/*-pre-kwiboo-rebase-20261225` (our 4 branches + Kwiboo's old rk3562, rk3506, ci-clk).
+- U7 untouched, to be re-thought (user).

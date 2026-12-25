@@ -1,30 +1,26 @@
 # U8: Rockchip download key → MaskROM (`b4/rockchip-download-key`)
 
-Two worktrees (user, 2026-12-14): `u-boot-rockchip-download-key` = b4 branch on uboot-upstream/next (673981ba930; rebased from v2026.10, backup `backup/b4-rockchip-download-key-pre-next-20261214`), for sending; `u-boot-v2026.10-rockchip-download-key` = UA5 `armbian-tree/v2026.10-rockchip-download-key`, same patches on v2026.10 without the b4 cover, source of the Armbian patch file.
+Two worktrees (user, 2026-12-14): `u-boot-rockchip-download-key` = b4 branch on uboot-upstream/next (first rebased from v2026.10, backup `backup/b4-rockchip-download-key-pre-next-20261214`), for sending; `u-boot-v2027.01-rockchip-download-key` = UA5 `armbian-tree/v2027.01-rockchip-download-key`, same patches on v2027.01-rc5 without the b4 cover, source of the Armbian patch file.
 
 Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 bare U-Boot TPL: would do the flag check itself; SOC_CON1 still needed), `sysreset-bind`/`ci-clk` (sysreset_rockchip rework → keep SOC_CON1 out of the sysreset driver), new SARADC driver data (RK3562, RV1106/RV1103, RV1103B/RV1106B, RV1126B, RK3506). In next: Johan Jonker's MaskROM/back-to-ROM docs (base our doc patch on them), button-adc `get_code()`. Board story: K30 notes, "U-Boot Recovery key"
 ([`../kernel/rk3588-meko-r58x-pro.md`](../kernel/rk3588-meko-r58x-pro.md)).
 
 
-## Resume here (2026-12-15)
+## Resume here (2026-12-25)
 
-State: U8 RFC ready to send except SoB/checks. b4 branch `b4/rockchip-download-key` on uboot-upstream/next 673981ba930,
-6 patches + cover (user-approved after two rounds of editor's notes; editable source
-[`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt), apply with `GIT_EDITOR="cp <file>" b4 prep
---edit-cover`). Prefix RFC. Board-tested on the R58X-Pro (Mask ROM + ums). Armbian: 2 R58X-Pro U-Boot commits on
-`extensions` (force-push pending, user).
+- U8 `b4/rockchip-download-key` rebased onto uboot-upstream/next 76e22b74997 (v2027.01-rc5+): 6 patches + cover, range-diff
+  identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, no SoB yet.
+- UA5 renamed `armbian-tree/v2027.01-rockchip-download-key` (worktree `u-boot-v2027.01-rockchip-download-key`), on v2027.01-rc5.
+- The R35 (UA4) now carries the U8 patches with `/options/u-boot recovery-button`. On Kwiboo's tree the RK3588 SOC_CON1 hook
+  needs a small resolution (he dropped the `#ifndef CONFIG_TPL_BUILD` around it).
+- button-adc needs no DT change on the R35: "pressed" is below the midpoint of press and keyup thresholds (~908 mV); pressed
+  reads 20 mV, released 1.8 V.
+- U7 is left on Kwiboo's old branch: completely re-thought after this (user, 2026-12-25).
 
-Next (user, for 2026-12-15+):
-1. Rebase Kwiboo's new-SoC work (`uboot-kwiboo-contrib/rk3562`: RK3538/RK3539, RK3562, RV1106, ... based on v2026.10)
-   onto the same base as U8 (uboot-upstream/next, v2027.01-rcX+). Check what his newer `rk3506` branch (already on
-   rc4) carries first; it may be a better starting point.
-2. Port RK17 (Meko R35, RK3539) onto it: today on UA4 `armbian-tree/v2026.10-rk3538-meko-r35` / U7
-   `mainline/rk3539-mekotronics-r35` (worktrees `u-boot-rk3538-meko-r35`, `u-boot-rk3539-meko-r35-kwiboo`).
-3. Apply U8 on top; R35 -u-boot.dtsi gets `/options/u-boot recovery-button` (R35 key is SARADC ch1, 13-bit).
-4. Full RAMBOOT test on the R35 (eMMC holds mainline U-Boot now, so the key → Mask ROM test is valid): key → Mask ROM,
-   released → boot; maybe ums.
-Then: SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
-Also: dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
+Next:
+1. Board tests (user): R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
+2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
+3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
 ## Series (2026-12-14)
 
