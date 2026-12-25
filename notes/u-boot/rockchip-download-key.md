@@ -9,7 +9,8 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 ## Resume here (2026-12-25)
 
 - U8 `b4/rockchip-download-key` rebased onto uboot-upstream/next 76e22b74997 (v2027.01-rc5+): 6 patches + cover, range-diff
-  identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, SoB on all 6. **Ready, the user sends.**
+  identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, SoB on all 6. **v1 (RFC) SENT 2026-12-26:** <https://lore.kernel.org/r/20261226-rockchip-download-key-v1-0-8820397a9455@pardini.net>;
+  b4 bumped the branch to v2.
 - UA5 renamed `armbian-tree/v2027.01-rockchip-download-key` (worktree `u-boot-v2027.01-rockchip-download-key`), on v2027.01-rc5.
 - The R35 (UA4) now carries the U8 patches with `/options/u-boot recovery-button`. On Kwiboo's tree the RK3588 SOC_CON1 hook
   needs a small resolution (he dropped the `#ifndef CONFIG_TPL_BUILD` around it).
@@ -24,9 +25,9 @@ Next:
    Backup (first 16 MiB, boot0, boot1): `dumps/meko-r58x-pro/uboot-backup-20261225-pre-rc5/`.
    **eMMC boot + key test OK 2026-12-25** (user): `released` → prompt; held at power-on → `pressed`, reset, x13s sees `2207:350b`.
    Left there: ums action with the simple parser (ideally modern Hush). R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md).
-2. SoB done (user, 2026-12-25, all 6), recipients collected, `b4 prep --check` OK (3 `#if` warnings only), dry run written locally. Not sent;
-   the ums action is only build-tested since the switch to `cli_simple_run_command()`. User sends.
-   After sending: lore link here and in the Armbian patch/commit texts ("not sent upstream yet").
+2. Watch for replies: `scripts/20-lore.sh all U8`. If someone asks:
+   the ums action is only build-tested since the switch to `cli_simple_run_command()`; the Kconfig SARADC option (`ROCKCHIP_RECOVERY_ADC`) is build-tested only in v1, its log line and
+   readings are from the older SARADC patch. Lore link is in the two Armbian bump commits.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
 ## In Armbian upstream (local check of main, 2026-12-25)
