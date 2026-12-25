@@ -508,3 +508,20 @@ Question: does anything in the eMMC parts explain why the Meko needs a different
   anyway (RK3588 TRM: with SEL=0 the HW uses `(LOCK*2)%256`, the value the driver writes), but RK3576/RK3562 TRMs were not checked.
 - Fix if ever wanted: one `tap_value_sel` bool shared by TXCLK and STRBIN, including the phase path.
 - **User: won't fix in Armbian.** The series is for upstream; Armbian only carries it for testing.
+
+## Armbian PR 11777 merged, K36 rebased onto mmc/next (2026-12-25)
+
+- [PR 11777](https://github.com/armbian/build/pull/11777) merged by Igor 2026-12-25. His tests (7.4-rc6 + the port, HS400 ES 200 MHz, tap 0x9,
+  8 GiB written/read back, 0 errors): Rock 5B x2 (SOD16G, D9D16G), Rock 5T (DV4032), Banana Pi M7 (ARV11X).
+  Merged but untested: Rock 5 ITX, Sige7, NanoPi R6S/R6C, NanoPi M6, reComputer RK3588.
+- crackerjacques rebases and sends `rk3576-0013` after K36 lands (suggested STRBIN calibration code in the PR);
+  retro98boy offered to rework `rk3576-0014` (RK3562) on top and test on a K3B.
+- Shawn, K12 thread ([2026-12-08](https://lore.kernel.org/r/c94f689d-64ec-4d01-964d-ec30f883d819@rock-chips.com)): no DT for now, port `struct rk_timing_priv` per SoC. **User: keep the 2 patches**; the
+  cover answers him (the R58X-Pro also fails at tap 9 on the vendor kernel).
+- Competing fix: Rippanda12 (Indiedroid Nova, Samsung CUTB42/BJTD4R fail at 0xA), [patch](https://github.com/ameriDroid/linux-rockchip/tree/mainline-emmc-hs400): TX 0x9 + `TAP_VALUE_SEL` on all
+  lines + CMDOUT both edges, RK3588 only. Not known whether 0x9 alone fixes the Nova. User contacted them 2026-12-25 on
+  [ameriDroid/images#9](https://github.com/ameriDroid/images/issues/9).
+- K36 rebased onto mmc/next 7cc687aec9c3 (user), patches unchanged, driver compiles with W=1; not board-tested on this base.
+  Backup `backup/b4-rk3588-emmc-hs400-txtap-pre-mmc-next-20261225`. Igor's results: cover only, no Tested-by (user).
+- Pending in the same function: Li Ruijian's [clock fixes](https://lore.kernel.org/r/20261221064624.129757-1-li.richking@gmail.com) (`actual_clock` becomes 198 MHz).
+- Next: Rippanda12's reply; user sends mid-January (v7.6 material).
