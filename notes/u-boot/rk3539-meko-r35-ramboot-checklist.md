@@ -85,10 +85,10 @@ The RV1106 DDR blob leaves the flag set (lore, see the U8 notes); U-Boot proper 
 
 ## 7. Linux from RAMBOOT
 
-- [ ] `boot` → Linux to the login
+- [x] `boot` → Linux to the login
 - [ ] No `Bad page state`; `cat /proc/sys/kernel/tainted` compared with the old U-Boot. Repeat once with no SD, so the USB
       scan runs (the old OHCI bug)
-- [ ] Ethernet works in Linux
+- [x] Ethernet works in Linux
 
 ## 8. eMMC (the user writes it; only after 1-7 pass)
 
@@ -113,4 +113,9 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
 ## Results
 
 - 2026-12-25 (user, x13s, `EXT=rkusbboot`, deb hash `P7f52-He3af`): RAMBOOT reaches the autoboot prompt. 2 GiB, RK3539, both MMC
-  controllers, `download key: button-recovery released`, eth0 found. Env warning explained in step 5. Steps 3-8 not reported yet.
+  controllers, `download key: button-recovery released`, eth0 found. Env warning explained in step 5. Steps 3-6 not reported yet.
+- 2026-12-25: Linux (vendor 6.1.172) from that RAMBOOT: login, `end0` up, not tainted, no "Bad page state" (one boot).
+- 2026-12-25: **step 8 written by Claude over SSH** (user asked): deb `P7f52-Hb49e` installed, U-Boot written to `mmcblk0`, read back OK,
+  partition table unchanged. Not rebooted yet. Replaced v2026.10 `P2ea0`. Backup (first 16 MiB, boot0, boot1; checksums verified):
+  `dumps/meko-r35/uboot-backup-20261225-pre-rc5/`. Banner hash `Hb49e` = from the eMMC, `He3af` = RAMBOOT build. From now on a
+  `reset` in step 3 boots rc5 too.
