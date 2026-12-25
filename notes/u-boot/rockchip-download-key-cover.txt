@@ -52,11 +52,10 @@ mode, chosen in Kconfig or per board in /options/u-boot.
 Patch 6 documents it all next to the MaskROM mode section.
 
 The new /options/u-boot properties (recovery-button, recovery-action,
-recovery-action-args) are not in dt-schema yet (Quentin's binding
-question in [3]); they would go in dt-schema's options/u-boot.yaml,
-next to boot-led and activity-led, and I'd send that separately. A
-board using recovery-button (the R58X-Pro) will follow once its DT is
-in dts/upstream.
+recovery-action-args) would go into dt-schema's options/u-boot.yaml,
+next to boot-led and activity-led (Quentin's binding question in [3]);
+I'd send that separately. A board using recovery-button (the R58X-Pro)
+would follow once its DT is in dts/upstream.
 
 Jonas, about your work in progress: the series applies cleanly on your
 rk3506 and ci-clk branches, and only has small context conflicts with
@@ -84,8 +83,8 @@ patches 1-5 on top of v2027.01-rc5 and Jonas's RK3538 work, U-Boot on
 the eMMC and the recovery-button in its -u-boot.dtsi: with the key
 held at power-on, U-Boot resets into MaskROM mode (the host sees
 2207:351b); without it, boot continues. No SOC_CON1 clear is needed
-there, the flag survives the reset. (The R35 reads 91 pressed,
-8190 released with plain SARADC channel option).
+there, the flag survives the reset. (The R35 reads 91 pressed, 8190
+released with the plain SARADC channel option.)
 
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
