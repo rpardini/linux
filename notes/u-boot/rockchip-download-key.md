@@ -23,6 +23,15 @@ Next:
 2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
+## In Armbian upstream (local check of main, 2026-12-25)
+
+- Our 5 patches for the R58X-Pro (v2026.10, `rockchip-boot_mode-download-key-to-maskrom.patch`) are merged, committed 2026-12-24
+  (PR branch `pr/mekotronics-r58x-pro-mainline-u-boot-DT-from-v4-front-panel-Recovery-button-gives-Maskrom-mode`; PR number not found
+  locally). The R35 there still has the older SARADC patch. The v2027.01 versions are not upstream.
+- Other boards there carry their own patches for the same problems, more users for U8:
+  - `board_eltay-rm66` (Sergey Braumann, 2026-11-24): key on SARADC channel **0**, and the SOC_CON1 clear on RK356x, from Jonas's 2024 RFC.
+  - `board_h96-max-v58` (Viktor Oreshkin, 2026-12-03): RK3588, `adc@` name and the 0-30 threshold (reads 37-44 pressed, 4081-4094 released).
+
 ## Lore check (2026-12-25)
 
 Kwiboo's remote: no branch newer than 2026-12-23. No new mail on `boot_mode.c`, the 2024 RFC, or RK3538/RK3539. Related, none merged:
