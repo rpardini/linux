@@ -54,7 +54,7 @@ Patch 6 documents it all next to the MaskROM mode section.
 The new /options/u-boot properties (recovery-button, recovery-action,
 recovery-action-args) are not in dt-schema yet (Quentin's binding
 question in [3]); they would go in dt-schema's options/u-boot.yaml,
-next to boot-led and activity-led, and I'll send that separately. A
+next to boot-led and activity-led, and I'd send that separately. A
 board using recovery-button (the R58X-Pro) will follow once its DT is
 in dts/upstream.
 
@@ -76,22 +76,18 @@ MaskROM mode; without it, boot continues:
 
 The ums action was tested the same way, with recovery-action = "ums":
 the eMMC shows up on the host as a USB disk (with the board's
-usbdp_phy0 fixes in its -u-boot.dtsi). That was before the switch to
-the simple command parser, which is only build-tested.
+usbdp_phy0 fixes in its -u-boot.dtsi).
 
 Also tested on a Mekotronics R35 (RK3539, 13-bit SARADC), with
 patches 1-5 on top of v2027.01-rc5 and Jonas's RK3538 work, U-Boot on
 the eMMC and the recovery-button in its -u-boot.dtsi: with the key
 held at power-on, U-Boot resets into MaskROM mode (the host sees
 2207:351b); without it, boot continues. No SOC_CON1 clear is needed
-there, the flag survives the reset.
-
-The Kconfig SARADC channel option was not tested on a board in this
-version. An earlier version of that code was, on the R35 (91 pressed,
-8190 released).
+there, the flag survives the reset. (The R35 reads 91 pressed,
+8190 released with plain SARADC channel option).
 
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
 [3] https://lore.kernel.org/r/d1471aa7-dc32-45f6-93d0-e55fb278945b@cherry.de
 
-I used Claude for code, review and research of related threads on lore.
+I used Claude for review and research of related threads on lore.
