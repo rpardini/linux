@@ -1,0 +1,112 @@
+# Mekotronics R35: RAMBOOT checklist, U-Boot v2027.01-rc5 (2026-12-25)
+
+Tests UA4 (`armbian-tree/v2027.01-rk3538-meko-r35`: Kwiboo's rebased work + U8 download key). Steps 1-7 run from RAM and don't
+write the eMMC. Story: [`rk3539-meko-r35-mainline.md`](rk3539-meko-r35-mainline.md).
+
+**BootROM (MaskROM) from a running U-Boot**, any mainline U-Boot on the R35, old or new:
+
+```
+mw.l 0xfd181000 0xef08a53c; reset
+```
+
+`0xfd181000` = boot mode register (PMU_GRF os_reg0), `0xef08a53c` = BOOT_BROM_DOWNLOAD. RK3538/RK3539 only: the R58X-Pro
+(RK3588) needs `mw.l 0xfd58a004 0xffff0000; mw.l 0xfd588080 0xef08a53c; reset`.
+
+## Files (VM: `/opt/linuxdev/dumps/meko-r35/ramboot/`, from Armbian deb `P7f52`)
+
+- `r35-ramboot-loader-v2027.01-rc5-P7f52.bin`: RAMBOOT loader (dboot + DDR + U-Boot)
+- `r35-u-boot-rockchip-v2027.01-rc5-P7f52.bin` + `r35-u-boot-rockchip-idblock-v2027.01-rc5-P7f52.bin`: only for step 8
+
+## Setup
+
+- [ ] UART0 at 1500000 8n1, logged to a file
+- [ ] USB-A to USB-A cable from the x13s to the OTG port (the one used for `ums`)
+- [ ] Ethernet connected; microSD out at first
+- [ ] Loader copied to the x13s
+
+## 1. Into MaskROM
+
+- [ ] Power on, stop autoboot, run the `mw.l` line above
+- [ ] x13s: `lsusb -d 2207:351b` shows the board
+- Fallback: hold the button behind the audio jack at power-on
+
+## 2. RAMBOOT
+
+On the x13s, one of:
+
+```
+sudo rkusbboot r35-ramboot-loader-v2027.01-rc5-P7f52.bin
+sudo rkdeveloptool db r35-ramboot-loader-v2027.01-rc5-P7f52.bin
+```
+
+Or rebuild and boot there (needs the 3 `extensions` commits pushed first):
+
+```
+PREFER_DOCKER=no ./compile.sh rpardini-generic uboot BOARD=mekotronics-r35 BRANCH=vendor EXT=rkusbboot
+```
+
+- [ ] UART: `dboot start`, DDR init (2048 MB, 1056 MHz), SPL, BL31 v1.04, U-Boot
+- [ ] Banner says `2027.01-rc5` and `P7f52` (otherwise it's the old U-Boot from the eMMC)
+- [ ] `Model: Mekotronics R35`
+- [ ] `download key: button-recovery released`
+- [ ] Stop autoboot
+
+## 3. Flag cleared, plain reset
+
+The RV1106 DDR blob leaves the flag set (lore, see the U8 notes); U-Boot proper should clear it here.
+
+- [ ] `md.l 0xfd181000 1` → `5242c300` (BOOT_NORMAL), not `ef08a53c`
+- [ ] `reset` → boots from the eMMC (old U-Boot, v2026.10), **not** MaskROM
+
+## 4. Download key (U8)
+
+- [ ] Into MaskROM (step 1), then RAMBOOT with the button held until the UART says
+      `download key: button-recovery pressed`, `download key pressed, entering download mode ...`
+- [ ] x13s sees `2207:351b` again
+- [ ] RAMBOOT again, button released: reaches the prompt
+
+## 5. Devices, at the RAMBOOT prompt
+
+- [ ] `mmc dev 0; mmc info` → eMMC, HS200
+- [ ] microSD in: `mmc dev 1; mmc info`; `ls mmc 1:1 /boot`
+- [ ] `usb start; usb tree` with a stick; then `usb stop`
+- [ ] `led list`
+- [ ] `adc single adc@fdda0000 1` → about 8190 released, about 91 pressed
+- [ ] `ums 0 mmc 1` → x13s sees the SD as a disk; Ctrl-C (use the SD, not the eMMC)
+- [ ] `printenv` → loaded from the eMMC, no "bad CRC". No `saveenv`: it writes the eMMC
+
+## 6. Ethernet
+
+- [ ] `mii info` → PHY 0x02
+- [ ] `dhcp`, then `ping 192.168.66.1`
+- [ ] `md.l 0xfd060a04 1` → bit 10 (`0x400`) clear: SRST_MACPHY released
+
+## 7. Linux from RAMBOOT
+
+- [ ] `boot` → Linux to the login
+- [ ] No `Bad page state`; `cat /proc/sys/kernel/tainted` compared with the old U-Boot. Repeat once with no SD, so the USB
+      scan runs (the old OHCI bug)
+- [ ] Ethernet works in Linux
+
+## 8. eMMC (the user writes it; only after 1-7 pass)
+
+In Linux on the board. Check first that `mmcblk0` is the eMMC. Partition 1 must start after 10 MiB (sector 20480): the image
+ends at about 9.3 MiB.
+
+```
+lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS /dev/mmcblk0; fdisk -l /dev/mmcblk0
+dd if=/dev/mmcblk0 of=/root/emmc-first16M-before-rc5.img bs=1M count=16 conv=fsync     # copy it off the board
+dd if=r35-u-boot-rockchip-v2027.01-rc5-P7f52.bin of=/dev/mmcblk0 bs=32k seek=1 conv=notrunc,fsync
+dd if=r35-u-boot-rockchip-idblock-v2027.01-rc5-P7f52.bin of=/dev/mmcblk0 bs=32k seek=1 conv=notrunc,fsync
+```
+
+The idblock goes second, on purpose: it replaces the first part of the first file.
+
+- [ ] Power off/on (not just reboot): banner `2027.01-rc5`, Linux boots, not tainted
+- [ ] Button held at power-on → MaskROM
+- [ ] The `mw.l` line → MaskROM
+- [ ] If it doesn't boot: button or MaskROM, RAMBOOT, `ums 0 mmc 0`, write the backup back
+
+## Results
+
+(fill in; UART logs go to `dumps/meko-r35/`)

@@ -8,7 +8,7 @@ split it or drop parts.
 
 The starting point: holding the Recovery key at power-on on a
 Mekotronics R58X-Pro (RK3588) with mainline U-Boot does not get the
-board into Mask ROM mode. Two things are in the way:
+board into MaskROM mode. Two things are in the way:
 
 - The download key is not found: rockchip_dnl_key_pressed() looks for
   an ADC device named "saradc*", but the node is "adc@..." in newer
@@ -28,7 +28,7 @@ board into Mask ROM mode. Two things are in the way:
   use, mainline or vendor, nor on the DDR blob version.
 
 Patches 1-2 are Jonas's RFC [1], split in two: the SOC_CON1 fix, now
-as a per-SoC hook, and the reset to Mask ROM mode on hang, now disabled
+as a per-SoC hook, and the reset to MaskROM mode on hang, now disabled
 by default and not enabled in the generic defconfigs, as asked in the
 review of [1]. The hang part is otherwise independent of the rest, but
 it stays as patch 2 because it introduces the reset-to-download-mode
@@ -46,10 +46,10 @@ either:
 - with Kconfig options for the SARADC channel and threshold, scaled to
   the SARADC resolution (or in mV).
 
-The key can also run ums or rockusb instead of resetting to Mask ROM
+The key can also run ums or rockusb instead of resetting to MaskROM
 mode, chosen in Kconfig or per board in /options/u-boot.
 
-Patch 6 documents it all next to the Mask ROM mode section.
+Patch 6 documents it all next to the MaskROM mode section.
 
 The new /options/u-boot properties (recovery-button, recovery-action,
 recovery-action-args) are not in dt-schema yet (Quentin's binding
@@ -66,12 +66,12 @@ TPL as the first stage, the SOC_CON1 clear is still needed.
 Tested on a Mekotronics R58X-Pro (RK3588), with the recovery-button
 in its -u-boot.dtsi and U-Boot loaded over USB (an older U-Boot on the
 eMMC): with the Recovery key held, U-Boot resets straight back into
-Mask ROM mode; without it, boot continues:
+MaskROM mode; without it, boot continues:
 
   download key: button-recovery pressed
   download key pressed, entering download mode ...
   resetting ...
-  [Mask ROM mode, loaded over USB again]
+  [MaskROM mode, loaded over USB again]
   download key: button-recovery released
 
 The ums action was tested the same way, with recovery-action = "ums":

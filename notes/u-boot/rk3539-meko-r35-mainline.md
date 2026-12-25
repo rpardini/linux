@@ -317,3 +317,5 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
 - Builds OK (Armbian debs: R35 vendor 136/136 patches, R58X-Pro edge 22/22). **Not board-tested yet.**
 - Backups: `backup/*-pre-kwiboo-rebase-20261225` (our 4 branches + Kwiboo's old rk3562, rk3506, ci-clk).
 - U7 untouched, to be re-thought (user).
+- Next: RAMBOOT tests, [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md); loader in `dumps/meko-r35/ramboot/`.
+- Two Armbian U-Boot builds at the same time can collide on the shared git-bare worktree `index.lock` (exit 128): run them one by one.

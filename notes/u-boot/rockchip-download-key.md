@@ -18,7 +18,7 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 - U7 is left on Kwiboo's old branch: completely re-thought after this (user, 2026-12-25).
 
 Next:
-1. Board tests (user): R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
+1. Board tests (user), R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md). R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
 2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
@@ -38,8 +38,9 @@ Kwiboo's remote: no branch newer than 2026-12-23. No new mail on `boot_mode.c`, 
 - Massimo Pegorer, ROCKCHIP_BROM_HELPER per xPL phase: <https://lore.kernel.org/r/20261201-brom-v1-0-06f157a269fd@gmail.com>
 - Pablo Mazzini, restore BootROM mode and vectors (armv7): <https://lore.kernel.org/r/20261211012032.419568-1-pmazzini@gmail.com>
 - Quentin Schulz (custodian), docs follow-up: "BootROM" and "MaskROM" as the spelling everywhere, suggested by Jonas:
-  <https://lore.kernel.org/r/20261117-rk-doc-follow-up-v1-0-2cc0910f9455@cherry.de>. Massimo questions MaskROM. U8 mostly says
-  "Mask ROM" and "bootrom": decide before sending.
+  <https://lore.kernel.org/r/20261117-rk-doc-follow-up-v1-0-2cc0910f9455@cherry.de>. Massimo questions MaskROM. **Done 2026-12-25**:
+  U8 (cover too), UA5, UA4 and the Armbian patches use it. Kept: `"bootrom"` as the DT value, identifiers, the title of Jonas's RFC.
+  Backups: `backup/*-pre-maskrom-wording-20261225`.
 
 U8 applies cleanly on next with the docs, BROM_HELPER or zjm54321 series applied first (tested one at a time).
 
