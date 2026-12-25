@@ -18,7 +18,8 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 - U7 is left on Kwiboo's old branch: completely re-thought after this (user, 2026-12-25).
 
 Next:
-1. Board tests (user), R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md). R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
+1. **R35 key test OK 2026-12-25** (rc5 on the eMMC, key held → `2207:351b`; released → boots). Cover text for it: drafted, waiting for the user's OK.
+   Left, R58X-Pro boot + Recovery key on rc5 (UA5). R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md). R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
 2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 

@@ -106,7 +106,7 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
 
 - [x] `Loading Environment from MMC... OK`: the eMMC env is read again
 - [ ] Power off/on (not just reboot): banner `2027.01-rc5`, Linux boots, not tainted
-- [ ] Button held at power-on → MaskROM
+- [x] Button held at power-on → MaskROM
 - [ ] The `mw.l` line → MaskROM
 - [ ] If it doesn't boot: button or MaskROM, RAMBOOT, `ums 0 mmc 0`, write the backup back
 
@@ -124,4 +124,6 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
 - `env default -a -f` drops `ethaddr` until the next boot, when `rockchip_setup_macaddr()` recreates it (same MAC,
   `d6:37:11:f5:6f:b1`). Until then lwIP reads no MAC from the env, and `dhcp` returned to the prompt with no lease and no message.
   A reset fixed it. Possible upstream patch: `dhcp` should print an error on timeout.
-- Still open: Linux from the eMMC boot (taint, "Bad page state"), step 4 (key held), `mw.l` → MaskROM, step 5 devices.
+- 2026-12-25 (user): **download key OK from the eMMC boot** (U8 code, `button-recovery` through button-adc): `button-recovery pressed`,
+  `entering download mode`, reset, x13s sees `2207:351b`. No SOC_CON1 clear needed on RK3539.
+- Still open: Linux from the eMMC boot (taint, "Bad page state"), `mw.l` → MaskROM, step 4 with RAMBOOT, step 5 devices.
