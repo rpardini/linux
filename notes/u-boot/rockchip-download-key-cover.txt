@@ -78,10 +78,16 @@ The ums action was tested the same way, with recovery-action = "ums":
 the eMMC shows up on the host as a USB disk (with the board's
 usbdp_phy0 fixes in its -u-boot.dtsi).
 
-An earlier version of the SARADC part (driver match and 13-bit
-scaling: 91 pressed, 8190 released) was tested on a Mekotronics R35
-(RK3539, on Jonas's RK3538 work), where the flag survives the reset
-without any SOC_CON1 clear.
+Also tested on a Mekotronics R35 (RK3539, 13-bit SARADC), with
+patches 1-5 on top of v2027.01-rc5 and Jonas's RK3538 work, U-Boot on
+the eMMC and the recovery-button in its -u-boot.dtsi: with the key
+held at power-on, U-Boot resets into MaskROM mode (the host sees
+2207:351b); without it, boot continues. No SOC_CON1 clear is needed
+there, the flag survives the reset.
+
+The Kconfig SARADC channel option was not tested on a board in this
+version. An earlier version of that code was, on the R35 (91 pressed,
+8190 released).
 
 [1] https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
 [2] https://lore.kernel.org/r/20260610030154.173455-1-cnsztl@gmail.com
