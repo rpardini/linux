@@ -24,7 +24,8 @@ Next:
    Backup (first 16 MiB, boot0, boot1): `dumps/meko-r58x-pro/uboot-backup-20261225-pre-rc5/`.
    **eMMC boot + key test OK 2026-12-25** (user): `released` → prompt; held at power-on → `pressed`, reset, x13s sees `2207:350b`.
    Left there: ums action with the simple parser (ideally modern Hush). R35 checklist: [`rk3539-meko-r35-ramboot-checklist.md`](rk3539-meko-r35-ramboot-checklist.md). R35 RAMBOOT (key → Mask ROM; released → boot; Ethernet, SD, eMMC), R58X-Pro boot + Recovery key.
-2. SoB (one-liner in [[sob-oneliner-when-asking]] style), `b4 prep --auto-to-cc`, `--check`, `b4 send -o`; user sends.
+2. SoB done (user, 2026-12-25, all 6), recipients collected, `b4 prep --check` OK (3 `#if` warnings only), dry run written locally. Not sent;
+   the ums action is only build-tested since the switch to `cli_simple_run_command()`. User sends.
 3. dt-schema PR for recovery-button / recovery-action / recovery-action-args (options/u-boot.yaml).
 
 ## In Armbian upstream (local check of main, 2026-12-25)
