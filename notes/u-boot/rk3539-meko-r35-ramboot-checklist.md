@@ -80,7 +80,7 @@ The RV1106 DDR blob leaves the flag set (lore, see the U8 notes); U-Boot proper 
 ## 6. Ethernet
 
 - [ ] `mii info` → PHY 0x02
-- [ ] `dhcp`, then `ping 192.168.66.1`
+- [x] `dhcp`, then `ping 192.168.66.1` (from the eMMC boot). Not right after `env default -a`: see Results
 - [ ] `md.l 0xfd060a04 1` → bit 10 (`0x400`) clear: SRST_MACPHY released
 
 ## 7. Linux from RAMBOOT
@@ -104,7 +104,7 @@ dd if=r35-u-boot-rockchip-idblock-v2027.01-rc5-P7f52.bin of=/dev/mmcblk0 bs=32k 
 
 The idblock goes second, on purpose: it replaces the first part of the first file.
 
-- [ ] `Loading Environment from MMC... OK`: the eMMC env is read again
+- [x] `Loading Environment from MMC... OK`: the eMMC env is read again
 - [ ] Power off/on (not just reboot): banner `2027.01-rc5`, Linux boots, not tainted
 - [ ] Button held at power-on → MaskROM
 - [ ] The `mw.l` line → MaskROM
@@ -116,6 +116,12 @@ The idblock goes second, on purpose: it replaces the first part of the first fil
   controllers, `download key: button-recovery released`, eth0 found. Env warning explained in step 5. Steps 3-6 not reported yet.
 - 2026-12-25: Linux (vendor 6.1.172) from that RAMBOOT: login, `end0` up, not tainted, no "Bad page state" (one boot).
 - 2026-12-25: **step 8 written by Claude over SSH** (user asked): deb `P7f52-Hb49e` installed, U-Boot written to `mmcblk0`, read back OK,
-  partition table unchanged. Not rebooted yet. Replaced v2026.10 `P2ea0`. Backup (first 16 MiB, boot0, boot1; checksums verified):
+  partition table unchanged. Replaced v2026.10 `P2ea0`. Backup (first 16 MiB, boot0, boot1; checksums verified):
   `dumps/meko-r35/uboot-backup-20261225-pre-rc5/`. Banner hash `Hb49e` = from the eMMC, `He3af` = RAMBOOT build. From now on a
   `reset` in step 3 boots rc5 too.
+- 2026-12-25 (user): rc5 **boots from the eMMC** to the prompt (`Hb49e` banner, twice; the logs don't say whether by power cycle or
+  `reset`). Env loads from the eMMC, `saveenv` OK, `0xfd181000` = `5242c300`, key `released`. `dhcp` binds in 7 ms, ping OK.
+- `env default -a -f` drops `ethaddr` until the next boot, when `rockchip_setup_macaddr()` recreates it (same MAC,
+  `d6:37:11:f5:6f:b1`). Until then lwIP reads no MAC from the env, and `dhcp` returned to the prompt with no lease and no message.
+  A reset fixed it. Possible upstream patch: `dhcp` should print an error on timeout.
+- Still open: Linux from the eMMC boot (taint, "Bad page state"), step 4 (key held), `mw.l` → MaskROM, step 5 devices.
