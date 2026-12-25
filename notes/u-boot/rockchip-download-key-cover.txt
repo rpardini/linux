@@ -59,9 +59,10 @@ board using recovery-button (the R58X-Pro) will follow once its DT is
 in dts/upstream.
 
 Jonas, about your work in progress: the series applies cleanly on your
-rk3506 and ci-clk branches, and only has context conflicts (rk3588.c,
-mach-rockchip/Makefile) with your tpl/sysreset-bind work. With a U-Boot
-TPL as the first stage, the SOC_CON1 clear is still needed.
+rk3506 and ci-clk branches, and only has small context conflicts with
+rk3562 (rk3568.c, rk3588.c and the mach-rockchip Makefile, all in
+patches 1-2). With a U-Boot TPL as the first stage, the SOC_CON1 clear
+is still needed.
 
 Tested on a Mekotronics R58X-Pro (RK3588), with the recovery-button
 in its -u-boot.dtsi and U-Boot loaded over USB (an older U-Boot on the
