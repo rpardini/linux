@@ -73,7 +73,7 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - Kodi or kiosk, not both; the extension only notes it, no check. Single URL. Landing page without URL: yes. Input: small wireless keyboard.
 - GNOME image: the user builds it later.
 
-## Resume here (2026-12-22, end of session)
+## State on 2026-12-22 (older; see "Resume here" below)
 
 **State:** Chrome decodes video in hardware on the R58X-Pro (image tested by the user: "works perfectly") and on the R35 (after a udev fix).
 
@@ -109,3 +109,29 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - Drops, 1920x1080 screen: 1080p30 0-3 %, 1080p60 0-18 % (varies between runs), 2160p30 1-6 %, 2160p60 10-bit 22-38 %. The decoder keeps up; the CPU copy (3-4 ms per 1080p picture; no RGA3, 10-bit is a CPU repack) and compositing don't. Software: 1080p60 H.264 and AV1 can't keep real time (3.6 s and 1.7 s of video in 5 s).
 - Clips left in /home/rpardini/clips; packages added by hand: python3-websocket, vainfo, ffmpeg. Test trap: stop a leftover Chrome on :9222 before a new run.
 - Not tested: YouTube, sound by ear, a reboot with the rule.
+
+## Resume here (2026-12-27)
+
+**R35 image: YouTube decoded on the CPU, `libva-drm2` was missing**
+
+- Chrome opens `libva-drm.so.2` with dlopen, and no package on the image depends on it. Without it Chrome never loads the VA-API driver, with no visible error. Check: `rkvdec` count in /proc/interrupts stays 0; `--enable-logging=stderr --vmodule='*va_*=2'` shows `dlopen(libva-drm.so.2) failed`.
+- Not the cause: Armbian's Mesa 27.0.0~git, now in the desktop base instead of backports' 26.1.6. Decoding works on it: no pin changes (user).
+- On the board now: `libva-drm2` (by hand) and `rockchip-vaapi-bundled` 7.5.0 from the fork's v0.0.0.1. Chrome 159, 1080p: H.264, HEVC, HEVC 10-bit, VP9, AV1 all in hardware, 0 drops in 5 s (H.264, first after launch: 17 of 151). YouTube: user to check.
+
+**PR to upstream: https://github.com/defcom5-rockchip/rockchip-vaapi/pull/5**
+
+- Upstream is at 7.5.0 (its one driver fix is for mpv dmabuf-wayland). `bundled-debs` rebased on it, 4 commits; backup branch `backup/bundled-debs-pre-7.5.0`.
+- As asked by the maintainer: separate package `rockchip-vaapi-bundled` (build profile `pkg.rockchip-vaapi.bundled`), .debs added to the version's own release, built from its tag. Also actions pinned to SHAs, INSTALL.md section, `libva-drm2` dependency in both packages.
+- Checked: normal .deb byte-identical to upstream's without the libva-drm2 and INSTALL commits; switching between the packages both ways keeps the debconf answer.
+- Fork release `v0.0.0.1` = 7.5.0 for trixie, forky, resolute; it is the fork's `latest`. Upstream's v7.5.0 gets no .debs; its next release after the merge does.
+
+**armbian-build `extensions`**: "rockchip-vaapi: install rockchip-vaapi-bundled; add libva-drm2". Build hosts without it fail now: the fork's `latest` no longer has the old file names.
+
+**Next:**
+
+1. PR reply and description update (user's OK needed).
+2. Rebuild the R35 GNOME image with the new extension; check decoding as shipped.
+3. When upstream's release has the .debs: change the default of `ROCKCHIP_VAAPI_REPO`, then the armbian/build PR; the maintainer wants its link for INSTALL.md. armbian/external: undecided.
+4. Kiosk image: never built.
+
+vgem is in armbian/build (https://github.com/armbian/build/pull/12093).
