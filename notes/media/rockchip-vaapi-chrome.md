@@ -125,11 +125,11 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 - Checked: normal .deb byte-identical to upstream's without the libva-drm2 and INSTALL commits; switching between the packages both ways keeps the debconf answer.
 - Fork release `v0.0.0.1` = 7.5.0 for trixie, forky, resolute; it is the fork's `latest`. Upstream's v7.5.0 gets no .debs; its next release after the merge does.
 
-**armbian-build `extensions`**: "rockchip-vaapi: install rockchip-vaapi-bundled; add libva-drm2". Build hosts without it fail now: the fork's `latest` no longer has the old file names.
+**armbian-build `extensions`**: squashed 2026-12-27 to one commit per extension (rockchip-vaapi, desktop-chrome-chromium, kiosk-chrome). Build hosts without it fail now: the fork's `latest` no longer has the old file names.
 
 **Next:**
 
-1. PR reply and description update (user's OK needed).
+1. PR: reply and new description posted 2026-12-27 (https://github.com/defcom5-rockchip/rockchip-vaapi/pull/5#issuecomment-8129766264); wait for the maintainer.
 2. Rebuild the R35 GNOME image with the new extension; check decoding as shipped.
 3. When upstream's release has the .debs: change the default of `ROCKCHIP_VAAPI_REPO`, then the armbian/build PR; the maintainer wants its link for INSTALL.md. armbian/external: undecided.
 4. Kiosk image: never built.
