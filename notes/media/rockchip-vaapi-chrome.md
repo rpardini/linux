@@ -116,7 +116,7 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 
 - Chrome opens `libva-drm.so.2` with dlopen, and no package on the image depends on it. Without it Chrome never loads the VA-API driver, with no visible error. Check: `rkvdec` count in /proc/interrupts stays 0; `--enable-logging=stderr --vmodule='*va_*=2'` shows `dlopen(libva-drm.so.2) failed`.
 - Not the cause: Armbian's Mesa 27.0.0~git, now in the desktop base instead of backports' 26.1.6. Decoding works on it: no pin changes (user).
-- On the board now: `libva-drm2` (by hand) and `rockchip-vaapi-bundled` 7.5.0 from the fork's v0.0.0.1. Chrome 159, 1080p: H.264, HEVC, HEVC 10-bit, VP9, AV1 all in hardware, 0 drops in 5 s (H.264, first after launch: 17 of 151). YouTube: user to check.
+- On the board now: `libva-drm2` (by hand) and `rockchip-vaapi-bundled` 7.5.0 from the fork's v0.0.0.1. Chrome 159, 1080p: H.264, HEVC, HEVC 10-bit, VP9, AV1 all in hardware, 0 drops in 5 s (H.264, first after launch: 17 of 151). YouTube plays in hardware (user, 2026-12-27).
 
 **PR to upstream: https://github.com/defcom5-rockchip/rockchip-vaapi/pull/5**
 
@@ -130,7 +130,7 @@ Started 2026-12-22. Board: Meko R58X-Pro, root@192.168.66.174 / .175, Armbian tr
 **Next:**
 
 1. PR: reply and new description posted 2026-12-27 (https://github.com/defcom5-rockchip/rockchip-vaapi/pull/5#issuecomment-8129766264); wait for the maintainer.
-2. Rebuild the R35 GNOME image with the new extension; check decoding as shipped.
+2. Rebuild the R35 GNOME image with the new extension (not built yet; the board was fixed by hand); check decoding as shipped.
 3. When upstream's release has the .debs: change the default of `ROCKCHIP_VAAPI_REPO`, then the armbian/build PR; the maintainer wants its link for INSTALL.md. armbian/external: undecided.
 4. Kiosk image: never built.
 
