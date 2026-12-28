@@ -75,6 +75,6 @@ Installed next to edge on the same system (user's choice), with mainline U-Boot 
 - First boot froze when `panfrost` loaded (UART: last line `panfrost 27800000.gpu: clock rate = 198000000`), before the AIC8800 driver. Not an AIC8800 problem.
 - Cause: installed live without the overlay that vendor-next images enable by default (`DEFAULT_OVERLAYS="rockchip-rk3576-panfrost-gpu"`); the base device tree describes the GPU for the Mali driver. `/boot/armbianEnv.txt` needs `overlays=rockchip-rk3576-panfrost-gpu`. Boots with it; now set on the board.
 - One time from the U-Boot prompt: `setenv overlays rockchip-rk3576-panfrost-gpu; boot`.
-- OK with the overlay: autoload, same MACs as on the other kernels, scan, 5 GHz association, iperf3 128 Mbit/s to the board and 302 from it, AP mode starts, Bluetooth attach, mouse and headset reconnect with stock BlueZ 5.82, A2DP stream runs. No kernel warnings; no build warnings from the driver.
+- OK with the overlay: autoload, same MACs as on the other kernels, scan, 5 GHz association, iperf3 128 Mbit/s to the board and 302 from it, AP mode starts, Bluetooth attach, mouse and headset reconnect with stock BlueZ 5.82, clean A2DP playback (confirmed by the user). No kernel warnings; no build warnings from the driver.
 - Not tested: call audio, a client on the AP, suspend, a vendor-next image, vendor-next's own U-Boot (the board has mainline U-Boot).
 - Going back to vendor 6.1 or edge: remove the `overlays=` line, links and settings as in `boot-links.*.txt` / `armbianEnv.*.txt` in `/root/aic8800-backup`.
