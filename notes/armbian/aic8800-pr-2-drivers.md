@@ -1,5 +1,5 @@
-<!-- Draft, not sent. armbian/drivers, base main, head rpardini:aic8800
-Replace armbian/firmware#NNN with the number of the firmware PR.
+<!-- Opened 2026-12-28: https://github.com/armbian/drivers/pull/5 . armbian/drivers, base main, head rpardini:aic8800
+Replace armbian/firmware#NNN: it is 170.
 Title: Unified AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800) -->
 #### Unified AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800)
 

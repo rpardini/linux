@@ -41,7 +41,9 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 - The vendor kernels' own drivers (longanpi-4b, sun60iw2) read the same firmware directories.
 - Board tests: only the reComputer RK3576 can be tested here.
 - Built as real kernels so far: rk35xx vendor 6.1, rockchip64 edge. The other families are committed but unbuilt: CI builds them (user, 2026-12-28).
-- PR drafts, not sent: [firmware](aic8800-pr-1-firmware.md) first, then [drivers](aic8800-pr-2-drivers.md), then armbian/build (no draft yet).
+- PRs opened 2026-12-28, merge in this order: firmware <https://github.com/armbian/firmware/pull/170>, drivers <https://github.com/armbian/drivers/pull/5> (merge commit, no squash), then armbian/build (no draft yet).
+- Pushing to the fork branches `aic8800-sdk-v5` and `aic8800` changes these PRs.
+- After the merges: pin `drivers_network.sh` to the merge commit, drop the [NOPR] commit, point `common-rpardini.conf` back to upstream firmware.
 - CI of armbian/drivers uses armbian/build `main`: its aic8800 jobs fail until the armbian/build PR is merged.
 - The user builds and tests the full vendor image.
 
