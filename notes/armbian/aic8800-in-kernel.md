@@ -1,7 +1,7 @@
 # AIC8800: from DKMS to armbian/drivers
 
 AIC8800 Wi-Fi/BT is built with the kernel by `drivers_network.sh` (`driver_aic8800`), like `swt6621s`.
-The DKMS extensions (`radxa-aic8800`, `brostrend-aic8800-dkms`) are no longer used by any board.
+The DKMS extensions (`radxa-aic8800`, `brostrend-aic8800-dkms`) are deleted.
 
 ## Where things are
 
@@ -40,8 +40,10 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 - Redistribution terms of the firmware: <https://github.com/radxa-pkg/aic8800/issues/109>
 - The vendor kernels' own drivers (longanpi-4b, sun60iw2) read the same firmware directories.
 - Board tests: only the reComputer RK3576 can be tested here.
-- Built as real kernels so far: rk35xx vendor 6.1, rockchip64 edge. The other families are committed but unbuilt (user, 2026-12-28: later).
-- After the vendor Bluetooth test: drop Seeed's `fcs960k-aic-bluez` for stock BlueZ.
+- Built as real kernels so far: rk35xx vendor 6.1, rockchip64 edge. The other families are committed but unbuilt: CI builds them (user, 2026-12-28).
+- PR drafts, not sent: [firmware](aic8800-pr-1-firmware.md) first, then [drivers](aic8800-pr-2-drivers.md), then armbian/build (no draft yet).
+- CI of armbian/drivers uses armbian/build `main`: its aic8800 jobs fail until the armbian/build PR is merged.
+- The user builds and tests the full vendor image.
 
 ## reComputer RK3576, edge 7.4 (2026-12-28)
 
