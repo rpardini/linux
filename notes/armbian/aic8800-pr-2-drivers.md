@@ -29,13 +29,13 @@ Title: Unified AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800) -->
 
 #### Tests
 
-reComputer RK3576 (AIC8800D80, SDIO), rockchip64 edge 7.4.0 and rk35xx vendor 6.1.172:
+reComputer RK3576 (AIC8800D80, SDIO), rockchip64 edge 7.4.0, rk35xx vendor 6.1.172 and rk35xx vendor-next 6.12.81:
 
-- [x] Both kernels build, vendor with `CONFIG_WERROR=y`
+- [x] All three kernels build, vendor and vendor-next with `CONFIG_WERROR=y`
 - [x] Loads at boot; same Wi-Fi and Bluetooth addresses as with the DKMS driver
-- [x] Scan, 5 GHz WPA2; iperf3 to / from the board: 134 / 296 Mbit/s on 7.4, 125 / 262 Mbit/s on 6.1
+- [x] Scan, 5 GHz WPA2; iperf3 to / from the board: 134 / 296 Mbit/s on 7.4, 125 / 262 Mbit/s on 6.1, 128 / 302 Mbit/s on 6.12
 - [x] AP mode starts (no client joined)
-- [x] Bluetooth with Debian's BlueZ: LE mouse on both kernels, headset playback and microphone on 6.1
+- [x] Bluetooth with Debian's BlueZ: LE mouse on all three kernels, headset playback on 6.1 and 6.12, microphone on 6.1
 - [ ] USB devices, AIC8800, AIC8800DC, AIC8800D80N, AIC8800D80X2: not tested. Testers are welcome
 - [ ] Other kernel families: not built yet
 
