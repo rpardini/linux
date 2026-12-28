@@ -74,9 +74,9 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 - [ ] **B3**, real flag, only if the marker survived B2. USB OTG connected to a host:
   `mw.l 0xfdc20104 0x00040000; mw.l 0xfdc20200 0xef08a53c; reset`
   Expect MaskROM: `lsusb` on the host shows `2207:350a`. Power cycle to get out.
-- [ ] **B4**, same without clearing the bit, only if the marker was lost in B1:
+- [ ] **B4**, real flag without clearing the bit, always run it:
   `mw.l 0xfdc20200 0xef08a53c; reset`
-  Expect a normal boot.
+  Expect a normal boot if B1 lost the marker, MaskROM if it survived.
 
 ## Results
 
@@ -99,5 +99,5 @@ RK3588:
 
 RK3568:
 - B1 lost, B2 survives, B3 MaskROM: the RK3568 hook is needed with this BL31. Keep it.
-- B1 survives: the bit doesn't lose the register. Try the flag without clearing (the B4 command); if that gives MaskROM, drop the hook.
+- B1 survives: the bit doesn't lose the register. If B4 gives MaskROM too, drop the hook.
 - B1 and B2 lost: repeat with the other marker register; if still lost, run B3 anyway, it decides.
