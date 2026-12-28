@@ -69,3 +69,9 @@ Installed next to edge on the same system (user's choice), with mainline U-Boot 
 - Seeed's `fcs960k-aic-bluez` is dropped (2026-12-28): both devkits' vendor branches use the `aic8800-bluetooth` extension. Untested on the RK3588 devkit.
 - Test setup left on the board (user: no cleanup): PipeWire and WirePlumber as temporary units `aic-pipewire` / `aic-wireplumber` (gone after a reboot; Debian's user units refuse root), linger for root, `/root/.config/wireplumber`.
 - Firmware for test images: `common-rpardini.conf` points to the fork branch `aic8800-sdk-v5`; go back to upstream when the firmware is merged.
+
+## reComputer RK3576, vendor-next 6.12.81 (2026-12-28)
+
+- First boot froze when `panfrost` loaded (UART: last line `panfrost 27800000.gpu: clock rate = 198000000`), before the AIC8800 driver. Not an AIC8800 problem.
+- Likely cause: installed live without the overlay that vendor-next images enable by default (`DEFAULT_OVERLAYS="rockchip-rk3576-panfrost-gpu"`); the base device tree describes the GPU for the Mali driver. `/boot/armbianEnv.txt` needs `overlays=rockchip-rk3576-panfrost-gpu`. The fix is not tested yet.
+- One time from the U-Boot prompt: `setenv overlays rockchip-rk3576-panfrost-gpu; boot`.
