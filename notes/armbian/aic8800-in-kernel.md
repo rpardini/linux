@@ -59,6 +59,8 @@ Installed next to edge on the same system (user's choice), with mainline U-Boot 
 - `/boot/armbianEnv.txt` changes: `fdtfile=rockchip/rk3576-recomputer-rk3576-devkit.dtb`, `overlay_prefix=recomputer-rk3576-devkit rk3576`, `extraargs=console=ttyFIQ0,1500000n8`.
 - Back to edge: copy `/root/aic8800-backup/armbianEnv.edge.txt` over it and point `/boot/{Image,uInitrd,dtb}` back as in `boot-links.edge.txt` there.
 - OK: autoload, same MACs as edge, scan, 5 GHz association, iperf3 125 Mbit/s to the board and 262 from it, AP mode starts, Bluetooth attach on `/dev/ttyS4` without `aic8800_btlpm_sdio`, the mouse reconnects with stock BlueZ 5.82.
-- Not tested: a fresh pairing, Bluetooth audio, suspend, a vendor image with Seeed's hooks.
-- Seeed's `fcs960k-aic-bluez` stays until Bluetooth audio is tested here with stock BlueZ.
+- OK, confirmed by the user: the mouse moves, clicks and scrolls; Bose QC35 II paired fresh, clean A2DP playback (SBC), microphone and playback in call mode (HFP). PipeWire 1.4.2 from Debian.
+- Not tested: suspend, a full vendor image built with these changes.
+- Seeed's `fcs960k-aic-bluez` is dropped (2026-12-28): both devkits' vendor branches use the `aic8800-bluetooth` extension. Untested on the RK3588 devkit.
+- Test setup left on the board (user: no cleanup): PipeWire and WirePlumber as temporary units `aic-pipewire` / `aic-wireplumber` (gone after a reboot; Debian's user units refuse root), linger for root, `/root/.config/wireplumber`.
 - Firmware for test images: `common-rpardini.conf` points to the fork branch `aic8800-sdk-v5`; go back to upstream when the firmware is merged.
