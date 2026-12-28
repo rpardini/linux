@@ -40,4 +40,13 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 - Redistribution terms of the firmware: <https://github.com/radxa-pkg/aic8800/issues/109>
 - The vendor kernels' own drivers (longanpi-4b, sun60iw2) read the same firmware directories.
 - Board tests: only the reComputer RK3576 can be tested here.
+- Built as real kernels so far: rk35xx vendor 6.1, rockchip64 edge. The other families are committed but unbuilt (user, 2026-12-28: later).
 - After the vendor Bluetooth test: drop Seeed's `fcs960k-aic-bluez` for stock BlueZ.
+
+## reComputer RK3576, edge 7.4 (2026-12-28)
+
+- OK: upgrade from a DKMS image, autoload, firmware from `aic8800/SDIO/aic8800D80`, same Wi-Fi and Bluetooth MACs as with DKMS and over two boots, scan on 2.4 and 5 GHz, Bluetooth attach and scan, without `aic8800_btlpm_sdio`.
+- Not tested: association, throughput, AP, Bluetooth pairing and audio, suspend; all of vendor 6.1.
+- Unloading the modules and loading them again fails with -123 until the SDIO host is re-bound or the board reboots. The DKMS driver does the same.
+- Trap: `request_firmware()` adds the file name to the devres of the device it gets. With SDIO function 1 from `aic8800_bsp`, `aic8800_fdrv` can't bind to it ("Resources present before probing"). Use the `aic-bsp` platform device.
+- Backup of the old kernel and firmware on the board: `/root/aic8800-backup`.
