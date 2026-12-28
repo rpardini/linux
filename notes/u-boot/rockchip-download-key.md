@@ -18,6 +18,11 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
   reads 20 mV, released 1.8 V.
 - U7 is left on Kwiboo's old branch: completely re-thought after this (user, 2026-12-25).
 
+- **2026-12-28: Massimo Pegorer reviewed 1/6** (<https://lore.kernel.org/r/CAC928HbQHNDMq0cB4WySLMg3qpWSww5BqAaJrtJm5CkomqNUUA@mail.gmail.com>):
+  asks where SOC_CON1 is set and what it does, plus code suggestions. Reply draft (not sent as of 2026-12-29): [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
+  Next: reset tests on the R58X-Pro and Edge 2, [`rockchip-download-key-reset-tests.md`](rockchip-download-key-reset-tests.md).
+  RK3568: only the vendor BL31 sets the bit (and clears it on PSCI reset), mainline TF-A doesn't; the comment in our patch is wrong.
+
 Next:
 1. Board tests done, both boards on v2027.01-rc5. **R35 key test OK 2026-12-25** (rc5 on the eMMC, key held → `2207:351b`; released → boots). Cover updated with it (user OK).
    R58X-Pro on rc5 (UA5), RAMBOOT 2026-12-25 (user), `P6eab`: prompt reached, 16 GiB, env from the eMMC, eth0 + eth1, key `released` OK.
