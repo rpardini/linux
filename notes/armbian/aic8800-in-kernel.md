@@ -46,7 +46,19 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 ## reComputer RK3576, edge 7.4 (2026-12-28)
 
 - OK: upgrade from a DKMS image, autoload, firmware from `aic8800/SDIO/aic8800D80`, same Wi-Fi and Bluetooth MACs as with DKMS and over two boots, scan on 2.4 and 5 GHz, Bluetooth attach and scan, without `aic8800_btlpm_sdio`.
-- Not tested: association, throughput, AP, Bluetooth pairing and audio, suspend; all of vendor 6.1.
+- OK: association on 5 GHz (WPA2, netplan), iperf3 134 Mbit/s to the board and 296 from it, AP mode starts on channel 6 (no client joined), Bluetooth LE mouse (MX Master) pairs with stock BlueZ 5.82 and gets its input devices.
+- Not tested: Bluetooth audio, suspend, a client on the AP.
 - Unloading the modules and loading them again fails with -123 until the SDIO host is re-bound or the board reboots. The DKMS driver does the same.
 - Trap: `request_firmware()` adds the file name to the devres of the device it gets. With SDIO function 1 from `aic8800_bsp`, `aic8800_fdrv` can't bind to it ("Resources present before probing"). Use the `aic-bsp` platform device.
 - Backup of the old kernel and firmware on the board: `/root/aic8800-backup`.
+
+## reComputer RK3576, vendor 6.1.172 (2026-12-28)
+
+Installed next to edge on the same system (user's choice), with mainline U-Boot and the edge boot script.
+
+- `/boot/armbianEnv.txt` changes: `fdtfile=rockchip/rk3576-recomputer-rk3576-devkit.dtb`, `overlay_prefix=recomputer-rk3576-devkit rk3576`, `extraargs=console=ttyFIQ0,1500000n8`.
+- Back to edge: copy `/root/aic8800-backup/armbianEnv.edge.txt` over it and point `/boot/{Image,uInitrd,dtb}` back as in `boot-links.edge.txt` there.
+- OK: autoload, same MACs as edge, scan, 5 GHz association, iperf3 125 Mbit/s to the board and 262 from it, AP mode starts, Bluetooth attach on `/dev/ttyS4` without `aic8800_btlpm_sdio`, the mouse reconnects with stock BlueZ 5.82.
+- Not tested: a fresh pairing, Bluetooth audio, suspend, a vendor image with Seeed's hooks.
+- Seeed's `fcs960k-aic-bluez` stays until Bluetooth audio is tested here with stock BlueZ.
+- Firmware for test images: `common-rpardini.conf` points to the fork branch `aic8800-sdk-v5`; go back to upstream when the firmware is merged.
