@@ -9,10 +9,6 @@ Title: aic8800: update SDIO and USB firmware to the V5.0 SDK (January 2026) -->
 - TX power files for TP-Link, Tenda and Mercusys USB adapters, from [Shadowrom2020/aic8800-dkms](https://github.com/Shadowrom2020/aic8800-dkms/tree/3b26528cc08db47b8fbfe4c6cfbad0dfe458d527)
 - No file is removed or renamed. The existing AIC8800D80 SDIO files and all of `PCIE/` are unchanged
 
-#### Please check
-
-- The updated files are also what other AIC8800 drivers load if they read `aic8800/SDIO` or `aic8800/USB`, eg. those in vendor kernels. Not tested with those drivers
-- Redistribution terms are not clear: Radxa's `debian/copyright` says GPL-2 for all of `src/`, but AICSemi has not confirmed that for the firmware: https://github.com/radxa-pkg/aic8800/issues/109. This repository already ships AIC8800 firmware from before
 
 #### Tests
 

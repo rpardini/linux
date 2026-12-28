@@ -1,7 +1,7 @@
 <!-- Draft, not sent. armbian/drivers, base main, head rpardini:aic8800
 Replace armbian/firmware#NNN with the number of the firmware PR.
-Title: AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800) -->
-#### AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800)
+Title: Unified AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800) -->
+#### Unified AICSemi AIC8800 driver (SDIO and USB, from radxa-pkg/aic8800)
 
 - Goal: build the AIC8800 driver with the kernel, instead of DKMS packages that are downloaded and built in each image
 - Needs the firmware from armbian/firmware#NNN
