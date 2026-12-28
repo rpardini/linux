@@ -1,0 +1,43 @@
+# AIC8800: from DKMS to armbian/drivers
+
+AIC8800 Wi-Fi/BT is built with the kernel by `drivers_network.sh` (`driver_aic8800`), like `swt6621s`.
+The DKMS extensions (`radxa-aic8800`, `brostrend-aic8800-dkms`) are no longer used by any board.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Driver | worktree `armbian-drivers-aic8800`, branch `aic8800`: folder `aic8800/{sdio,usb,pcie}` (PCIe imported, not wired) |
+| Firmware | worktree `armbian-firmware-aic8800`, branch `aic8800-sdk-v5`: `aic8800/{SDIO,USB}/<chip>/` |
+| Build | `armbian-build`, branch `extensions`: lib, `aic8800-bluetooth` extension, kernel configs, boards |
+
+- Source: Radxa SDK V5.0 (`radxa-pkg/aic8800`) with its Debian patches, plus open Radxa PRs and USB IDs from `Shadowrom2020/aic8800-dkms`.
+- Kernel dir and symbols are `aic8800_sdk` / `AIC8800_SDK_*`, so they don't clash with upstream or the Orange Pi / sunxi vendor copies.
+- `AIC8800_SDK_SDIO` turns itself off when upstream's `AIC8800_WLAN_SUPPORT` or `BT_AIC` is on. `!FOO` is not enough for that in Kconfig (`!m` = `m`).
+- SDIO Bluetooth is on a UART: extension `aic8800-bluetooth` with `AIC8800_BT_UART`. USB Bluetooth needs nothing.
+
+## Upstream (2026-12)
+
+- Wi-Fi v6, changes requested: <https://lore.kernel.org/r/cover.1797474519.git.yanli.yang@bedmex.com>
+- Bluetooth v5, open comments: <https://lore.kernel.org/r/cover.1790235697.git.yanli.yang@bedmex.com>
+
+## Upgrading an installed system
+
+DKMS modules are in `/lib/modules/<version>/updates/dkms` and win over the kernel's own. After the kernel and firmware upgrade:
+
+```
+sudo apt purge 'aic8800-*-dkms' aic8800-firmware aic8800-dkms
+ls /etc/modprobe.d/ | grep -i aic    # options for custregd, ps_on and aicwf_dbg_level are the defaults now
+sudo reboot
+modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless/aic8800_sdk (USB: aic8800_fdrv_usb)
+```
+
+- kickpik2b images have an `aic_fw_path` option in `aic8800-wireless.conf`: remove that file.
+- Kernel headers are no longer forced into images for this.
+
+## Open
+
+- Redistribution terms of the firmware: <https://github.com/radxa-pkg/aic8800/issues/109>
+- The vendor kernels' own drivers (longanpi-4b, sun60iw2) read the same firmware directories.
+- Board tests: only the reComputer RK3576 can be tested here.
+- After the vendor Bluetooth test: drop Seeed's `fcs960k-aic-bluez` for stock BlueZ.
