@@ -43,7 +43,8 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 - Built as real kernels so far: rk35xx vendor 6.1, rockchip64 edge. The other families are committed but unbuilt: CI builds them (user, 2026-12-28).
 - PRs opened 2026-12-28, merge in this order: firmware <https://github.com/armbian/firmware/pull/170>, drivers <https://github.com/armbian/drivers/pull/5> (merge commit, no squash), then armbian/build (no draft yet).
 - Pushing to the fork branches `aic8800-sdk-v5` and `aic8800` changes these PRs.
-- After the merges: pin `drivers_network.sh` to the merge commit, drop the [NOPR] commit, point `common-rpardini.conf` back to upstream firmware.
+- `drivers_network.sh` is pinned to the PR's head commit, from armbian/drivers itself: GitHub serves it through `refs/pull/5/head`, so no fork URL is needed. If the PR gets new commits, move the pin.
+- After the merges: optionally move the pin to the merge commit; point `common-rpardini.conf` back to upstream firmware.
 - CI of armbian/drivers uses armbian/build `main`: its aic8800 jobs fail until the armbian/build PR is merged.
 - The user builds and tests the full vendor image.
 
