@@ -36,7 +36,7 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
   Synced 2026-12-29 to UA5, UA4 (R35) and both Armbian patch files (committed on `extensions`, both `uboot` debs build).
   Backups: `backup/v2027.01-rockchip-download-key-pre-dnl-v2-20261229`, `backup/v2027.01-rk3538-meko-r35-pre-dnl-v2-20261229`.
   Left: board tests (R58X-Pro, R35), user review of the U8 commit messages.
-- **Bumped 2026-12-29** on `extensions` (user: patch copy per board, MaskROM action, merged mainline DT for the reComputer): `mixtile-edge2` and
+- **Bumped 2026-12-29** on `extensions` (user: patch copy per board, MaskROM action, later rockusb on the reComputer; merged mainline DT there): `mixtile-edge2` and
   `recomputer-rk3576-devkit` edge to v2027.01-rc5 + this series. Both build; **not board-tested**. Edge 2 key: `gpio-keys/key-recovery`
   (GPIO0_D6); reComputer: `adc-keys-1/button-recovery`, DT without `&pd_gpu` (no label in v2027.01's rk3576.dtsi).
   Next: RAMBOOT all from the x13s (`EXT=rkusbboot`, `/opt/build_armbian/extensions` there needs the new commits), then flash (Edge 2 eMMC,
@@ -276,7 +276,7 @@ Cover workflow: the user edits [`rockchip-download-key-cover.txt`](rockchip-down
 the b4 cover text without the tracking block, in sync with the b4 branch as of 2026-12-15); then apply it with
 `GIT_EDITOR="cp <that file>" b4 prep --edit-cover` in `u-boot-rockchip-download-key` (backup branch first).
 
-## Extra patch idea: a command to reboot to MaskROM (user, 2026-12-29; design, no code yet)
+## `rbrom` command and rockusb `rd 3` (patches 6 and 7 of v2, 2026-12-29)
 
 - Vendor v5 (`uboot-rockchip-linux/v5`, 2025.04 based): `cmd/download.c` `rbrom` = write 0xEF08A53C to `ROCKCHIP_BOOT_MODE_REG` + `do_reset()`.
   Same command in 2017.09 next-dev (`cmd/boot.c`). Also `reset bootrom` through a `syscon-reboot-mode` sysreset driver, and rockusb's reboot
@@ -290,4 +290,13 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
   NPOR. So disable tsadc_shut_m0 if we want to maskrom-usb mode". For the download flag it writes OS_REG0, disables the first/tsadc/wdt reset
   output and clears the reset holds. TF-A's rk3588 has no such handling (it sets width 0xffff at init, and soft reset is the plain CRU write), so
   PSCI wouldn't fix RK3588 with this TF-A. This supports the tsadc_shut/NPOR explanation, on RK3576; still not proven on RK3588/RK3568.
-
+- User's choices: `rbrom` (vendor name), default y where there's a BOOT_MODE_REG, rockusb `rd 3` as a separate patch, RK3576 SPL hang gap only
+  documented (Kconfig help, cover, doc). v2 is now 8 patches: 1-5 as before, 6 rbrom, 7 rockusb, 8 doc. New patches have no SoB yet.
+- RK3576 SPL gap: SPL has no TF-A below it, so nothing copies the flag from OS_REG16 to OS_REG0. The vendor's SPL does it itself
+  (`reset_misc()`). From reading code, not tested.
+- UA5, UA4/R35 and the four Armbian boards have patches 1-7. Backups: `backup/*-pre-rbrom-20261229`.
+- reComputer (user, 2026-12-29): the Recovery key goes to **rockusb**, not MaskROM. It runs `rockusb 0 mmc 0` = microSD (no eMMC). NVMe isn't
+  scanned that early in boot, so `nvme 0` can't work as an action yet. The disk is looked up on the first read/write, so rockusb and `rd 3` should
+  work without a card (from the code).
+- Board tests to do: `rbrom` at the prompt (Edge 2, R58X-Pro, R35, reComputer); reComputer Recovery key -> rockusb, `rkdeveloptool ld`, `rd 3`
+  -> MaskROM.
