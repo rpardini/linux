@@ -372,4 +372,7 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - [x] Recovery key held -> `pressed` -> MaskROM
 - [x] `rockusb 0 mmc 0` (bcdDevice 7e.b1), `rkdeveloptool rd 3` -> MaskROM
 - Same `request ... was not queued to ep1in-bulk` line on `rd 3` as on the reComputer, so not RK3576-specific; harmless here, cause not looked into.
-- Left: R35 (updated series).
+- **Flashed to eMMC 2026-12-29** from Linux on NVMe (`P8d98-H1e62`, read back identical, GPT and env unchanged).
+  Backup of the first 16 MiB: `runs/backups/r58x-pro-emmc-first16MiB-20261229.img`.
+  - [ ] cold boot from eMMC, Recovery key and `rbrom` from there
+- R35 not tested with the updated series: board away (user, 2026-12-29).
