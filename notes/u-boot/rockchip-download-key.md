@@ -357,6 +357,7 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
     when `vcc5v0_host` / `vcc5v0_usb30_host` ask for their GPIO, and they aren't retried. Also GPIO_HOG was off, so the hub reset hog did nothing.
   - Fix in Armbian (**board-tested OK 2026-12-29**, `Pa994`, RAMBOOT: no expander errors, both hubs, dongle, USB 3 stick at 5 Gb/s; core
     init about 0.4 s faster without the I2C timeouts): `gpio-pca953x-enable-vcc-supply.patch`, 5 ms startup delay, GPIO_HOG=y. The driver patch is generic, a candidate for upstream (ask the user).
-- Not flashed; SPI still has v2026.07.
+- **Flashed to SPI 2026-12-29** from Linux (`flashcp -p`, `Pa994-Haa3a`, no backup, user's choice); read back identical, env at 0xc00000 unchanged.
+  Next: cold boot from SPI, then the Recovery key and `rbrom` from there.
 - U8 cover: add the reComputer results (rbrom, key, rd 3) before v2 goes out.
 
