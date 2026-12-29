@@ -342,13 +342,17 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - [x] `rbrom` -> `2207:350e`, through PSCI, without a SoC hook.
 - [x] Key held -> `rockusb 0 mmc 0`, seen by the host. `rkdeveloptool ld` calls it "Maskrom" even so; iProduct "USB download gadget" tells them
   apart. Probably because the gadget has bcdUSB 2.00 and rkdeveloptool looks at its low bit (from memory, not checked).
-- [ ] `rkdeveloptool rd 3` from there -> MaskROM enumerates, **but the next rkusbboot did nothing** (see below) (bcdDevice 1.00, no strings); the tool says "Reset Device OK". The UART shows one
+- [x] `rkdeveloptool rd 3` from there -> MaskROM, then rkusbboot boots (second try; the first one failed, see below) (bcdDevice 1.00, no strings); the tool says "Reset Device OK". The UART shows one
   `dwc3-generic-peripheral ...: request ... was not queued to ep1in-bulk` before the reset; cause not looked into, no visible effect.
   - rkusbboot sent usb471 and usb472 ("Done." twice), but no UART output at all, not even from the DDR blob, and the device stayed enumerated.
     After `rbrom` the same command booted fine. Cause unknown: `rd 3` itself (reset with the dwc3 gadget active), or Claude's `lsusb -v` on the
-    MaskROM device in between, or a one-off. To do: repeat `rd 3` + rkusbboot without `lsusb -v`.
+    MaskROM device in between, or a one-off. Repeated without
+    `lsusb -v`: U-Boot booted. One failure and one success, so `rd 3` works, but the cause of the first failure isn't proven.
 - [ ] Reading/writing the microSD over rockusb.
-- [ ] New DT: Ethernet, NVMe, microSD, USB host in U-Boot, then boot Linux.
+- [x] New DT: NVMe OK; `ethernet@2a220000` gets a DHCP lease; Linux (6.12 vendor-next) boots from NVMe, both Ethernet links up at 1 Gbps.
+- [ ] microSD: no card in the slot. `ethernet@2a230000` not tried in U-Boot.
+- [ ] **USB host in U-Boot: only the root hub**, while Linux finds the on-board 05e3:0610 hub and a dongle. Suspect: `pca953x gpio@21: Error reading
+  output register`; that expander switches `vcc5v0_usb30_host`. v2026.07 prints the same error, but its USB host wasn't tested.
 - Not flashed; SPI still has v2026.07.
 - U8 cover: add the reComputer results (rbrom, key, rd 3) before v2 goes out.
 
