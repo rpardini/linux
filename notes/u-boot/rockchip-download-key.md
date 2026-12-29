@@ -8,12 +8,13 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 
 ## Resume here (2026-12-29)
 
-- **State, end of 2026-12-29:** v2 (RFC, 8 patches, SoB on all) is ready, the user sends it (`b4 send` in the worktree). Cover wording is final,
+- **State, end of 2026-12-29:** v2 (RFC, 8 patches, SoB on all) is ready but **on hold: the user waits for more review and
+  discussion on v1 first** (2026-12-29). Before sending: check lore, address new comments, redo `b4 prep --check` and the dry run. Cover wording is final,
   incl. the R35 paragraph (user). Tested on R58X-Pro, reComputer RK3576 and Edge 2, all three flashed with v2027.01-rc5 + the series.
   R35: board away, not run with v2.
 - Armbian: one commit per board on `extensions` (R58X-Pro, R35, Edge 2, reComputer); the user cuts **one PR per board with prtool**.
   Each one applies on its own to armbian/build main (checked 2026-12-29, 97f46866ed).
-- Next: v2 sent -> check lore, v2 link into the Armbian commits/PRs (they say "not sent yet"); replies; R35 when it's back;
+- Next: watch v1 on lore for replies; when v2 is sent, its link into the Armbian patches; R35 when it's back;
   dt-schema PR for the `/options/u-boot` properties; maybe send `gpio: pca953x: Enable the vcc-supply` (reComputer USB) upstream (ask the user).
 - Older entries below.
 
