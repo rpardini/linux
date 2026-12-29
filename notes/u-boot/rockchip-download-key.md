@@ -351,12 +351,12 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - [ ] Reading/writing the microSD over rockusb.
 - [x] New DT: NVMe OK; `ethernet@2a220000` gets a DHCP lease; Linux (6.12 vendor-next) boots from NVMe, both Ethernet links up at 1 Gbps.
 - [ ] microSD: no card in the slot. `ethernet@2a230000` not tried in U-Boot.
-- [ ] **USB host in U-Boot: only the root hub**, while Linux finds the on-board 05e3:0610 hub and a dongle. Suspect: `pca953x gpio@21: Error reading
+- [x] **USB host in U-Boot, fixed.** At first only the root hub, while Linux finds the on-board 05e3:0610 hub and a dongle. Suspect: `pca953x gpio@21: Error reading
   output register`; that expander switches `vcc5v0_usb30_host`. v2026.07 prints the same error, but its USB host wasn't tested.
   - Cause (code + `dm tree`): boot-on regulators probe in DT order; `vsys_3v3_exp` (the expander's supply) is last, so the expander isn't powered
     when `vcc5v0_host` / `vcc5v0_usb30_host` ask for their GPIO, and they aren't retried. Also GPIO_HOG was off, so the hub reset hog did nothing.
-  - Fix in Armbian (build-tested): `gpio-pca953x-enable-vcc-supply.patch`, 5 ms startup delay, GPIO_HOG=y. To test: no expander error at boot,
-    `usb start; usb tree` shows 05e3:0610 and the dongle. The driver patch is generic, a candidate for upstream (ask the user).
+  - Fix in Armbian (**board-tested OK 2026-12-29**, `Pa994`, RAMBOOT: no expander errors, both hubs, dongle, USB 3 stick at 5 Gb/s; core
+    init about 0.4 s faster without the I2C timeouts): `gpio-pca953x-enable-vcc-supply.patch`, 5 ms startup delay, GPIO_HOG=y. The driver patch is generic, a candidate for upstream (ask the user).
 - Not flashed; SPI still has v2026.07.
 - U8 cover: add the reComputer results (rbrom, key, rd 3) before v2 goes out.
 
