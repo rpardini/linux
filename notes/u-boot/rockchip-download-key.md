@@ -6,7 +6,7 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 ([`../kernel/rk3588-meko-r58x-pro.md`](../kernel/rk3588-meko-r58x-pro.md)).
 
 
-## Resume here (2026-12-25)
+## Resume here (2026-12-29)
 
 - U8 `b4/rockchip-download-key` rebased onto uboot-upstream/next 76e22b74997 (v2027.01-rc5+): 6 patches + cover, range-diff
   identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, SoB on all 6. **v1 (RFC) SENT 2026-12-26:** <https://lore.kernel.org/r/20261226-rockchip-download-key-v1-0-8820397a9455@pardini.net>;
@@ -19,13 +19,21 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 - U7 is left on Kwiboo's old branch: completely re-thought after this (user, 2026-12-25).
 
 - **2026-12-28: Massimo Pegorer reviewed 1/6** (<https://lore.kernel.org/r/CAC928HbQHNDMq0cB4WySLMg3qpWSww5BqAaJrtJm5CkomqNUUA@mail.gmail.com>):
-  asks where SOC_CON1 is set and what it does, plus code suggestions. Reply draft (not sent as of 2026-12-29): [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
-  Reset tests, [`rockchip-download-key-reset-tests.md`](rockchip-download-key-reset-tests.md): **RK3588 done 2026-12-29** (A1-A4: width `0xffff`
-  turns the global reset into a full reset, 0 and 1 keep the register). **RK3568 done 2026-12-29** (B1-B6,
-  Edge 2: flag works only with the hold bit cleared, keep the hook). **RK3576 OK as is**
-  (PSCI reset, vendor BL31 v1.24). Next: send the results
-  ([`rockchip-download-key-results-massimo.txt`](rockchip-download-key-results-massimo.txt), both SoCs drafted, not sent).
-  RK3568: only the vendor BL31 sets the bit (and clears it on PSCI reset), mainline TF-A doesn't; the comment in our patch is wrong.
+  asks who sets SOC_CON1 and what it does, plus code suggestions (all accepted for v2).
+- **Reset tests done 2026-12-29** on three boards ([`rockchip-download-key-reset-tests.md`](rockchip-download-key-reset-tests.md)):
+  - RK3588 (R58X-Pro, mainline BL31 v2.13.0): reset width `0xffff` turns the global reset into something like a power-on reset;
+    0 and 1 keep the register. Hook needed.
+  - RK3568 (Edge 2, vendor BL31 v1.44): with the reset hold bit set, the boot mode register is lost although the reset is warm; cleared,
+    the flag works. Hook needed. Mainline TF-A doesn't set the bit.
+  - RK3576 (reComputer, vendor BL31 v1.24): works as is through PSCI reset. No hook.
+  - The old wording "TF-A sets SOC_CON1, which clears the register" was wrong for RK3588 and named the wrong firmware for RK3568.
+- Reply to Massimo: not on lore as of 2026-12-29. Drafts: [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt) (first,
+  before the tests), [`rockchip-download-key-results-massimo.txt`](rockchip-download-key-results-massimo.txt) (results).
+- Open: RK3568, why OS_REG0 is lost and OS_REG11 isn't; RK3588, the tsadc_shut/NPOR path isn't proven; Edge 2 `ums` wasn't seen by the
+  x13s with the hub port's power off; none of the hooks tested together with `SYSRESET_PSCI`.
+- Bench: all three boards on the x13s (UART + OTG). UART port by path: RK3568 `1.4.1`, RK3588 `1.4.2`, RK3576 `1.4.3`. Timestamped logs:
+  [`scripts/70-uart-log.sh`](../../scripts/70-uart-log.sh) (installed as `/root/uart-log.sh`), logs in `/root/uart-logs/`.
+  Keep the hub ports' power switch off: OTG back-powers the Edge 2.
 
 Next:
 1. Board tests done, both boards on v2027.01-rc5. **R35 key test OK 2026-12-25** (rc5 on the eMMC, key held → `2207:351b`; released → boots). Cover updated with it (user OK).
@@ -238,7 +246,7 @@ old U-Boot on eMMC. Key held: `download key: button-recovery pressed` → `enter
 `download key: button-recovery released`, autoboot. Log: `rk3588/meko-r58x-uart-logs-ramboot-with-and-without-button.txt`.
 ums action (2026-12-14, PASS): Armbian test commit "Recovery key runs ums" (`recovery-action = "ums"` in the
 -u-boot.dtsi, maybe discarded later) + usbdp_phy0 high-speed fix: key held → `running "ums 0 mmc 0" ...`, UMS LUN 0 =
-eMMC, spinner running; host (x13s): `2207:0010` "USB download gadget", `sda` 122142720 blocks (= 0x747c000, 58.2 GiB) with `sda1`, high-speed. Not tested: rockusb action, ADC opt-in path, HANG_TO_BROM, RK3568.
+eMMC, spinner running; host (x13s): `2207:0010` "USB download gadget", `sda` 122142720 blocks (= 0x747c000, 58.2 GiB) with `sda1`, high-speed. Not tested: rockusb action, ADC opt-in path, HANG_TO_BROM (RK3568: tested by hand at the prompt 2026-12-29).
 
 Armbian history rewritten 2026-12-14 (user): the 4 R58X-Pro U-Boot commits are now 3 on `extensions`:
 "mekotronics-r58x-pro: mainline u-boot: DT from v4" (v4 DTS, -u-boot.dtsi file with gadget nodes + usbdp_phy0
