@@ -382,3 +382,10 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
   Backup of the first 16 MiB: `runs/backups/r58x-pro-emmc-first16MiB-20261229.img`.
   - [x] from eMMC: starts, env OK, `rbrom` -> MaskROM, power cycle -> Linux from NVMe. Key and `rd 3` were tested from RAM; not repeated from eMMC.
 - R35 not tested with the updated series: board away (user, 2026-12-29).
+
+### `request ... was not queued to ep1in-bulk` on `rd 3`: old, harmless (code read, 2026-12-29)
+
+- `rockusb_tx_write()` calls `usb_ep_dequeue()` on the IN request before queueing every reply, in case the previous one is still pending; the return value is ignored.
+- Nothing pending (eg. the first reply): dwc3's `dwc3_gadget_ep_dequeue()` doesn't find it in its lists and logs that error. The reply is then queued normally.
+- In f_rockusb since bf2b72bef14 (2017), copied from f_fastboot (bc9071c9f31, 2015). The series doesn't touch it; we only see it because `rd` is the first command we send.
+- Expected with other commands, too, and without patch 7 (not tested). A fix would be a separate usb: gadget patch, not part of this series.
