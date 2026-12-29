@@ -21,7 +21,8 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 - **2026-12-28: Massimo Pegorer reviewed 1/6** (<https://lore.kernel.org/r/CAC928HbQHNDMq0cB4WySLMg3qpWSww5BqAaJrtJm5CkomqNUUA@mail.gmail.com>):
   asks where SOC_CON1 is set and what it does, plus code suggestions. Reply draft (not sent as of 2026-12-29): [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
   Reset tests, [`rockchip-download-key-reset-tests.md`](rockchip-download-key-reset-tests.md): **RK3588 done 2026-12-29** (A1-A4: width `0xffff`
-  turns the global reset into a full reset, 0 and 1 keep the register). Next: RK3568 (B1-B4), then send the results
+  turns the global reset into a full reset, 0 and 1 keep the register). **RK3568 done 2026-12-29** (B1-B4,
+  Edge 2: flag works only with the hold bit cleared, keep the hook). Next: send the results
   ([`rockchip-download-key-results-massimo.txt`](rockchip-download-key-results-massimo.txt), RK3588 part drafted).
   RK3568: only the vendor BL31 sets the bit (and clears it on PSCI reset), mainline TF-A doesn't; the comment in our patch is wrong.
 

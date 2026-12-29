@@ -70,12 +70,12 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 
 - [ ] First time only: if `0xfdc2022c` is not 0, use `0xfdc20228` instead.
 - [ ] Bit 2 not set at the prompt? Write it down: this BL31 (v1.44 in Armbian) differs from the ones we disassembled (v1.24, v1.45). Set it by hand for B1: `mw.l 0xfdc20104 0x00040004`
-- [ ] **B1**, first reset, bit as set by the blob: `reset`
-- [ ] **B2**, first reset, bit cleared: `mw.l 0xfdc20104 0x00040000; md.l 0xfdc20104 1; reset`
-- [ ] **B3**, real flag, only if the marker survived B2. USB OTG connected to a host:
+- [x] **B1**, first reset, bit as set by the blob: `reset`
+- [x] **B2**, first reset, bit cleared: `mw.l 0xfdc20104 0x00040000; md.l 0xfdc20104 1; reset`
+- [x] **B3**, real flag, only if the marker survived B2. USB OTG connected to a host:
   `mw.l 0xfdc20104 0x00040000; mw.l 0xfdc20200 0xef08a53c; reset`
   Expect MaskROM: `lsusb` on the host shows `2207:350a`. Power cycle to get out.
-- [ ] **B4**, real flag without clearing the bit, always run it:
+- [x] **B4**, real flag without clearing the bit, always run it:
   `mw.l 0xfdc20200 0xef08a53c; reset`
   Expect a normal boot if B1 lost the marker, MaskROM if it survived.
 
@@ -87,10 +87,10 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 | A2 | `00000000` | survived | `00000001` | no NULs; 127 ms |
 | A3 | `0000ffff` | lost (`d24de1d7`) | `00000000` | NULs; 439 ms; no hang |
 | A4 | `00000001` | survived | `00000001` | no NULs; 129 ms |
-| B1 | | | | |
-| B2 | | | | |
-| B3 | | n/a | n/a | MaskROM? |
-| B4 | | n/a | n/a | MaskROM? |
+| B1 | `00000004` | survived | `00000000` | run twice, the second without OTG back-power |
+| B2 | `00000000` | survived | `00000001` | |
+| B3 | `00000000` | n/a | n/a | MaskROM (`2207:350a`) |
+| B4 | `00000004` | n/a | n/a | normal boot, no MaskROM |
 
 ### RK3588 conclusions (2026-12-29, R58X-Pro)
 
@@ -103,6 +103,18 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 - `0xfd588084` is not 0 after power-on: near-random, a few bits differ per boot. Nothing writes it (A2, A4), so it's a valid marker.
 - `reset -w` is no way around clearing the width.
 - v2: the comment in patch 1/6 is wrong, the reset doesn't "clear the boot mode register", it becomes a full reset.
+
+### RK3568 conclusions (2026-12-29, Edge 2)
+
+- Setup: Armbian U-Boot v2026.10 (`Pf870`, without U8) from the eMMC, vendor BL31 v1.44, DDR blob v1.21. `reset` = `rockchip_sysreset`
+  (`rk8xx_sysreset` is bound too, power off only).
+- Log: [`rk3568/edge2-uart-logs-reset-tests-b1-b4-20261229.txt`](rk3568/edge2-uart-logs-reset-tests-b1-b4-20261229.txt)
+- The vendor BL31 sets the reset hold bit. The download flag works only with the bit cleared (B3 vs B4): **the RK3568 hook is needed, keep it**.
+- OS_REG11 (marker) survives either way, so it says nothing about the boot mode register (OS_REG0).
+- Reset status is 0 with the bit set, 1 with it cleared.
+- Why the flag is lost is open: OS_REG0 cleared by the reset, or kept but ignored by the first boot stage (reset status 0 looks like a cold boot).
+- Different from RK3588: here it's a warm reset in both cases (marker kept, same timing).
+- Trap: the OTG port back-powers the board. Switch the hub port off (USB data still works) and check that the old marker is gone after a power cut.
 
 ## Reading them
 
