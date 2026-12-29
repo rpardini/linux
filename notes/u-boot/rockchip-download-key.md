@@ -301,7 +301,7 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - Board tests to do: `rbrom` at the prompt (Edge 2, R58X-Pro, R35, reComputer); reComputer Recovery key -> rockusb, `rkdeveloptool ld`, `rd 3`
   -> MaskROM.
 
-## Edge 2: `ums` needs the hub port's power switch on (user, 2026-12-29; cause not proven)
+## Edge 2: `ums` needs the hub port's power switch on (user, 2026-12-29; override works)
 
 - MaskROM works with the hub switch off; `ums 0 ...` doesn't. The R58X-Pro and the reComputer do `ums` with the switch off.
 - Theory: no VBUS from the hub -> the USB2 PHY reports bvalid = 0 -> dwc3 doesn't connect. U-Boot's `phy-rockchip-inno-usb2.c` neither checks nor
@@ -312,4 +312,13 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
   - bvalid status: Edge 2 `md.l 0xfdca00c0 1` bit 9; R58X-Pro `md.l 0xfd5d00c0 1` bit 6; reComputer `md.l 0x2602e080 1` bit 0
   - Edge 2 override: `mw.l 0xfdca0008 0xc000c000` (vendor 6.1 `bvalid_grf_sel` = { 0x0008, 15, 14, 0, 3 }), then `ums 0 mmc 0`
 - If confirmed, the fix goes in Armbian, Edge 2 only (user); not in U8, not upstream.
+- **Results, 2026-12-29, hub switch off:**
+  - Edge 2: status 0x00737048; `ums 0 mmc 0` not seen by the host. After the override: status 0x00737859, and the host gets `2207:0010`, 29.1 GB
+    disk. Bit 9 stayed 0: the status register seems to show the PHY's own detection, not the overridden value (bit 11 and others did change).
+  - Right after the `mw.l`, before the second `ums`, the host saw failing full-speed enumerations: probably the controller left connected by the
+    first `ums`. So the patch also drops the override on power off.
+  - R58X-Pro: 0x000008c0, bit 6 = 1. reComputer: 0x000000cb, bit 0 = 1. Both report VBUS valid with the hub off. Still open whether the board
+    feeds it or it's the SoC's default.
+- Fix: Armbian `board_mixtile-edge2/phy-rockchip-inno-usb2-rk3568-otg-force-vbus-valid.patch`, build-tested. To test: `ums` on the new U-Boot with the
+  hub switch off, and USB on the OTG port in Linux after `ums` + boot.
 
