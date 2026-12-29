@@ -275,3 +275,19 @@ force-push (user).
 Cover workflow: the user edits [`rockchip-download-key-cover.txt`](rockchip-download-key-cover.txt) directly (it is
 the b4 cover text without the tracking block, in sync with the b4 branch as of 2026-12-15); then apply it with
 `GIT_EDITOR="cp <that file>" b4 prep --edit-cover` in `u-boot-rockchip-download-key` (backup branch first).
+
+## Extra patch idea: a command to reboot to MaskROM (user, 2026-12-29; design, no code yet)
+
+- Vendor v5 (`uboot-rockchip-linux/v5`, 2025.04 based): `cmd/download.c` `rbrom` = write 0xEF08A53C to `ROCKCHIP_BOOT_MODE_REG` + `do_reset()`.
+  Same command in 2017.09 next-dev (`cmd/boot.c`). Also `reset bootrom` through a `syscon-reboot-mode` sysreset driver, and rockusb's reboot
+  (`rkdeveloptool rd 3`) sets the same flag. No RK3568/RK3588 reset hold/width handling anywhere in it.
+- 2022 attempt, never merged: Michal Suchanek, https://lore.kernel.org/r/cover.1656875482.git.msuchanek@suse.de
+  - Andre Przywara: a platform command in its own file with a Kconfig option is fine, not in cmd/boot.c.
+  - Samuel Holland: rather `reset <mode>` through UCLASS_REBOOT_MODE.
+- Mainline precedent: Tegra `enterrcm` (`arch/arm/mach-tegra/cmd_enterrcm.c`, `CMD_ENTERRCM`).
+- Mainline rockusb calls a weak `rkusb_set_reboot_flag()` that nobody implements: `rkdeveloptool rd 3` can't reach MaskROM today.
+- **TF-A v2.13 rk3576 pmu.c `rockchip_soc_soft_reset_check_rstout()` states the mechanism**: the BootROM reads OS_REG0, "which will be reset by
+  NPOR. So disable tsadc_shut_m0 if we want to maskrom-usb mode". For the download flag it writes OS_REG0, disables the first/tsadc/wdt reset
+  output and clears the reset holds. TF-A's rk3588 has no such handling (it sets width 0xffff at init, and soft reset is the plain CRU write), so
+  PSCI wouldn't fix RK3588 with this TF-A. This supports the tsadc_shut/NPOR explanation, on RK3576; still not proven on RK3588/RK3568.
+
