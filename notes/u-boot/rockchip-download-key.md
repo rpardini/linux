@@ -29,6 +29,11 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
   - The old wording "TF-A sets SOC_CON1, which clears the register" was wrong for RK3588 and named the wrong firmware for RK3568.
 - Reply to Massimo: not on lore as of 2026-12-29. One draft, answers + test results:
   [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
+- **v2 prepared 2026-12-29** (local, not reviewed by the user yet, not sent): 1/6 reworked as Massimo asked, detailed commit message with the test
+  results, short code comments in 1 and 3-5, cover + changelog updated, Massimo in Cc. Register values unchanged (checked in the disassembly).
+  Builds with `-Werror`: generic-rk3588 + rock-pi-4-rk3399 at every commit, generic-rk3568 at 1 and 6, ADC/button/hang/ums all on.
+  Not run on a board. Backup: `backup/b4-rockchip-download-key-pre-v2-rework-20261229`.
+  Left: user review, then the same changes in UA5, UA4 (R35) and the Armbian patch files, board test.
 - Open: RK3568, why OS_REG0 is lost and OS_REG11 isn't; RK3588, the tsadc_shut/NPOR path isn't proven; Edge 2 `ums` wasn't seen by the
   x13s with the hub port's power off; none of the hooks tested together with `SYSRESET_PSCI`.
 - Bench: all three boards on the x13s (UART + OTG). UART port by path: RK3568 `1.4.1`, RK3588 `1.4.2`, RK3576 `1.4.3`. Timestamped logs:
