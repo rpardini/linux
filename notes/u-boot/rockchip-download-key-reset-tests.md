@@ -39,9 +39,10 @@ md.l 0xfd588084 1; md.l 0xfd7c0c04 1
 ```
 
 - [ ] First time only: if `0xfd588084` is not 0, something uses it. Use `0xfd588088` or `0xfd58808c` instead.
-- [ ] **A1**, first reset, width as set by TF-A: `reset`
-- [ ] **A2**, first reset, width cleared: `mw.l 0xfd58a004 0xffff0000; md.l 0xfd58a004 1; reset`
-- [ ] **A3**, second reset, width untouched: `reset -w` (may hang)
+- [x] **A1**, first reset, width as set by TF-A: `reset`
+- [x] **A2**, first reset, width cleared: `mw.l 0xfd58a004 0xffff0000; md.l 0xfd58a004 1; reset`
+- [x] **A3**, second reset, width untouched: `reset -w` (may hang)
+- [x] **A4**, first reset, width 1: `mw.l 0xfd58a004 0xffff0001; md.l 0xfd58a004 1; reset`
 
 ## B. Mixtile Edge 2 (RK3568, vendor BL31)
 
@@ -82,13 +83,26 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 
 | Test | SOC_CON1 before reset | Marker after | Reset status after | Notes |
 |---|---|---|---|---|
-| A1 | | | | |
-| A2 | | | | |
-| A3 | | | | |
+| A1 | `0000ffff` | lost (`924de1d7`) | `00000000` | NUL bytes on the UART; 438 ms from `resetting` to `ch0` |
+| A2 | `00000000` | survived | `00000001` | no NULs; 127 ms |
+| A3 | `0000ffff` | lost (`d24de1d7`) | `00000000` | NULs; 439 ms; no hang |
+| A4 | `00000001` | survived | `00000001` | no NULs; 129 ms |
 | B1 | | | | |
 | B2 | | | | |
 | B3 | | n/a | n/a | MaskROM? |
 | B4 | | n/a | n/a | MaskROM? |
+
+### RK3588 conclusions (2026-12-29, R58X-Pro)
+
+- Setup: U-Boot v2027.01-rc5 (`P6eab`) from the eMMC, mainline BL31 v2.13.0, only `rockchip_sysreset` bound. Power cut before each test.
+- Log: [`rk3588/meko-r58x-uart-logs-reset-tests-a1-a4-20261229.txt`](rk3588/meko-r58x-uart-logs-reset-tests-a1-a4-20261229.txt)
+- Width `0xffff`: the global reset (first or second) ends up like a power-on reset: marker lost, reset status 0, NULs on the UART, ~0.3 s longer.
+- Width 0 or 1: plain warm reset, marker kept, status bit 0 (first global reset).
+- So the length matters, not just non-zero. Only 0, 1 and `0xffff` tested; threshold unknown.
+- Inference, not proven: the reset output pulse makes something outside the SoC (PMIC?) reset it. May depend on the board.
+- `0xfd588084` is not 0 after power-on: near-random, a few bits differ per boot. Nothing writes it (A2, A4), so it's a valid marker.
+- `reset -w` is no way around clearing the width.
+- v2: the comment in patch 1/6 is wrong, the reset doesn't "clear the boot mode register", it becomes a full reset.
 
 ## Reading them
 

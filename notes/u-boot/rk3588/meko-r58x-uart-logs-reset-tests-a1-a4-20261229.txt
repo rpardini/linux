@@ -1,0 +1,1706 @@
+11:50:10.837 DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:50:19.589 ch0 ttot10
+11:50:19.589 ch1 ttot10
+11:50:19.589 ch2 ttot10
+11:50:19.589 ch3 ttot10
+11:50:19.635 ch0 ttot16
+11:50:19.635 LPDDR4X, 2112MHz
+11:50:19.635 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:50:19.635 ch1 ttot16
+11:50:19.635 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:50:19.635 ch2 ttot16
+11:50:19.635 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:50:19.635 ch3 ttot16
+11:50:19.635 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:50:19.635 Manufacturer ID:0xff
+11:50:19.635 DQS rds:h1,l0, 
+11:50:19.635 CH0 RX Vref:27.5%, TX Vref:22.8%,22.8%
+11:50:19.635 DQ rds:h5 h3 h4 h6 h4 h1 h2 h6 , h4 h2 h3 h4 h4 h3 h6 h6 
+11:50:19.694 
+11:50:19.694 DQS rds:l0,h1, 
+11:50:19.694 CH1 RX Vref:28.9%, TX Vref:23.8%,23.8%
+11:50:19.694 DQ rds:h1 h6 h1 h1 h3 h2 h2 l0 , h3 h5 h3 h5 h3 h1 h6 h3 
+11:50:19.694 
+11:50:19.694 DQS rds:l0,l0, 
+11:50:19.694 CH2 RX Vref:27.9%, TX Vref:22.8%,21.8%
+11:50:19.694 DQ rds:l1 h4 h2 h3 h1 h3 h4 h3 , h2 l0 h7 l0 h1 h2 h2 l0 
+11:50:19.694 
+11:50:19.694 DQS rds:l0,h1, 
+11:50:19.694 CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+11:50:19.694 DQ rds:h7 h1 h1 h1 h1 l0 h2 l0 , h2 h3 h3 h2 l1 h1 h1 l0 
+11:50:19.694 
+11:50:19.694 stride=0x2, ddr_config=0x4
+11:50:19.694 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:50:19.734 change to F1: 528MHz
+11:50:19.734 ch0 ttot10
+11:50:19.734 ch1 ttot10
+11:50:19.734 ch2 ttot10
+11:50:19.734 ch3 ttot10
+11:50:19.734 change to F2: 1068MHz
+11:50:19.734 ch0 ttot12
+11:50:19.734 ch1 ttot12
+11:50:19.734 ch2 ttot12
+11:50:19.734 ch3 ttot12
+11:50:19.734 change to F3: 1560MHz
+11:50:19.734 ch0 ttot14
+11:50:19.734 ch1 ttot14
+11:50:19.734 ch2 ttot14
+11:50:19.734 ch3 ttot14
+11:50:19.734 change to F0: 2112MHz
+11:50:19.734 ch0 ttot18
+11:50:19.734 ch1 ttot18
+11:50:19.734 ch2 ttot18
+11:50:19.734 ch3 ttot18
+11:50:19.734 out
+11:50:19.782 
+11:50:19.782 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:50:19.782 Trying to boot from MMC1
+11:50:19.863 ## Checking hash(es) for config config-1 ... OK
+11:50:19.879 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:50:19.991 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:50:20.039 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:50:20.054 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:50:20.069 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:50:20.107 NOTICE:  BL31: v2.13.0(release):armbian
+11:50:20.107 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:50:20.107 INFO:    GICv3 without legacy support detected.
+11:50:20.107 INFO:    ARM GICv3 driver initialized in EL3
+11:50:20.107 INFO:    Maximum SPI INTID supported: 511
+11:50:20.107 INFO:    BL31: Initializing runtime services
+11:50:20.107 INFO:    BL31: Preparing for EL3 exit to normal world
+11:50:20.107 INFO:    Entry point address = 0x800000
+11:50:20.107 INFO:    SPSR = 0x3c9
+11:50:21.157 
+11:50:21.157 
+11:50:21.157 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:50:21.157 
+11:50:21.157 Model: Mekotronics R58X-Pro
+11:50:21.236 SoC:   RK3588
+11:50:21.236 DRAM:  16 GiB
+11:50:21.342 Core:  829 devices, 36 uclasses, devicetree: separate
+11:50:21.342 MMC:   mmc@fe2e0000: 0
+11:50:21.342 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:50:21.909 In:    serial@feb50000
+11:50:21.909 Out:   serial@feb50000
+11:50:21.909 Err:   serial@feb50000
+11:50:21.909 Model: Mekotronics R58X-Pro
+11:50:21.909 SoC:   RK3588
+11:50:21.909 download key: button-recovery released
+11:50:21.909 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:50:22.643 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:50:22.691 =>                
+11:50:23.554 => version
+11:50:25.093 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:50:25.093 
+11:50:25.093 aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+11:50:25.093 GNU ld (GNU Binutils for Debian) 2.44
+11:50:25.093 => dm tree
+11:50:26.794  Class     Seq    Probed  Driver                Name
+11:50:26.794 -----------------------------------------------------------
+11:50:26.794  root          0  [ + ]   root_driver           root_driver
+11:50:26.794  rsa_mod_ex    0  [   ]   mod_exp_sw            |-- mod_exp_sw
+11:50:26.794  firmware      0  [   ]   psci                  |-- psci
+11:50:26.794  clk           0  [   ]   fixed_clock           |-- clock-0
+11:50:26.794  clk           1  [   ]   fixed_clock           |-- clock-1
+11:50:26.794  clk           2  [   ]   fixed_clock           |-- clock-2
+11:50:26.794  nop           0  [   ]   dwc3-generic-wrapper  |-- usb@fc000000
+11:50:26.796  usb_gadget    0  [   ]   dwc3-generic-periphe  |   `-- usb@fc000000
+11:50:26.796  usb           0  [   ]   ehci_generic          |-- usb@fc800000
+11:50:26.796  usb           1  [   ]   ohci_generic          |-- usb@fc840000
+11:50:26.796  usb           2  [   ]   ehci_generic          |-- usb@fc880000
+11:50:26.796  usb           3  [   ]   ohci_generic          |-- usb@fc8c0000
+11:50:26.796  nop           1  [   ]   dwc3-generic-wrapper  |-- usb@fcd00000
+11:50:26.796  usb           4  [   ]   dwc3-generic-host     |   `-- usb@fcd00000
+11:50:26.799  syscon        0  [   ]   rk3588_syscon         |-- syscon@fd58a000
+11:50:26.799  syscon        1  [ + ]   rk3588_syscon         |-- syscon@fd58c000
+11:50:26.799  syscon        2  [   ]   syscon                |-- syscon@fd5e8000
+11:50:26.799  syscon        3  [   ]   syscon                |-- syscon@fd5ec000
+11:50:26.799  syscon        4  [   ]   rk3588_syscon         |-- syscon@fd5a4000
+11:50:26.799  syscon        5  [   ]   syscon                |-- syscon@fd5a6000
+11:50:26.799  syscon        6  [   ]   syscon                |-- syscon@fd5a8000
+11:50:26.802  syscon        7  [   ]   syscon                |-- syscon@fd5ac000
+11:50:26.802  syscon        8  [ + ]   rk3588_syscon         |-- syscon@fd5b0000
+11:50:26.802  syscon        9  [   ]   syscon                |-- syscon@fd5b4000
+11:50:26.802  syscon       10  [   ]   syscon                |-- syscon@fd5b5000
+11:50:26.802  syscon       11  [   ]   syscon                |-- syscon@fd5bc000
+11:50:26.802  syscon       12  [   ]   syscon                |-- syscon@fd5c4000
+11:50:26.802  syscon       13  [   ]   syscon                |-- syscon@fd5c8000
+11:50:26.807  syscon       14  [   ]   syscon                |-- syscon@fd5d0000
+11:50:26.807  nop           2  [   ]   rockchip_usb2phy      |   `-- usb2phy@0
+11:50:26.807  phy           0  [   ]   rockchip_usb2phy_por  |       |-- otg-port
+11:50:26.807  clk           3  [   ]   rockchip_usb2phy_clo  |       `-- usb480m_phy0
+11:50:26.807  syscon       15  [   ]   syscon                |-- syscon@fd5d8000
+11:50:26.807  nop           3  [   ]   rockchip_usb2phy      |   `-- usb2phy@8000
+11:50:26.807  phy           1  [   ]   rockchip_usb2phy_por  |       |-- host-port
+11:50:26.807  clk           4  [   ]   rockchip_usb2phy_clo  |       `-- usb480m_phy2
+11:50:26.810  syscon       16  [   ]   syscon                |-- syscon@fd5dc000
+11:50:26.810  nop           4  [   ]   rockchip_usb2phy      |   `-- usb2phy@c000
+11:50:26.810  phy           2  [   ]   rockchip_usb2phy_por  |       |-- host-port
+11:50:26.810  clk           5  [   ]   rockchip_usb2phy_clo  |       `-- usb480m_phy3
+11:50:26.810  syscon       17  [   ]   syscon                |-- syscon@fd5e0000
+11:50:26.810  syscon       18  [ + ]   syscon                |-- syscon@fd5f0000
+11:50:26.810  clk           6  [ + ]   rockchip_rk3588_cru   |-- clock-controller@fd7c0000
+11:50:26.814  sysreset      0  [   ]   rockchip_sysreset     |   |-- sysreset
+11:50:26.814  reset         0  [ + ]   rockchip_reset        |   `-- reset
+11:50:26.814  i2c           0  [   ]   rockchip_rk3066_i2c   |-- i2c@fd880000
+11:50:26.814  serial        0  [   ]   ns16550_serial        |-- serial@fd890000
+11:50:26.814  syscon       19  [   ]   rk3588_syscon         |-- power-management@fd8d8000
+11:50:26.814  syscon       20  [   ]   syscon                |-- qos@fdf35000
+11:50:26.814  syscon       21  [   ]   syscon                |-- qos@fdf35200
+11:50:26.817  syscon       22  [   ]   syscon                |-- qos@fdf35400
+11:50:26.817  syscon       23  [   ]   syscon                |-- qos@fdf35600
+11:50:26.817  syscon       24  [   ]   syscon                |-- qos@fdf36000
+11:50:26.817  syscon       25  [   ]   syscon                |-- qos@fdf39000
+11:50:26.817  syscon       26  [   ]   syscon                |-- qos@fdf3d800
+11:50:26.817  syscon       27  [   ]   syscon                |-- qos@fdf3e000
+11:50:26.817  syscon       28  [   ]   syscon                |-- qos@fdf3e200
+11:50:26.822  syscon       29  [   ]   syscon                |-- qos@fdf3e400
+11:50:26.822  syscon       30  [   ]   syscon                |-- qos@fdf3e600
+11:50:26.822  syscon       31  [   ]   syscon                |-- qos@fdf40000
+11:50:26.822  syscon       32  [   ]   syscon                |-- qos@fdf40200
+11:50:26.822  syscon       33  [   ]   syscon                |-- qos@fdf40400
+11:50:26.822  syscon       34  [   ]   syscon                |-- qos@fdf40500
+11:50:26.822  syscon       35  [   ]   syscon                |-- qos@fdf40600
+11:50:26.822  syscon       36  [   ]   syscon                |-- qos@fdf40800
+11:50:26.825  syscon       37  [   ]   syscon                |-- qos@fdf41000
+11:50:26.825  syscon       38  [   ]   syscon                |-- qos@fdf41100
+11:50:26.825  syscon       39  [   ]   syscon                |-- qos@fdf60000
+11:50:26.825  syscon       40  [   ]   syscon                |-- qos@fdf60200
+11:50:26.825  syscon       41  [   ]   syscon                |-- qos@fdf60400
+11:50:26.825  syscon       42  [   ]   syscon                |-- qos@fdf61000
+11:50:26.825  syscon       43  [   ]   syscon                |-- qos@fdf61200
+11:50:26.828  syscon       44  [   ]   syscon                |-- qos@fdf61400
+11:50:26.828  syscon       45  [   ]   syscon                |-- qos@fdf62000
+11:50:26.828  syscon       46  [   ]   syscon                |-- qos@fdf63000
+11:50:26.828  syscon       47  [   ]   syscon                |-- qos@fdf64000
+11:50:26.828  syscon       48  [   ]   syscon                |-- qos@fdf66000
+11:50:26.828  syscon       49  [   ]   syscon                |-- qos@fdf66200
+11:50:26.828  syscon       50  [   ]   syscon                |-- qos@fdf66400
+11:50:26.828  syscon       51  [   ]   syscon                |-- qos@fdf66600
+11:50:26.832  syscon       52  [   ]   syscon                |-- qos@fdf66800
+11:50:26.832  syscon       53  [   ]   syscon                |-- qos@fdf66a00
+11:50:26.832  syscon       54  [   ]   syscon                |-- qos@fdf66c00
+11:50:26.832  syscon       55  [   ]   syscon                |-- qos@fdf66e00
+11:50:26.832  syscon       56  [   ]   syscon                |-- qos@fdf67000
+11:50:26.832  syscon       57  [   ]   syscon                |-- qos@fdf67200
+11:50:26.832  syscon       58  [   ]   syscon                |-- qos@fdf70000
+11:50:26.836  syscon       59  [   ]   syscon                |-- qos@fdf71000
+11:50:26.836  syscon       60  [   ]   syscon                |-- qos@fdf72000
+11:50:26.836  syscon       61  [   ]   syscon                |-- qos@fdf72200
+11:50:26.836  syscon       62  [   ]   syscon                |-- qos@fdf72400
+11:50:26.836  syscon       63  [   ]   syscon                |-- qos@fdf80000
+11:50:26.836  syscon       64  [   ]   syscon                |-- qos@fdf81000
+11:50:26.836  syscon       65  [   ]   syscon                |-- qos@fdf81200
+11:50:26.836  syscon       66  [   ]   syscon                |-- qos@fdf82000
+11:50:26.839  syscon       67  [   ]   syscon                |-- qos@fdf82200
+11:50:26.839  ethernet      1  [ + ]   eth_eqos              |-- ethernet@fe1c0000
+11:50:26.839  eth_phy_ge    0  [ + ]   eth_phy_generic_drv   |   |-- ethernet-phy@1
+11:50:26.839  bootdev       0  [   ]   eth_bootdev           |   `-- ethernet@fe1c0000.bootdev
+11:50:26.839  ahci          0  [   ]   dwc_ahci              |-- sata@fe210000
+11:50:26.839  scsi          0  [   ]   ahci_scsi             |   `-- ahci_scsi
+11:50:26.839  mmc           0  [ + ]   rockchip_sdhci_5_1    |-- mmc@fe2e0000
+11:50:26.843  blk           0  [ + ]   mmc_blk               |   |-- mmc@fe2e0000.blk
+11:50:26.843  partition     0  [ + ]   blk_partition         |   |   `-- mmc@fe2e0000.blk:1
+11:50:26.843  bootdev       1  [   ]   mmc_bootdev           |   `-- mmc@fe2e0000.bootdev
+11:50:26.843  rng           0  [   ]   rockchip-rng          |-- rng@fe378000
+11:50:26.843  i2c           2  [   ]   rockchip_rk3066_i2c   |-- i2c@feaa0000
+11:50:26.843  i2c           3  [   ]   rockchip_rk3066_i2c   |-- i2c@feab0000
+11:50:26.843  serial        2  [ + ]   ns16550_serial        |-- serial@feb50000
+11:50:26.847  serial        3  [   ]   ns16550_serial        |-- serial@feb60000
+11:50:26.847  serial        6  [   ]   ns16550_serial        |-- serial@feb90000
+11:50:26.847  adc           0  [ + ]   rockchip_saradc       |-- adc@fec10000
+11:50:26.847  i2c           6  [   ]   rockchip_rk3066_i2c   |-- i2c@fec80000
+11:50:26.847  tcpm          0  [   ]   fusb302               |   `-- usb-typec@22
+11:50:26.847  misc          0  [ + ]   rockchip_otp          |-- efuse@fecc0000
+11:50:26.847  phy           3  [   ]   rockchip_udphy        |-- phy@fed80000
+11:50:26.850  phy           4  [   ]   naneng-combphy        |-- phy@fee00000
+11:50:26.850  phy           5  [   ]   naneng-combphy        |-- phy@fee20000
+11:50:26.850  pinctrl       0  [ + ]   rockchip_rk3588_pinc  |-- pinctrl
+11:50:26.850  gpio          0  [   ]   rockchip_gpio_bank    |   |-- gpio@fd8a0000
+11:50:26.850  gpio          1  [   ]   rockchip_gpio_bank    |   |-- gpio@fec20000
+11:50:26.850  gpio          2  [   ]   rockchip_gpio_bank    |   |-- gpio@fec30000
+11:50:26.850  gpio          3  [ + ]   rockchip_gpio_bank    |   |-- gpio@fec40000
+11:50:26.855  gpio          4  [ + ]   rockchip_gpio_bank    |   |-- gpio@fec50000
+11:50:26.855  pinconfig     0  [   ]   pinconfig             |   |-- pcfg-pull-up
+11:50:26.855  pinconfig     1  [   ]   pinconfig             |   |-- pcfg-pull-down
+11:50:26.855  pinconfig     2  [   ]   pinconfig             |   |-- pcfg-pull-none
+11:50:26.855  pinconfig     3  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-0
+11:50:26.855  pinconfig     4  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-1
+11:50:26.855  pinconfig     5  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-2
+11:50:26.858  pinconfig     6  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-3
+11:50:26.858  pinconfig     7  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-4
+11:50:26.858  pinconfig     8  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-5
+11:50:26.858  pinconfig     9  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-6
+11:50:26.858  pinconfig    10  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-7
+11:50:26.858  pinconfig    11  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-8
+11:50:26.861  pinconfig    12  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-9
+11:50:26.861  pinconfig    13  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-10
+11:50:26.861  pinconfig    14  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-11
+11:50:26.861  pinconfig    15  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-12
+11:50:26.861  pinconfig    16  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-13
+11:50:26.861  pinconfig    17  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-14
+11:50:26.866  pinconfig    18  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-15
+11:50:26.866  pinconfig    19  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-0
+11:50:26.866  pinconfig    20  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-1
+11:50:26.866  pinconfig    21  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-2
+11:50:26.866  pinconfig    22  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-3
+11:50:26.866  pinconfig    23  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-4
+11:50:26.870  pinconfig    24  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-5
+11:50:26.870  pinconfig    25  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-6
+11:50:26.870  pinconfig    26  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-7
+11:50:26.870  pinconfig    27  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-8
+11:50:26.870  pinconfig    28  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-9
+11:50:26.870  pinconfig    29  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-10
+11:50:26.873  pinconfig    30  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-11
+11:50:26.873  pinconfig    31  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-12
+11:50:26.873  pinconfig    32  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-13
+11:50:26.873  pinconfig    33  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-14
+11:50:26.873  pinconfig    34  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-15
+11:50:26.873  pinconfig    35  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-0
+11:50:26.877  pinconfig    36  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-1
+11:50:26.877  pinconfig    37  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-2
+11:50:26.877  pinconfig    38  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-3
+11:50:26.877  pinconfig    39  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-4
+11:50:26.877  pinconfig    40  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-5
+11:50:26.877  pinconfig    41  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-6
+11:50:26.881  pinconfig    42  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-7
+11:50:26.881  pinconfig    43  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-8
+11:50:26.881  pinconfig    44  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-9
+11:50:26.881  pinconfig    45  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-10
+11:50:26.881  pinconfig    46  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-11
+11:50:26.884  pinconfig    47  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-12
+11:50:26.884  pinconfig    48  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-13
+11:50:26.884  pinconfig    49  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-14
+11:50:26.884  pinconfig    50  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-15
+11:50:26.884  pinconfig    51  [   ]   pinconfig             |   |-- pcfg-pull-up-smt
+11:50:26.884  pinconfig    52  [   ]   pinconfig             |   |-- pcfg-pull-down-smt
+11:50:26.884  pinconfig    53  [   ]   pinconfig             |   |-- pcfg-pull-none-smt
+11:50:26.888  pinconfig    54  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-0-smt
+11:50:26.888  pinconfig    55  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-1-smt
+11:50:26.888  pinconfig    56  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-2-smt
+11:50:26.888  pinconfig    57  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-3-smt
+11:50:26.888  pinconfig    58  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-4-smt
+11:50:26.892  pinconfig    59  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-5-smt
+11:50:26.892  pinconfig    60  [   ]   pinconfig             |   |-- pcfg-output-high
+11:50:26.892  pinconfig    61  [   ]   pinconfig             |   |-- pcfg-output-low
+11:50:26.892  pinconfig    62  [   ]   pinconfig             |   |-- auddsm
+11:50:26.892  pinconfig    63  [   ]   pinconfig             |   |   `-- auddsm-pins
+11:50:26.892  pinconfig    64  [   ]   pinconfig             |   |-- bt1120
+11:50:26.892  pinconfig    65  [   ]   pinconfig             |   |   `-- bt1120-pins
+11:50:26.895  pinconfig    66  [   ]   pinconfig             |   |-- can0
+11:50:26.895  pinconfig    67  [   ]   pinconfig             |   |   |-- can0m0-pins
+11:50:26.895  pinconfig    68  [   ]   pinconfig             |   |   `-- can0m1-pins
+11:50:26.895  pinconfig    69  [   ]   pinconfig             |   |-- can1
+11:50:26.895  pinconfig    70  [   ]   pinconfig             |   |   |-- can1m0-pins
+11:50:26.895  pinconfig    71  [   ]   pinconfig             |   |   `-- can1m1-pins
+11:50:26.895  pinconfig    72  [   ]   pinconfig             |   |-- can2
+11:50:26.899  pinconfig    73  [   ]   pinconfig             |   |   |-- can2m0-pins
+11:50:26.899  pinconfig    74  [   ]   pinconfig             |   |   `-- can2m1-pins
+11:50:26.899  pinconfig    75  [   ]   pinconfig             |   |-- cif
+11:50:26.899  pinconfig    76  [   ]   pinconfig             |   |   |-- cif-clk
+11:50:26.899  pinconfig    77  [   ]   pinconfig             |   |   |-- cif-dvp-clk
+11:50:26.899  pinconfig    78  [   ]   pinconfig             |   |   |-- cif-dvp-bus16
+11:50:26.899  pinconfig    79  [   ]   pinconfig             |   |   `-- cif-dvp-bus8
+11:50:26.903  pinconfig    80  [   ]   pinconfig             |   |-- clk32k
+11:50:26.903  pinconfig    81  [   ]   pinconfig             |   |   |-- clk32k-in
+11:50:26.903  pinconfig    82  [   ]   pinconfig             |   |   |-- clk32k-out0
+11:50:26.903  pinconfig    83  [   ]   pinconfig             |   |   `-- clk32k-out1
+11:50:26.903  pinconfig    84  [   ]   pinconfig             |   |-- cpu
+11:50:26.903  pinconfig    85  [   ]   pinconfig             |   |   `-- cpu-pins
+11:50:26.903  pinconfig    86  [   ]   pinconfig             |   |-- ddrphych0
+11:50:26.903  pinconfig    87  [   ]   pinconfig             |   |   `-- ddrphych0-pins
+11:50:26.907  pinconfig    88  [   ]   pinconfig             |   |-- ddrphych1
+11:50:26.907  pinconfig    89  [   ]   pinconfig             |   |   `-- ddrphych1-pins
+11:50:26.907  pinconfig    90  [   ]   pinconfig             |   |-- ddrphych2
+11:50:26.907  pinconfig    91  [   ]   pinconfig             |   |   `-- ddrphych2-pins
+11:50:26.907  pinconfig    92  [   ]   pinconfig             |   |-- ddrphych3
+11:50:26.907  pinconfig    93  [   ]   pinconfig             |   |   `-- ddrphych3-pins
+11:50:26.910  pinconfig    94  [   ]   pinconfig             |   |-- dp0
+11:50:26.910  pinconfig    95  [   ]   pinconfig             |   |   |-- dp0m0-pins
+11:50:26.910  pinconfig    96  [   ]   pinconfig             |   |   |-- dp0m1-pins
+11:50:26.910  pinconfig    97  [   ]   pinconfig             |   |   `-- dp0m2-pins
+11:50:26.910  pinconfig    98  [   ]   pinconfig             |   |-- dp1
+11:50:26.910  pinconfig    99  [   ]   pinconfig             |   |   |-- dp1m0-pins
+11:50:26.910  pinconfig   100  [   ]   pinconfig             |   |   |-- dp1m1-pins
+11:50:26.910  pinconfig   101  [   ]   pinconfig             |   |   `-- dp1m2-pins
+11:50:26.914  pinconfig   102  [ + ]   pinconfig             |   |-- emmc
+11:50:26.914  pinconfig   103  [ + ]   pinconfig             |   |   |-- emmc-rstnout
+11:50:26.914  pinconfig   104  [ + ]   pinconfig             |   |   |-- emmc-bus8
+11:50:26.914  pinconfig   105  [ + ]   pinconfig             |   |   |-- emmc-clk
+11:50:26.914  pinconfig   106  [ + ]   pinconfig             |   |   |-- emmc-cmd
+11:50:26.914  pinconfig   107  [ + ]   pinconfig             |   |   `-- emmc-data-strobe
+11:50:26.914  pinconfig   108  [   ]   pinconfig             |   |-- eth1
+11:50:26.918  pinconfig   109  [   ]   pinconfig             |   |   `-- eth1-pins
+11:50:26.918  pinconfig   110  [   ]   pinconfig             |   |-- fspi
+11:50:26.918  pinconfig   111  [   ]   pinconfig             |   |   |-- fspim0-pins
+11:50:26.918  pinconfig   112  [   ]   pinconfig             |   |   |-- fspim0-cs1
+11:50:26.918  pinconfig   113  [   ]   pinconfig             |   |   |-- fspim2-pins
+11:50:26.918  pinconfig   114  [   ]   pinconfig             |   |   |-- fspim2-cs1
+11:50:26.918  pinconfig   115  [   ]   pinconfig             |   |   |-- fspim1-pins
+11:50:26.922  pinconfig   116  [   ]   pinconfig             |   |   `-- fspim1-cs1
+11:50:26.922  pinconfig   117  [ + ]   pinconfig             |   |-- gmac1
+11:50:26.922  pinconfig   118  [ + ]   pinconfig             |   |   |-- gmac1-miim
+11:50:26.922  pinconfig   119  [   ]   pinconfig             |   |   |-- gmac1-clkinout
+11:50:26.922  pinconfig   120  [ + ]   pinconfig             |   |   |-- gmac1-rx-bus2
+11:50:26.922  pinconfig   121  [ + ]   pinconfig             |   |   |-- gmac1-tx-bus2
+11:50:26.922  pinconfig   122  [ + ]   pinconfig             |   |   |-- gmac1-rgmii-clk
+11:50:26.925  pinconfig   123  [ + ]   pinconfig             |   |   |-- gmac1-rgmii-bus
+11:50:26.925  pinconfig   124  [   ]   pinconfig             |   |   |-- gmac1-ppsclk
+11:50:26.925  pinconfig   125  [   ]   pinconfig             |   |   |-- gmac1-ppstrig
+11:50:26.925  pinconfig   126  [   ]   pinconfig             |   |   |-- gmac1-ptp-ref-clk
+11:50:26.925  pinconfig   127  [   ]   pinconfig             |   |   `-- gmac1-txer
+11:50:26.925  pinconfig   128  [   ]   pinconfig             |   |-- gpu
+11:50:26.928  pinconfig   129  [   ]   pinconfig             |   |   `-- gpu-pins
+11:50:26.928  pinconfig   130  [   ]   pinconfig             |   |-- hdmi
+11:50:26.928  pinconfig   131  [   ]   pinconfig             |   |   |-- hdmim0-rx-cec
+11:50:26.928  pinconfig   132  [   ]   pinconfig             |   |   |-- hdmim0-rx-hpdin
+11:50:26.928  pinconfig   133  [   ]   pinconfig             |   |   |-- hdmim0-rx-scl
+11:50:26.928  pinconfig   134  [   ]   pinconfig             |   |   |-- hdmim0-rx-sda
+11:50:26.928  pinconfig   135  [   ]   pinconfig             |   |   |-- hdmim0-tx0-cec
+11:50:26.933  pinconfig   136  [   ]   pinconfig             |   |   |-- hdmim0-tx0-hpd
+11:50:26.933  pinconfig   137  [   ]   pinconfig             |   |   |-- hdmim0-tx0-scl
+11:50:26.933  pinconfig   138  [   ]   pinconfig             |   |   |-- hdmim0-tx0-sda
+11:50:26.933  pinconfig   139  [   ]   pinconfig             |   |   |-- hdmim0-tx1-hpd
+11:50:26.933  pinconfig   140  [   ]   pinconfig             |   |   |-- hdmim1-rx-cec
+11:50:26.933  pinconfig   141  [   ]   pinconfig             |   |   |-- hdmim1-rx-hpdin
+11:50:26.933  pinconfig   142  [   ]   pinconfig             |   |   |-- hdmim1-rx-scl
+11:50:26.936  pinconfig   143  [   ]   pinconfig             |   |   |-- hdmim1-rx-sda
+11:50:26.936  pinconfig   144  [   ]   pinconfig             |   |   |-- hdmim1-tx0-cec
+11:50:26.936  pinconfig   145  [   ]   pinconfig             |   |   |-- hdmim1-tx0-hpd
+11:50:26.936  pinconfig   146  [   ]   pinconfig             |   |   |-- hdmim1-tx0-scl
+11:50:26.936  pinconfig   147  [   ]   pinconfig             |   |   |-- hdmim1-tx0-sda
+11:50:26.936  pinconfig   148  [   ]   pinconfig             |   |   |-- hdmim1-tx1-cec
+11:50:26.940  pinconfig   149  [   ]   pinconfig             |   |   |-- hdmim1-tx1-hpd
+11:50:26.940  pinconfig   150  [   ]   pinconfig             |   |   |-- hdmim1-tx1-scl
+11:50:26.940  pinconfig   151  [   ]   pinconfig             |   |   |-- hdmim1-tx1-sda
+11:50:26.940  pinconfig   152  [   ]   pinconfig             |   |   |-- hdmim2-rx-cec
+11:50:26.940  pinconfig   153  [   ]   pinconfig             |   |   |-- hdmim2-rx-hpdin
+11:50:26.940  pinconfig   154  [   ]   pinconfig             |   |   |-- hdmim2-rx-scl
+11:50:26.940  pinconfig   155  [   ]   pinconfig             |   |   |-- hdmim2-rx-sda
+11:50:26.945  pinconfig   156  [   ]   pinconfig             |   |   |-- hdmim2-tx0-scl
+11:50:26.945  pinconfig   157  [   ]   pinconfig             |   |   |-- hdmim2-tx0-sda
+11:50:26.945  pinconfig   158  [   ]   pinconfig             |   |   |-- hdmim2-tx1-cec
+11:50:26.945  pinconfig   159  [   ]   pinconfig             |   |   |-- hdmim2-tx1-scl
+11:50:26.945  pinconfig   160  [   ]   pinconfig             |   |   |-- hdmim2-tx1-sda
+11:50:26.945  pinconfig   161  [   ]   pinconfig             |   |   |-- hdmi-debug0
+11:50:26.948  pinconfig   162  [   ]   pinconfig             |   |   |-- hdmi-debug1
+11:50:26.948  pinconfig   163  [   ]   pinconfig             |   |   |-- hdmi-debug2
+11:50:26.948  pinconfig   164  [   ]   pinconfig             |   |   |-- hdmi-debug3
+11:50:26.948  pinconfig   165  [   ]   pinconfig             |   |   |-- hdmi-debug4
+11:50:26.948  pinconfig   166  [   ]   pinconfig             |   |   |-- hdmi-debug5
+11:50:26.948  pinconfig   167  [   ]   pinconfig             |   |   |-- hdmi-debug6
+11:50:26.948  pinconfig   168  [   ]   pinconfig             |   |   |-- hdmim0-tx1-cec
+11:50:26.951  pinconfig   169  [   ]   pinconfig             |   |   |-- hdmim0-tx1-scl
+11:50:26.951  pinconfig   170  [   ]   pinconfig             |   |   |-- hdmim0-tx1-sda
+11:50:26.951  pinconfig   171  [   ]   pinconfig             |   |   `-- hdmi0-tx-on-h
+11:50:26.951  pinconfig   172  [   ]   pinconfig             |   |-- i2c0
+11:50:26.951  pinconfig   173  [   ]   pinconfig             |   |   |-- i2c0m0-xfer
+11:50:26.951  pinconfig   174  [   ]   pinconfig             |   |   |-- i2c0m2-xfer
+11:50:26.951  pinconfig   175  [   ]   pinconfig             |   |   `-- i2c0m1-xfer
+11:50:26.955  pinconfig   176  [   ]   pinconfig             |   |-- i2c1
+11:50:26.955  pinconfig   177  [   ]   pinconfig             |   |   |-- i2c1m0-xfer
+11:50:26.955  pinconfig   178  [   ]   pinconfig             |   |   |-- i2c1m1-xfer
+11:50:26.955  pinconfig   179  [   ]   pinconfig             |   |   |-- i2c1m2-xfer
+11:50:26.955  pinconfig   180  [   ]   pinconfig             |   |   |-- i2c1m3-xfer
+11:50:26.955  pinconfig   181  [   ]   pinconfig             |   |   `-- i2c1m4-xfer
+11:50:26.955  pinconfig   182  [   ]   pinconfig             |   |-- i2c2
+11:50:26.959  pinconfig   183  [   ]   pinconfig             |   |   |-- i2c2m0-xfer
+11:50:26.959  pinconfig   184  [   ]   pinconfig             |   |   |-- i2c2m2-xfer
+11:50:26.959  pinconfig   185  [   ]   pinconfig             |   |   |-- i2c2m3-xfer
+11:50:26.959  pinconfig   186  [   ]   pinconfig             |   |   |-- i2c2m4-xfer
+11:50:26.959  pinconfig   187  [   ]   pinconfig             |   |   `-- i2c2m1-xfer
+11:50:26.959  pinconfig   188  [   ]   pinconfig             |   |-- i2c3
+11:50:26.959  pinconfig   189  [   ]   pinconfig             |   |   |-- i2c3m0-xfer
+11:50:26.962  pinconfig   190  [   ]   pinconfig             |   |   |-- i2c3m1-xfer
+11:50:26.962  pinconfig   191  [   ]   pinconfig             |   |   |-- i2c3m2-xfer
+11:50:26.962  pinconfig   192  [   ]   pinconfig             |   |   |-- i2c3m4-xfer
+11:50:26.962  pinconfig   193  [   ]   pinconfig             |   |   `-- i2c3m3-xfer
+11:50:26.962  pinconfig   194  [   ]   pinconfig             |   |-- i2c4
+11:50:26.962  pinconfig   195  [   ]   pinconfig             |   |   |-- i2c4m0-xfer
+11:50:26.962  pinconfig   196  [   ]   pinconfig             |   |   |-- i2c4m2-xfer
+11:50:26.966  pinconfig   197  [   ]   pinconfig             |   |   |-- i2c4m3-xfer
+11:50:26.966  pinconfig   198  [   ]   pinconfig             |   |   |-- i2c4m4-xfer
+11:50:26.966  pinconfig   199  [   ]   pinconfig             |   |   `-- i2c4m1-xfer
+11:50:26.966  pinconfig   200  [   ]   pinconfig             |   |-- i2c5
+11:50:26.966  pinconfig   201  [   ]   pinconfig             |   |   |-- i2c5m0-xfer
+11:50:26.966  pinconfig   202  [   ]   pinconfig             |   |   |-- i2c5m1-xfer
+11:50:26.966  pinconfig   203  [   ]   pinconfig             |   |   |-- i2c5m2-xfer
+11:50:26.969  pinconfig   204  [   ]   pinconfig             |   |   |-- i2c5m3-xfer
+11:50:26.969  pinconfig   205  [   ]   pinconfig             |   |   `-- i2c5m4-xfer
+11:50:26.969  pinconfig   206  [   ]   pinconfig             |   |-- i2c6
+11:50:26.969  pinconfig   207  [   ]   pinconfig             |   |   |-- i2c6m0-xfer
+11:50:26.969  pinconfig   208  [   ]   pinconfig             |   |   |-- i2c6m1-xfer
+11:50:26.969  pinconfig   209  [   ]   pinconfig             |   |   |-- i2c6m3-xfer
+11:50:26.969  pinconfig   210  [   ]   pinconfig             |   |   |-- i2c6m4-xfer
+11:50:26.973  pinconfig   211  [   ]   pinconfig             |   |   `-- i2c6m2-xfer
+11:50:26.973  pinconfig   212  [   ]   pinconfig             |   |-- i2c7
+11:50:26.973  pinconfig   213  [   ]   pinconfig             |   |   |-- i2c7m0-xfer
+11:50:26.973  pinconfig   214  [   ]   pinconfig             |   |   |-- i2c7m2-xfer
+11:50:26.973  pinconfig   215  [   ]   pinconfig             |   |   |-- i2c7m3-xfer
+11:50:26.973  pinconfig   216  [   ]   pinconfig             |   |   `-- i2c7m1-xfer
+11:50:26.973  pinconfig   217  [   ]   pinconfig             |   |-- i2c8
+11:50:26.977  pinconfig   218  [   ]   pinconfig             |   |   |-- i2c8m0-xfer
+11:50:26.977  pinconfig   219  [   ]   pinconfig             |   |   |-- i2c8m2-xfer
+11:50:26.977  pinconfig   220  [   ]   pinconfig             |   |   |-- i2c8m3-xfer
+11:50:26.977  pinconfig   221  [   ]   pinconfig             |   |   |-- i2c8m4-xfer
+11:50:26.977  pinconfig   222  [   ]   pinconfig             |   |   `-- i2c8m1-xfer
+11:50:26.977  pinconfig   223  [   ]   pinconfig             |   |-- i2s0
+11:50:26.977  pinconfig   224  [   ]   pinconfig             |   |   |-- i2s0-lrck
+11:50:26.981  pinconfig   225  [   ]   pinconfig             |   |   |-- i2s0-mclk
+11:50:26.981  pinconfig   226  [   ]   pinconfig             |   |   |-- i2s0-sclk
+11:50:26.981  pinconfig   227  [   ]   pinconfig             |   |   |-- i2s0-sdi0
+11:50:26.981  pinconfig   228  [   ]   pinconfig             |   |   |-- i2s0-sdi1
+11:50:26.981  pinconfig   229  [   ]   pinconfig             |   |   |-- i2s0-sdi2
+11:50:26.981  pinconfig   230  [   ]   pinconfig             |   |   |-- i2s0-sdi3
+11:50:26.981  pinconfig   231  [   ]   pinconfig             |   |   |-- i2s0-sdo0
+11:50:26.984  pinconfig   232  [   ]   pinconfig             |   |   |-- i2s0-sdo1
+11:50:26.984  pinconfig   233  [   ]   pinconfig             |   |   |-- i2s0-sdo2
+11:50:26.984  pinconfig   234  [   ]   pinconfig             |   |   `-- i2s0-sdo3
+11:50:26.984  pinconfig   235  [   ]   pinconfig             |   |-- i2s1
+11:50:26.984  pinconfig   236  [   ]   pinconfig             |   |   |-- i2s1m0-lrck
+11:50:26.984  pinconfig   237  [   ]   pinconfig             |   |   |-- i2s1m0-mclk
+11:50:26.984  pinconfig   238  [   ]   pinconfig             |   |   |-- i2s1m0-sclk
+11:50:26.988  pinconfig   239  [   ]   pinconfig             |   |   |-- i2s1m0-sdi0
+11:50:26.988  pinconfig   240  [   ]   pinconfig             |   |   |-- i2s1m0-sdi1
+11:50:26.988  pinconfig   241  [   ]   pinconfig             |   |   |-- i2s1m0-sdi2
+11:50:26.988  pinconfig   242  [   ]   pinconfig             |   |   |-- i2s1m0-sdi3
+11:50:26.988  pinconfig   243  [   ]   pinconfig             |   |   |-- i2s1m0-sdo0
+11:50:26.988  pinconfig   244  [   ]   pinconfig             |   |   |-- i2s1m0-sdo1
+11:50:26.988  pinconfig   245  [   ]   pinconfig             |   |   |-- i2s1m0-sdo2
+11:50:26.992  pinconfig   246  [   ]   pinconfig             |   |   |-- i2s1m0-sdo3
+11:50:26.992  pinconfig   247  [   ]   pinconfig             |   |   |-- i2s1m1-lrck
+11:50:26.992  pinconfig   248  [   ]   pinconfig             |   |   |-- i2s1m1-mclk
+11:50:26.992  pinconfig   249  [   ]   pinconfig             |   |   |-- i2s1m1-sclk
+11:50:26.992  pinconfig   250  [   ]   pinconfig             |   |   |-- i2s1m1-sdi0
+11:50:26.992  pinconfig   251  [   ]   pinconfig             |   |   |-- i2s1m1-sdi1
+11:50:26.992  pinconfig   252  [   ]   pinconfig             |   |   |-- i2s1m1-sdi2
+11:50:26.995  pinconfig   253  [   ]   pinconfig             |   |   |-- i2s1m1-sdi3
+11:50:26.995  pinconfig   254  [   ]   pinconfig             |   |   |-- i2s1m1-sdo0
+11:50:26.995  pinconfig   255  [   ]   pinconfig             |   |   |-- i2s1m1-sdo1
+11:50:26.995  pinconfig   256  [   ]   pinconfig             |   |   |-- i2s1m1-sdo2
+11:50:26.995  pinconfig   257  [   ]   pinconfig             |   |   `-- i2s1m1-sdo3
+11:50:26.995  pinconfig   258  [   ]   pinconfig             |   |-- i2s2
+11:50:27.000  pinconfig   259  [   ]   pinconfig             |   |   |-- i2s2m0-lrck
+11:50:27.000  pinconfig   260  [   ]   pinconfig             |   |   |-- i2s2m0-mclk
+11:50:27.000  pinconfig   261  [   ]   pinconfig             |   |   |-- i2s2m0-sclk
+11:50:27.000  pinconfig   262  [   ]   pinconfig             |   |   |-- i2s2m0-sdi
+11:50:27.000  pinconfig   263  [   ]   pinconfig             |   |   |-- i2s2m0-sdo
+11:50:27.000  pinconfig   264  [   ]   pinconfig             |   |   |-- i2s2m1-lrck
+11:50:27.000  pinconfig   265  [   ]   pinconfig             |   |   |-- i2s2m1-mclk
+11:50:27.003  pinconfig   266  [   ]   pinconfig             |   |   |-- i2s2m1-sclk
+11:50:27.003  pinconfig   267  [   ]   pinconfig             |   |   |-- i2s2m1-sdi
+11:50:27.003  pinconfig   268  [   ]   pinconfig             |   |   `-- i2s2m1-sdo
+11:50:27.003  pinconfig   269  [   ]   pinconfig             |   |-- i2s3
+11:50:27.003  pinconfig   270  [   ]   pinconfig             |   |   |-- i2s3-lrck
+11:50:27.003  pinconfig   271  [   ]   pinconfig             |   |   |-- i2s3-mclk
+11:50:27.003  pinconfig   272  [   ]   pinconfig             |   |   |-- i2s3-sclk
+11:50:27.007  pinconfig   273  [   ]   pinconfig             |   |   |-- i2s3-sdi
+11:50:27.007  pinconfig   274  [   ]   pinconfig             |   |   `-- i2s3-sdo
+11:50:27.007  pinconfig   275  [   ]   pinconfig             |   |-- jtag
+11:50:27.007  pinconfig   276  [   ]   pinconfig             |   |   |-- jtagm0-pins
+11:50:27.007  pinconfig   277  [   ]   pinconfig             |   |   |-- jtagm1-pins
+11:50:27.007  pinconfig   278  [   ]   pinconfig             |   |   `-- jtagm2-pins
+11:50:27.007  pinconfig   279  [   ]   pinconfig             |   |-- litcpu
+11:50:27.007  pinconfig   280  [   ]   pinconfig             |   |   `-- litcpu-pins
+11:50:27.010  pinconfig   281  [   ]   pinconfig             |   |-- mcu
+11:50:27.010  pinconfig   282  [   ]   pinconfig             |   |   |-- mcum0-pins
+11:50:27.010  pinconfig   283  [   ]   pinconfig             |   |   `-- mcum1-pins
+11:50:27.010  pinconfig   284  [   ]   pinconfig             |   |-- mipi
+11:50:27.010  pinconfig   285  [   ]   pinconfig             |   |   |-- mipim0-camera0-clk
+11:50:27.010  pinconfig   286  [   ]   pinconfig             |   |   |-- mipim0-camera1-clk
+11:50:27.015  pinconfig   287  [   ]   pinconfig             |   |   |-- mipim0-camera2-clk
+11:50:27.015  pinconfig   288  [   ]   pinconfig             |   |   |-- mipim0-camera3-clk
+11:50:27.015  pinconfig   289  [   ]   pinconfig             |   |   |-- mipim0-camera4-clk
+11:50:27.015  pinconfig   290  [   ]   pinconfig             |   |   |-- mipim1-camera0-clk
+11:50:27.015  pinconfig   291  [   ]   pinconfig             |   |   |-- mipim1-camera1-clk
+11:50:27.015  pinconfig   292  [   ]   pinconfig             |   |   |-- mipim1-camera2-clk
+11:50:27.015  pinconfig   293  [   ]   pinconfig             |   |   |-- mipim1-camera3-clk
+11:50:27.018  pinconfig   294  [   ]   pinconfig             |   |   |-- mipim1-camera4-clk
+11:50:27.018  pinconfig   295  [   ]   pinconfig             |   |   |-- mipi-te0
+11:50:27.018  pinconfig   296  [   ]   pinconfig             |   |   `-- mipi-te1
+11:50:27.018  pinconfig   297  [   ]   pinconfig             |   |-- npu
+11:50:27.018  pinconfig   298  [   ]   pinconfig             |   |   `-- npu-pins
+11:50:27.018  pinconfig   299  [   ]   pinconfig             |   |-- pcie20x1
+11:50:27.018  pinconfig   300  [   ]   pinconfig             |   |   |-- pcie20x1m0-clkreqn
+11:50:27.021  pinconfig   301  [   ]   pinconfig             |   |   |-- pcie20x1m0-perstn
+11:50:27.021  pinconfig   302  [   ]   pinconfig             |   |   |-- pcie20x1m0-waken
+11:50:27.021  pinconfig   303  [   ]   pinconfig             |   |   |-- pcie20x1m1-clkreqn
+11:50:27.021  pinconfig   304  [   ]   pinconfig             |   |   |-- pcie20x1m1-perstn
+11:50:27.021  pinconfig   305  [   ]   pinconfig             |   |   |-- pcie20x1m1-waken
+11:50:27.021  pinconfig   306  [   ]   pinconfig             |   |   `-- pcie20x1-2-button-rstn
+11:50:27.026  pinconfig   307  [   ]   pinconfig             |   |-- pcie30phy
+11:50:27.026  pinconfig   308  [   ]   pinconfig             |   |   `-- pcie30phy-pins
+11:50:27.026  pinconfig   309  [   ]   pinconfig             |   |-- pcie30x1
+11:50:27.026  pinconfig   310  [   ]   pinconfig             |   |   |-- pcie30x1m0-0-clkreqn
+11:50:27.026  pinconfig   311  [   ]   pinconfig             |   |   |-- pcie30x1m0-0-perstn
+11:50:27.026  pinconfig   312  [   ]   pinconfig             |   |   |-- pcie30x1m0-0-waken
+11:50:27.029  pinconfig   313  [   ]   pinconfig             |   |   |-- pcie30x1m0-1-clkreqn
+11:50:27.029  pinconfig   314  [   ]   pinconfig             |   |   |-- pcie30x1m0-1-perstn
+11:50:27.029  pinconfig   315  [   ]   pinconfig             |   |   |-- pcie30x1m0-1-waken
+11:50:27.029  pinconfig   316  [   ]   pinconfig             |   |   |-- pcie30x1m1-0-clkreqn
+11:50:27.029  pinconfig   317  [   ]   pinconfig             |   |   |-- pcie30x1m1-0-perstn
+11:50:27.029  pinconfig   318  [   ]   pinconfig             |   |   |-- pcie30x1m1-0-waken
+11:50:27.029  pinconfig   319  [   ]   pinconfig             |   |   |-- pcie30x1m1-1-clkreqn
+11:50:27.033  pinconfig   320  [   ]   pinconfig             |   |   |-- pcie30x1m1-1-perstn
+11:50:27.033  pinconfig   321  [   ]   pinconfig             |   |   |-- pcie30x1m1-1-waken
+11:50:27.033  pinconfig   322  [   ]   pinconfig             |   |   |-- pcie30x1m2-0-clkreqn
+11:50:27.033  pinconfig   323  [   ]   pinconfig             |   |   |-- pcie30x1m2-0-perstn
+11:50:27.033  pinconfig   324  [   ]   pinconfig             |   |   |-- pcie30x1m2-0-waken
+11:50:27.033  pinconfig   325  [   ]   pinconfig             |   |   |-- pcie30x1m2-1-clkreqn
+11:50:27.037  pinconfig   326  [   ]   pinconfig             |   |   |-- pcie30x1m2-1-perstn
+11:50:27.037  pinconfig   327  [   ]   pinconfig             |   |   |-- pcie30x1m2-1-waken
+11:50:27.037  pinconfig   328  [   ]   pinconfig             |   |   |-- pcie30x1-0-button-rstn
+11:50:27.037  pinconfig   329  [   ]   pinconfig             |   |   `-- pcie30x1-1-button-rstn
+11:50:27.037  pinconfig   330  [   ]   pinconfig             |   |-- pcie30x2
+11:50:27.037  pinconfig   331  [   ]   pinconfig             |   |   |-- pcie30x2m0-clkreqn
+11:50:27.041  pinconfig   332  [   ]   pinconfig             |   |   |-- pcie30x2m0-perstn
+11:50:27.041  pinconfig   333  [   ]   pinconfig             |   |   |-- pcie30x2m0-waken
+11:50:27.041  pinconfig   334  [   ]   pinconfig             |   |   |-- pcie30x2m1-clkreqn
+11:50:27.041  pinconfig   335  [   ]   pinconfig             |   |   |-- pcie30x2m1-perstn
+11:50:27.041  pinconfig   336  [   ]   pinconfig             |   |   |-- pcie30x2m1-waken
+11:50:27.041  pinconfig   337  [   ]   pinconfig             |   |   |-- pcie30x2m2-clkreqn
+11:50:27.044  pinconfig   338  [   ]   pinconfig             |   |   |-- pcie30x2m2-perstn
+11:50:27.044  pinconfig   339  [   ]   pinconfig             |   |   |-- pcie30x2m2-waken
+11:50:27.044  pinconfig   340  [   ]   pinconfig             |   |   |-- pcie30x2m3-clkreqn
+11:50:27.044  pinconfig   341  [   ]   pinconfig             |   |   |-- pcie30x2m3-perstn
+11:50:27.044  pinconfig   342  [   ]   pinconfig             |   |   |-- pcie30x2m3-waken
+11:50:27.044  pinconfig   343  [   ]   pinconfig             |   |   `-- pcie30x2-button-rstn
+11:50:27.048  pinconfig   344  [   ]   pinconfig             |   |-- pcie30x4
+11:50:27.048  pinconfig   345  [   ]   pinconfig             |   |   |-- pcie30x4m0-clkreqn
+11:50:27.048  pinconfig   346  [   ]   pinconfig             |   |   |-- pcie30x4m0-perstn
+11:50:27.048  pinconfig   347  [   ]   pinconfig             |   |   |-- pcie30x4m0-waken
+11:50:27.048  pinconfig   348  [   ]   pinconfig             |   |   |-- pcie30x4m1-clkreqn
+11:50:27.048  pinconfig   349  [   ]   pinconfig             |   |   |-- pcie30x4m1-perstn
+11:50:27.048  pinconfig   350  [   ]   pinconfig             |   |   |-- pcie30x4m1-waken
+11:50:27.052  pinconfig   351  [   ]   pinconfig             |   |   |-- pcie30x4m2-clkreqn
+11:50:27.052  pinconfig   352  [   ]   pinconfig             |   |   |-- pcie30x4m2-perstn
+11:50:27.052  pinconfig   353  [   ]   pinconfig             |   |   |-- pcie30x4m2-waken
+11:50:27.052  pinconfig   354  [   ]   pinconfig             |   |   |-- pcie30x4m3-clkreqn
+11:50:27.052  pinconfig   355  [   ]   pinconfig             |   |   |-- pcie30x4m3-perstn
+11:50:27.052  pinconfig   356  [   ]   pinconfig             |   |   |-- pcie30x4m3-waken
+11:50:27.055  pinconfig   357  [   ]   pinconfig             |   |   `-- pcie30x4-button-rstn
+11:50:27.055  pinconfig   358  [   ]   pinconfig             |   |-- pdm0
+11:50:27.055  pinconfig   359  [   ]   pinconfig             |   |   |-- pdm0m0-clk
+11:50:27.055  pinconfig   360  [   ]   pinconfig             |   |   |-- pdm0m0-clk1
+11:50:27.055  pinconfig   361  [   ]   pinconfig             |   |   |-- pdm0m0-sdi0
+11:50:27.055  pinconfig   362  [   ]   pinconfig             |   |   |-- pdm0m0-sdi1
+11:50:27.055  pinconfig   363  [   ]   pinconfig             |   |   |-- pdm0m0-sdi2
+11:50:27.059  pinconfig   364  [   ]   pinconfig             |   |   |-- pdm0m0-sdi3
+11:50:27.059  pinconfig   365  [   ]   pinconfig             |   |   |-- pdm0m1-clk
+11:50:27.059  pinconfig   366  [   ]   pinconfig             |   |   |-- pdm0m1-clk1
+11:50:27.059  pinconfig   367  [   ]   pinconfig             |   |   |-- pdm0m1-sdi0
+11:50:27.059  pinconfig   368  [   ]   pinconfig             |   |   |-- pdm0m1-sdi1
+11:50:27.059  pinconfig   369  [   ]   pinconfig             |   |   |-- pdm0m1-sdi2
+11:50:27.059  pinconfig   370  [   ]   pinconfig             |   |   `-- pdm0m1-sdi3
+11:50:27.063  pinconfig   371  [   ]   pinconfig             |   |-- pdm1
+11:50:27.063  pinconfig   372  [   ]   pinconfig             |   |   |-- pdm1m0-clk
+11:50:27.063  pinconfig   373  [   ]   pinconfig             |   |   |-- pdm1m0-clk1
+11:50:27.063  pinconfig   374  [   ]   pinconfig             |   |   |-- pdm1m0-sdi0
+11:50:27.063  pinconfig   375  [   ]   pinconfig             |   |   |-- pdm1m0-sdi1
+11:50:27.063  pinconfig   376  [   ]   pinconfig             |   |   |-- pdm1m0-sdi2
+11:50:27.063  pinconfig   377  [   ]   pinconfig             |   |   |-- pdm1m0-sdi3
+11:50:27.066  pinconfig   378  [   ]   pinconfig             |   |   |-- pdm1m1-clk
+11:50:27.066  pinconfig   379  [   ]   pinconfig             |   |   |-- pdm1m1-clk1
+11:50:27.066  pinconfig   380  [   ]   pinconfig             |   |   |-- pdm1m1-sdi0
+11:50:27.066  pinconfig   381  [   ]   pinconfig             |   |   |-- pdm1m1-sdi1
+11:50:27.066  pinconfig   382  [   ]   pinconfig             |   |   |-- pdm1m1-sdi2
+11:50:27.066  pinconfig   383  [   ]   pinconfig             |   |   `-- pdm1m1-sdi3
+11:50:27.066  pinconfig   384  [   ]   pinconfig             |   |-- pmic
+11:50:27.070  pinconfig   385  [   ]   pinconfig             |   |   `-- pmic-pins
+11:50:27.070  pinconfig   386  [   ]   pinconfig             |   |-- pmu
+11:50:27.070  pinconfig   387  [   ]   pinconfig             |   |   `-- pmu-pins
+11:50:27.070  pinconfig   388  [   ]   pinconfig             |   |-- pwm0
+11:50:27.070  pinconfig   389  [   ]   pinconfig             |   |   |-- pwm0m0-pins
+11:50:27.070  pinconfig   390  [   ]   pinconfig             |   |   |-- pwm0m1-pins
+11:50:27.070  pinconfig   391  [   ]   pinconfig             |   |   `-- pwm0m2-pins
+11:50:27.074  pinconfig   392  [   ]   pinconfig             |   |-- pwm1
+11:50:27.074  pinconfig   393  [   ]   pinconfig             |   |   |-- pwm1m0-pins
+11:50:27.074  pinconfig   394  [   ]   pinconfig             |   |   |-- pwm1m1-pins
+11:50:27.074  pinconfig   395  [   ]   pinconfig             |   |   `-- pwm1m2-pins
+11:50:27.074  pinconfig   396  [   ]   pinconfig             |   |-- pwm2
+11:50:27.074  pinconfig   397  [   ]   pinconfig             |   |   |-- pwm2m0-pins
+11:50:27.074  pinconfig   398  [   ]   pinconfig             |   |   |-- pwm2m1-pins
+11:50:27.078  pinconfig   399  [   ]   pinconfig             |   |   `-- pwm2m2-pins
+11:50:27.078  pinconfig   400  [   ]   pinconfig             |   |-- pwm3
+11:50:27.078  pinconfig   401  [   ]   pinconfig             |   |   |-- pwm3m0-pins
+11:50:27.078  pinconfig   402  [   ]   pinconfig             |   |   |-- pwm3m1-pins
+11:50:27.078  pinconfig   403  [   ]   pinconfig             |   |   |-- pwm3m2-pins
+11:50:27.078  pinconfig   404  [   ]   pinconfig             |   |   `-- pwm3m3-pins
+11:50:27.078  pinconfig   405  [   ]   pinconfig             |   |-- pwm4
+11:50:27.081  pinconfig   406  [   ]   pinconfig             |   |   |-- pwm4m0-pins
+11:50:27.081  pinconfig   407  [   ]   pinconfig             |   |   `-- pwm4m1-pins
+11:50:27.081  pinconfig   408  [   ]   pinconfig             |   |-- pwm5
+11:50:27.081  pinconfig   409  [   ]   pinconfig             |   |   |-- pwm5m0-pins
+11:50:27.081  pinconfig   410  [   ]   pinconfig             |   |   |-- pwm5m1-pins
+11:50:27.081  pinconfig   411  [   ]   pinconfig             |   |   `-- pwm5m2-pins
+11:50:27.081  pinconfig   412  [   ]   pinconfig             |   |-- pwm6
+11:50:27.085  pinconfig   413  [   ]   pinconfig             |   |   |-- pwm6m0-pins
+11:50:27.085  pinconfig   414  [   ]   pinconfig             |   |   |-- pwm6m1-pins
+11:50:27.085  pinconfig   415  [   ]   pinconfig             |   |   `-- pwm6m2-pins
+11:50:27.085  pinconfig   416  [   ]   pinconfig             |   |-- pwm7
+11:50:27.085  pinconfig   417  [   ]   pinconfig             |   |   |-- pwm7m0-pins
+11:50:27.085  pinconfig   418  [   ]   pinconfig             |   |   |-- pwm7m1-pins
+11:50:27.085  pinconfig   419  [   ]   pinconfig             |   |   |-- pwm7m2-pins
+11:50:27.089  pinconfig   420  [   ]   pinconfig             |   |   `-- pwm7m3-pins
+11:50:27.089  pinconfig   421  [   ]   pinconfig             |   |-- pwm8
+11:50:27.089  pinconfig   422  [   ]   pinconfig             |   |   |-- pwm8m0-pins
+11:50:27.089  pinconfig   423  [   ]   pinconfig             |   |   |-- pwm8m1-pins
+11:50:27.089  pinconfig   424  [   ]   pinconfig             |   |   `-- pwm8m2-pins
+11:50:27.089  pinconfig   425  [   ]   pinconfig             |   |-- pwm9
+11:50:27.089  pinconfig   426  [   ]   pinconfig             |   |   |-- pwm9m0-pins
+11:50:27.092  pinconfig   427  [   ]   pinconfig             |   |   |-- pwm9m1-pins
+11:50:27.092  pinconfig   428  [   ]   pinconfig             |   |   `-- pwm9m2-pins
+11:50:27.092  pinconfig   429  [   ]   pinconfig             |   |-- pwm10
+11:50:27.092  pinconfig   430  [   ]   pinconfig             |   |   |-- pwm10m0-pins
+11:50:27.092  pinconfig   431  [   ]   pinconfig             |   |   |-- pwm10m1-pins
+11:50:27.092  pinconfig   432  [   ]   pinconfig             |   |   `-- pwm10m2-pins
+11:50:27.092  pinconfig   433  [   ]   pinconfig             |   |-- pwm11
+11:50:27.096  pinconfig   434  [   ]   pinconfig             |   |   |-- pwm11m0-pins
+11:50:27.096  pinconfig   435  [   ]   pinconfig             |   |   |-- pwm11m1-pins
+11:50:27.096  pinconfig   436  [   ]   pinconfig             |   |   |-- pwm11m2-pins
+11:50:27.096  pinconfig   437  [   ]   pinconfig             |   |   `-- pwm11m3-pins
+11:50:27.096  pinconfig   438  [   ]   pinconfig             |   |-- pwm12
+11:50:27.096  pinconfig   439  [   ]   pinconfig             |   |   |-- pwm12m0-pins
+11:50:27.096  pinconfig   440  [   ]   pinconfig             |   |   `-- pwm12m1-pins
+11:50:27.100  pinconfig   441  [   ]   pinconfig             |   |-- pwm13
+11:50:27.100  pinconfig   442  [   ]   pinconfig             |   |   |-- pwm13m0-pins
+11:50:27.100  pinconfig   443  [   ]   pinconfig             |   |   |-- pwm13m1-pins
+11:50:27.100  pinconfig   444  [   ]   pinconfig             |   |   `-- pwm13m2-pins
+11:50:27.100  pinconfig   445  [   ]   pinconfig             |   |-- pwm14
+11:50:27.100  pinconfig   446  [   ]   pinconfig             |   |   |-- pwm14m0-pins
+11:50:27.100  pinconfig   447  [   ]   pinconfig             |   |   |-- pwm14m1-pins
+11:50:27.104  pinconfig   448  [   ]   pinconfig             |   |   `-- pwm14m2-pins
+11:50:27.104  pinconfig   449  [   ]   pinconfig             |   |-- pwm15
+11:50:27.104  pinconfig   450  [   ]   pinconfig             |   |   |-- pwm15m0-pins
+11:50:27.104  pinconfig   451  [   ]   pinconfig             |   |   |-- pwm15m1-pins
+11:50:27.104  pinconfig   452  [   ]   pinconfig             |   |   |-- pwm15m2-pins
+11:50:27.104  pinconfig   453  [   ]   pinconfig             |   |   `-- pwm15m3-pins
+11:50:27.104  pinconfig   454  [   ]   pinconfig             |   |-- refclk
+11:50:27.107  pinconfig   455  [   ]   pinconfig             |   |   `-- refclk-pins
+11:50:27.107  pinconfig   456  [   ]   pinconfig             |   |-- sata
+11:50:27.107  pinconfig   457  [   ]   pinconfig             |   |   `-- sata-pins
+11:50:27.107  pinconfig   458  [   ]   pinconfig             |   |-- sata0
+11:50:27.107  pinconfig   459  [   ]   pinconfig             |   |   |-- sata0m0-pins
+11:50:27.107  pinconfig   460  [   ]   pinconfig             |   |   `-- sata0m1-pins
+11:50:27.107  pinconfig   461  [   ]   pinconfig             |   |-- sata1
+11:50:27.111  pinconfig   462  [   ]   pinconfig             |   |   |-- sata1m0-pins
+11:50:27.111  pinconfig   463  [   ]   pinconfig             |   |   `-- sata1m1-pins
+11:50:27.111  pinconfig   464  [   ]   pinconfig             |   |-- sata2
+11:50:27.111  pinconfig   465  [   ]   pinconfig             |   |   |-- sata2m0-pins
+11:50:27.111  pinconfig   466  [   ]   pinconfig             |   |   `-- sata2m1-pins
+11:50:27.111  pinconfig   467  [   ]   pinconfig             |   |-- sdio
+11:50:27.111  pinconfig   468  [   ]   pinconfig             |   |   |-- sdiom1-pins
+11:50:27.115  pinconfig   469  [   ]   pinconfig             |   |   `-- sdiom0-pins
+11:50:27.115  pinconfig   470  [   ]   pinconfig             |   |-- sdmmc
+11:50:27.115  pinconfig   471  [   ]   pinconfig             |   |   |-- sdmmc-bus4
+11:50:27.115  pinconfig   472  [   ]   pinconfig             |   |   |-- sdmmc-clk
+11:50:27.115  pinconfig   473  [   ]   pinconfig             |   |   |-- sdmmc-cmd
+11:50:27.115  pinconfig   474  [   ]   pinconfig             |   |   |-- sdmmc-det
+11:50:27.115  pinconfig   475  [   ]   pinconfig             |   |   `-- sdmmc-pwren
+11:50:27.118  pinconfig   476  [   ]   pinconfig             |   |-- spdif0
+11:50:27.118  pinconfig   477  [   ]   pinconfig             |   |   |-- spdif0m0-tx
+11:50:27.118  pinconfig   478  [   ]   pinconfig             |   |   `-- spdif0m1-tx
+11:50:27.118  pinconfig   479  [   ]   pinconfig             |   |-- spdif1
+11:50:27.118  pinconfig   480  [   ]   pinconfig             |   |   |-- spdif1m0-tx
+11:50:27.118  pinconfig   481  [   ]   pinconfig             |   |   |-- spdif1m1-tx
+11:50:27.118  pinconfig   482  [   ]   pinconfig             |   |   `-- spdif1m2-tx
+11:50:27.122  pinconfig   483  [   ]   pinconfig             |   |-- spi0
+11:50:27.122  pinconfig   484  [   ]   pinconfig             |   |   |-- spi0m0-pins
+11:50:27.122  pinconfig   485  [   ]   pinconfig             |   |   |-- spi0m0-cs0
+11:50:27.122  pinconfig   486  [   ]   pinconfig             |   |   |-- spi0m0-cs1
+11:50:27.122  pinconfig   487  [   ]   pinconfig             |   |   |-- spi0m1-pins
+11:50:27.122  pinconfig   488  [   ]   pinconfig             |   |   |-- spi0m1-cs0
+11:50:27.122  pinconfig   489  [   ]   pinconfig             |   |   |-- spi0m1-cs1
+11:50:27.126  pinconfig   490  [   ]   pinconfig             |   |   |-- spi0m2-pins
+11:50:27.126  pinconfig   491  [   ]   pinconfig             |   |   |-- spi0m2-cs0
+11:50:27.126  pinconfig   492  [   ]   pinconfig             |   |   |-- spi0m2-cs1
+11:50:27.126  pinconfig   493  [   ]   pinconfig             |   |   |-- spi0m3-pins
+11:50:27.126  pinconfig   494  [   ]   pinconfig             |   |   |-- spi0m3-cs0
+11:50:27.126  pinconfig   495  [   ]   pinconfig             |   |   `-- spi0m3-cs1
+11:50:27.126  pinconfig   496  [   ]   pinconfig             |   |-- spi1
+11:50:27.129  pinconfig   497  [   ]   pinconfig             |   |   |-- spi1m1-pins
+11:50:27.129  pinconfig   498  [   ]   pinconfig             |   |   |-- spi1m1-cs0
+11:50:27.129  pinconfig   499  [   ]   pinconfig             |   |   |-- spi1m1-cs1
+11:50:27.129  pinconfig   500  [   ]   pinconfig             |   |   |-- spi1m2-pins
+11:50:27.129  pinconfig   501  [   ]   pinconfig             |   |   |-- spi1m2-cs0
+11:50:27.129  pinconfig   502  [   ]   pinconfig             |   |   |-- spi1m2-cs1
+11:50:27.129  pinconfig   503  [   ]   pinconfig             |   |   |-- spi1m0-pins
+11:50:27.134  pinconfig   504  [   ]   pinconfig             |   |   |-- spi1m0-cs0
+11:50:27.134  pinconfig   505  [   ]   pinconfig             |   |   `-- spi1m0-cs1
+11:50:27.134  pinconfig   506  [   ]   pinconfig             |   |-- spi2
+11:50:27.134  pinconfig   507  [   ]   pinconfig             |   |   |-- spi2m0-pins
+11:50:27.134  pinconfig   508  [   ]   pinconfig             |   |   |-- spi2m0-cs0
+11:50:27.134  pinconfig   509  [   ]   pinconfig             |   |   |-- spi2m0-cs1
+11:50:27.134  pinconfig   510  [   ]   pinconfig             |   |   |-- spi2m1-pins
+11:50:27.137  pinconfig   511  [   ]   pinconfig             |   |   |-- spi2m1-cs0
+11:50:27.137  pinconfig   512  [   ]   pinconfig             |   |   |-- spi2m1-cs1
+11:50:27.137  pinconfig   513  [   ]   pinconfig             |   |   |-- spi2m2-pins
+11:50:27.137  pinconfig   514  [   ]   pinconfig             |   |   |-- spi2m2-cs0
+11:50:27.137  pinconfig   515  [   ]   pinconfig             |   |   `-- spi2m2-cs1
+11:50:27.137  pinconfig   516  [   ]   pinconfig             |   |-- spi3
+11:50:27.137  pinconfig   517  [   ]   pinconfig             |   |   |-- spi3m1-pins
+11:50:27.140  pinconfig   518  [   ]   pinconfig             |   |   |-- spi3m1-cs0
+11:50:27.140  pinconfig   519  [   ]   pinconfig             |   |   |-- spi3m1-cs1
+11:50:27.140  pinconfig   520  [   ]   pinconfig             |   |   |-- spi3m2-pins
+11:50:27.140  pinconfig   521  [   ]   pinconfig             |   |   |-- spi3m2-cs0
+11:50:27.140  pinconfig   522  [   ]   pinconfig             |   |   |-- spi3m2-cs1
+11:50:27.140  pinconfig   523  [   ]   pinconfig             |   |   |-- spi3m3-pins
+11:50:27.140  pinconfig   524  [   ]   pinconfig             |   |   |-- spi3m3-cs0
+11:50:27.144  pinconfig   525  [   ]   pinconfig             |   |   |-- spi3m3-cs1
+11:50:27.144  pinconfig   526  [   ]   pinconfig             |   |   |-- spi3m0-pins
+11:50:27.144  pinconfig   527  [   ]   pinconfig             |   |   |-- spi3m0-cs0
+11:50:27.144  pinconfig   528  [   ]   pinconfig             |   |   `-- spi3m0-cs1
+11:50:27.144  pinconfig   529  [   ]   pinconfig             |   |-- spi4
+11:50:27.144  pinconfig   530  [   ]   pinconfig             |   |   |-- spi4m0-pins
+11:50:27.144  pinconfig   531  [   ]   pinconfig             |   |   |-- spi4m0-cs0
+11:50:27.148  pinconfig   532  [   ]   pinconfig             |   |   |-- spi4m0-cs1
+11:50:27.148  pinconfig   533  [   ]   pinconfig             |   |   |-- spi4m1-pins
+11:50:27.148  pinconfig   534  [   ]   pinconfig             |   |   |-- spi4m1-cs0
+11:50:27.148  pinconfig   535  [   ]   pinconfig             |   |   |-- spi4m1-cs1
+11:50:27.148  pinconfig   536  [   ]   pinconfig             |   |   |-- spi4m2-pins
+11:50:27.148  pinconfig   537  [   ]   pinconfig             |   |   `-- spi4m2-cs0
+11:50:27.148  pinconfig   538  [   ]   pinconfig             |   |-- tsadc
+11:50:27.152  pinconfig   539  [   ]   pinconfig             |   |   |-- tsadcm1-shut
+11:50:27.152  pinconfig   540  [   ]   pinconfig             |   |   |-- tsadc-shut
+11:50:27.152  pinconfig   541  [   ]   pinconfig             |   |   `-- tsadc-shut-org
+11:50:27.152  pinconfig   542  [   ]   pinconfig             |   |-- uart0
+11:50:27.152  pinconfig   543  [   ]   pinconfig             |   |   |-- uart0m0-xfer
+11:50:27.152  pinconfig   544  [   ]   pinconfig             |   |   |-- uart0m1-xfer
+11:50:27.152  pinconfig   545  [   ]   pinconfig             |   |   |-- uart0m2-xfer
+11:50:27.156  pinconfig   546  [   ]   pinconfig             |   |   |-- uart0-ctsn
+11:50:27.156  pinconfig   547  [   ]   pinconfig             |   |   `-- uart0-rtsn
+11:50:27.156  pinconfig   548  [   ]   pinconfig             |   |-- uart1
+11:50:27.156  pinconfig   549  [   ]   pinconfig             |   |   |-- uart1m1-xfer
+11:50:27.156  pinconfig   550  [   ]   pinconfig             |   |   |-- uart1m1-ctsn
+11:50:27.156  pinconfig   551  [   ]   pinconfig             |   |   |-- uart1m1-rtsn
+11:50:27.156  pinconfig   552  [   ]   pinconfig             |   |   |-- uart1m2-xfer
+11:50:27.159  pinconfig   553  [   ]   pinconfig             |   |   |-- uart1m2-ctsn
+11:50:27.159  pinconfig   554  [   ]   pinconfig             |   |   |-- uart1m2-rtsn
+11:50:27.159  pinconfig   555  [   ]   pinconfig             |   |   |-- uart1m0-xfer
+11:50:27.159  pinconfig   556  [   ]   pinconfig             |   |   |-- uart1m0-ctsn
+11:50:27.159  pinconfig   557  [   ]   pinconfig             |   |   `-- uart1m0-rtsn
+11:50:27.159  pinconfig   558  [ + ]   pinconfig             |   |-- uart2
+11:50:27.159  pinconfig   559  [ + ]   pinconfig             |   |   |-- uart2m0-xfer
+11:50:27.163  pinconfig   560  [   ]   pinconfig             |   |   |-- uart2m1-xfer
+11:50:27.163  pinconfig   561  [   ]   pinconfig             |   |   |-- uart2m2-xfer
+11:50:27.163  pinconfig   562  [   ]   pinconfig             |   |   |-- uart2-ctsn
+11:50:27.163  pinconfig   563  [   ]   pinconfig             |   |   `-- uart2-rtsn
+11:50:27.163  pinconfig   564  [   ]   pinconfig             |   |-- uart3
+11:50:27.163  pinconfig   565  [   ]   pinconfig             |   |   |-- uart3m0-xfer
+11:50:27.163  pinconfig   566  [   ]   pinconfig             |   |   |-- uart3m1-xfer
+11:50:27.167  pinconfig   567  [   ]   pinconfig             |   |   |-- uart3m2-xfer
+11:50:27.167  pinconfig   568  [   ]   pinconfig             |   |   |-- uart3-ctsn
+11:50:27.167  pinconfig   569  [   ]   pinconfig             |   |   `-- uart3-rtsn
+11:50:27.167  pinconfig   570  [   ]   pinconfig             |   |-- uart4
+11:50:27.167  pinconfig   571  [   ]   pinconfig             |   |   |-- uart4m0-xfer
+11:50:27.167  pinconfig   572  [   ]   pinconfig             |   |   |-- uart4m1-xfer
+11:50:27.171  pinconfig   573  [   ]   pinconfig             |   |   |-- uart4m2-xfer
+11:50:27.171  pinconfig   574  [   ]   pinconfig             |   |   |-- uart4-ctsn
+11:50:27.171  pinconfig   575  [   ]   pinconfig             |   |   `-- uart4-rtsn
+11:50:27.171  pinconfig   576  [   ]   pinconfig             |   |-- uart5
+11:50:27.171  pinconfig   577  [   ]   pinconfig             |   |   |-- uart5m0-xfer
+11:50:27.171  pinconfig   578  [   ]   pinconfig             |   |   |-- uart5m0-ctsn
+11:50:27.171  pinconfig   579  [   ]   pinconfig             |   |   |-- uart5m0-rtsn
+11:50:27.174  pinconfig   580  [   ]   pinconfig             |   |   |-- uart5m1-xfer
+11:50:27.174  pinconfig   581  [   ]   pinconfig             |   |   |-- uart5m1-ctsn
+11:50:27.174  pinconfig   582  [   ]   pinconfig             |   |   |-- uart5m1-rtsn
+11:50:27.174  pinconfig   583  [   ]   pinconfig             |   |   `-- uart5m2-xfer
+11:50:27.174  pinconfig   584  [   ]   pinconfig             |   |-- uart6
+11:50:27.174  pinconfig   585  [   ]   pinconfig             |   |   |-- uart6m1-xfer
+11:50:27.174  pinconfig   586  [   ]   pinconfig             |   |   |-- uart6m1-ctsn
+11:50:27.178  pinconfig   587  [   ]   pinconfig             |   |   |-- uart6m1-rtsn
+11:50:27.178  pinconfig   588  [   ]   pinconfig             |   |   |-- uart6m2-xfer
+11:50:27.178  pinconfig   589  [   ]   pinconfig             |   |   |-- uart6m0-xfer
+11:50:27.178  pinconfig   590  [   ]   pinconfig             |   |   |-- uart6m0-ctsn
+11:50:27.178  pinconfig   591  [   ]   pinconfig             |   |   `-- uart6m0-rtsn
+11:50:27.178  pinconfig   592  [   ]   pinconfig             |   |-- uart7
+11:50:27.178  pinconfig   593  [   ]   pinconfig             |   |   |-- uart7m1-xfer
+11:50:27.182  pinconfig   594  [   ]   pinconfig             |   |   |-- uart7m1-ctsn
+11:50:27.182  pinconfig   595  [   ]   pinconfig             |   |   |-- uart7m1-rtsn
+11:50:27.182  pinconfig   596  [   ]   pinconfig             |   |   |-- uart7m2-xfer
+11:50:27.182  pinconfig   597  [   ]   pinconfig             |   |   |-- uart7m0-xfer
+11:50:27.182  pinconfig   598  [   ]   pinconfig             |   |   |-- uart7m0-ctsn
+11:50:27.182  pinconfig   599  [   ]   pinconfig             |   |   `-- uart7m0-rtsn
+11:50:27.182  pinconfig   600  [   ]   pinconfig             |   |-- uart8
+11:50:27.185  pinconfig   601  [   ]   pinconfig             |   |   |-- uart8m0-xfer
+11:50:27.185  pinconfig   602  [   ]   pinconfig             |   |   |-- uart8m0-ctsn
+11:50:27.185  pinconfig   603  [   ]   pinconfig             |   |   |-- uart8m0-rtsn
+11:50:27.185  pinconfig   604  [   ]   pinconfig             |   |   |-- uart8m1-xfer
+11:50:27.185  pinconfig   605  [   ]   pinconfig             |   |   |-- uart8m1-ctsn
+11:50:27.185  pinconfig   606  [   ]   pinconfig             |   |   |-- uart8m1-rtsn
+11:50:27.185  pinconfig   607  [   ]   pinconfig             |   |   `-- uart8-xfer
+11:50:27.189  pinconfig   608  [   ]   pinconfig             |   |-- uart9
+11:50:27.189  pinconfig   609  [   ]   pinconfig             |   |   |-- uart9m0-xfer
+11:50:27.189  pinconfig   610  [   ]   pinconfig             |   |   |-- uart9m1-xfer
+11:50:27.189  pinconfig   611  [   ]   pinconfig             |   |   |-- uart9m1-ctsn
+11:50:27.189  pinconfig   612  [   ]   pinconfig             |   |   |-- uart9m1-rtsn
+11:50:27.189  pinconfig   613  [   ]   pinconfig             |   |   |-- uart9m2-xfer
+11:50:27.189  pinconfig   614  [   ]   pinconfig             |   |   |-- uart9m2-ctsn
+11:50:27.193  pinconfig   615  [   ]   pinconfig             |   |   |-- uart9m2-rtsn
+11:50:27.193  pinconfig   616  [   ]   pinconfig             |   |   |-- uart9m0-ctsn
+11:50:27.193  pinconfig   617  [   ]   pinconfig             |   |   `-- uart9m0-rtsn
+11:50:27.193  pinconfig   618  [   ]   pinconfig             |   |-- vop
+11:50:27.193  pinconfig   619  [   ]   pinconfig             |   |   `-- vop-pins
+11:50:27.193  pinconfig   620  [   ]   pinconfig             |   |-- bt656
+11:50:27.193  pinconfig   621  [   ]   pinconfig             |   |   `-- bt656-pins
+11:50:27.196  pinconfig   622  [   ]   pinconfig             |   |-- gpio-func
+11:50:27.196  pinconfig   623  [   ]   pinconfig             |   |   `-- tsadc-gpio-func
+11:50:27.196  pinconfig   624  [   ]   pinconfig             |   |-- eth0
+11:50:27.196  pinconfig   625  [   ]   pinconfig             |   |   `-- eth0-pins
+11:50:27.196  pinconfig   626  [ + ]   pinconfig             |   |-- gmac0
+11:50:27.196  pinconfig   627  [ + ]   pinconfig             |   |   |-- gmac0-miim
+11:50:27.196  pinconfig   628  [   ]   pinconfig             |   |   |-- gmac0-clkinout
+11:50:27.200  pinconfig   629  [ + ]   pinconfig             |   |   |-- gmac0-rx-bus2
+11:50:27.200  pinconfig   630  [ + ]   pinconfig             |   |   |-- gmac0-tx-bus2
+11:50:27.200  pinconfig   631  [ + ]   pinconfig             |   |   |-- gmac0-rgmii-clk
+11:50:27.200  pinconfig   632  [ + ]   pinconfig             |   |   |-- gmac0-rgmii-bus
+11:50:27.200  pinconfig   633  [   ]   pinconfig             |   |   |-- gmac0-ppsclk
+11:50:27.200  pinconfig   634  [   ]   pinconfig             |   |   |-- gmac0-ppstring
+11:50:27.204  pinconfig   635  [   ]   pinconfig             |   |   |-- gmac0-ptp-refclk
+11:50:27.204  pinconfig   636  [   ]   pinconfig             |   |   `-- gmac0-txer
+11:50:27.204  pinconfig   637  [   ]   pinconfig             |   |-- dial
+11:50:27.204  pinconfig   638  [   ]   pinconfig             |   |   `-- dial-pins
+11:50:27.204  pinconfig   639  [ + ]   pinconfig             |   |-- ethernet
+11:50:27.204  pinconfig   640  [ + ]   pinconfig             |   |   |-- gmac0-phy-rst
+11:50:27.204  pinconfig   641  [ + ]   pinconfig             |   |   `-- gmac1-phy-rst
+11:50:27.207  pinconfig   642  [   ]   pinconfig             |   |-- hdmirx
+11:50:27.207  pinconfig   643  [   ]   pinconfig             |   |   `-- hdmirx-5v-det
+11:50:27.207  pinconfig   644  [   ]   pinconfig             |   |-- hym8563
+11:50:27.207  pinconfig   645  [   ]   pinconfig             |   |   `-- hym8563-int
+11:50:27.207  pinconfig   646  [ + ]   pinconfig             |   |-- leds
+11:50:27.207  pinconfig   647  [ + ]   pinconfig             |   |   `-- led-pins
+11:50:27.207  pinconfig   648  [   ]   pinconfig             |   |-- pcie
+11:50:27.207  pinconfig   649  [   ]   pinconfig             |   |   |-- pcie2-0-rst
+11:50:27.212  pinconfig   650  [   ]   pinconfig             |   |   |-- pcie3x4-rst
+11:50:27.212  pinconfig   651  [   ]   pinconfig             |   |   `-- pcie30x4-pwren
+11:50:27.212  pinconfig   652  [   ]   pinconfig             |   |-- usb
+11:50:27.212  pinconfig   653  [   ]   pinconfig             |   |   `-- vcc5v0-host-en
+11:50:27.212  pinconfig   654  [   ]   pinconfig             |   |-- usb-typec
+11:50:27.212  pinconfig   655  [   ]   pinconfig             |   |   |-- usbc0-int
+11:50:27.212  pinconfig   656  [   ]   pinconfig             |   |   |-- usbc0-sbu-dc
+11:50:27.215  pinconfig   657  [   ]   pinconfig             |   |   `-- vcc5v0-otg-en
+11:50:27.215  pinconfig   658  [   ]   pinconfig             |   |-- wireless-bluetooth
+11:50:27.215  pinconfig   659  [   ]   pinconfig             |   |   |-- bt-reset-pin
+11:50:27.215  pinconfig   660  [   ]   pinconfig             |   |   |-- bt-wake-host-irq
+11:50:27.215  pinconfig   661  [   ]   pinconfig             |   |   `-- bt-wake-pin
+11:50:27.215  pinconfig   662  [   ]   pinconfig             |   `-- wlan
+11:50:27.219  pinconfig   663  [   ]   pinconfig             |       |-- wifi-host-wake-irq
+11:50:27.219  pinconfig   664  [   ]   pinconfig             |       `-- wifi-pwren
+11:50:27.219  nop           5  [   ]   dwc3-generic-wrapper  |-- usb@fc400000
+11:50:27.219  usb           5  [   ]   dwc3-generic-host     |   `-- usb@fc400000
+11:50:27.219  syscon       68  [   ]   syscon                |-- syscon@fd5b8000
+11:50:27.219  syscon       69  [   ]   syscon                |-- syscon@fd5c0000
+11:50:27.219  syscon       70  [   ]   syscon                |-- syscon@fd5cc000
+11:50:27.223  syscon       71  [   ]   syscon                |-- syscon@fd5d4000
+11:50:27.223  nop           6  [   ]   rockchip_usb2phy      |   `-- usb2phy@4000
+11:50:27.223  phy           6  [   ]   rockchip_usb2phy_por  |       |-- otg-port
+11:50:27.223  clk           7  [   ]   rockchip_usb2phy_clo  |       `-- usb480m_phy1
+11:50:27.223  syscon       72  [   ]   syscon                |-- syscon@fd5e4000
+11:50:27.223  pci          -1  [   ]   pcie_dw_rockchip      |-- pcie@fe150000
+11:50:27.223  pci          -1  [   ]   pcie_dw_rockchip      |-- pcie@fe170000
+11:50:27.223  ethernet      0  [ + ]   eth_eqos              |-- ethernet@fe1b0000
+11:50:27.226  eth_phy_ge    1  [ + ]   eth_phy_generic_drv   |   |-- ethernet-phy@1
+11:50:27.226  bootdev       2  [   ]   eth_bootdev           |   `-- ethernet@fe1b0000.bootdev
+11:50:27.226  phy           7  [   ]   rockchip_udphy        |-- phy@fed90000
+11:50:27.226  phy           8  [   ]   naneng-combphy        |-- phy@fee10000
+11:50:27.226  phy           9  [   ]   rockchip_pcie3phy     |-- phy@fee80000
+11:50:27.226  button        0  [ + ]   button_adc            |-- adc-keys
+11:50:27.226  button        1  [ + ]   button_adc            |   `-- button-recovery
+11:50:27.230  nop           7  [ + ]   gpio_led_wrap         |-- leds
+11:50:27.230  led           0  [ + ]   gpio_led              |   |-- led-0
+11:50:27.230  led           1  [ + ]   gpio_led              |   |-- led-1
+11:50:27.230  led           2  [ + ]   gpio_led              |   `-- led-2
+11:50:27.230  regulator     0  [   ]   regulator_fixed       |-- regulator-vcc3v3-pcie30
+11:50:27.230  regulator     1  [   ]   regulator_fixed       |-- regulator-vcc3v3-wlan
+11:50:27.230  regulator     2  [   ]   regulator_fixed       |-- regulator-vcc5v0-host
+11:50:27.234  regulator     3  [   ]   regulator_fixed       |-- regulator-vcc5v0-otg
+11:50:27.234  regulator     4  [ + ]   regulator_fixed       |-- regulator-vcc5v0-sys
+11:50:27.234  regulator     5  [ + ]   regulator_fixed       |-- regulator-vcc12v-dcin
+11:50:27.234  regulator     6  [ + ]   regulator_fixed       |-- regulator-vcc-1v1-nldo-s3
+11:50:27.234  ram           0  [   ]   rockchip_rk3588_dmc   |-- dmc
+11:50:27.234  scmi_agent    0  [ + ]   scmi-over-smccc       |-- scmi
+11:50:27.234  scmi_base     0  [ + ]   scmi_base_drv         |   |-- scmi-base.0
+11:50:27.238  clk           8  [   ]   scmi_clk              |   `-- protocol@14
+11:50:27.238  bootstd       0  [   ]   bootstd_drv           |-- bootstd
+11:50:27.238  bootmeth      0  [   ]   bootmeth_extlinux     |   |-- extlinux
+11:50:27.238  bootmeth      1  [   ]   bootmeth_script       |   |-- script
+11:50:27.238  bootmeth      2  [   ]   bootmeth_efi_mgr      |   |-- efi_mgr
+11:50:27.238  bootmeth      3  [   ]   bootmeth_efi          |   |-- efi
+11:50:27.238  bootmeth      4  [   ]   bootmeth_pxe          |   `-- pxe
+11:50:27.238  efi           0  [   ]   EFI block driver      `-- efi
+11:50:27.254 => md.l 0xfd58a004 1
+11:50:34.857 fd58a004: 0000ffff                             ....
+11:50:34.857 => md.l 0xfd588084 1
+11:50:41.548 fd588084: 924dc1d7                             ..M.
+11:50:41.548 => md.l 0xfd7c0c04 1
+11:50:49.613 fd7c0c04: 00000000                             ....
+11:50:49.613 => md.l 0xfd588080 4
+11:51:38.796 fd588080: 5242c300 924dc1d7 4000f00f 18181818  ..BR..M....@....
+11:51:38.796 => DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:52:03.900 ch0 ttot10
+11:52:03.915 ch1 ttot10
+11:52:03.915 ch2 ttot10
+11:52:03.915 ch3 ttot10
+11:52:03.959 ch0 ttot16
+11:52:03.959 LPDDR4X, 2112MHz
+11:52:03.959 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:52:03.959 ch1 ttot16
+11:52:03.959 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:52:03.959 ch2 ttot16
+11:52:03.959 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:52:03.959 ch3 ttot16
+11:52:03.959 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:52:03.959 Manufacturer ID:0xff
+11:52:03.959 DQS rds:h1,l0, 
+11:52:03.959 CH0 RX Vref:27.5%, TX Vref:22.8%,21.8%
+11:52:03.959 DQ rds:h4 h3 h4 h4 h4 h1 h2 h7 , h4 h2 h5 h4 h4 h3 h6 h5 
+11:52:03.974 
+11:52:03.974 DQS rds:l0,h1, 
+11:52:04.023 CH1 RX Vref:29.7%, TX Vref:23.8%,23.8%
+11:52:04.023 DQ rds:h2 h4 h1 h2 h3 h3 h3 l0 , h3 h4 h3 h5 h3 h2 h6 h2 
+11:52:04.023 
+11:52:04.023 DQS rds:l0,l0, 
+11:52:04.023 CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+11:52:04.023 DQ rds:l1 h4 h2 h2 h1 h5 h4 h3 , h1 l0 h7 l0 h1 h3 h2 l0 
+11:52:04.023 
+11:52:04.023 DQS rds:l0,l0, 
+11:52:04.023 CH3 RX Vref:27.5%, TX Vref:21.8%,21.8%
+11:52:04.023 DQ rds:h6 h1 h1 h1 h1 l0 h5 l0 , h3 h4 h4 h3 l1 h2 h1 l0 
+11:52:04.023 
+11:52:04.023 stride=0x2, ddr_config=0x4
+11:52:04.023 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:52:04.023 change to F1: 528MHz
+11:52:04.023 ch0 ttot10
+11:52:04.023 ch1 ttot10
+11:52:04.054 ch2 ttot10
+11:52:04.054 ch3 ttot10
+11:52:04.054 change to F2: 1068MHz
+11:52:04.054 ch0 ttot12
+11:52:04.054 ch1 ttot12
+11:52:04.054 ch2 ttot12
+11:52:04.054 ch3 ttot12
+11:52:04.054 change to F3: 1560MHz
+11:52:04.054 ch0 ttot14
+11:52:04.054 ch1 ttot14
+11:52:04.054 ch2 ttot14
+11:52:04.054 ch3 ttot14
+11:52:04.054 change to F0: 2112MHz
+11:52:04.054 ch0 ttot18
+11:52:04.054 ch1 ttot18
+11:52:04.054 ch2 ttot18
+11:52:04.054 ch3 ttot18
+11:52:04.070 out
+11:52:04.108 
+11:52:04.108 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:52:04.108 Trying to boot from MMC1
+11:52:04.188 ## Checking hash(es) for config config-1 ... OK
+11:52:04.204 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:52:04.314 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:52:04.364 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:52:04.380 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:52:04.396 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:52:04.431 NOTICE:  BL31: v2.13.0(release):armbian
+11:52:04.431 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:52:04.431 INFO:    GICv3 without legacy support detected.
+11:52:04.431 INFO:    ARM GICv3 driver initialized in EL3
+11:52:04.431 INFO:    Maximum SPI INTID supported: 511
+11:52:04.431 INFO:    BL31: Initializing runtime services
+11:52:04.431 INFO:    BL31: Preparing for EL3 exit to normal world
+11:52:04.431 INFO:    Entry point address = 0x800000
+11:52:04.431 INFO:    SPSR = 0x3c9
+11:52:05.481 
+11:52:05.481 
+11:52:05.481 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:52:05.481 
+11:52:05.481 Model: Mekotronics R58X-Pro
+11:52:05.561 SoC:   RK3588
+11:52:05.561 DRAM:  16 GiB
+11:52:05.668 Core:  829 devices, 36 uclasses, devicetree: separate
+11:52:05.668 MMC:   mmc@fe2e0000: 0
+11:52:05.668 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:52:06.232 In:    serial@feb50000
+11:52:06.232 Out:   serial@feb50000
+11:52:06.232 Err:   serial@feb50000
+11:52:06.232 Model: Mekotronics R58X-Pro
+11:52:06.232 SoC:   RK3588
+11:52:06.232 download key: button-recovery released
+11:52:06.232 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:52:06.966 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:52:06.983 =>                 
+11:52:07.701 => md.l 0xfd588080 4
+11:52:09.034 fd588080: 5242c300 9a4de1d7 4000f00f 18181818  ..BR..M....@....
+11:52:09.034 => mw.l 0xfd588084 0xcafe00a1; md.l 0xfd588084 1; md.l 0xfd58a004 1; reset
+11:53:12.770 fd588084: cafe00a1                             ....
+11:53:12.770 fd58a004: 0000ffff                             ....
+11:53:12.770 resetting ...
+11:53:12.857 DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:53:13.208 ch0 ttot10
+11:53:13.208 ch1 ttot10
+11:53:13.208 ch2 ttot10
+11:53:13.208 ch3 ttot10
+11:53:13.260 ch0 ttot16
+11:53:13.260 LPDDR4X, 2112MHz
+11:53:13.260 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:53:13.260 ch1 ttot16
+11:53:13.260 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:53:13.260 ch2 ttot16
+11:53:13.260 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:53:13.260 ch3 ttot16
+11:53:13.260 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:53:13.260 Manufacturer ID:0xff
+11:53:13.260 DQS rds:h1,l0, 
+11:53:13.260 CH0 RX Vref:27.5%, TX Vref:22.8%,21.8%
+11:53:13.260 DQ rds:h5 h3 h3 h5 h5 h1 h2 h7 , h4 h2 h3 h4 h5 h3 h5 h5 
+11:53:13.320 
+11:53:13.320 DQS rds:l0,h1, 
+11:53:13.320 CH1 RX Vref:28.9%, TX Vref:23.8%,23.8%
+11:53:13.320 DQ rds:h1 h4 h1 h2 h3 h3 h3 l0 , h3 h5 h3 h5 h3 h2 h5 h2 
+11:53:13.320 
+11:53:13.320 DQS rds:l0,l0, 
+11:53:13.320 CH2 RX Vref:27.9%, TX Vref:23.8%,23.8%
+11:53:13.320 DQ rds:l1 h4 h2 h2 h1 h3 h4 h2 , h2 l0 h7 l1 h1 h3 h2 l0 
+11:53:13.320 
+11:53:13.320 DQS rds:l0,h1, 
+11:53:13.320 CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+11:53:13.320 DQ rds:h7 h1 h1 h1 l0 l0 h3 l0 , h2 h3 h3 h2 l1 h1 h1 l0 
+11:53:13.320 
+11:53:13.320 stride=0x2, ddr_config=0x4
+11:53:13.320 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:53:13.359 change to F1: 528MHz
+11:53:13.359 ch0 ttot10
+11:53:13.359 ch1 ttot10
+11:53:13.359 ch2 ttot10
+11:53:13.359 ch3 ttot10
+11:53:13.359 change to F2: 1068MHz
+11:53:13.359 ch0 ttot12
+11:53:13.359 ch1 ttot12
+11:53:13.359 ch2 ttot12
+11:53:13.359 ch3 ttot12
+11:53:13.359 change to F3: 1560MHz
+11:53:13.359 ch0 ttot14
+11:53:13.359 ch1 ttot14
+11:53:13.359 ch2 ttot14
+11:53:13.359 ch3 ttot14
+11:53:13.359 change to F0: 2112MHz
+11:53:13.359 ch0 ttot18
+11:53:13.359 ch1 ttot18
+11:53:13.359 ch2 ttot18
+11:53:13.359 ch3 ttot18
+11:53:13.359 out
+11:53:13.408 
+11:53:13.408 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:53:13.408 Trying to boot from MMC1
+11:53:13.487 ## Checking hash(es) for config config-1 ... OK
+11:53:13.503 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:53:13.616 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:53:13.663 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:53:13.679 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:53:13.695 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:53:13.711 NOTICE:  BL31: v2.13.0(release):armbian
+11:53:13.731 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:53:13.731 INFO:    GICv3 without legacy support detected.
+11:53:13.731 INFO:    ARM GICv3 driver initialized in EL3
+11:53:13.731 INFO:    Maximum SPI INTID supported: 511
+11:53:13.731 INFO:    BL31: Initializing runtime services
+11:53:13.731 INFO:    BL31: Preparing for EL3 exit to normal world
+11:53:13.731 INFO:    Entry point address = 0x800000
+11:53:13.731 INFO:    SPSR = 0x3c9
+11:53:14.781 
+11:53:14.781 
+11:53:14.781 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:53:14.781 
+11:53:14.781 Model: Mekotronics R58X-Pro
+11:53:14.861 SoC:   RK3588
+11:53:14.861 DRAM:  16 GiB
+11:53:14.967 Core:  829 devices, 36 uclasses, devicetree: separate
+11:53:14.967 MMC:   mmc@fe2e0000: 0
+11:53:14.967 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:53:15.531 In:    serial@feb50000
+11:53:15.531 Out:   serial@feb50000
+11:53:15.531 Err:   serial@feb50000
+11:53:15.531 Model: Mekotronics R58X-Pro
+11:53:15.531 SoC:   RK3588
+11:53:15.531 download key: button-recovery released
+11:53:15.531 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:53:16.266 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:53:16.283 =>                
+11:53:18.023 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:53:25.566 fd588080: 5242c300 924de1d7 4000f00f 18181818  ..BR..M....@....
+11:53:25.566 fd7c0c04: 00000000                             ....
+11:53:25.566 => DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:54:29.247 ch0 ttot10
+11:54:29.247 ch1 ttot10
+11:54:29.247 ch2 ttot10
+11:54:29.247 ch3 ttot10
+11:54:29.299 ch0 ttot16
+11:54:29.299 LPDDR4X, 2112MHz
+11:54:29.299 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:29.299 ch1 ttot16
+11:54:29.299 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:29.299 ch2 ttot16
+11:54:29.299 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:29.299 ch3 ttot16
+11:54:29.299 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:29.299 Manufacturer ID:0xff
+11:54:29.299 DQS rds:h1,l0, 
+11:54:29.299 CH0 RX Vref:27.5%, TX Vref:21.8%,22.8%
+11:54:29.299 DQ rds:h5 h3 h4 h6 h5 h1 h2 h7 , h5 h2 h3 h4 h4 h3 h6 h6 
+11:54:29.314 
+11:54:29.314 DQS rds:l0,h1, 
+11:54:29.362 CH1 RX Vref:29.3%, TX Vref:22.8%,23.8%
+11:54:29.362 DQ rds:h1 h4 l0 h1 h3 h2 h2 l0 , h2 h3 h2 h4 h2 h1 h6 h2 
+11:54:29.362 
+11:54:29.362 DQS rds:l0,l0, 
+11:54:29.362 CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+11:54:29.362 DQ rds:l1 h4 h2 h2 h1 h5 h4 h2 , h2 l0 h6 l0 h1 h2 h2 l0 
+11:54:29.362 
+11:54:29.362 DQS rds:l0,l0, 
+11:54:29.362 CH3 RX Vref:27.5%, TX Vref:21.8%,21.8%
+11:54:29.362 DQ rds:h6 h1 h1 h2 h1 l0 h4 l0 , h3 h4 h5 h3 l1 h2 h2 l0 
+11:54:29.362 
+11:54:29.362 stride=0x2, ddr_config=0x4
+11:54:29.362 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:54:29.362 change to F1: 528MHz
+11:54:29.362 ch0 ttot10
+11:54:29.362 ch1 ttot10
+11:54:29.394 ch2 ttot10
+11:54:29.394 ch3 ttot10
+11:54:29.394 change to F2: 1068MHz
+11:54:29.394 ch0 ttot12
+11:54:29.394 ch1 ttot12
+11:54:29.394 ch2 ttot12
+11:54:29.394 ch3 ttot12
+11:54:29.394 change to F3: 1560MHz
+11:54:29.394 ch0 ttot14
+11:54:29.394 ch1 ttot14
+11:54:29.394 ch2 ttot14
+11:54:29.394 ch3 ttot14
+11:54:29.394 change to F0: 2112MHz
+11:54:29.394 ch0 ttot18
+11:54:29.394 ch1 ttot18
+11:54:29.394 ch2 ttot18
+11:54:29.394 ch3 ttot18
+11:54:29.410 out
+11:54:29.448 
+11:54:29.448 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:54:29.448 Trying to boot from MMC1
+11:54:29.528 ## Checking hash(es) for config config-1 ... OK
+11:54:29.544 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:54:29.655 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:54:29.703 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:54:29.718 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:54:29.735 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:54:29.752 NOTICE:  BL31: v2.13.0(release):armbian
+11:54:29.771 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:54:29.771 INFO:    GICv3 without legacy support detected.
+11:54:29.771 INFO:    ARM GICv3 driver initialized in EL3
+11:54:29.771 INFO:    Maximum SPI INTID supported: 511
+11:54:29.771 INFO:    BL31: Initializing runtime services
+11:54:29.771 INFO:    BL31: Preparing for EL3 exit to normal world
+11:54:29.771 INFO:    Entry point address = 0x800000
+11:54:29.771 INFO:    SPSR = 0x3c9
+11:54:30.823 
+11:54:30.823 
+11:54:30.823 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:54:30.823 
+11:54:30.823 Model: Mekotronics R58X-Pro
+11:54:30.902 SoC:   RK3588
+11:54:30.902 DRAM:  16 GiB
+11:54:31.009 Core:  829 devices, 36 uclasses, devicetree: separate
+11:54:31.009 MMC:   mmc@fe2e0000: 0
+11:54:31.009 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:54:31.574 In:    serial@feb50000
+11:54:31.574 Out:   serial@feb50000
+11:54:31.574 Err:   serial@feb50000
+11:54:31.574 Model: Mekotronics R58X-Pro
+11:54:31.574 SoC:   RK3588
+11:54:31.574 download key: button-recovery released
+11:54:31.574 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:54:32.308 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:54:32.323 =>                 
+11:54:33.905 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:54:41.759 fd588080: 5242c300 da4de1d7 4000f00f 18181818  ..BR..M....@....
+11:54:41.759 fd7c0c04: 00000000                             ....
+11:54:41.759 => mw.l 0xfd588084 0xcafe00a2; mw.l 0xfd58a004 0xffff0000; md.l 0xfd588084 1; md.l 0xfd58a004 1; reset
+11:54:52.643 fd588084: cafe00a2                             ....
+11:54:52.643 fd58a004: 00000000                             ....
+11:54:52.643 resetting ...
+11:54:52.754 DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:54:52.770 ch0 ttot10
+11:54:52.770 ch1 ttot10
+11:54:52.770 ch2 ttot10
+11:54:52.770 ch3 ttot10
+11:54:52.827 ch0 ttot16
+11:54:52.827 LPDDR4X, 2112MHz
+11:54:52.827 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:52.827 ch1 ttot16
+11:54:52.827 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:52.827 ch2 ttot16
+11:54:52.827 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:52.827 ch3 ttot16
+11:54:52.827 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:54:52.827 Manufacturer ID:0xff
+11:54:52.827 DQS rds:h1,h1, 
+11:54:52.827 CH0 RX Vref:27.5%, TX Vref:21.8%,22.8%
+11:54:52.827 DQ rds:h5 h3 h4 h5 h4 h1 h2 h7 , h3 h2 h3 h4 h2 h3 h5 h4 
+11:54:52.843 
+11:54:52.843 DQS rds:l0,h1, 
+11:54:52.892 CH1 RX Vref:28.9%, TX Vref:22.8%,23.8%
+11:54:52.892 DQ rds:h2 h4 h1 h1 h3 h2 h2 l0 , h3 h5 h3 h5 h3 h2 h5 h2 
+11:54:52.892 
+11:54:52.892 DQS rds:l0,l0, 
+11:54:52.892 CH2 RX Vref:28.5%, TX Vref:22.8%,22.8%
+11:54:52.892 DQ rds:l1 h4 h2 h3 h1 h5 h4 h2 , h1 l0 h7 l0 h1 h2 h2 l0 
+11:54:52.892 
+11:54:52.892 DQS rds:l0,l0, 
+11:54:52.892 CH3 RX Vref:27.5%, TX Vref:21.8%,21.8%
+11:54:52.892 DQ rds:h7 h1 h2 h2 h1 h1 h4 l0 , h3 h4 h6 h5 l1 h2 h1 l0 
+11:54:52.892 
+11:54:52.892 stride=0x2, ddr_config=0x4
+11:54:52.892 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:54:52.892 change to F1: 528MHz
+11:54:52.892 ch0 ttot10
+11:54:52.892 ch1 ttot10
+11:54:52.925 ch2 ttot10
+11:54:52.925 ch3 ttot10
+11:54:52.925 change to F2: 1068MHz
+11:54:52.925 ch0 ttot12
+11:54:52.925 ch1 ttot12
+11:54:52.925 ch2 ttot12
+11:54:52.925 ch3 ttot12
+11:54:52.925 change to F3: 1560MHz
+11:54:52.925 ch0 ttot14
+11:54:52.925 ch1 ttot14
+11:54:52.925 ch2 ttot14
+11:54:52.925 ch3 ttot14
+11:54:52.925 change to F0: 2112MHz
+11:54:52.925 ch0 ttot18
+11:54:52.925 ch1 ttot18
+11:54:52.925 ch2 ttot18
+11:54:52.925 ch3 ttot18
+11:54:52.939 out
+11:54:52.977 
+11:54:52.977 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:54:52.977 Trying to boot from MMC1
+11:54:53.057 ## Checking hash(es) for config config-1 ... OK
+11:54:53.073 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:54:53.183 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:54:53.232 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:54:53.247 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:54:53.263 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:54:53.301 NOTICE:  BL31: v2.13.0(release):armbian
+11:54:53.301 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:54:53.301 INFO:    GICv3 without legacy support detected.
+11:54:53.301 INFO:    ARM GICv3 driver initialized in EL3
+11:54:53.301 INFO:    Maximum SPI INTID supported: 511
+11:54:53.301 INFO:    BL31: Initializing runtime services
+11:54:53.301 INFO:    BL31: Preparing for EL3 exit to normal world
+11:54:53.301 INFO:    Entry point address = 0x800000
+11:54:53.301 INFO:    SPSR = 0x3c9
+11:54:54.351 
+11:54:54.351 
+11:54:54.351 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:54:54.351 
+11:54:54.351 Model: Mekotronics R58X-Pro
+11:54:54.431 SoC:   RK3588
+11:54:54.431 DRAM:  16 GiB
+11:54:54.538 Core:  829 devices, 36 uclasses, devicetree: separate
+11:54:54.538 MMC:   mmc@fe2e0000: 0
+11:54:54.538 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:54:55.103 In:    serial@feb50000
+11:54:55.103 Out:   serial@feb50000
+11:54:55.103 Err:   serial@feb50000
+11:54:55.103 Model: Mekotronics R58X-Pro
+11:54:55.103 SoC:   RK3588
+11:54:55.103 download key: button-recovery released
+11:54:55.103 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:54:55.835 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:54:55.851 =>                 
+11:54:57.722 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:55:04.183 fd588080: 5242c300 cafe00a2 4000f00f 18181818  ..BR.......@....
+11:55:04.183 fd7c0c04: 00000001                             ....
+11:55:04.183 => DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:56:06.573 ch0 ttot10
+11:56:06.573 ch1 ttot10
+11:56:06.573 ch2 ttot10
+11:56:06.573 ch3 ttot10
+11:56:06.625 ch0 ttot16
+11:56:06.625 LPDDR4X, 2112MHz
+11:56:06.625 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:06.625 ch1 ttot16
+11:56:06.625 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:06.625 ch2 ttot16
+11:56:06.625 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:06.625 ch3 ttot16
+11:56:06.625 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:06.625 Manufacturer ID:0xff
+11:56:06.625 DQS rds:h1,l0, 
+11:56:06.625 CH0 RX Vref:27.5%, TX Vref:21.8%,21.8%
+11:56:06.625 DQ rds:h5 h4 h4 h6 h4 h1 h2 h7 , h5 h1 h4 h4 h4 h3 h5 h5 
+11:56:06.686 
+11:56:06.686 DQS rds:l0,h1, 
+11:56:06.686 CH1 RX Vref:28.9%, TX Vref:23.8%,23.8%
+11:56:06.686 DQ rds:h1 h5 h1 h2 h3 h3 h2 l0 , h3 h4 h3 h4 h3 h2 h5 h3 
+11:56:06.686 
+11:56:06.686 DQS rds:l0,l0, 
+11:56:06.686 CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+11:56:06.686 DQ rds:l1 h4 h3 h3 h1 h3 h5 h2 , h2 l0 h7 l1 h1 h3 h2 l0 
+11:56:06.686 
+11:56:06.686 DQS rds:l0,l0, 
+11:56:06.686 CH3 RX Vref:27.5%, TX Vref:21.8%,21.8%
+11:56:06.686 DQ rds:h6 h1 h1 h1 h1 l0 h3 l0 , h3 h4 h5 h3 l1 h2 h1 l0 
+11:56:06.686 
+11:56:06.686 stride=0x2, ddr_config=0x4
+11:56:06.686 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:56:06.725 change to F1: 528MHz
+11:56:06.725 ch0 ttot10
+11:56:06.725 ch1 ttot10
+11:56:06.725 ch2 ttot10
+11:56:06.725 ch3 ttot10
+11:56:06.725 change to F2: 1068MHz
+11:56:06.725 ch0 ttot12
+11:56:06.725 ch1 ttot12
+11:56:06.725 ch2 ttot12
+11:56:06.725 ch3 ttot12
+11:56:06.725 change to F3: 1560MHz
+11:56:06.725 ch0 ttot14
+11:56:06.725 ch1 ttot14
+11:56:06.725 ch2 ttot14
+11:56:06.725 ch3 ttot14
+11:56:06.725 change to F0: 2112MHz
+11:56:06.725 ch0 ttot18
+11:56:06.725 ch1 ttot18
+11:56:06.725 ch2 ttot18
+11:56:06.725 ch3 ttot18
+11:56:06.741 out
+11:56:06.774 
+11:56:06.774 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:56:06.774 Trying to boot from MMC1
+11:56:06.854 ## Checking hash(es) for config config-1 ... OK
+11:56:06.870 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:56:06.980 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:56:07.030 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:56:07.044 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:56:07.062 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:56:07.077 NOTICE:  BL31: v2.13.0(release):armbian
+11:56:07.096 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:56:07.096 INFO:    GICv3 without legacy support detected.
+11:56:07.096 INFO:    ARM GICv3 driver initialized in EL3
+11:56:07.096 INFO:    Maximum SPI INTID supported: 511
+11:56:07.096 INFO:    BL31: Initializing runtime services
+11:56:07.096 INFO:    BL31: Preparing for EL3 exit to normal world
+11:56:07.096 INFO:    Entry point address = 0x800000
+11:56:07.096 INFO:    SPSR = 0x3c9
+11:56:08.147 
+11:56:08.147 
+11:56:08.147 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:56:08.147 
+11:56:08.147 Model: Mekotronics R58X-Pro
+11:56:08.227 SoC:   RK3588
+11:56:08.227 DRAM:  16 GiB
+11:56:08.334 Core:  829 devices, 36 uclasses, devicetree: separate
+11:56:08.334 MMC:   mmc@fe2e0000: 0
+11:56:08.334 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:56:08.898 In:    serial@feb50000
+11:56:08.898 Out:   serial@feb50000
+11:56:08.898 Err:   serial@feb50000
+11:56:08.898 Model: Mekotronics R58X-Pro
+11:56:08.898 SoC:   RK3588
+11:56:08.898 download key: button-recovery released
+11:56:08.898 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:56:09.633 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:56:09.681 =>                
+11:56:10.766 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:56:17.109 fd588080: 5242c300 da4d61d7 4000f00f 18181818  ..BR.aM....@....
+11:56:17.109 fd7c0c04: 00000000                             ....
+11:56:17.109 => mw.l 0xfd588084 0xcafe00a3; md.l 0xfd588084 1; md.l 0xfd58a004 1; reset -w
+11:56:25.692 fd588084: cafe00a3                             ....
+11:56:25.692 fd58a004: 0000ffff                             ....
+11:56:25.692 resetting ...
+11:56:25.780 DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:56:26.131 ch0 ttot10
+11:56:26.131 ch1 ttot10
+11:56:26.131 ch2 ttot10
+11:56:26.131 ch3 ttot10
+11:56:26.183 ch0 ttot16
+11:56:26.183 LPDDR4X, 2112MHz
+11:56:26.183 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:26.183 ch1 ttot16
+11:56:26.183 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:26.183 ch2 ttot16
+11:56:26.183 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:26.183 ch3 ttot16
+11:56:26.183 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:56:26.183 Manufacturer ID:0xff
+11:56:26.183 DQS rds:h2,h1, 
+11:56:26.183 CH0 RX Vref:27.5%, TX Vref:22.8%,21.8%
+11:56:26.183 DQ rds:h5 h3 h4 h5 h4 h1 h2 h7 , h3 h2 h4 h4 h2 h2 h6 h4 
+11:56:26.197 
+11:56:26.197 DQS rds:l0,h1, 
+11:56:26.197 CH1 RX Vref:29.3%, TX Vref:23.8%,23.8%
+11:56:26.246 DQ rds:h1 h4 l0 h1 h3 h2 h2 l0 , h2 h3 h2 h4 h2 h1 h4 h2 
+11:56:26.246 
+11:56:26.246 DQS rds:l0,l0, 
+11:56:26.246 CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+11:56:26.246 DQ rds:l1 h4 h2 h2 h1 h3 h4 h2 , h2 l0 h7 l1 h1 h3 h2 l0 
+11:56:26.246 
+11:56:26.246 DQS rds:l0,l0, 
+11:56:26.246 CH3 RX Vref:27.1%, TX Vref:20.8%,21.8%
+11:56:26.246 DQ rds:h7 h1 h1 h1 h1 l0 h3 l0 , h3 h4 h4 h3 l1 h1 h1 l0 
+11:56:26.246 
+11:56:26.246 stride=0x2, ddr_config=0x4
+11:56:26.246 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:56:26.246 change to F1: 528MHz
+11:56:26.246 ch0 ttot10
+11:56:26.246 ch1 ttot10
+11:56:26.246 ch2 ttot10
+11:56:26.282 ch3 ttot10
+11:56:26.282 change to F2: 1068MHz
+11:56:26.282 ch0 ttot12
+11:56:26.282 ch1 ttot12
+11:56:26.282 ch2 ttot12
+11:56:26.282 ch3 ttot12
+11:56:26.282 change to F3: 1560MHz
+11:56:26.282 ch0 ttot14
+11:56:26.282 ch1 ttot14
+11:56:26.282 ch2 ttot14
+11:56:26.282 ch3 ttot14
+11:56:26.282 change to F0: 2112MHz
+11:56:26.282 ch0 ttot18
+11:56:26.282 ch1 ttot18
+11:56:26.282 ch2 ttot18
+11:56:26.282 ch3 ttot18
+11:56:26.282 out
+11:56:26.331 
+11:56:26.331 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:56:26.331 Trying to boot from MMC1
+11:56:26.411 ## Checking hash(es) for config config-1 ... OK
+11:56:26.426 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:56:26.537 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:56:26.587 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:56:26.602 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:56:26.617 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:56:26.634 NOTICE:  BL31: v2.13.0(release):armbian
+11:56:26.653 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:56:26.653 INFO:    GICv3 without legacy support detected.
+11:56:26.653 INFO:    ARM GICv3 driver initialized in EL3
+11:56:26.653 INFO:    Maximum SPI INTID supported: 511
+11:56:26.653 INFO:    BL31: Initializing runtime services
+11:56:26.653 INFO:    BL31: Preparing for EL3 exit to normal world
+11:56:26.653 INFO:    Entry point address = 0x800000
+11:56:26.653 INFO:    SPSR = 0x3c9
+11:56:27.704 
+11:56:27.704 
+11:56:27.704 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:56:27.704 
+11:56:27.704 Model: Mekotronics R58X-Pro
+11:56:27.784 SoC:   RK3588
+11:56:27.784 DRAM:  16 GiB
+11:56:27.890 Core:  829 devices, 36 uclasses, devicetree: separate
+11:56:27.890 MMC:   mmc@fe2e0000: 0
+11:56:27.890 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:56:28.455 In:    serial@feb50000
+11:56:28.455 Out:   serial@feb50000
+11:56:28.455 Err:   serial@feb50000
+11:56:28.455 Model: Mekotronics R58X-Pro
+11:56:28.455 SoC:   RK3588
+11:56:28.455 download key: button-recovery released
+11:56:28.455 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:56:29.190 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:56:29.237 =>                
+11:56:29.988 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:56:36.407 fd588080: 5242c300 d24de1d7 4000f00f 18181818  ..BR..M....@....
+11:56:36.423 fd7c0c04: 00000000                             ....
+11:56:36.423 => DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:57:25.721 ch0 ttot10
+11:57:25.721 ch1 ttot10
+11:57:25.721 ch2 ttot10
+11:57:25.721 ch3 ttot10
+11:57:25.773 ch0 ttot16
+11:57:25.773 LPDDR4X, 2112MHz
+11:57:25.773 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:25.773 ch1 ttot16
+11:57:25.773 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:25.773 ch2 ttot16
+11:57:25.773 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:25.773 ch3 ttot16
+11:57:25.773 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:25.773 Manufacturer ID:0xff
+11:57:25.773 DQS rds:h1,l0, 
+11:57:25.773 CH0 RX Vref:27.5%, TX Vref:22.8%,22.8%
+11:57:25.773 DQ rds:h5 h3 h4 h5 h4 h2 h2 h6 , h4 h2 h3 h4 h4 h3 h5 h5 
+11:57:25.787 
+11:57:25.787 DQS rds:l0,h1, 
+11:57:25.787 CH1 RX Vref:29.3%, TX Vref:23.8%,23.8%
+11:57:25.835 DQ rds:h1 h4 h1 h1 h2 h2 h2 l0 , h2 h3 h2 h4 h2 h1 h4 h2 
+11:57:25.835 
+11:57:25.835 DQS rds:l0,l0, 
+11:57:25.835 CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+11:57:25.835 DQ rds:l2 h4 h2 h3 h1 h3 h4 h2 , h2 l0 h7 l1 h1 h3 h2 l0 
+11:57:25.835 
+11:57:25.835 DQS rds:l0,l0, 
+11:57:25.835 CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+11:57:25.835 DQ rds:h7 h1 h1 h1 h1 l0 h3 l0 , h3 h3 h4 h3 l1 h2 h1 l0 
+11:57:25.835 
+11:57:25.835 stride=0x2, ddr_config=0x4
+11:57:25.835 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:57:25.835 change to F1: 528MHz
+11:57:25.835 ch0 ttot10
+11:57:25.835 ch1 ttot10
+11:57:25.867 ch2 ttot10
+11:57:25.867 ch3 ttot10
+11:57:25.867 change to F2: 1068MHz
+11:57:25.867 ch0 ttot12
+11:57:25.867 ch1 ttot12
+11:57:25.867 ch2 ttot12
+11:57:25.867 ch3 ttot12
+11:57:25.867 change to F3: 1560MHz
+11:57:25.867 ch0 ttot14
+11:57:25.867 ch1 ttot14
+11:57:25.867 ch2 ttot14
+11:57:25.867 ch3 ttot14
+11:57:25.867 change to F0: 2112MHz
+11:57:25.867 ch0 ttot18
+11:57:25.867 ch1 ttot18
+11:57:25.867 ch2 ttot18
+11:57:25.867 ch3 ttot18
+11:57:25.883 out
+11:57:25.921 
+11:57:25.921 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:57:25.921 Trying to boot from MMC1
+11:57:26.001 ## Checking hash(es) for config config-1 ... OK
+11:57:26.016 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:57:26.129 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:57:26.176 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:57:26.191 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:57:26.208 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:57:26.224 NOTICE:  BL31: v2.13.0(release):armbian
+11:57:26.243 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:57:26.243 INFO:    GICv3 without legacy support detected.
+11:57:26.243 INFO:    ARM GICv3 driver initialized in EL3
+11:57:26.243 INFO:    Maximum SPI INTID supported: 511
+11:57:26.243 INFO:    BL31: Initializing runtime services
+11:57:26.243 INFO:    BL31: Preparing for EL3 exit to normal world
+11:57:26.243 INFO:    Entry point address = 0x800000
+11:57:26.243 INFO:    SPSR = 0x3c9
+11:57:27.294 
+11:57:27.294 
+11:57:27.294 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:57:27.294 
+11:57:27.294 Model: Mekotronics R58X-Pro
+11:57:27.374 SoC:   RK3588
+11:57:27.374 DRAM:  16 GiB
+11:57:27.480 Core:  829 devices, 36 uclasses, devicetree: separate
+11:57:27.480 MMC:   mmc@fe2e0000: 0
+11:57:27.480 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:57:28.045 In:    serial@feb50000
+11:57:28.045 Out:   serial@feb50000
+11:57:28.045 Err:   serial@feb50000
+11:57:28.045 Model: Mekotronics R58X-Pro
+11:57:28.045 SoC:   RK3588
+11:57:28.045 download key: button-recovery released
+11:57:28.045 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:57:28.779 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:57:28.793 =>                 
+11:57:29.545 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:57:35.641 fd588080: 5242c300 da0de1d7 4000f00f 18181818  ..BR.......@....
+11:57:35.641 fd7c0c04: 00000000                             ....
+11:57:35.641 => mw.l 0xfd588084 0xcafe00a4; mw.l 0xfd58a004 0xffff0001; md.l 0xfd588084 1; md.l 0xfd58a004 1; reset
+11:57:43.968 fd588084: cafe00a4                             ....
+11:57:43.968 fd58a004: 00000001                             ....
+11:57:43.968 resetting ...
+11:57:44.081 DDR b8ce94f14b cym 25/09/26-15:48.05,fwver: v1.20
+11:57:44.097 ch0 ttot10
+11:57:44.097 ch1 ttot10
+11:57:44.097 ch2 ttot10
+11:57:44.097 ch3 ttot10
+11:57:44.154 ch0 ttot16
+11:57:44.154 LPDDR4X, 2112MHz
+11:57:44.154 channel[0] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:44.154 ch1 ttot16
+11:57:44.154 channel[1] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:44.154 ch2 ttot16
+11:57:44.154 channel[2] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:44.154 ch3 ttot16
+11:57:44.154 channel[3] BW=16 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=16 Size=4096MB
+11:57:44.154 Manufacturer ID:0xff
+11:57:44.154 DQS rds:h1,l0, 
+11:57:44.154 CH0 RX Vref:27.5%, TX Vref:21.8%,22.8%
+11:57:44.154 DQ rds:h5 h4 h4 h5 h4 h2 h2 h7 , h4 h2 h5 h3 h4 h3 h5 h6 
+11:57:44.170 
+11:57:44.170 DQS rds:l0,h1, 
+11:57:44.218 CH1 RX Vref:29.3%, TX Vref:22.8%,23.8%
+11:57:44.218 DQ rds:h1 h4 h1 h1 h2 h2 h2 l0 , h2 h4 h2 h4 h2 h1 h4 h2 
+11:57:44.218 
+11:57:44.218 DQS rds:l0,l0, 
+11:57:44.218 CH2 RX Vref:27.9%, TX Vref:22.8%,22.8%
+11:57:44.218 DQ rds:l1 h4 h3 h3 h1 h3 h5 h3 , h1 l0 h7 l1 h1 h3 h2 l0 
+11:57:44.218 
+11:57:44.218 DQS rds:l0,l0, 
+11:57:44.218 CH3 RX Vref:27.1%, TX Vref:21.8%,21.8%
+11:57:44.218 DQ rds:h7 h1 h1 h1 h1 l0 h3 l0 , h2 h3 h4 h2 l1 h1 h1 l0 
+11:57:44.218 
+11:57:44.218 stride=0x2, ddr_config=0x4
+11:57:44.218 hash ch_mask0-1 0x20 0x40, bank_mask0-3 0xa00 0x1400 0x2800 0x0, rank_mask0 0x401000
+11:57:44.218 change to F1: 528MHz
+11:57:44.218 ch0 ttot10
+11:57:44.218 ch1 ttot10
+11:57:44.251 ch2 ttot10
+11:57:44.251 ch3 ttot10
+11:57:44.251 change to F2: 1068MHz
+11:57:44.251 ch0 ttot12
+11:57:44.251 ch1 ttot12
+11:57:44.251 ch2 ttot12
+11:57:44.251 ch3 ttot12
+11:57:44.251 change to F3: 1560MHz
+11:57:44.251 ch0 ttot14
+11:57:44.251 ch1 ttot14
+11:57:44.251 ch2 ttot14
+11:57:44.251 ch3 ttot14
+11:57:44.251 change to F0: 2112MHz
+11:57:44.251 ch0 ttot18
+11:57:44.251 ch1 ttot18
+11:57:44.251 ch2 ttot18
+11:57:44.251 ch3 ttot18
+11:57:44.266 out
+11:57:44.304 
+11:57:44.304 U-Boot SPL 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:57:44.304 Trying to boot from MMC1
+11:57:44.383 ## Checking hash(es) for config config-1 ... OK
+11:57:44.399 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+11:57:44.511 ## Checking hash(es) for Image u-boot ... sha256+ OK
+11:57:44.559 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+11:57:44.573 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+11:57:44.591 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+11:57:44.606 NOTICE:  BL31: v2.13.0(release):armbian
+11:57:44.626 NOTICE:  BL31: Built : 03:33:03, Nov  9 2026
+11:57:44.626 INFO:    GICv3 without legacy support detected.
+11:57:44.626 INFO:    ARM GICv3 driver initialized in EL3
+11:57:44.626 INFO:    Maximum SPI INTID supported: 511
+11:57:44.626 INFO:    BL31: Initializing runtime services
+11:57:44.626 INFO:    BL31: Preparing for EL3 exit to normal world
+11:57:44.626 INFO:    Entry point address = 0x800000
+11:57:44.626 INFO:    SPSR = 0x3c9
+11:57:45.676 
+11:57:45.676 
+11:57:45.676 U-Boot 2027.01-rc5_armbian-2027.01-rc5-S904d-P6eab-H1e62-V4ee8-B1c09-R448a (Dec 25 2026 - 23:37:23 +0100)
+11:57:45.676 
+11:57:45.676 Model: Mekotronics R58X-Pro
+11:57:45.757 SoC:   RK3588
+11:57:45.757 DRAM:  16 GiB
+11:57:45.864 Core:  829 devices, 36 uclasses, devicetree: separate
+11:57:45.864 MMC:   mmc@fe2e0000: 0
+11:57:45.864 Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+11:57:46.428 In:    serial@feb50000
+11:57:46.428 Out:   serial@feb50000
+11:57:46.428 Err:   serial@feb50000
+11:57:46.428 Model: Mekotronics R58X-Pro
+11:57:46.428 SoC:   RK3588
+11:57:46.428 download key: button-recovery released
+11:57:46.428 Net:   eth1: ethernet@fe1c0000, eth0: ethernet@fe1b0000
+11:57:47.163 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+11:57:47.178 =>                  
+11:57:49.798 => md.l 0xfd588080 4; md.l 0xfd7c0c04 1
+11:57:57.993 fd588080: 5242c300 cafe00a4 4000f00f 18181818  ..BR.......@....
+11:57:57.993 fd7c0c04: 00000001                             ....
+11:57:57.993 => 
