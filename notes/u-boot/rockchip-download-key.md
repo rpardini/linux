@@ -322,3 +322,16 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - Fix: Armbian `board_mixtile-edge2/phy-rockchip-inno-usb2-rk3568-otg-force-vbus-valid.patch`, build-tested. To test: `ums` on the new U-Boot with the
   hub switch off, and USB on the OTG port in Linux after `ums` + boot.
 
+## Edge 2 RAMBOOT on v2027.01-rc5, 2026-12-29 (`P9024`, `EXT=rkusbboot`, hub switch off)
+
+- [x] Boots to the prompt, vendor BL31 v1.44. The default env is expected on RAMBOOT (SPL reports the SD as boot device, as on the R35).
+- [x] `ums 0 mmc 0` without the manual override: 29.1 GB disk on the host. After Ctrl+C `0xfdca0008` = 0, so the override is dropped.
+- [x] `rbrom` -> `2207:350a`. First run of the RK3568 `rockchip_dnl_flag_retain_on_reset()` hook on a board.
+- [x] Recovery key reads `released`.
+- [ ] Recovery key **pressed**: can't be tested, the key isn't reachable from outside the case and the user won't open it. Don't ask again. The reset
+  part is the same function as `rbrom`; that GPIO0_D6 is really this key is only known from the DT.
+- Not flashed; the eMMC still has v2026.10.
+- For the U8 cover before v2 goes out: add the Edge 2 `rbrom` result to the "Tested on" part.
+- x13s: `build_armbian rpardini-generic uboot BOARD=... BRANCH=edge EXT=rkusbboot ARTIFACT_IGNORE_CACHE=yes` (pulls `extensions` itself with the user's
+  SSH agent; it goes on with the old tree if the pull fails). rkusbboot takes the first MaskROM device: only one board at a time.
+
