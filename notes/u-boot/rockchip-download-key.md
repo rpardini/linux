@@ -363,3 +363,13 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
   - reComputer done, except microSD and the second Ethernet port in U-Boot.
 - U8 cover: add the reComputer results (rbrom, key, rd 3) before v2 goes out.
 
+
+### R58X-Pro (RK3588), updated series, RAMBOOT 2026-12-29
+
+- `P8d98-H1b10`, from RAM (`EXT=rkusbboot`), hub power switch off. eMMC not written, it still has the 2026-12-25 build (`P6eab`, no `rbrom`).
+- [x] env from eMMC OK; key `released` -> prompt
+- [x] `rbrom` -> MaskROM (`2207:350b`, bcdDevice 1.00)
+- [x] Recovery key held -> `pressed` -> MaskROM
+- [x] `rockusb 0 mmc 0` (bcdDevice 7e.b1), `rkdeveloptool rd 3` -> MaskROM
+- Same `request ... was not queued to ep1in-bulk` line on `rd 3` as on the reComputer, so not RK3576-specific; harmless here, cause not looked into.
+- Left: R35 (updated series).
