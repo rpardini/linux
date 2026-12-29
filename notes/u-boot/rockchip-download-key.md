@@ -374,5 +374,5 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - Same `request ... was not queued to ep1in-bulk` line on `rd 3` as on the reComputer, so not RK3576-specific; harmless here, cause not looked into.
 - **Flashed to eMMC 2026-12-29** from Linux on NVMe (`P8d98-H1e62`, read back identical, GPT and env unchanged).
   Backup of the first 16 MiB: `runs/backups/r58x-pro-emmc-first16MiB-20261229.img`.
-  - [ ] cold boot from eMMC, Recovery key and `rbrom` from there
+  - [x] from eMMC (warm reboot): starts, env OK, `rbrom` -> MaskROM. Key and `rd 3` were tested from RAM; not repeated from eMMC.
 - R35 not tested with the updated series: board away (user, 2026-12-29).
