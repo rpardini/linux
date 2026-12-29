@@ -1,0 +1,1170 @@
+12:22:51.406                                                      DDR ef40306b8f wesley.yao 25/12/03-09:16:52,fwver: v1.12
+12:23:51.195 In
+12:23:51.235 ch0 ttot6
+12:23:51.235 ch1 ttot6
+12:23:51.250 ch0 ttot7
+12:23:51.255 LPDDR5, 2736MHz
+12:23:51.255 channel[0] BW=16 Col=10 Bk=16 CS0 Row=16 CS1 Row=16 CS=2 Die BW=16 Size=4096MB
+12:23:51.255 ch1 ttot7
+12:23:51.261 channel[1] BW=16 Col=10 Bk=16 CS0 Row=16 CS1 Row=16 CS=2 Die BW=16 Size=4096MB
+12:23:51.261 Manufacturer ID:0xff
+12:23:51.288 CH0 RX Vref:26.5%, RX DQS Vref:30.8%, TX Vref:21.0%,20.0%
+12:23:51.299 DQ roc:
+12:23:51.299 p2 n1, p1 n0, p3 n0, p7 n0, p2 n0, p6 n0, p5 n0, p0 n0, p3 n4, 
+12:23:51.299 p2 n1, p6 n0, p5 n0, p2 n0, p6 n6, p2 n1, p7 n0, p0 n4, p4 n0, 
+12:23:51.302 
+12:23:51.302 DQ rds:l0 l0 l0 l0 l0 h2 h1 l0 , l0 l0 l0 l0 l0 l0 l0 h1 
+12:23:51.305 DQS roc: p1, n0, p3, n0
+12:23:51.312 
+12:23:51.337 CH1 RX Vref:23.1%, RX DQS Vref:28.8%, TX Vref:23.0%,22.0%
+12:23:51.348 DQ roc:
+12:23:51.348 p1 n0, p7 n0, p0 n0, p3 n1, p5 n0, p3 n2, p3 n0, p2 n0, p0 n0, 
+12:23:51.348 p0 n0, p5 n0, p4 n0, p5 n0, p5 n0, p2 n0, p2 n0, p5 n0, p0 n4, 
+12:23:51.352 
+12:23:51.352 DQ rds:l0 l0 l0 l0 l0 l0 l0 l0 , l0 l0 l0 h1 h1 h1 l0 l0 
+12:23:51.354 DQS roc: p2, n0, p2, n0
+12:23:51.361 
+12:23:51.361 stride=0x3, ddr_config=0x2
+12:23:51.361 hash bank_mask0-3 0x0 0x2100 0x44200 0x88400, rank_mask0 0x0
+12:23:51.365 change to F1: 534MHz
+12:23:51.367 ch0 ttot6
+12:23:51.367 ch1 ttot6
+12:23:51.370 change to F2: 1320MHz
+12:23:51.372 ch0 ttot8
+12:23:51.373 ch1 ttot8
+12:23:51.376 change to F3: 1968MHz
+12:23:51.381 ch0 ttot6
+12:23:51.383 ch1 ttot6
+12:23:51.397 change to F0: 2736MHz
+12:23:51.399 ch0 ttot7
+12:23:51.401 ch1 ttot7
+12:23:51.412 out
+12:23:51.504 
+12:23:51.504 U-Boot SPL 2026.07_armbian-2026.07-Sece3-P2e46-Hf90b-Va02f-Bdd54-R448a (Jul 19 2026 - 09:19:02 +0000)
+12:23:51.504 Trying to boot from SPI
+12:23:51.505 ## Checking hash(es) for config config-1 ... OK
+12:23:51.505 ## Checking hash(es) for Image atf-1 ... sha256+ OK
+12:23:51.555 ## Checking hash(es) for Image u-boot ... sha256+ OK
+12:23:51.566 ## Checking hash(es) for Image fdt-1 ... sha256+ OK
+12:23:51.587 ## Checking hash(es) for Image atf-2 ... sha256+ OK
+12:23:51.597 ## Checking hash(es) for Image atf-3 ... sha256+ OK
+12:23:51.625 INFO:    Preloader serial: 0
+12:23:51.628 NOTICE:  BL31: v2.3():v2.3-963-g1430f6b09:derrick.huang, fwver: v1.24
+12:23:51.628 NOTICE:  BL31: Built : 17:53:59, Dec 26 2025
+12:23:51.629 INFO:    SOC (0x35760101)
+12:23:51.629 INFO:    spec: 0x1
+12:23:51.629 INFO:    test version: 0x0
+12:23:51.629 INFO:    soc cold boot
+12:23:51.630 INFO:    ARM GICv2 driver initialized
+12:23:51.630 INFO:    bypass memory repair
+12:23:51.632 INFO:    dfs DDR fsp_params[0].freq_mhz= 2736MHz
+12:23:51.632 INFO:    dfs DDR fsp_params[1].freq_mhz= 534MHz
+12:23:51.632 INFO:    dfs DDR fsp_params[2].freq_mhz= 1320MHz
+12:23:51.632 INFO:    dfs DDR fsp_params[3].freq_mhz= 1968MHz
+12:23:51.633 INFO:    Using opteed sec cpu_context!
+12:23:51.633 INFO:    boot cpu mask: 1
+12:23:51.633 INFO:    BL31: Initializing runtime services
+12:23:51.634 WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC`s destined for OPTEE will return SMC_UNK
+12:23:51.635 ERROR:   Error initializing runtime service opteed_fast
+12:23:51.635 INFO:    BL31: Preparing for EL3 exit to normal world
+12:23:51.636 INFO:    Entry point address = 0x40800000
+12:23:51.636 INFO:    SPSR = 0x3c9
+12:23:53.654 
+12:23:53.654 
+12:23:53.654 U-Boot 2026.07_armbian-2026.07-Sece3-P2e46-Hf90b-Va02f-Bdd54-R448a (Jul 19 2026 - 09:19:02 +0000)
+12:23:53.654 
+12:23:54.037 Model: Seeed Studio reComputer RK3576 Dev Kit
+12:23:54.457 SoC:   RK3576
+12:23:54.457 DRAM:  8 GiB
+12:23:54.572 PMIC:  RK806 (on=0x80, off=0x80)
+12:23:54.821 pca953x gpio@21: Error reading output register
+12:23:55.024 pca953x gpio@21: Error reading output register
+12:23:55.025 Core:  1066 devices, 35 uclasses, devicetree: separate
+12:23:55.025 MMC:   mmc@2a310000: 0
+12:23:55.034 Loading Environment from SPIFlash... SF: Detected zb25lq128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+12:23:55.045 OK
+12:23:55.045 In:    serial@2ad40000
+12:23:55.045 Out:   serial@2ad40000
+12:23:55.045 Err:   serial@2ad40000
+12:23:55.045 Net:   eth0: ethernet@2a220000, eth1: ethernet@2a230000
+12:23:55.598 [2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+12:23:55.637 =>                                 version
+12:24:03.506 U-Boot 2026.07_armbian-2026.07-Sece3-P2e46-Hf90b-Va02f-Bdd54-R448a (Jul 19 2026 - 09:19:02 +0000)
+12:24:03.506 
+12:24:03.506 aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+12:24:03.506 GNU ld (GNU Binutils for Ubuntu) 2.42
+12:24:03.506 => dm tree
+12:24:08.766  Class     Seq    Probed  Driver                Name
+12:24:08.766 -----------------------------------------------------------
+12:24:08.766  root          0  [ + ]   root_driver           root_driver
+12:24:08.766  rsa_mod_ex    0  [   ]   mod_exp_sw            |-- mod_exp_sw
+12:24:08.766  clk           0  [   ]   fixed_clock           |-- clock-xin32k
+12:24:08.766  clk           1  [   ]   fixed_clock           |-- clock-xin24m
+12:24:08.767  clk           2  [   ]   fixed_clock           |-- clock-spll
+12:24:08.767  pinctrl       0  [ + ]   rockchip_rk3576_pinc  |-- pinctrl
+12:24:08.767  gpio          0  [ + ]   rockchip_gpio_bank    |   |-- gpio@27320000
+12:24:08.768  gpio          1  [   ]   rockchip_gpio_bank    |   |-- gpio@2ae10000
+12:24:08.768  gpio          2  [ + ]   rockchip_gpio_bank    |   |-- gpio@2ae20000
+12:24:08.769  gpio          3  [   ]   rockchip_gpio_bank    |   |-- gpio@2ae30000
+12:24:08.769  gpio          4  [   ]   rockchip_gpio_bank    |   |-- gpio@2ae40000
+12:24:08.769  pinconfig     0  [   ]   pinconfig             |   |-- pcfg-pull-up
+12:24:08.770  pinconfig     1  [   ]   pinconfig             |   |-- pcfg-pull-down
+12:24:08.771  pinconfig     2  [   ]   pinconfig             |   |-- pcfg-pull-none
+12:24:08.771  pinconfig     3  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-0
+12:24:08.772  pinconfig     4  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-1
+12:24:08.772  pinconfig     5  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-2
+12:24:08.773  pinconfig     6  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-3
+12:24:08.773  pinconfig     7  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-4
+12:24:08.774  pinconfig     8  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-5
+12:24:08.775  pinconfig     9  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-6
+12:24:08.775  pinconfig    10  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-7
+12:24:08.776  pinconfig    11  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-8
+12:24:08.777  pinconfig    12  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-9
+12:24:08.777  pinconfig    13  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-10
+12:24:08.778  pinconfig    14  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-11
+12:24:08.779  pinconfig    15  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-12
+12:24:08.779  pinconfig    16  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-13
+12:24:08.780  pinconfig    17  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-14
+12:24:08.780  pinconfig    18  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-15
+12:24:08.781  pinconfig    19  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-0
+12:24:08.782  pinconfig    20  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-1
+12:24:08.782  pinconfig    21  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-2
+12:24:08.783  pinconfig    22  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-3
+12:24:08.784  pinconfig    23  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-4
+12:24:08.784  pinconfig    24  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-5
+12:24:08.785  pinconfig    25  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-6
+12:24:08.786  pinconfig    26  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-7
+12:24:08.786  pinconfig    27  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-8
+12:24:08.786  pinconfig    28  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-9
+12:24:08.787  pinconfig    29  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-10
+12:24:08.788  pinconfig    30  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-11
+12:24:08.788  pinconfig    31  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-12
+12:24:08.789  pinconfig    32  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-13
+12:24:08.790  pinconfig    33  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-14
+12:24:08.791  pinconfig    34  [   ]   pinconfig             |   |-- pcfg-pull-up-drv-level-15
+12:24:08.791  pinconfig    35  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-0
+12:24:08.792  pinconfig    36  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-1
+12:24:08.792  pinconfig    37  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-2
+12:24:08.793  pinconfig    38  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-3
+12:24:08.793  pinconfig    39  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-4
+12:24:08.794  pinconfig    40  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-5
+12:24:08.795  pinconfig    41  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-6
+12:24:08.795  pinconfig    42  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-7
+12:24:08.796  pinconfig    43  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-8
+12:24:08.797  pinconfig    44  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-9
+12:24:08.797  pinconfig    45  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-10
+12:24:08.798  pinconfig    46  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-11
+12:24:08.799  pinconfig    47  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-12
+12:24:08.799  pinconfig    48  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-13
+12:24:08.800  pinconfig    49  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-14
+12:24:08.800  pinconfig    50  [   ]   pinconfig             |   |-- pcfg-pull-down-drv-level-15
+12:24:08.802  pinconfig    51  [   ]   pinconfig             |   |-- pcfg-pull-up-smt
+12:24:08.802  pinconfig    52  [   ]   pinconfig             |   |-- pcfg-pull-down-smt
+12:24:08.802  pinconfig    53  [   ]   pinconfig             |   |-- pcfg-pull-none-smt
+12:24:08.803  pinconfig    54  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-0-smt
+12:24:08.804  pinconfig    55  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-1-smt
+12:24:08.804  pinconfig    56  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-2-smt
+12:24:08.805  pinconfig    57  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-3-smt
+12:24:08.806  pinconfig    58  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-4-smt
+12:24:08.806  pinconfig    59  [   ]   pinconfig             |   |-- pcfg-pull-none-drv-level-5-smt
+12:24:08.807  pinconfig    60  [   ]   pinconfig             |   |-- pcfg-output-high
+12:24:08.807  pinconfig    61  [   ]   pinconfig             |   |-- pcfg-output-low
+12:24:08.808  pinconfig    62  [   ]   pinconfig             |   |-- aupll_clk
+12:24:08.808  pinconfig    63  [   ]   pinconfig             |   |   |-- aupll_clkm0-pins
+12:24:08.809  pinconfig    64  [   ]   pinconfig             |   |   |-- aupll_clkm1-pins
+12:24:08.810  pinconfig    65  [   ]   pinconfig             |   |   `-- aupll_clkm2-pins
+12:24:08.810  pinconfig    66  [   ]   pinconfig             |   |-- cam_clk0
+12:24:08.811  pinconfig    67  [   ]   pinconfig             |   |   |-- cam_clk0m0-clk0
+12:24:08.811  pinconfig    68  [   ]   pinconfig             |   |   `-- cam_clk0m1-clk0
+12:24:08.812  pinconfig    69  [   ]   pinconfig             |   |-- cam_clk1
+12:24:08.813  pinconfig    70  [   ]   pinconfig             |   |   |-- cam_clk1m0-clk1
+12:24:08.813  pinconfig    71  [   ]   pinconfig             |   |   `-- cam_clk1m1-clk1
+12:24:08.813  pinconfig    72  [   ]   pinconfig             |   |-- cam_clk2
+12:24:08.814  pinconfig    73  [   ]   pinconfig             |   |   |-- cam_clk2m0-clk2
+12:24:08.814  pinconfig    74  [   ]   pinconfig             |   |   `-- cam_clk2m1-clk2
+12:24:08.815  pinconfig    75  [   ]   pinconfig             |   |-- can0
+12:24:08.816  pinconfig    76  [   ]   pinconfig             |   |   |-- can0m0-pins
+12:24:08.816  pinconfig    77  [   ]   pinconfig             |   |   |-- can0m1-pins
+12:24:08.817  pinconfig    78  [   ]   pinconfig             |   |   |-- can0m2-pins
+12:24:08.817  pinconfig    79  [   ]   pinconfig             |   |   `-- can0m3-pins
+12:24:08.818  pinconfig    80  [   ]   pinconfig             |   |-- can1
+12:24:08.818  pinconfig    81  [   ]   pinconfig             |   |   |-- can1m0-pins
+12:24:08.819  pinconfig    82  [   ]   pinconfig             |   |   |-- can1m1-pins
+12:24:08.819  pinconfig    83  [   ]   pinconfig             |   |   |-- can1m2-pins
+12:24:08.820  pinconfig    84  [   ]   pinconfig             |   |   `-- can1m3-pins
+12:24:08.820  pinconfig    85  [   ]   pinconfig             |   |-- clk0_32k
+12:24:08.821  pinconfig    86  [   ]   pinconfig             |   |   `-- clk0_32k-pins
+12:24:08.821  pinconfig    87  [   ]   pinconfig             |   |-- clk1_32k
+12:24:08.822  pinconfig    88  [   ]   pinconfig             |   |   `-- clk1_32k-pins
+12:24:08.823  pinconfig    89  [   ]   pinconfig             |   |-- clk_32k
+12:24:08.823  pinconfig    90  [   ]   pinconfig             |   |   `-- clk_32k-pins
+12:24:08.824  pinconfig    91  [   ]   pinconfig             |   |-- cpubig
+12:24:08.824  pinconfig    92  [   ]   pinconfig             |   |   `-- cpubig-pins
+12:24:08.825  pinconfig    93  [   ]   pinconfig             |   |-- cpulit
+12:24:08.825  pinconfig    94  [   ]   pinconfig             |   |   `-- cpulit-pins
+12:24:08.826  pinconfig    95  [   ]   pinconfig             |   |-- debug0_test
+12:24:08.826  pinconfig    96  [   ]   pinconfig             |   |   `-- debug0_test-pins
+12:24:08.827  pinconfig    97  [   ]   pinconfig             |   |-- debug1_test
+12:24:08.827  pinconfig    98  [   ]   pinconfig             |   |   `-- debug1_test-pins
+12:24:08.828  pinconfig    99  [   ]   pinconfig             |   |-- debug2_test
+12:24:08.828  pinconfig   100  [   ]   pinconfig             |   |   `-- debug2_test-pins
+12:24:08.829  pinconfig   101  [   ]   pinconfig             |   |-- debug3_test
+12:24:08.829  pinconfig   102  [   ]   pinconfig             |   |   `-- debug3_test-pins
+12:24:08.830  pinconfig   103  [   ]   pinconfig             |   |-- debug4_test
+12:24:08.831  pinconfig   104  [   ]   pinconfig             |   |   `-- debug4_test-pins
+12:24:08.831  pinconfig   105  [   ]   pinconfig             |   |-- debug5_test
+12:24:08.832  pinconfig   106  [   ]   pinconfig             |   |   `-- debug5_test-pins
+12:24:08.832  pinconfig   107  [   ]   pinconfig             |   |-- debug6_test
+12:24:08.833  pinconfig   108  [   ]   pinconfig             |   |   `-- debug6_test-pins
+12:24:08.833  pinconfig   109  [   ]   pinconfig             |   |-- debug7_test
+12:24:08.834  pinconfig   110  [   ]   pinconfig             |   |   `-- debug7_test-pins
+12:24:08.834  pinconfig   111  [   ]   pinconfig             |   |-- dp
+12:24:08.835  pinconfig   112  [   ]   pinconfig             |   |   |-- dpm0-pins
+12:24:08.835  pinconfig   113  [   ]   pinconfig             |   |   `-- dpm1-pins
+12:24:08.836  pinconfig   114  [   ]   pinconfig             |   |-- dsm_aud
+12:24:08.836  pinconfig   115  [   ]   pinconfig             |   |   |-- dsm_audm0-ln
+12:24:08.837  pinconfig   116  [   ]   pinconfig             |   |   |-- dsm_audm0-lp
+12:24:08.838  pinconfig   117  [   ]   pinconfig             |   |   |-- dsm_audm0-rn
+12:24:08.838  pinconfig   118  [   ]   pinconfig             |   |   |-- dsm_audm0-rp
+12:24:08.839  pinconfig   119  [   ]   pinconfig             |   |   |-- dsm_audm1-ln
+12:24:08.839  pinconfig   120  [   ]   pinconfig             |   |   |-- dsm_audm1-lp
+12:24:08.840  pinconfig   121  [   ]   pinconfig             |   |   |-- dsm_audm1-rn
+12:24:08.840  pinconfig   122  [   ]   pinconfig             |   |   `-- dsm_audm1-rp
+12:24:08.841  pinconfig   123  [   ]   pinconfig             |   |-- dsmc
+12:24:08.841  pinconfig   124  [   ]   pinconfig             |   |   |-- dsmc-clkn
+12:24:08.842  pinconfig   125  [   ]   pinconfig             |   |   |-- dsmc-clkp
+12:24:08.842  pinconfig   126  [   ]   pinconfig             |   |   |-- dsmc-csn0
+12:24:08.843  pinconfig   127  [   ]   pinconfig             |   |   |-- dsmc-csn1
+12:24:08.844  pinconfig   128  [   ]   pinconfig             |   |   |-- dsmc-csn2
+12:24:08.844  pinconfig   129  [   ]   pinconfig             |   |   |-- dsmc-csn3
+12:24:08.845  pinconfig   130  [   ]   pinconfig             |   |   |-- dsmc-data0
+12:24:08.845  pinconfig   131  [   ]   pinconfig             |   |   |-- dsmc-data1
+12:24:08.846  pinconfig   132  [   ]   pinconfig             |   |   |-- dsmc-data2
+12:24:08.846  pinconfig   133  [   ]   pinconfig             |   |   |-- dsmc-data3
+12:24:08.847  pinconfig   134  [   ]   pinconfig             |   |   |-- dsmc-data4
+12:24:08.847  pinconfig   135  [   ]   pinconfig             |   |   |-- dsmc-data5
+12:24:08.848  pinconfig   136  [   ]   pinconfig             |   |   |-- dsmc-data6
+12:24:08.848  pinconfig   137  [   ]   pinconfig             |   |   |-- dsmc-data7
+12:24:08.849  pinconfig   138  [   ]   pinconfig             |   |   |-- dsmc-data8
+12:24:08.849  pinconfig   139  [   ]   pinconfig             |   |   |-- dsmc-data9
+12:24:08.850  pinconfig   140  [   ]   pinconfig             |   |   |-- dsmc-data10
+12:24:08.851  pinconfig   141  [   ]   pinconfig             |   |   |-- dsmc-data11
+12:24:08.851  pinconfig   142  [   ]   pinconfig             |   |   |-- dsmc-data12
+12:24:08.852  pinconfig   143  [   ]   pinconfig             |   |   |-- dsmc-data13
+12:24:08.852  pinconfig   144  [   ]   pinconfig             |   |   |-- dsmc-data14
+12:24:08.852  pinconfig   145  [   ]   pinconfig             |   |   |-- dsmc-data15
+12:24:08.853  pinconfig   146  [   ]   pinconfig             |   |   |-- dsmc-dqs0
+12:24:08.854  pinconfig   147  [   ]   pinconfig             |   |   |-- dsmc-dqs1
+12:24:08.854  pinconfig   148  [   ]   pinconfig             |   |   |-- dsmc-int0
+12:24:08.855  pinconfig   149  [   ]   pinconfig             |   |   |-- dsmc-int1
+12:24:08.855  pinconfig   150  [   ]   pinconfig             |   |   |-- dsmc-int2
+12:24:08.856  pinconfig   151  [   ]   pinconfig             |   |   |-- dsmc-int3
+12:24:08.857  pinconfig   152  [   ]   pinconfig             |   |   |-- dsmc-rdyn
+12:24:08.857  pinconfig   153  [   ]   pinconfig             |   |   `-- dsmc-resetn
+12:24:08.858  pinconfig   154  [   ]   pinconfig             |   |-- dsmc_testclk
+12:24:08.858  pinconfig   155  [   ]   pinconfig             |   |   `-- dsmc-testclk-out
+12:24:08.859  pinconfig   156  [   ]   pinconfig             |   |-- dsmc_testdata
+12:24:08.859  pinconfig   157  [   ]   pinconfig             |   |   `-- dsmc-testdata-out
+12:24:08.860  pinconfig   158  [   ]   pinconfig             |   |-- edp_tx
+12:24:08.860  pinconfig   159  [   ]   pinconfig             |   |   |-- edp_txm0-pins
+12:24:08.861  pinconfig   160  [   ]   pinconfig             |   |   `-- edp_txm1-pins
+12:24:08.861  pinconfig   161  [   ]   pinconfig             |   |-- emmc
+12:24:08.862  pinconfig   162  [   ]   pinconfig             |   |   |-- emmc-rstnout
+12:24:08.862  pinconfig   163  [   ]   pinconfig             |   |   |-- emmc-bus8
+12:24:08.863  pinconfig   164  [   ]   pinconfig             |   |   |-- emmc-clk
+12:24:08.863  pinconfig   165  [   ]   pinconfig             |   |   |-- emmc-cmd
+12:24:08.864  pinconfig   166  [   ]   pinconfig             |   |   `-- emmc-strb
+12:24:08.865  pinconfig   167  [   ]   pinconfig             |   |-- emmc_testclk
+12:24:08.865  pinconfig   168  [   ]   pinconfig             |   |   `-- emmc_testclk-test
+12:24:08.866  pinconfig   169  [   ]   pinconfig             |   |-- emmc_testdata
+12:24:08.866  pinconfig   170  [   ]   pinconfig             |   |   `-- emmc_testdata-test
+12:24:08.867  pinconfig   171  [ + ]   pinconfig             |   |-- eth0
+12:24:08.867  pinconfig   172  [ + ]   pinconfig             |   |   |-- eth0m0-miim
+12:24:08.868  pinconfig   173  [ + ]   pinconfig             |   |   |-- eth0m0-rx_bus2
+12:24:08.869  pinconfig   174  [ + ]   pinconfig             |   |   |-- eth0m0-tx_bus2
+12:24:08.869  pinconfig   175  [ + ]   pinconfig             |   |   |-- eth0m0-rgmii_clk
+12:24:08.869  pinconfig   176  [ + ]   pinconfig             |   |   |-- eth0m0-rgmii_bus
+12:24:08.870  pinconfig   177  [   ]   pinconfig             |   |   |-- eth0m0-mclk
+12:24:08.871  pinconfig   178  [   ]   pinconfig             |   |   |-- eth0m0-ppsclk
+12:24:08.871  pinconfig   179  [   ]   pinconfig             |   |   |-- eth0m0-ppstrig
+12:24:08.872  pinconfig   180  [   ]   pinconfig             |   |   |-- eth0m1-miim
+12:24:08.873  pinconfig   181  [   ]   pinconfig             |   |   |-- eth0m1-rx_bus2
+12:24:08.873  pinconfig   182  [   ]   pinconfig             |   |   |-- eth0m1-tx_bus2
+12:24:08.873  pinconfig   183  [   ]   pinconfig             |   |   |-- eth0m1-rgmii_clk
+12:24:08.874  pinconfig   184  [   ]   pinconfig             |   |   |-- eth0m1-rgmii_bus
+12:24:08.875  pinconfig   185  [   ]   pinconfig             |   |   |-- eth0m1-mclk
+12:24:08.875  pinconfig   186  [   ]   pinconfig             |   |   |-- eth0m1-ppsclk
+12:24:08.876  pinconfig   187  [   ]   pinconfig             |   |   `-- eth0m1-ppstrig
+12:24:08.876  pinconfig   188  [ + ]   pinconfig             |   |-- eth1
+12:24:08.877  pinconfig   189  [ + ]   pinconfig             |   |   |-- eth1m0-miim
+12:24:08.877  pinconfig   190  [ + ]   pinconfig             |   |   |-- eth1m0-rx_bus2
+12:24:08.878  pinconfig   191  [ + ]   pinconfig             |   |   |-- eth1m0-tx_bus2
+12:24:08.879  pinconfig   192  [ + ]   pinconfig             |   |   |-- eth1m0-rgmii_clk
+12:24:08.879  pinconfig   193  [ + ]   pinconfig             |   |   |-- eth1m0-rgmii_bus
+12:24:08.879  pinconfig   194  [   ]   pinconfig             |   |   |-- eth1m0-mclk
+12:24:08.880  pinconfig   195  [   ]   pinconfig             |   |   |-- eth1m0-ppsclk
+12:24:08.881  pinconfig   196  [   ]   pinconfig             |   |   |-- eth1m0-ppstrig
+12:24:08.881  pinconfig   197  [   ]   pinconfig             |   |   |-- eth1m1-miim
+12:24:08.882  pinconfig   198  [   ]   pinconfig             |   |   |-- eth1m1-rx_bus2
+12:24:08.882  pinconfig   199  [   ]   pinconfig             |   |   |-- eth1m1-tx_bus2
+12:24:08.883  pinconfig   200  [   ]   pinconfig             |   |   |-- eth1m1-rgmii_clk
+12:24:08.884  pinconfig   201  [   ]   pinconfig             |   |   |-- eth1m1-rgmii_bus
+12:24:08.884  pinconfig   202  [   ]   pinconfig             |   |   |-- eth1m1-mclk
+12:24:08.885  pinconfig   203  [   ]   pinconfig             |   |   |-- eth1m1-ppsclk
+12:24:08.885  pinconfig   204  [   ]   pinconfig             |   |   `-- eth1m1-ppstrig
+12:24:08.886  pinconfig   205  [   ]   pinconfig             |   |-- eth0_ptp
+12:24:08.886  pinconfig   206  [   ]   pinconfig             |   |   |-- eth0m0-ptp-refclk
+12:24:08.887  pinconfig   207  [   ]   pinconfig             |   |   `-- eth0m1-ptp-refclk
+12:24:08.887  pinconfig   208  [   ]   pinconfig             |   |-- eth0_testrxclk
+12:24:08.888  pinconfig   209  [   ]   pinconfig             |   |   |-- eth0_testrxclkm0-test
+12:24:08.889  pinconfig   210  [   ]   pinconfig             |   |   `-- eth0_testrxclkm1-test
+12:24:08.889  pinconfig   211  [   ]   pinconfig             |   |-- eth0_testrxd
+12:24:08.890  pinconfig   212  [   ]   pinconfig             |   |   |-- eth0_testrxdm0-test
+12:24:08.891  pinconfig   213  [   ]   pinconfig             |   |   `-- eth0_testrxdm1-test
+12:24:08.891  pinconfig   214  [   ]   pinconfig             |   |-- eth1_ptp
+12:24:08.892  pinconfig   215  [   ]   pinconfig             |   |   |-- eth1m0-ptp-refclk
+12:24:08.892  pinconfig   216  [   ]   pinconfig             |   |   `-- eth1m1-ptp-refclk
+12:24:08.893  pinconfig   217  [   ]   pinconfig             |   |-- eth1_testrxclk
+12:24:08.893  pinconfig   218  [   ]   pinconfig             |   |   |-- eth1_testrxclkm0-test
+12:24:08.894  pinconfig   219  [   ]   pinconfig             |   |   `-- eth1_testrxclkm1-test
+12:24:08.894  pinconfig   220  [   ]   pinconfig             |   |-- eth1_testrxd
+12:24:08.895  pinconfig   221  [   ]   pinconfig             |   |   |-- eth1_testrxdm0-test
+12:24:08.896  pinconfig   222  [   ]   pinconfig             |   |   `-- eth1_testrxdm1-test
+12:24:08.896  pinconfig   223  [   ]   pinconfig             |   |-- eth_clk0_25m
+12:24:08.897  pinconfig   224  [   ]   pinconfig             |   |   |-- ethm0-clk0-25m-out
+12:24:08.897  pinconfig   225  [   ]   pinconfig             |   |   `-- ethm1-clk0-25m-out
+12:24:08.898  pinconfig   226  [   ]   pinconfig             |   |-- eth_clk1_25m
+12:24:08.899  pinconfig   227  [   ]   pinconfig             |   |   |-- ethm0-clk1-25m-out
+12:24:08.899  pinconfig   228  [   ]   pinconfig             |   |   `-- ethm1-clk1-25m-out
+12:24:08.899  pinconfig   229  [   ]   pinconfig             |   |-- flexbus0
+12:24:08.900  pinconfig   230  [   ]   pinconfig             |   |   |-- flexbus0m0-csn
+12:24:08.901  pinconfig   231  [   ]   pinconfig             |   |   |-- flexbus0m0-d13
+12:24:08.901  pinconfig   232  [   ]   pinconfig             |   |   |-- flexbus0m0-d14
+12:24:08.902  pinconfig   233  [   ]   pinconfig             |   |   |-- flexbus0m0-d15
+12:24:08.902  pinconfig   234  [   ]   pinconfig             |   |   |-- flexbus0m1-csn
+12:24:08.903  pinconfig   235  [   ]   pinconfig             |   |   |-- flexbus0m1-d13
+12:24:08.904  pinconfig   236  [   ]   pinconfig             |   |   |-- flexbus0m1-d14
+12:24:08.904  pinconfig   237  [   ]   pinconfig             |   |   |-- flexbus0m1-d15
+12:24:08.905  pinconfig   238  [   ]   pinconfig             |   |   |-- flexbus0m2-csn
+12:24:08.905  pinconfig   239  [   ]   pinconfig             |   |   |-- flexbus0m3-csn
+12:24:08.906  pinconfig   240  [   ]   pinconfig             |   |   |-- flexbus0m4-csn
+12:24:08.906  pinconfig   241  [   ]   pinconfig             |   |   |-- flexbus0-clk
+12:24:08.907  pinconfig   242  [   ]   pinconfig             |   |   |-- flexbus0-d10
+12:24:08.907  pinconfig   243  [   ]   pinconfig             |   |   |-- flexbus0-d11
+12:24:08.908  pinconfig   244  [   ]   pinconfig             |   |   |-- flexbus0-d12
+12:24:08.909  pinconfig   245  [   ]   pinconfig             |   |   |-- flexbus0-d0
+12:24:08.909  pinconfig   246  [   ]   pinconfig             |   |   |-- flexbus0-d1
+12:24:08.910  pinconfig   247  [   ]   pinconfig             |   |   |-- flexbus0-d2
+12:24:08.910  pinconfig   248  [   ]   pinconfig             |   |   |-- flexbus0-d3
+12:24:08.911  pinconfig   249  [   ]   pinconfig             |   |   |-- flexbus0-d4
+12:24:08.912  pinconfig   250  [   ]   pinconfig             |   |   |-- flexbus0-d5
+12:24:08.912  pinconfig   251  [   ]   pinconfig             |   |   |-- flexbus0-d6
+12:24:08.912  pinconfig   252  [   ]   pinconfig             |   |   |-- flexbus0-d7
+12:24:08.913  pinconfig   253  [   ]   pinconfig             |   |   |-- flexbus0-d8
+12:24:08.913  pinconfig   254  [   ]   pinconfig             |   |   `-- flexbus0-d9
+12:24:08.914  pinconfig   255  [   ]   pinconfig             |   |-- flexbus1
+12:24:08.915  pinconfig   256  [   ]   pinconfig             |   |   |-- flexbus1m0-csn
+12:24:08.915  pinconfig   257  [   ]   pinconfig             |   |   |-- flexbus1m0-d12
+12:24:08.916  pinconfig   258  [   ]   pinconfig             |   |   |-- flexbus1m0-d13
+12:24:08.916  pinconfig   259  [   ]   pinconfig             |   |   |-- flexbus1m0-d14
+12:24:08.917  pinconfig   260  [   ]   pinconfig             |   |   |-- flexbus1m0-d15
+12:24:08.918  pinconfig   261  [   ]   pinconfig             |   |   |-- flexbus1m1-csn
+12:24:08.918  pinconfig   262  [   ]   pinconfig             |   |   |-- flexbus1m1-d12
+12:24:08.919  pinconfig   263  [   ]   pinconfig             |   |   |-- flexbus1m1-d13
+12:24:08.919  pinconfig   264  [   ]   pinconfig             |   |   |-- flexbus1m1-d14
+12:24:08.920  pinconfig   265  [   ]   pinconfig             |   |   |-- flexbus1m1-d15
+12:24:08.920  pinconfig   266  [   ]   pinconfig             |   |   |-- flexbus1m2-csn
+12:24:08.921  pinconfig   267  [   ]   pinconfig             |   |   |-- flexbus1m3-csn
+12:24:08.921  pinconfig   268  [   ]   pinconfig             |   |   |-- flexbus1m4-csn
+12:24:08.922  pinconfig   269  [   ]   pinconfig             |   |   |-- flexbus1-clk
+12:24:08.923  pinconfig   270  [   ]   pinconfig             |   |   |-- flexbus1-d10
+12:24:08.924  pinconfig   271  [   ]   pinconfig             |   |   |-- flexbus1-d11
+12:24:08.925  pinconfig   272  [   ]   pinconfig             |   |   |-- flexbus1-d0
+12:24:08.925  pinconfig   273  [   ]   pinconfig             |   |   |-- flexbus1-d1
+12:24:08.925  pinconfig   274  [   ]   pinconfig             |   |   |-- flexbus1-d2
+12:24:08.926  pinconfig   275  [   ]   pinconfig             |   |   |-- flexbus1-d3
+12:24:08.926  pinconfig   276  [   ]   pinconfig             |   |   |-- flexbus1-d4
+12:24:08.926  pinconfig   277  [   ]   pinconfig             |   |   |-- flexbus1-d5
+12:24:08.927  pinconfig   278  [   ]   pinconfig             |   |   |-- flexbus1-d6
+12:24:08.927  pinconfig   279  [   ]   pinconfig             |   |   |-- flexbus1-d7
+12:24:08.928  pinconfig   280  [   ]   pinconfig             |   |   |-- flexbus1-d8
+12:24:08.929  pinconfig   281  [   ]   pinconfig             |   |   `-- flexbus1-d9
+12:24:08.929  pinconfig   282  [   ]   pinconfig             |   |-- flexbus0_testclk
+12:24:08.930  pinconfig   283  [   ]   pinconfig             |   |   `-- flexbus0_testclk-testclk
+12:24:08.930  pinconfig   284  [   ]   pinconfig             |   |-- flexbus0_testdata
+12:24:08.931  pinconfig   285  [   ]   pinconfig             |   |   `-- flexbus0_testdata-testdata
+12:24:08.932  pinconfig   286  [   ]   pinconfig             |   |-- flexbus1_testclk
+12:24:08.932  pinconfig   287  [   ]   pinconfig             |   |   `-- flexbus1_testclk-testclk
+12:24:08.933  pinconfig   288  [   ]   pinconfig             |   |-- flexbus1_testdata
+12:24:08.933  pinconfig   289  [   ]   pinconfig             |   |   `-- flexbus1_testdata-testdata
+12:24:08.934  pinconfig   290  [ + ]   pinconfig             |   |-- fspi0
+12:24:08.934  pinconfig   291  [ + ]   pinconfig             |   |   |-- fspi0-pins
+12:24:08.935  pinconfig   292  [ + ]   pinconfig             |   |   |-- fspi0-csn0
+12:24:08.936  pinconfig   293  [   ]   pinconfig             |   |   `-- fspi0-csn1
+12:24:08.936  pinconfig   294  [   ]   pinconfig             |   |-- fspi1
+12:24:08.937  pinconfig   295  [   ]   pinconfig             |   |   |-- fspi1m0-pins
+12:24:08.937  pinconfig   296  [   ]   pinconfig             |   |   |-- fspi1m0-csn0
+12:24:08.938  pinconfig   297  [   ]   pinconfig             |   |   |-- fspi1m1-pins
+12:24:08.938  pinconfig   298  [   ]   pinconfig             |   |   |-- fspi1m1-csn0
+12:24:08.939  pinconfig   299  [   ]   pinconfig             |   |   `-- fspi1m1-csn1
+12:24:08.939  pinconfig   300  [   ]   pinconfig             |   |-- fspi0_testclk
+12:24:08.940  pinconfig   301  [   ]   pinconfig             |   |   `-- fspi0_testclk-test
+12:24:08.940  pinconfig   302  [   ]   pinconfig             |   |-- fspi0_testdata
+12:24:08.941  pinconfig   303  [   ]   pinconfig             |   |   `-- fspi0_testdata-test
+12:24:08.942  pinconfig   304  [   ]   pinconfig             |   |-- fspi1_testclk
+12:24:08.942  pinconfig   305  [   ]   pinconfig             |   |   `-- fspi1_testclkm1-test
+12:24:08.943  pinconfig   306  [   ]   pinconfig             |   |-- fspi1_testdata
+12:24:08.943  pinconfig   307  [   ]   pinconfig             |   |   `-- fspi1_testdatam1-test
+12:24:08.944  pinconfig   308  [   ]   pinconfig             |   |-- gpu
+12:24:08.945  pinconfig   309  [   ]   pinconfig             |   |   `-- gpu-pins
+12:24:08.945  pinconfig   310  [   ]   pinconfig             |   |-- hdmi_tx
+12:24:08.946  pinconfig   311  [   ]   pinconfig             |   |   |-- hdmi_txm0-pins
+12:24:08.946  pinconfig   312  [   ]   pinconfig             |   |   |-- hdmi_txm1-pins
+12:24:08.946  pinconfig   313  [   ]   pinconfig             |   |   |-- hdmi-tx-scl
+12:24:08.947  pinconfig   314  [   ]   pinconfig             |   |   `-- hdmi-tx-sda
+12:24:08.948  pinconfig   315  [   ]   pinconfig             |   |-- i2c0
+12:24:08.948  pinconfig   316  [   ]   pinconfig             |   |   |-- i2c0m0-xfer
+12:24:08.949  pinconfig   317  [   ]   pinconfig             |   |   `-- i2c0m1-xfer
+12:24:08.949  pinconfig   318  [ + ]   pinconfig             |   |-- i2c1
+12:24:08.950  pinconfig   319  [ + ]   pinconfig             |   |   |-- i2c1m0-xfer
+12:24:08.950  pinconfig   320  [   ]   pinconfig             |   |   `-- i2c1m1-xfer
+12:24:08.951  pinconfig   321  [   ]   pinconfig             |   |-- i2c2
+12:24:08.951  pinconfig   322  [   ]   pinconfig             |   |   |-- i2c2m0-xfer
+12:24:08.952  pinconfig   323  [   ]   pinconfig             |   |   |-- i2c2m1-xfer
+12:24:08.952  pinconfig   324  [   ]   pinconfig             |   |   |-- i2c2m2-xfer
+12:24:08.953  pinconfig   325  [   ]   pinconfig             |   |   `-- i2c2m3-xfer
+12:24:08.953  pinconfig   326  [   ]   pinconfig             |   |-- i2c3
+12:24:08.954  pinconfig   327  [   ]   pinconfig             |   |   |-- i2c3m0-xfer
+12:24:08.954  pinconfig   328  [   ]   pinconfig             |   |   |-- i2c3m1-xfer
+12:24:08.955  pinconfig   329  [   ]   pinconfig             |   |   |-- i2c3m2-xfer
+12:24:08.956  pinconfig   330  [   ]   pinconfig             |   |   `-- i2c3m3-xfer
+12:24:08.956  pinconfig   331  [ + ]   pinconfig             |   |-- i2c4
+12:24:08.957  pinconfig   332  [   ]   pinconfig             |   |   |-- i2c4m0-xfer
+12:24:08.957  pinconfig   333  [   ]   pinconfig             |   |   |-- i2c4m1-xfer
+12:24:08.958  pinconfig   334  [   ]   pinconfig             |   |   |-- i2c4m2-xfer
+12:24:08.958  pinconfig   335  [ + ]   pinconfig             |   |   `-- i2c4m3-xfer
+12:24:08.958  pinconfig   336  [   ]   pinconfig             |   |-- i2c5
+12:24:08.959  pinconfig   337  [   ]   pinconfig             |   |   |-- i2c5m0-xfer
+12:24:08.960  pinconfig   338  [   ]   pinconfig             |   |   |-- i2c5m1-xfer
+12:24:08.960  pinconfig   339  [   ]   pinconfig             |   |   |-- i2c5m2-xfer
+12:24:08.961  pinconfig   340  [   ]   pinconfig             |   |   `-- i2c5m3-xfer
+12:24:08.961  pinconfig   341  [   ]   pinconfig             |   |-- i2c6
+12:24:08.962  pinconfig   342  [   ]   pinconfig             |   |   |-- i2c6m0-xfer
+12:24:08.962  pinconfig   343  [   ]   pinconfig             |   |   |-- i2c6m1-xfer
+12:24:08.963  pinconfig   344  [   ]   pinconfig             |   |   |-- i2c6m2-xfer
+12:24:08.964  pinconfig   345  [   ]   pinconfig             |   |   `-- i2c6m3-xfer
+12:24:08.964  pinconfig   346  [   ]   pinconfig             |   |-- i2c7
+12:24:08.965  pinconfig   347  [   ]   pinconfig             |   |   |-- i2c7m0-xfer
+12:24:08.965  pinconfig   348  [   ]   pinconfig             |   |   |-- i2c7m1-xfer
+12:24:08.965  pinconfig   349  [   ]   pinconfig             |   |   |-- i2c7m2-xfer
+12:24:08.966  pinconfig   350  [   ]   pinconfig             |   |   `-- i2c7m3-xfer
+12:24:08.967  pinconfig   351  [   ]   pinconfig             |   |-- i2c8
+12:24:08.967  pinconfig   352  [   ]   pinconfig             |   |   |-- i2c8m0-xfer
+12:24:08.968  pinconfig   353  [   ]   pinconfig             |   |   |-- i2c8m1-xfer
+12:24:08.968  pinconfig   354  [   ]   pinconfig             |   |   |-- i2c8m2-xfer
+12:24:08.969  pinconfig   355  [   ]   pinconfig             |   |   `-- i2c8m3-xfer
+12:24:08.969  pinconfig   356  [   ]   pinconfig             |   |-- i2c9
+12:24:08.970  pinconfig   357  [   ]   pinconfig             |   |   |-- i2c9m0-xfer
+12:24:08.970  pinconfig   358  [   ]   pinconfig             |   |   |-- i2c9m1-xfer
+12:24:08.971  pinconfig   359  [   ]   pinconfig             |   |   |-- i2c9m2-xfer
+12:24:08.972  pinconfig   360  [   ]   pinconfig             |   |   `-- i2c9m3-xfer
+12:24:08.972  pinconfig   361  [   ]   pinconfig             |   |-- i3c0
+12:24:08.973  pinconfig   362  [   ]   pinconfig             |   |   |-- i3c0m0-xfer
+12:24:08.973  pinconfig   363  [   ]   pinconfig             |   |   `-- i3c0m1-xfer
+12:24:08.973  pinconfig   364  [   ]   pinconfig             |   |-- i3c1
+12:24:08.974  pinconfig   365  [   ]   pinconfig             |   |   |-- i3c1m0-xfer
+12:24:08.975  pinconfig   366  [   ]   pinconfig             |   |   |-- i3c1m1-xfer
+12:24:08.975  pinconfig   367  [   ]   pinconfig             |   |   `-- i3c1m2-xfer
+12:24:08.976  pinconfig   368  [   ]   pinconfig             |   |-- i3c0_sda
+12:24:08.976  pinconfig   369  [   ]   pinconfig             |   |   |-- i3c0_sdam0-pu
+12:24:08.977  pinconfig   370  [   ]   pinconfig             |   |   `-- i3c0_sdam1-pu
+12:24:08.977  pinconfig   371  [   ]   pinconfig             |   |-- i3c1_sda
+12:24:08.978  pinconfig   372  [   ]   pinconfig             |   |   |-- i3c1_sdam0-pu
+12:24:08.979  pinconfig   373  [   ]   pinconfig             |   |   |-- i3c1_sdam1-pu
+12:24:08.979  pinconfig   374  [   ]   pinconfig             |   |   `-- i3c1_sdam2-pu
+12:24:08.979  pinconfig   375  [   ]   pinconfig             |   |-- isp_flash
+12:24:08.980  pinconfig   376  [   ]   pinconfig             |   |   |-- isp_flashm0-pins
+12:24:08.980  pinconfig   377  [   ]   pinconfig             |   |   `-- isp_flashm1-pins
+12:24:08.981  pinconfig   378  [   ]   pinconfig             |   |-- isp_prelight
+12:24:08.982  pinconfig   379  [   ]   pinconfig             |   |   |-- isp_prelightm0-pins
+12:24:08.982  pinconfig   380  [   ]   pinconfig             |   |   `-- isp_prelightm1-pins
+12:24:08.983  pinconfig   381  [   ]   pinconfig             |   |-- jtag
+12:24:08.983  pinconfig   382  [   ]   pinconfig             |   |   |-- jtagm0-pins
+12:24:08.984  pinconfig   383  [   ]   pinconfig             |   |   `-- jtagm1-pins
+12:24:08.985  pinconfig   384  [   ]   pinconfig             |   |-- mipi
+12:24:08.985  pinconfig   385  [   ]   pinconfig             |   |   |-- mipim0-pins
+12:24:08.986  pinconfig   386  [   ]   pinconfig             |   |   |-- mipim1-pins
+12:24:08.986  pinconfig   387  [   ]   pinconfig             |   |   |-- mipim2-pins
+12:24:08.986  pinconfig   388  [   ]   pinconfig             |   |   `-- mipim3-pins
+12:24:08.987  pinconfig   389  [   ]   pinconfig             |   |-- npu
+12:24:08.987  pinconfig   390  [   ]   pinconfig             |   |   `-- npu-pins
+12:24:08.988  pinconfig   391  [   ]   pinconfig             |   |-- pcie0
+12:24:08.989  pinconfig   392  [   ]   pinconfig             |   |   |-- pcie0m0-pins
+12:24:08.989  pinconfig   393  [   ]   pinconfig             |   |   |-- pcie0m1-pins
+12:24:08.990  pinconfig   394  [   ]   pinconfig             |   |   |-- pcie0m2-pins
+12:24:08.990  pinconfig   395  [   ]   pinconfig             |   |   |-- pcie0m3-pins
+12:24:08.991  pinconfig   396  [   ]   pinconfig             |   |   `-- pcie21-port0-buttonrst
+12:24:08.992  pinconfig   397  [   ]   pinconfig             |   |-- pcie1
+12:24:08.992  pinconfig   398  [   ]   pinconfig             |   |   |-- pcie1m0-pins
+12:24:08.993  pinconfig   399  [   ]   pinconfig             |   |   |-- pcie1m1-pins
+12:24:08.993  pinconfig   400  [   ]   pinconfig             |   |   |-- pcie1m2-pins
+12:24:08.993  pinconfig   401  [   ]   pinconfig             |   |   |-- pcie1m3-pins
+12:24:08.995  pinconfig   402  [   ]   pinconfig             |   |   `-- pcie21-port1-buttonrst
+12:24:08.995  pinconfig   403  [   ]   pinconfig             |   |-- pdm0
+12:24:08.995  pinconfig   404  [   ]   pinconfig             |   |   |-- pdm0m0-clk0
+12:24:08.996  pinconfig   405  [   ]   pinconfig             |   |   |-- pdm0m0-clk1
+12:24:08.996  pinconfig   406  [   ]   pinconfig             |   |   |-- pdm0m0-sdi0
+12:24:08.997  pinconfig   407  [   ]   pinconfig             |   |   |-- pdm0m0-sdi1
+12:24:08.998  pinconfig   408  [   ]   pinconfig             |   |   |-- pdm0m0-sdi2
+12:24:08.998  pinconfig   409  [   ]   pinconfig             |   |   |-- pdm0m0-sdi3
+12:24:08.999  pinconfig   410  [   ]   pinconfig             |   |   |-- pdm0m1-clk0
+12:24:08.999  pinconfig   411  [   ]   pinconfig             |   |   |-- pdm0m1-clk1
+12:24:08.999  pinconfig   412  [   ]   pinconfig             |   |   |-- pdm0m1-sdi0
+12:24:09.000  pinconfig   413  [   ]   pinconfig             |   |   |-- pdm0m1-sdi1
+12:24:09.001  pinconfig   414  [   ]   pinconfig             |   |   |-- pdm0m1-sdi2
+12:24:09.001  pinconfig   415  [   ]   pinconfig             |   |   |-- pdm0m1-sdi3
+12:24:09.002  pinconfig   416  [   ]   pinconfig             |   |   |-- pdm0m2-clk0
+12:24:09.002  pinconfig   417  [   ]   pinconfig             |   |   |-- pdm0m2-clk1
+12:24:09.003  pinconfig   418  [   ]   pinconfig             |   |   |-- pdm0m2-sdi0
+12:24:09.004  pinconfig   419  [   ]   pinconfig             |   |   |-- pdm0m2-sdi1
+12:24:09.004  pinconfig   420  [   ]   pinconfig             |   |   |-- pdm0m2-sdi2
+12:24:09.005  pinconfig   421  [   ]   pinconfig             |   |   |-- pdm0m2-sdi3
+12:24:09.005  pinconfig   422  [   ]   pinconfig             |   |   |-- pdm0m3-clk0
+12:24:09.006  pinconfig   423  [   ]   pinconfig             |   |   |-- pdm0m3-clk1
+12:24:09.006  pinconfig   424  [   ]   pinconfig             |   |   |-- pdm0m3-sdi0
+12:24:09.007  pinconfig   425  [   ]   pinconfig             |   |   |-- pdm0m3-sdi1
+12:24:09.007  pinconfig   426  [   ]   pinconfig             |   |   |-- pdm0m3-sdi2
+12:24:09.008  pinconfig   427  [   ]   pinconfig             |   |   `-- pdm0m3-sdi3
+12:24:09.008  pinconfig   428  [   ]   pinconfig             |   |-- pdm1
+12:24:09.009  pinconfig   429  [   ]   pinconfig             |   |   |-- pdm1m0-clk0
+12:24:09.009  pinconfig   430  [   ]   pinconfig             |   |   |-- pdm1m0-clk1
+12:24:09.010  pinconfig   431  [   ]   pinconfig             |   |   |-- pdm1m0-sdi0
+12:24:09.011  pinconfig   432  [   ]   pinconfig             |   |   |-- pdm1m0-sdi1
+12:24:09.011  pinconfig   433  [   ]   pinconfig             |   |   |-- pdm1m0-sdi2
+12:24:09.012  pinconfig   434  [   ]   pinconfig             |   |   |-- pdm1m0-sdi3
+12:24:09.012  pinconfig   435  [   ]   pinconfig             |   |   |-- pdm1m1-clk0
+12:24:09.013  pinconfig   436  [   ]   pinconfig             |   |   |-- pdm1m1-clk1
+12:24:09.013  pinconfig   437  [   ]   pinconfig             |   |   |-- pdm1m1-sdi0
+12:24:09.014  pinconfig   438  [   ]   pinconfig             |   |   |-- pdm1m1-sdi1
+12:24:09.014  pinconfig   439  [   ]   pinconfig             |   |   |-- pdm1m1-sdi2
+12:24:09.015  pinconfig   440  [   ]   pinconfig             |   |   |-- pdm1m1-sdi3
+12:24:09.015  pinconfig   441  [   ]   pinconfig             |   |   |-- pdm1m2-clk0
+12:24:09.016  pinconfig   442  [   ]   pinconfig             |   |   |-- pdm1m2-clk1
+12:24:09.017  pinconfig   443  [   ]   pinconfig             |   |   |-- pdm1m2-sdi0
+12:24:09.017  pinconfig   444  [   ]   pinconfig             |   |   |-- pdm1m2-sdi1
+12:24:09.018  pinconfig   445  [   ]   pinconfig             |   |   |-- pdm1m2-sdi2
+12:24:09.018  pinconfig   446  [   ]   pinconfig             |   |   `-- pdm1m2-sdi3
+12:24:09.019  pinconfig   447  [   ]   pinconfig             |   |-- pmu_debug_test
+12:24:09.019  pinconfig   448  [   ]   pinconfig             |   |   `-- pmu_debug_test-pins
+12:24:09.020  pinconfig   449  [   ]   pinconfig             |   |-- pwm0
+12:24:09.020  pinconfig   450  [   ]   pinconfig             |   |   |-- pwm0m0-ch0
+12:24:09.021  pinconfig   451  [   ]   pinconfig             |   |   |-- pwm0m0-ch1
+12:24:09.021  pinconfig   452  [   ]   pinconfig             |   |   |-- pwm0m1-ch0
+12:24:09.022  pinconfig   453  [   ]   pinconfig             |   |   |-- pwm0m1-ch1
+12:24:09.022  pinconfig   454  [   ]   pinconfig             |   |   |-- pwm0m2-ch0
+12:24:09.023  pinconfig   455  [   ]   pinconfig             |   |   |-- pwm0m2-ch1
+12:24:09.024  pinconfig   456  [   ]   pinconfig             |   |   |-- pwm0m3-ch0
+12:24:09.024  pinconfig   457  [   ]   pinconfig             |   |   `-- pwm0m3-ch1
+12:24:09.025  pinconfig   458  [   ]   pinconfig             |   |-- pwm1
+12:24:09.025  pinconfig   459  [   ]   pinconfig             |   |   |-- pwm1m0-ch0
+12:24:09.025  pinconfig   460  [   ]   pinconfig             |   |   |-- pwm1m0-ch1
+12:24:09.026  pinconfig   461  [   ]   pinconfig             |   |   |-- pwm1m0-ch2
+12:24:09.027  pinconfig   462  [   ]   pinconfig             |   |   |-- pwm1m0-ch3
+12:24:09.027  pinconfig   463  [   ]   pinconfig             |   |   |-- pwm1m0-ch4
+12:24:09.028  pinconfig   464  [   ]   pinconfig             |   |   |-- pwm1m0-ch5
+12:24:09.028  pinconfig   465  [   ]   pinconfig             |   |   |-- pwm1m1-ch0
+12:24:09.029  pinconfig   466  [   ]   pinconfig             |   |   |-- pwm1m1-ch1
+12:24:09.029  pinconfig   467  [   ]   pinconfig             |   |   |-- pwm1m1-ch2
+12:24:09.030  pinconfig   468  [   ]   pinconfig             |   |   |-- pwm1m1-ch3
+12:24:09.031  pinconfig   469  [   ]   pinconfig             |   |   |-- pwm1m1-ch4
+12:24:09.031  pinconfig   470  [   ]   pinconfig             |   |   |-- pwm1m1-ch5
+12:24:09.032  pinconfig   471  [   ]   pinconfig             |   |   |-- pwm1m2-ch0
+12:24:09.032  pinconfig   472  [   ]   pinconfig             |   |   |-- pwm1m2-ch1
+12:24:09.032  pinconfig   473  [   ]   pinconfig             |   |   |-- pwm1m2-ch2
+12:24:09.033  pinconfig   474  [   ]   pinconfig             |   |   |-- pwm1m2-ch3
+12:24:09.034  pinconfig   475  [   ]   pinconfig             |   |   |-- pwm1m2-ch4
+12:24:09.034  pinconfig   476  [   ]   pinconfig             |   |   |-- pwm1m2-ch5
+12:24:09.035  pinconfig   477  [   ]   pinconfig             |   |   |-- pwm1m3-ch0
+12:24:09.035  pinconfig   478  [   ]   pinconfig             |   |   |-- pwm1m3-ch1
+12:24:09.036  pinconfig   479  [   ]   pinconfig             |   |   |-- pwm1m3-ch2
+12:24:09.036  pinconfig   480  [   ]   pinconfig             |   |   |-- pwm1m3-ch3
+12:24:09.037  pinconfig   481  [   ]   pinconfig             |   |   |-- pwm1m3-ch4
+12:24:09.038  pinconfig   482  [   ]   pinconfig             |   |   `-- pwm1m3-ch5
+12:24:09.038  pinconfig   483  [   ]   pinconfig             |   |-- pwm2
+12:24:09.038  pinconfig   484  [   ]   pinconfig             |   |   |-- pwm2m0-ch0
+12:24:09.039  pinconfig   485  [   ]   pinconfig             |   |   |-- pwm2m0-ch1
+12:24:09.040  pinconfig   486  [   ]   pinconfig             |   |   |-- pwm2m0-ch2
+12:24:09.040  pinconfig   487  [   ]   pinconfig             |   |   |-- pwm2m0-ch3
+12:24:09.041  pinconfig   488  [   ]   pinconfig             |   |   |-- pwm2m0-ch4
+12:24:09.041  pinconfig   489  [   ]   pinconfig             |   |   |-- pwm2m0-ch5
+12:24:09.042  pinconfig   490  [   ]   pinconfig             |   |   |-- pwm2m0-ch6
+12:24:09.042  pinconfig   491  [   ]   pinconfig             |   |   |-- pwm2m0-ch7
+12:24:09.043  pinconfig   492  [   ]   pinconfig             |   |   |-- pwm2m1-ch0
+12:24:09.043  pinconfig   493  [   ]   pinconfig             |   |   |-- pwm2m1-ch1
+12:24:09.044  pinconfig   494  [   ]   pinconfig             |   |   |-- pwm2m1-ch2
+12:24:09.045  pinconfig   495  [   ]   pinconfig             |   |   |-- pwm2m1-ch3
+12:24:09.045  pinconfig   496  [   ]   pinconfig             |   |   |-- pwm2m1-ch4
+12:24:09.045  pinconfig   497  [   ]   pinconfig             |   |   |-- pwm2m1-ch5
+12:24:09.046  pinconfig   498  [   ]   pinconfig             |   |   |-- pwm2m1-ch6
+12:24:09.046  pinconfig   499  [   ]   pinconfig             |   |   |-- pwm2m1-ch7
+12:24:09.047  pinconfig   500  [   ]   pinconfig             |   |   |-- pwm2m2-ch0
+12:24:09.048  pinconfig   501  [   ]   pinconfig             |   |   |-- pwm2m2-ch1
+12:24:09.048  pinconfig   502  [   ]   pinconfig             |   |   |-- pwm2m2-ch2
+12:24:09.049  pinconfig   503  [   ]   pinconfig             |   |   |-- pwm2m2-ch3
+12:24:09.049  pinconfig   504  [   ]   pinconfig             |   |   |-- pwm2m2-ch4
+12:24:09.050  pinconfig   505  [   ]   pinconfig             |   |   |-- pwm2m2-ch5
+12:24:09.051  pinconfig   506  [   ]   pinconfig             |   |   |-- pwm2m2-ch6
+12:24:09.051  pinconfig   507  [   ]   pinconfig             |   |   |-- pwm2m2-ch7
+12:24:09.052  pinconfig   508  [   ]   pinconfig             |   |   |-- pwm2m3-ch0
+12:24:09.052  pinconfig   509  [   ]   pinconfig             |   |   |-- pwm2m3-ch1
+12:24:09.052  pinconfig   510  [   ]   pinconfig             |   |   |-- pwm2m3-ch2
+12:24:09.053  pinconfig   511  [   ]   pinconfig             |   |   |-- pwm2m3-ch3
+12:24:09.053  pinconfig   512  [   ]   pinconfig             |   |   |-- pwm2m3-ch4
+12:24:09.054  pinconfig   513  [   ]   pinconfig             |   |   |-- pwm2m3-ch5
+12:24:09.055  pinconfig   514  [   ]   pinconfig             |   |   |-- pwm2m3-ch6
+12:24:09.055  pinconfig   515  [   ]   pinconfig             |   |   `-- pwm2m3-ch7
+12:24:09.056  pinconfig   516  [   ]   pinconfig             |   |-- ref_clk0
+12:24:09.056  pinconfig   517  [   ]   pinconfig             |   |   `-- ref_clk0-clk0
+12:24:09.057  pinconfig   518  [   ]   pinconfig             |   |-- ref_clk1
+12:24:09.058  pinconfig   519  [   ]   pinconfig             |   |   `-- ref_clk1-clk1
+12:24:09.058  pinconfig   520  [   ]   pinconfig             |   |-- ref_clk2
+12:24:09.059  pinconfig   521  [   ]   pinconfig             |   |   `-- ref_clk2-clk2
+12:24:09.059  pinconfig   522  [   ]   pinconfig             |   |-- sai0
+12:24:09.059  pinconfig   523  [   ]   pinconfig             |   |   |-- sai0m0-lrck
+12:24:09.060  pinconfig   524  [   ]   pinconfig             |   |   |-- sai0m0-mclk
+12:24:09.060  pinconfig   525  [   ]   pinconfig             |   |   |-- sai0m0-sclk
+12:24:09.061  pinconfig   526  [   ]   pinconfig             |   |   |-- sai0m0-sdi0
+12:24:09.062  pinconfig   527  [   ]   pinconfig             |   |   |-- sai0m0-sdi1
+12:24:09.062  pinconfig   528  [   ]   pinconfig             |   |   |-- sai0m0-sdi2
+12:24:09.063  pinconfig   529  [   ]   pinconfig             |   |   |-- sai0m0-sdi3
+12:24:09.063  pinconfig   530  [   ]   pinconfig             |   |   |-- sai0m0-sdo0
+12:24:09.064  pinconfig   531  [   ]   pinconfig             |   |   |-- sai0m0-sdo1
+12:24:09.065  pinconfig   532  [   ]   pinconfig             |   |   |-- sai0m0-sdo2
+12:24:09.065  pinconfig   533  [   ]   pinconfig             |   |   |-- sai0m0-sdo3
+12:24:09.065  pinconfig   534  [   ]   pinconfig             |   |   |-- sai0m1-lrck
+12:24:09.066  pinconfig   535  [   ]   pinconfig             |   |   |-- sai0m1-mclk
+12:24:09.066  pinconfig   536  [   ]   pinconfig             |   |   |-- sai0m1-sclk
+12:24:09.067  pinconfig   537  [   ]   pinconfig             |   |   |-- sai0m1-sdi0
+12:24:09.068  pinconfig   538  [   ]   pinconfig             |   |   |-- sai0m1-sdi1
+12:24:09.068  pinconfig   539  [   ]   pinconfig             |   |   |-- sai0m1-sdi2
+12:24:09.069  pinconfig   540  [   ]   pinconfig             |   |   |-- sai0m1-sdi3
+12:24:09.069  pinconfig   541  [   ]   pinconfig             |   |   |-- sai0m1-sdo0
+12:24:09.070  pinconfig   542  [   ]   pinconfig             |   |   |-- sai0m1-sdo1
+12:24:09.071  pinconfig   543  [   ]   pinconfig             |   |   |-- sai0m1-sdo2
+12:24:09.071  pinconfig   544  [   ]   pinconfig             |   |   |-- sai0m1-sdo3
+12:24:09.072  pinconfig   545  [   ]   pinconfig             |   |   |-- sai0m2-lrck
+12:24:09.072  pinconfig   546  [   ]   pinconfig             |   |   |-- sai0m2-mclk
+12:24:09.072  pinconfig   547  [   ]   pinconfig             |   |   |-- sai0m2-sclk
+12:24:09.073  pinconfig   548  [   ]   pinconfig             |   |   |-- sai0m2-sdi0
+12:24:09.074  pinconfig   549  [   ]   pinconfig             |   |   |-- sai0m2-sdi1
+12:24:09.075  pinconfig   550  [   ]   pinconfig             |   |   |-- sai0m2-sdi2
+12:24:09.075  pinconfig   551  [   ]   pinconfig             |   |   |-- sai0m2-sdi3
+12:24:09.075  pinconfig   552  [   ]   pinconfig             |   |   |-- sai0m2-sdo0
+12:24:09.076  pinconfig   553  [   ]   pinconfig             |   |   |-- sai0m2-sdo1
+12:24:09.076  pinconfig   554  [   ]   pinconfig             |   |   |-- sai0m2-sdo2
+12:24:09.077  pinconfig   555  [   ]   pinconfig             |   |   `-- sai0m2-sdo3
+12:24:09.078  pinconfig   556  [   ]   pinconfig             |   |-- sai1
+12:24:09.078  pinconfig   557  [   ]   pinconfig             |   |   |-- sai1m0-lrck
+12:24:09.079  pinconfig   558  [   ]   pinconfig             |   |   |-- sai1m0-mclk
+12:24:09.079  pinconfig   559  [   ]   pinconfig             |   |   |-- sai1m0-sclk
+12:24:09.079  pinconfig   560  [   ]   pinconfig             |   |   |-- sai1m0-sdi0
+12:24:09.080  pinconfig   561  [   ]   pinconfig             |   |   |-- sai1m0-sdi1
+12:24:09.081  pinconfig   562  [   ]   pinconfig             |   |   |-- sai1m0-sdi2
+12:24:09.081  pinconfig   563  [   ]   pinconfig             |   |   |-- sai1m0-sdi3
+12:24:09.082  pinconfig   564  [   ]   pinconfig             |   |   |-- sai1m0-sdo0
+12:24:09.082  pinconfig   565  [   ]   pinconfig             |   |   |-- sai1m0-sdo1
+12:24:09.083  pinconfig   566  [   ]   pinconfig             |   |   |-- sai1m0-sdo2
+12:24:09.084  pinconfig   567  [   ]   pinconfig             |   |   |-- sai1m0-sdo3
+12:24:09.084  pinconfig   568  [   ]   pinconfig             |   |   |-- sai1m1-lrck
+12:24:09.085  pinconfig   569  [   ]   pinconfig             |   |   |-- sai1m1-mclk
+12:24:09.085  pinconfig   570  [   ]   pinconfig             |   |   |-- sai1m1-sclk
+12:24:09.085  pinconfig   571  [   ]   pinconfig             |   |   |-- sai1m1-sdi0
+12:24:09.086  pinconfig   572  [   ]   pinconfig             |   |   |-- sai1m1-sdi1
+12:24:09.087  pinconfig   573  [   ]   pinconfig             |   |   |-- sai1m1-sdi2
+12:24:09.087  pinconfig   574  [   ]   pinconfig             |   |   |-- sai1m1-sdi3
+12:24:09.088  pinconfig   575  [   ]   pinconfig             |   |   |-- sai1m1-sdo0
+12:24:09.088  pinconfig   576  [   ]   pinconfig             |   |   |-- sai1m1-sdo1
+12:24:09.089  pinconfig   577  [   ]   pinconfig             |   |   |-- sai1m1-sdo2
+12:24:09.090  pinconfig   578  [   ]   pinconfig             |   |   `-- sai1m1-sdo3
+12:24:09.090  pinconfig   579  [   ]   pinconfig             |   |-- sai2
+12:24:09.091  pinconfig   580  [   ]   pinconfig             |   |   |-- sai2m0-lrck
+12:24:09.091  pinconfig   581  [   ]   pinconfig             |   |   |-- sai2m0-mclk
+12:24:09.092  pinconfig   582  [   ]   pinconfig             |   |   |-- sai2m0-sclk
+12:24:09.092  pinconfig   583  [   ]   pinconfig             |   |   |-- sai2m0-sdi
+12:24:09.092  pinconfig   584  [   ]   pinconfig             |   |   |-- sai2m0-sdo
+12:24:09.093  pinconfig   585  [   ]   pinconfig             |   |   |-- sai2m1-lrck
+12:24:09.094  pinconfig   586  [   ]   pinconfig             |   |   |-- sai2m1-mclk
+12:24:09.094  pinconfig   587  [   ]   pinconfig             |   |   |-- sai2m1-sclk
+12:24:09.095  pinconfig   588  [   ]   pinconfig             |   |   |-- sai2m1-sdi
+12:24:09.095  pinconfig   589  [   ]   pinconfig             |   |   |-- sai2m1-sdo
+12:24:09.096  pinconfig   590  [   ]   pinconfig             |   |   |-- sai2m2-lrck
+12:24:09.097  pinconfig   591  [   ]   pinconfig             |   |   |-- sai2m2-mclk
+12:24:09.097  pinconfig   592  [   ]   pinconfig             |   |   |-- sai2m2-sclk
+12:24:09.098  pinconfig   593  [   ]   pinconfig             |   |   |-- sai2m2-sdi
+12:24:09.098  pinconfig   594  [   ]   pinconfig             |   |   `-- sai2m2-sdo
+12:24:09.098  pinconfig   595  [   ]   pinconfig             |   |-- sai3
+12:24:09.099  pinconfig   596  [   ]   pinconfig             |   |   |-- sai3m0-lrck
+12:24:09.099  pinconfig   597  [   ]   pinconfig             |   |   |-- sai3m0-mclk
+12:24:09.100  pinconfig   598  [   ]   pinconfig             |   |   |-- sai3m0-sclk
+12:24:09.101  pinconfig   599  [   ]   pinconfig             |   |   |-- sai3m0-sdi
+12:24:09.101  pinconfig   600  [   ]   pinconfig             |   |   |-- sai3m0-sdo
+12:24:09.102  pinconfig   601  [   ]   pinconfig             |   |   |-- sai3m1-lrck
+12:24:09.102  pinconfig   602  [   ]   pinconfig             |   |   |-- sai3m1-mclk
+12:24:09.103  pinconfig   603  [   ]   pinconfig             |   |   |-- sai3m1-sclk
+12:24:09.104  pinconfig   604  [   ]   pinconfig             |   |   |-- sai3m1-sdi
+12:24:09.104  pinconfig   605  [   ]   pinconfig             |   |   |-- sai3m1-sdo
+12:24:09.105  pinconfig   606  [   ]   pinconfig             |   |   |-- sai3m2-lrck
+12:24:09.105  pinconfig   607  [   ]   pinconfig             |   |   |-- sai3m2-mclk
+12:24:09.105  pinconfig   608  [   ]   pinconfig             |   |   |-- sai3m2-sclk
+12:24:09.106  pinconfig   609  [   ]   pinconfig             |   |   |-- sai3m2-sdi
+12:24:09.107  pinconfig   610  [   ]   pinconfig             |   |   |-- sai3m2-sdo
+12:24:09.107  pinconfig   611  [   ]   pinconfig             |   |   |-- sai3m3-lrck
+12:24:09.108  pinconfig   612  [   ]   pinconfig             |   |   |-- sai3m3-mclk
+12:24:09.108  pinconfig   613  [   ]   pinconfig             |   |   |-- sai3m3-sclk
+12:24:09.109  pinconfig   614  [   ]   pinconfig             |   |   |-- sai3m3-sdi
+12:24:09.110  pinconfig   615  [   ]   pinconfig             |   |   `-- sai3m3-sdo
+12:24:09.110  pinconfig   616  [   ]   pinconfig             |   |-- sai4
+12:24:09.111  pinconfig   617  [   ]   pinconfig             |   |   |-- sai4m0-lrck
+12:24:09.111  pinconfig   618  [   ]   pinconfig             |   |   |-- sai4m0-mclk
+12:24:09.112  pinconfig   619  [   ]   pinconfig             |   |   |-- sai4m0-sclk
+12:24:09.112  pinconfig   620  [   ]   pinconfig             |   |   |-- sai4m0-sdi
+12:24:09.112  pinconfig   621  [   ]   pinconfig             |   |   |-- sai4m0-sdo
+12:24:09.113  pinconfig   622  [   ]   pinconfig             |   |   |-- sai4m1-lrck
+12:24:09.114  pinconfig   623  [   ]   pinconfig             |   |   |-- sai4m1-mclk
+12:24:09.114  pinconfig   624  [   ]   pinconfig             |   |   |-- sai4m1-sclk
+12:24:09.115  pinconfig   625  [   ]   pinconfig             |   |   |-- sai4m1-sdi
+12:24:09.115  pinconfig   626  [   ]   pinconfig             |   |   |-- sai4m1-sdo
+12:24:09.116  pinconfig   627  [   ]   pinconfig             |   |   |-- sai4m2-lrck
+12:24:09.117  pinconfig   628  [   ]   pinconfig             |   |   |-- sai4m2-mclk
+12:24:09.117  pinconfig   629  [   ]   pinconfig             |   |   |-- sai4m2-sclk
+12:24:09.118  pinconfig   630  [   ]   pinconfig             |   |   |-- sai4m2-sdi
+12:24:09.118  pinconfig   631  [   ]   pinconfig             |   |   |-- sai4m2-sdo
+12:24:09.118  pinconfig   632  [   ]   pinconfig             |   |   |-- sai4m3-lrck
+12:24:09.119  pinconfig   633  [   ]   pinconfig             |   |   |-- sai4m3-mclk
+12:24:09.120  pinconfig   634  [   ]   pinconfig             |   |   |-- sai4m3-sclk
+12:24:09.120  pinconfig   635  [   ]   pinconfig             |   |   |-- sai4m3-sdi
+12:24:09.121  pinconfig   636  [   ]   pinconfig             |   |   `-- sai4m3-sdo
+12:24:09.121  pinconfig   637  [   ]   pinconfig             |   |-- sata30
+12:24:09.122  pinconfig   638  [   ]   pinconfig             |   |   `-- sata30-sata
+12:24:09.122  pinconfig   639  [   ]   pinconfig             |   |-- sata30_port0
+12:24:09.123  pinconfig   640  [   ]   pinconfig             |   |   |-- sata30_port0m0-port0
+12:24:09.124  pinconfig   641  [   ]   pinconfig             |   |   `-- sata30_port0m1-port0
+12:24:09.124  pinconfig   642  [   ]   pinconfig             |   |-- sata30_port1
+12:24:09.125  pinconfig   643  [   ]   pinconfig             |   |   |-- sata30_port1m0-port1
+12:24:09.125  pinconfig   644  [   ]   pinconfig             |   |   `-- sata30_port1m1-port1
+12:24:09.126  pinconfig   645  [ + ]   pinconfig             |   |-- sdmmc0
+12:24:09.126  pinconfig   646  [ + ]   pinconfig             |   |   |-- sdmmc0-bus4
+12:24:09.127  pinconfig   647  [ + ]   pinconfig             |   |   |-- sdmmc0-clk
+12:24:09.127  pinconfig   648  [ + ]   pinconfig             |   |   |-- sdmmc0-cmd
+12:24:09.128  pinconfig   649  [ + ]   pinconfig             |   |   |-- sdmmc0-det
+12:24:09.129  pinconfig   650  [   ]   pinconfig             |   |   `-- sdmmc0-pwren
+12:24:09.129  pinconfig   651  [   ]   pinconfig             |   |-- sdmmc1
+12:24:09.130  pinconfig   652  [   ]   pinconfig             |   |   |-- sdmmc1m0-bus4
+12:24:09.130  pinconfig   653  [   ]   pinconfig             |   |   |-- sdmmc1m0-clk
+12:24:09.131  pinconfig   654  [   ]   pinconfig             |   |   |-- sdmmc1m0-cmd
+12:24:09.131  pinconfig   655  [   ]   pinconfig             |   |   |-- sdmmc1m0-det
+12:24:09.132  pinconfig   656  [   ]   pinconfig             |   |   |-- sdmmc1m0-pwren
+12:24:09.132  pinconfig   657  [   ]   pinconfig             |   |   |-- sdmmc1m1-bus4
+12:24:09.133  pinconfig   658  [   ]   pinconfig             |   |   |-- sdmmc1m1-clk
+12:24:09.133  pinconfig   659  [   ]   pinconfig             |   |   |-- sdmmc1m1-cmd
+12:24:09.134  pinconfig   660  [   ]   pinconfig             |   |   |-- sdmmc1m1-det
+12:24:09.135  pinconfig   661  [   ]   pinconfig             |   |   |-- sdmmc1m1-pwren
+12:24:09.135  pinconfig   662  [   ]   pinconfig             |   |   `-- sdmmc1m2-det
+12:24:09.136  pinconfig   663  [   ]   pinconfig             |   |-- sdmmc0_testclk
+12:24:09.136  pinconfig   664  [   ]   pinconfig             |   |   `-- sdmmc0_testclk-test
+12:24:09.137  pinconfig   665  [   ]   pinconfig             |   |-- sdmmc0_testdata
+12:24:09.138  pinconfig   666  [   ]   pinconfig             |   |   `-- sdmmc0_testdata-test
+12:24:09.138  pinconfig   667  [   ]   pinconfig             |   |-- sdmmc1_testclk
+12:24:09.138  pinconfig   668  [   ]   pinconfig             |   |   `-- sdmmc1_testclkm0-test
+12:24:09.139  pinconfig   669  [   ]   pinconfig             |   |-- sdmmc1_testdata
+12:24:09.140  pinconfig   670  [   ]   pinconfig             |   |   `-- sdmmc1_testdatam0-test
+12:24:09.140  pinconfig   671  [   ]   pinconfig             |   |-- spdif
+12:24:09.141  pinconfig   672  [   ]   pinconfig             |   |   |-- spdifm0-rx0
+12:24:09.141  pinconfig   673  [   ]   pinconfig             |   |   |-- spdifm0-rx1
+12:24:09.142  pinconfig   674  [   ]   pinconfig             |   |   |-- spdifm0-tx0
+12:24:09.143  pinconfig   675  [   ]   pinconfig             |   |   |-- spdifm0-tx1
+12:24:09.143  pinconfig   676  [   ]   pinconfig             |   |   |-- spdifm1-rx0
+12:24:09.144  pinconfig   677  [   ]   pinconfig             |   |   |-- spdifm1-rx1
+12:24:09.144  pinconfig   678  [   ]   pinconfig             |   |   |-- spdifm1-tx0
+12:24:09.145  pinconfig   679  [   ]   pinconfig             |   |   |-- spdifm1-tx1
+12:24:09.145  pinconfig   680  [   ]   pinconfig             |   |   |-- spdifm2-rx0
+12:24:09.146  pinconfig   681  [   ]   pinconfig             |   |   |-- spdifm2-rx1
+12:24:09.146  pinconfig   682  [   ]   pinconfig             |   |   |-- spdifm2-tx0
+12:24:09.147  pinconfig   683  [   ]   pinconfig             |   |   `-- spdifm2-tx1
+12:24:09.147  pinconfig   684  [   ]   pinconfig             |   |-- spi0
+12:24:09.148  pinconfig   685  [   ]   pinconfig             |   |   |-- spi0m0-pins
+12:24:09.148  pinconfig   686  [   ]   pinconfig             |   |   |-- spi0m0-csn0
+12:24:09.149  pinconfig   687  [   ]   pinconfig             |   |   |-- spi0m0-csn1
+12:24:09.150  pinconfig   688  [   ]   pinconfig             |   |   |-- spi0m1-pins
+12:24:09.150  pinconfig   689  [   ]   pinconfig             |   |   |-- spi0m1-csn0
+12:24:09.151  pinconfig   690  [   ]   pinconfig             |   |   |-- spi0m1-csn1
+12:24:09.151  pinconfig   691  [   ]   pinconfig             |   |   |-- spi0m2-pins
+12:24:09.151  pinconfig   692  [   ]   pinconfig             |   |   |-- spi0m2-csn0
+12:24:09.152  pinconfig   693  [   ]   pinconfig             |   |   `-- spi0m2-csn1
+12:24:09.153  pinconfig   694  [   ]   pinconfig             |   |-- spi1
+12:24:09.153  pinconfig   695  [   ]   pinconfig             |   |   |-- spi1m0-pins
+12:24:09.154  pinconfig   696  [   ]   pinconfig             |   |   |-- spi1m0-csn0
+12:24:09.154  pinconfig   697  [   ]   pinconfig             |   |   |-- spi1m0-csn1
+12:24:09.155  pinconfig   698  [   ]   pinconfig             |   |   |-- spi1m1-pins
+12:24:09.155  pinconfig   699  [   ]   pinconfig             |   |   |-- spi1m1-csn0
+12:24:09.156  pinconfig   700  [   ]   pinconfig             |   |   |-- spi1m1-csn1
+12:24:09.157  pinconfig   701  [   ]   pinconfig             |   |   |-- spi1m2-pins
+12:24:09.157  pinconfig   702  [   ]   pinconfig             |   |   |-- spi1m2-csn0
+12:24:09.158  pinconfig   703  [   ]   pinconfig             |   |   `-- spi1m2-csn1
+12:24:09.158  pinconfig   704  [   ]   pinconfig             |   |-- spi2
+12:24:09.158  pinconfig   705  [   ]   pinconfig             |   |   |-- spi2m0-pins
+12:24:09.159  pinconfig   706  [   ]   pinconfig             |   |   |-- spi2m0-csn0
+12:24:09.160  pinconfig   707  [   ]   pinconfig             |   |   |-- spi2m0-csn1
+12:24:09.160  pinconfig   708  [   ]   pinconfig             |   |   |-- spi2m1-pins
+12:24:09.161  pinconfig   709  [   ]   pinconfig             |   |   |-- spi2m1-csn0
+12:24:09.161  pinconfig   710  [   ]   pinconfig             |   |   |-- spi2m1-csn1
+12:24:09.162  pinconfig   711  [   ]   pinconfig             |   |   |-- spi2m2-pins
+12:24:09.163  pinconfig   712  [   ]   pinconfig             |   |   |-- spi2m2-csn0
+12:24:09.163  pinconfig   713  [   ]   pinconfig             |   |   `-- spi2m2-csn1
+12:24:09.164  pinconfig   714  [   ]   pinconfig             |   |-- spi3
+12:24:09.164  pinconfig   715  [   ]   pinconfig             |   |   |-- spi3m0-pins
+12:24:09.165  pinconfig   716  [   ]   pinconfig             |   |   |-- spi3m0-csn0
+12:24:09.165  pinconfig   717  [   ]   pinconfig             |   |   |-- spi3m0-csn1
+12:24:09.165  pinconfig   718  [   ]   pinconfig             |   |   |-- spi3m1-pins
+12:24:09.166  pinconfig   719  [   ]   pinconfig             |   |   |-- spi3m1-csn0
+12:24:09.167  pinconfig   720  [   ]   pinconfig             |   |   |-- spi3m1-csn1
+12:24:09.167  pinconfig   721  [   ]   pinconfig             |   |   |-- spi3m2-pins
+12:24:09.168  pinconfig   722  [   ]   pinconfig             |   |   |-- spi3m2-csn0
+12:24:09.168  pinconfig   723  [   ]   pinconfig             |   |   `-- spi3m2-csn1
+12:24:09.169  pinconfig   724  [   ]   pinconfig             |   |-- spi4
+12:24:09.170  pinconfig   725  [   ]   pinconfig             |   |   |-- spi4m0-pins
+12:24:09.170  pinconfig   726  [   ]   pinconfig             |   |   |-- spi4m0-csn0
+12:24:09.171  pinconfig   727  [   ]   pinconfig             |   |   |-- spi4m0-csn1
+12:24:09.171  pinconfig   728  [   ]   pinconfig             |   |   |-- spi4m1-pins
+12:24:09.171  pinconfig   729  [   ]   pinconfig             |   |   |-- spi4m1-csn0
+12:24:09.172  pinconfig   730  [   ]   pinconfig             |   |   |-- spi4m1-csn1
+12:24:09.173  pinconfig   731  [   ]   pinconfig             |   |   |-- spi4m2-pins
+12:24:09.173  pinconfig   732  [   ]   pinconfig             |   |   |-- spi4m2-csn0
+12:24:09.174  pinconfig   733  [   ]   pinconfig             |   |   |-- spi4m2-csn1
+12:24:09.174  pinconfig   734  [   ]   pinconfig             |   |   |-- spi4m3-pins
+12:24:09.175  pinconfig   735  [   ]   pinconfig             |   |   |-- spi4m3-csn0
+12:24:09.176  pinconfig   736  [   ]   pinconfig             |   |   `-- spi4m3-csn1
+12:24:09.176  pinconfig   737  [   ]   pinconfig             |   |-- test_clk
+12:24:09.177  pinconfig   738  [   ]   pinconfig             |   |   `-- test_clk-pins
+12:24:09.177  pinconfig   739  [   ]   pinconfig             |   |-- tsadc
+12:24:09.177  pinconfig   740  [   ]   pinconfig             |   |   |-- tsadcm0-pins
+12:24:09.178  pinconfig   741  [   ]   pinconfig             |   |   `-- tsadcm1-pins
+12:24:09.178  pinconfig   742  [   ]   pinconfig             |   |-- tsadc_ctrl
+12:24:09.179  pinconfig   743  [   ]   pinconfig             |   |   `-- tsadc_ctrl-pins
+12:24:09.180  pinconfig   744  [ + ]   pinconfig             |   |-- uart0
+12:24:09.180  pinconfig   745  [ + ]   pinconfig             |   |   |-- uart0m0-xfer
+12:24:09.181  pinconfig   746  [   ]   pinconfig             |   |   `-- uart0m1-xfer
+12:24:09.181  pinconfig   747  [   ]   pinconfig             |   |-- uart1
+12:24:09.182  pinconfig   748  [   ]   pinconfig             |   |   |-- uart1m0-xfer
+12:24:09.182  pinconfig   749  [   ]   pinconfig             |   |   |-- uart1m0-ctsn
+12:24:09.183  pinconfig   750  [   ]   pinconfig             |   |   |-- uart1m0-rtsn
+12:24:09.184  pinconfig   751  [   ]   pinconfig             |   |   |-- uart1m1-xfer
+12:24:09.184  pinconfig   752  [   ]   pinconfig             |   |   |-- uart1m1-ctsn
+12:24:09.185  pinconfig   753  [   ]   pinconfig             |   |   |-- uart1m1-rtsn
+12:24:09.185  pinconfig   754  [   ]   pinconfig             |   |   |-- uart1m2-xfer
+12:24:09.185  pinconfig   755  [   ]   pinconfig             |   |   |-- uart1m2-ctsn
+12:24:09.186  pinconfig   756  [   ]   pinconfig             |   |   `-- uart1m2-rtsn
+12:24:09.187  pinconfig   757  [   ]   pinconfig             |   |-- uart2
+12:24:09.187  pinconfig   758  [   ]   pinconfig             |   |   |-- uart2m0-xfer
+12:24:09.188  pinconfig   759  [   ]   pinconfig             |   |   |-- uart2m0-ctsn
+12:24:09.188  pinconfig   760  [   ]   pinconfig             |   |   |-- uart2m0-rtsn
+12:24:09.189  pinconfig   761  [   ]   pinconfig             |   |   |-- uart2m1-xfer
+12:24:09.190  pinconfig   762  [   ]   pinconfig             |   |   |-- uart2m1-ctsn
+12:24:09.190  pinconfig   763  [   ]   pinconfig             |   |   |-- uart2m1-rtsn
+12:24:09.191  pinconfig   764  [   ]   pinconfig             |   |   |-- uart2m2-xfer
+12:24:09.191  pinconfig   765  [   ]   pinconfig             |   |   |-- uart2m2-ctsn
+12:24:09.191  pinconfig   766  [   ]   pinconfig             |   |   `-- uart2m2-rtsn
+12:24:09.192  pinconfig   767  [   ]   pinconfig             |   |-- uart3
+12:24:09.193  pinconfig   768  [   ]   pinconfig             |   |   |-- uart3m0-xfer
+12:24:09.193  pinconfig   769  [   ]   pinconfig             |   |   |-- uart3m0-ctsn
+12:24:09.194  pinconfig   770  [   ]   pinconfig             |   |   |-- uart3m0-rtsn
+12:24:09.194  pinconfig   771  [   ]   pinconfig             |   |   |-- uart3m1-xfer
+12:24:09.195  pinconfig   772  [   ]   pinconfig             |   |   |-- uart3m1-ctsn
+12:24:09.196  pinconfig   773  [   ]   pinconfig             |   |   |-- uart3m1-rtsn
+12:24:09.196  pinconfig   774  [   ]   pinconfig             |   |   |-- uart3m2-xfer
+12:24:09.197  pinconfig   775  [   ]   pinconfig             |   |   |-- uart3m2-ctsn
+12:24:09.197  pinconfig   776  [   ]   pinconfig             |   |   `-- uart3m2-rtsn
+12:24:09.198  pinconfig   777  [   ]   pinconfig             |   |-- uart4
+12:24:09.198  pinconfig   778  [   ]   pinconfig             |   |   |-- uart4m0-xfer
+12:24:09.199  pinconfig   779  [   ]   pinconfig             |   |   |-- uart4m0-ctsn
+12:24:09.199  pinconfig   780  [   ]   pinconfig             |   |   |-- uart4m0-rtsn
+12:24:09.200  pinconfig   781  [   ]   pinconfig             |   |   |-- uart4m1-xfer
+12:24:09.200  pinconfig   782  [   ]   pinconfig             |   |   |-- uart4m1-ctsn
+12:24:09.201  pinconfig   783  [   ]   pinconfig             |   |   |-- uart4m1-rtsn
+12:24:09.202  pinconfig   784  [   ]   pinconfig             |   |   `-- uart4m2-xfer
+12:24:09.202  pinconfig   785  [   ]   pinconfig             |   |-- uart5
+12:24:09.203  pinconfig   786  [   ]   pinconfig             |   |   |-- uart5m0-xfer
+12:24:09.203  pinconfig   787  [   ]   pinconfig             |   |   |-- uart5m0-ctsn
+12:24:09.204  pinconfig   788  [   ]   pinconfig             |   |   |-- uart5m0-rtsn
+12:24:09.204  pinconfig   789  [   ]   pinconfig             |   |   |-- uart5m1-xfer
+12:24:09.205  pinconfig   790  [   ]   pinconfig             |   |   |-- uart5m1-ctsn
+12:24:09.205  pinconfig   791  [   ]   pinconfig             |   |   |-- uart5m1-rtsn
+12:24:09.206  pinconfig   792  [   ]   pinconfig             |   |   |-- uart5m2-xfer
+12:24:09.206  pinconfig   793  [   ]   pinconfig             |   |   |-- uart5m2-ctsn
+12:24:09.207  pinconfig   794  [   ]   pinconfig             |   |   `-- uart5m2-rtsn
+12:24:09.208  pinconfig   795  [   ]   pinconfig             |   |-- uart6
+12:24:09.208  pinconfig   796  [   ]   pinconfig             |   |   |-- uart6m0-xfer
+12:24:09.209  pinconfig   797  [   ]   pinconfig             |   |   |-- uart6m0-ctsn
+12:24:09.209  pinconfig   798  [   ]   pinconfig             |   |   |-- uart6m0-rtsn
+12:24:09.210  pinconfig   799  [   ]   pinconfig             |   |   |-- uart6m1-xfer
+12:24:09.210  pinconfig   800  [   ]   pinconfig             |   |   |-- uart6m1-ctsn
+12:24:09.211  pinconfig   801  [   ]   pinconfig             |   |   |-- uart6m1-rtsn
+12:24:09.212  pinconfig   802  [   ]   pinconfig             |   |   |-- uart6m2-xfer
+12:24:09.212  pinconfig   803  [   ]   pinconfig             |   |   |-- uart6m2-ctsn
+12:24:09.212  pinconfig   804  [   ]   pinconfig             |   |   |-- uart6m2-rtsn
+12:24:09.213  pinconfig   805  [   ]   pinconfig             |   |   `-- uart6m3-xfer
+12:24:09.213  pinconfig   806  [   ]   pinconfig             |   |-- uart7
+12:24:09.214  pinconfig   807  [   ]   pinconfig             |   |   |-- uart7m0-xfer
+12:24:09.215  pinconfig   808  [   ]   pinconfig             |   |   |-- uart7m0-ctsn
+12:24:09.215  pinconfig   809  [   ]   pinconfig             |   |   |-- uart7m0-rtsn
+12:24:09.216  pinconfig   810  [   ]   pinconfig             |   |   |-- uart7m1-xfer
+12:24:09.216  pinconfig   811  [   ]   pinconfig             |   |   |-- uart7m1-ctsn
+12:24:09.217  pinconfig   812  [   ]   pinconfig             |   |   |-- uart7m1-rtsn
+12:24:09.218  pinconfig   813  [   ]   pinconfig             |   |   `-- uart7m2-xfer
+12:24:09.218  pinconfig   814  [   ]   pinconfig             |   |-- uart8
+12:24:09.218  pinconfig   815  [   ]   pinconfig             |   |   |-- uart8m0-xfer
+12:24:09.219  pinconfig   816  [   ]   pinconfig             |   |   |-- uart8m0-ctsn
+12:24:09.219  pinconfig   817  [   ]   pinconfig             |   |   |-- uart8m0-rtsn
+12:24:09.220  pinconfig   818  [   ]   pinconfig             |   |   |-- uart8m1-xfer
+12:24:09.221  pinconfig   819  [   ]   pinconfig             |   |   |-- uart8m1-ctsn
+12:24:09.221  pinconfig   820  [   ]   pinconfig             |   |   |-- uart8m1-rtsn
+12:24:09.222  pinconfig   821  [   ]   pinconfig             |   |   `-- uart8m2-xfer
+12:24:09.222  pinconfig   822  [   ]   pinconfig             |   |-- uart9
+12:24:09.223  pinconfig   823  [   ]   pinconfig             |   |   |-- uart9m0-xfer
+12:24:09.223  pinconfig   824  [   ]   pinconfig             |   |   |-- uart9m0-ctsn
+12:24:09.224  pinconfig   825  [   ]   pinconfig             |   |   |-- uart9m0-rtsn
+12:24:09.225  pinconfig   826  [   ]   pinconfig             |   |   |-- uart9m1-xfer
+12:24:09.225  pinconfig   827  [   ]   pinconfig             |   |   |-- uart9m1-ctsn
+12:24:09.225  pinconfig   828  [   ]   pinconfig             |   |   |-- uart9m1-rtsn
+12:24:09.226  pinconfig   829  [   ]   pinconfig             |   |   `-- uart9m2-xfer
+12:24:09.227  pinconfig   830  [   ]   pinconfig             |   |-- uart10
+12:24:09.227  pinconfig   831  [   ]   pinconfig             |   |   |-- uart10m0-xfer
+12:24:09.228  pinconfig   832  [   ]   pinconfig             |   |   |-- uart10m0-ctsn
+12:24:09.228  pinconfig   833  [   ]   pinconfig             |   |   |-- uart10m0-rtsn
+12:24:09.229  pinconfig   834  [   ]   pinconfig             |   |   |-- uart10m1-xfer
+12:24:09.229  pinconfig   835  [   ]   pinconfig             |   |   |-- uart10m1-ctsn
+12:24:09.230  pinconfig   836  [   ]   pinconfig             |   |   |-- uart10m1-rtsn
+12:24:09.231  pinconfig   837  [   ]   pinconfig             |   |   `-- uart10m2-xfer
+12:24:09.231  pinconfig   838  [   ]   pinconfig             |   |-- uart11
+12:24:09.231  pinconfig   839  [   ]   pinconfig             |   |   |-- uart11m0-xfer
+12:24:09.232  pinconfig   840  [   ]   pinconfig             |   |   |-- uart11m0-ctsn
+12:24:09.233  pinconfig   841  [   ]   pinconfig             |   |   |-- uart11m0-rtsn
+12:24:09.233  pinconfig   842  [   ]   pinconfig             |   |   |-- uart11m1-xfer
+12:24:09.234  pinconfig   843  [   ]   pinconfig             |   |   |-- uart11m1-ctsn
+12:24:09.234  pinconfig   844  [   ]   pinconfig             |   |   |-- uart11m1-rtsn
+12:24:09.235  pinconfig   845  [   ]   pinconfig             |   |   `-- uart11m2-xfer
+12:24:09.236  pinconfig   846  [   ]   pinconfig             |   |-- ufs
+12:24:09.236  pinconfig   847  [   ]   pinconfig             |   |   |-- ufs-refclk
+12:24:09.237  pinconfig   848  [   ]   pinconfig             |   |   |-- ufs-rst
+12:24:09.237  pinconfig   849  [   ]   pinconfig             |   |   `-- ufs-rstgpio
+12:24:09.238  pinconfig   850  [   ]   pinconfig             |   |-- ufs_testdata0
+12:24:09.238  pinconfig   851  [   ]   pinconfig             |   |   `-- ufs_testdata0-test
+12:24:09.238  pinconfig   852  [   ]   pinconfig             |   |-- ufs_testdata1
+12:24:09.239  pinconfig   853  [   ]   pinconfig             |   |   `-- ufs_testdata1-test
+12:24:09.240  pinconfig   854  [   ]   pinconfig             |   |-- ufs_testdata2
+12:24:09.240  pinconfig   855  [   ]   pinconfig             |   |   `-- ufs_testdata2-test
+12:24:09.241  pinconfig   856  [   ]   pinconfig             |   |-- ufs_testdata3
+12:24:09.241  pinconfig   857  [   ]   pinconfig             |   |   `-- ufs_testdata3-test
+12:24:09.242  pinconfig   858  [   ]   pinconfig             |   |-- vi_cif
+12:24:09.243  pinconfig   859  [   ]   pinconfig             |   |   `-- vi_cif-pins
+12:24:09.243  pinconfig   860  [   ]   pinconfig             |   |-- vo_lcdc
+12:24:09.244  pinconfig   861  [   ]   pinconfig             |   |   `-- vo_lcdc-pins
+12:24:09.244  pinconfig   862  [   ]   pinconfig             |   |-- vo_post
+12:24:09.245  pinconfig   863  [   ]   pinconfig             |   |   `-- vo_post-pins
+12:24:09.245  pinconfig   864  [   ]   pinconfig             |   |-- vp0_sync
+12:24:09.246  pinconfig   865  [   ]   pinconfig             |   |   `-- vp0_sync-pins
+12:24:09.246  pinconfig   866  [   ]   pinconfig             |   |-- vp1_sync
+12:24:09.247  pinconfig   867  [   ]   pinconfig             |   |   `-- vp1_sync-pins
+12:24:09.247  pinconfig   868  [   ]   pinconfig             |   |-- vp2_sync
+12:24:09.248  pinconfig   869  [   ]   pinconfig             |   |   `-- vp2_sync-pins
+12:24:09.248  pinconfig   870  [ + ]   pinconfig             |   |-- pmic
+12:24:09.249  pinconfig   871  [ + ]   pinconfig             |   |   `-- pmic-pins
+12:24:09.249  pinconfig   872  [   ]   pinconfig             |   |-- vo
+12:24:09.250  pinconfig   873  [   ]   pinconfig             |   |   |-- bt1120-pins
+12:24:09.251  pinconfig   874  [   ]   pinconfig             |   |   |-- bt656-pins
+12:24:09.251  pinconfig   875  [   ]   pinconfig             |   |   |-- rgb3x8-pins-m0
+12:24:09.251  pinconfig   876  [   ]   pinconfig             |   |   |-- rgb3x8-pins-m1
+12:24:09.252  pinconfig   877  [   ]   pinconfig             |   |   |-- rgb565-pins
+12:24:09.252  pinconfig   878  [   ]   pinconfig             |   |   |-- rgb666-pins
+12:24:09.253  pinconfig   879  [   ]   pinconfig             |   |   `-- rgb888-pins
+12:24:09.254  pinconfig   880  [   ]   pinconfig             |   |-- vo_ebc
+12:24:09.254  pinconfig   881  [   ]   pinconfig             |   |   |-- vo_ebc-pins
+12:24:09.255  pinconfig   882  [   ]   pinconfig             |   |   `-- vo_ebc-extern
+12:24:09.255  pinconfig   883  [   ]   pinconfig             |   |-- fan
+12:24:09.256  pinconfig   884  [   ]   pinconfig             |   |   |-- fan-pwm
+12:24:09.256  pinconfig   885  [   ]   pinconfig             |   |   `-- fan-tach
+12:24:09.257  pinconfig   886  [ + ]   pinconfig             |   |-- gmac
+12:24:09.257  pinconfig   887  [ + ]   pinconfig             |   |   |-- gmac0-rstn
+12:24:09.258  pinconfig   888  [ + ]   pinconfig             |   |   `-- gmac1-rstn
+12:24:09.258  pinconfig   889  [ + ]   pinconfig             |   |-- gpio-exp
+12:24:09.259  pinconfig   890  [ + ]   pinconfig             |   |   `-- vsys-3v3-exp-en
+12:24:09.259  pinconfig   891  [   ]   pinconfig             |   |-- hdmi
+12:24:09.260  pinconfig   892  [   ]   pinconfig             |   |   `-- hdmi-tx-on-h
+12:24:09.260  pinconfig   893  [   ]   pinconfig             |   |-- headphone
+12:24:09.261  pinconfig   894  [   ]   pinconfig             |   |   |-- hp-con
+12:24:09.261  pinconfig   895  [   ]   pinconfig             |   |   `-- hp-det
+12:24:09.262  pinconfig   896  [   ]   pinconfig             |   |-- pcf8563
+12:24:09.262  pinconfig   897  [   ]   pinconfig             |   |   `-- pcf8563-int
+12:24:09.263  pinconfig   898  [   ]   pinconfig             |   |-- pcie
+12:24:09.264  pinconfig   899  [   ]   pinconfig             |   |   |-- pcie-pwr-en
+12:24:09.264  pinconfig   900  [   ]   pinconfig             |   |   `-- pcie-reset
+12:24:09.264  pinconfig   901  [ + ]   pinconfig             |   |-- sdmmc
+12:24:09.265  pinconfig   902  [ + ]   pinconfig             |   |   `-- sdmmc-pwr-en
+12:24:09.265  pinconfig   903  [   ]   pinconfig             |   |-- usb
+12:24:09.266  pinconfig   904  [   ]   pinconfig             |   |   `-- vcc5v0-otg-en
+12:24:09.266  pinconfig   905  [   ]   pinconfig             |   `-- usb-typec
+12:24:09.267  pinconfig   906  [   ]   pinconfig             |       |-- usbc0-int
+12:24:09.268  pinconfig   907  [   ]   pinconfig             |       |-- usbc0-sbu1
+12:24:09.268  pinconfig   908  [   ]   pinconfig             |       `-- usbc0-sbu2
+12:24:09.269  firmware      0  [   ]   psci                  |-- psci
+12:24:09.269  sysreset      0  [   ]   psci-sysreset         |   `-- psci-sysreset
+12:24:09.270  simple_bus    0  [ + ]   simple_bus            |-- soc
+12:24:09.270  pci          -1  [   ]   pcie_dw_rockchip      |   |-- pcie@22000000
+12:24:09.271  nop           0  [   ]   dwc3-generic-wrapper  |   |-- usb@23000000
+12:24:09.271  usb_gadget    0  [   ]   dwc3-generic-periphe  |   |   `-- usb@23000000
+12:24:09.272  nop           1  [   ]   dwc3-generic-wrapper  |   |-- usb@23400000
+12:24:09.272  usb           0  [   ]   dwc3-generic-host     |   |   `-- usb@23400000
+12:24:09.273  syscon        0  [   ]   rockchip_rk3576_sysc  |   |-- syscon@2600a000
+12:24:09.273  syscon        1  [   ]   syscon                |   |-- syscon@2600c000
+12:24:09.274  syscon        2  [   ]   syscon                |   |-- syscon@2600e000
+12:24:09.274  syscon        3  [   ]   syscon                |   |-- syscon@26010000
+12:24:09.275  syscon        4  [   ]   syscon                |   |-- syscon@26016000
+12:24:09.276  syscon        5  [   ]   syscon                |   |-- syscon@26018000
+12:24:09.276  syscon        6  [   ]   syscon                |   |-- syscon@2601a000
+12:24:09.277  syscon        7  [   ]   syscon                |   |-- syscon@2601e000
+12:24:09.277  syscon        8  [   ]   syscon                |   |-- syscon@26020000
+12:24:09.278  syscon        9  [   ]   syscon                |   |-- syscon@26024000
+12:24:09.278  syscon       10  [   ]   rockchip_rk3576_sysc  |   |-- syscon@26026000
+12:24:09.279  syscon       11  [   ]   syscon                |   |-- syscon@26028000
+12:24:09.279  syscon       12  [   ]   syscon                |   |-- syscon@2602a000
+12:24:09.280  syscon       13  [   ]   syscon                |   |-- syscon@2602c000
+12:24:09.280  syscon       14  [   ]   syscon                |   |-- syscon@2602e000
+12:24:09.281  nop           2  [   ]   rockchip_usb2phy      |   |   |-- usb2-phy@0
+12:24:09.282  phy           0  [   ]   rockchip_usb2phy_por  |   |   |   |-- otg-port
+12:24:09.282  clk           3  [   ]   rockchip_usb2phy_clo  |   |   |   `-- usb480m_phy0
+12:24:09.283  nop           3  [   ]   rockchip_usb2phy      |   |   `-- usb2-phy@2000
+12:24:09.283  phy           1  [   ]   rockchip_usb2phy_por  |   |       |-- otg-port
+12:24:09.284  clk           4  [   ]   rockchip_usb2phy_clo  |   |       `-- usb480m_phy1
+12:24:09.285  syscon       15  [   ]   syscon                |   |-- syscon@26032000
+12:24:09.285  syscon       16  [   ]   syscon                |   |-- syscon@26034000
+12:24:09.285  syscon       17  [   ]   syscon                |   |-- syscon@26036000
+12:24:09.286  syscon       18  [ + ]   syscon                |   |-- syscon@26038000
+12:24:09.286  syscon       19  [ + ]   syscon                |   |-- syscon@26040000
+12:24:09.287  clk           5  [ + ]   rockchip_rk3576_cru   |   |-- clock-controller@27200000
+12:24:09.288  sysreset      1  [   ]   rockchip_sysreset     |   |   |-- sysreset
+12:24:09.288  reset         0  [ + ]   rockchip_reset        |   |   `-- reset
+12:24:09.289  syscon       20  [   ]   syscon                |   |-- power-management@27380000
+12:24:09.289  syscon       21  [   ]   syscon                |   |-- qos@27f02000
+12:24:09.290  syscon       22  [   ]   syscon                |   |-- qos@27f04000
+12:24:09.291  syscon       23  [   ]   syscon                |   |-- qos@27f04080
+12:24:09.291  syscon       24  [   ]   syscon                |   |-- qos@27f04100
+12:24:09.291  syscon       25  [   ]   syscon                |   |-- qos@27f04180
+12:24:09.292  syscon       26  [   ]   syscon                |   |-- qos@27f04200
+12:24:09.292  syscon       27  [   ]   syscon                |   |-- qos@27f04280
+12:24:09.293  syscon       28  [   ]   syscon                |   |-- qos@27f05000
+12:24:09.293  syscon       29  [   ]   syscon                |   |-- qos@27f06000
+12:24:09.294  syscon       30  [   ]   syscon                |   |-- qos@27f08000
+12:24:09.295  syscon       31  [   ]   syscon                |   |-- qos@27f08080
+12:24:09.295  syscon       32  [   ]   syscon                |   |-- qos@27f08100
+12:24:09.296  syscon       33  [   ]   syscon                |   |-- qos@27f09000
+12:24:09.296  syscon       34  [   ]   syscon                |   |-- qos@27f09080
+12:24:09.297  syscon       35  [   ]   syscon                |   |-- qos@27f0a000
+12:24:09.297  syscon       36  [   ]   syscon                |   |-- qos@27f0a080
+12:24:09.298  syscon       37  [   ]   syscon                |   |-- qos@27f0c000
+12:24:09.298  syscon       38  [   ]   syscon                |   |-- qos@27f0d000
+12:24:09.299  syscon       39  [   ]   syscon                |   |-- qos@27f0e000
+12:24:09.299  syscon       40  [   ]   syscon                |   |-- qos@27f0e080
+12:24:09.300  syscon       41  [   ]   syscon                |   |-- qos@27f0f000
+12:24:09.300  syscon       42  [   ]   syscon                |   |-- qos@27f10000
+12:24:09.301  syscon       43  [   ]   syscon                |   |-- qos@27f10080
+12:24:09.301  syscon       44  [   ]   syscon                |   |-- qos@27f10100
+12:24:09.302  syscon       45  [   ]   syscon                |   |-- qos@27f10180
+12:24:09.303  syscon       46  [   ]   syscon                |   |-- qos@27f10200
+12:24:09.303  syscon       47  [   ]   syscon                |   |-- qos@27f11000
+12:24:09.304  syscon       48  [   ]   syscon                |   |-- qos@27f12800
+12:24:09.304  syscon       49  [   ]   syscon                |   |-- qos@27f12880
+12:24:09.304  syscon       50  [   ]   syscon                |   |-- qos@27f13000
+12:24:09.305  syscon       51  [   ]   syscon                |   |-- qos@27f13080
+12:24:09.305  syscon       52  [   ]   syscon                |   |-- qos@27f13100
+12:24:09.306  syscon       53  [   ]   syscon                |   |-- qos@27f13180
+12:24:09.307  syscon       54  [   ]   syscon                |   |-- qos@27f13200
+12:24:09.307  syscon       55  [   ]   syscon                |   |-- qos@27f20000
+12:24:09.308  syscon       56  [   ]   syscon                |   |-- qos@27f21000
+12:24:09.308  syscon       57  [   ]   syscon                |   |-- qos@27f22080
+12:24:09.309  syscon       58  [   ]   syscon                |   |-- qos@27f22100
+12:24:09.309  ethernet      0  [ + ]   eth_eqos              |   |-- ethernet@2a220000
+12:24:09.310  eth_phy_ge    0  [ + ]   eth_phy_generic_drv   |   |   |-- ethernet-phy@1
+12:24:09.311  bootdev       0  [   ]   eth_bootdev           |   |   `-- ethernet@2a220000.bootdev
+12:24:09.311  ethernet      1  [ + ]   eth_eqos              |   |-- ethernet@2a230000
+12:24:09.312  eth_phy_ge    1  [ + ]   eth_phy_generic_drv   |   |   |-- ethernet-phy@0
+12:24:09.313  bootdev       1  [   ]   eth_bootdev           |   |   `-- ethernet@2a230000.bootdev
+12:24:09.313  mmc           0  [ + ]   rockchip_rk3288_dw_m  |   |-- mmc@2a310000
+12:24:09.313  blk           0  [   ]   mmc_blk               |   |   |-- mmc@2a310000.blk
+12:24:09.314  bootdev       2  [   ]   mmc_bootdev           |   |   `-- mmc@2a310000.bootdev
+12:24:09.315  spi           5  [ + ]   rockchip_sfc          |   |-- spi@2a340000
+12:24:09.315  spi_flash     0  [ + ]   jedec_spi_nor         |   |   `-- flash@0
+12:24:09.316  rng           0  [   ]   rockchip-rng          |   |-- rng@2a410000
+12:24:09.316  misc          0  [ + ]   rockchip_otp          |   |-- otp@2a580000
+12:24:09.317  i2c           1  [ + ]   rockchip_rk3066_i2c   |   |-- i2c@2ac40000
+12:24:09.317  pmic          0  [ + ]   rockchip_rk805        |   |   `-- pmic@23
+12:24:09.317  sysreset      2  [   ]   rk8xx_sysreset        |   |       |-- rk8xx_sysreset
+12:24:09.318  regulator     0  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg1
+12:24:09.319  regulator     1  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg2
+12:24:09.319  regulator     2  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg3
+12:24:09.320  regulator     3  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg4
+12:24:09.321  regulator     4  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg5
+12:24:09.321  regulator     5  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg6
+12:24:09.322  regulator     6  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg7
+12:24:09.322  regulator     7  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg8
+12:24:09.323  regulator     8  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg9
+12:24:09.324  regulator     9  [ + ]   rk8xx_buck            |   |       |-- dcdc-reg10
+12:24:09.324  regulator    10  [ + ]   rk8xx_pldo            |   |       |-- pldo-reg1
+12:24:09.325  regulator    11  [ + ]   rk8xx_pldo            |   |       |-- pldo-reg2
+12:24:09.325  regulator    12  [ + ]   rk8xx_pldo            |   |       |-- pldo-reg3
+12:24:09.326  regulator    13  [ + ]   rk8xx_pldo            |   |       |-- pldo-reg4
+12:24:09.326  regulator    14  [ + ]   rk8xx_pldo            |   |       |-- pldo-reg5
+12:24:09.327  regulator    15  [ + ]   rk8xx_pldo            |   |       |-- pldo-reg6
+12:24:09.327  regulator    16  [ + ]   rk8xx_nldo            |   |       |-- nldo-reg1
+12:24:09.328  regulator    17  [ + ]   rk8xx_nldo            |   |       |-- nldo-reg2
+12:24:09.329  regulator    18  [ + ]   rk8xx_nldo            |   |       |-- nldo-reg3
+12:24:09.329  regulator    19  [ + ]   rk8xx_nldo            |   |       |-- nldo-reg4
+12:24:09.330  regulator    20  [ + ]   rk8xx_nldo            |   |       `-- nldo-reg5
+12:24:09.330  i2c           3  [   ]   rockchip_rk3066_i2c   |   |-- i2c@2ac60000
+12:24:09.331  i2c           4  [ + ]   rockchip_rk3066_i2c   |   |-- i2c@2ac70000
+12:24:09.331  gpio          5  [ + ]   pca953x               |   |   |-- gpio@21
+12:24:09.332  tcpm          0  [   ]   fusb302               |   |   `-- typec-portc@22
+12:24:09.332  serial        0  [ + ]   ns16550_serial        |   |-- serial@2ad40000
+12:24:09.333  adc           0  [   ]   rockchip_saradc       |   |-- adc@2ae00000
+12:24:09.333  phy           2  [   ]   naneng-combphy        |   |-- phy@2b050000
+12:24:09.334  phy           3  [   ]   naneng-combphy        |   |-- phy@2b060000
+12:24:09.334  phy           4  [   ]   rockchip_udphy        |   `-- phy@2b010000
+12:24:09.335  nop           4  [ + ]   gpio_led_wrap         |-- leds
+12:24:09.335  led           0  [ + ]   gpio_led              |   |-- led-red
+12:24:09.336  led           1  [ + ]   gpio_led              |   |-- led-green
+12:24:09.337  led           2  [ + ]   gpio_led              |   `-- led-blue
+12:24:09.337  regulator    21  [ + ]   regulator_fixed       |-- regulator-vcc12v-dcin
+12:24:09.337  regulator    22  [   ]   regulator_fixed       |-- regulator-vcc3v3-pcie
+12:24:09.338  regulator    23  [ + ]   regulator_fixed       |-- regulator-vcc3v3-sd-s0
+12:24:09.338  regulator    24  [ + ]   regulator_fixed       |-- regulator-vcc5v0-device-s0
+12:24:09.339  regulator    25  [   ]   regulator_fixed       |-- regulator-vcc5v0-host
+12:24:09.340  regulator    26  [   ]   regulator_fixed       |-- regulator-vcc5v0-otg
+12:24:09.340  regulator    27  [ + ]   regulator_fixed       |-- regulator-vcc5v0-sys-s5
+12:24:09.341  regulator    28  [   ]   regulator_fixed       |-- regulator-vcc5v0-usb30-host
+12:24:09.342  regulator    29  [ + ]   regulator_fixed       |-- regulator-vcc-1v1-nldo-s3
+12:24:09.342  regulator    30  [ + ]   regulator_fixed       |-- regulator-vcc-2v0-pldo-s3
+12:24:09.343  regulator    31  [ + ]   regulator_fixed       |-- regulator-vcc-3v3-s0
+12:24:09.343  regulator    32  [ + ]   regulator_fixed       |-- regulator-vsys-3v3-exp
+12:24:09.344  ram           0  [   ]   rockchip_rk3576_dmc   |-- dmc
+12:24:09.344  bootstd       0  [   ]   bootstd_drv           |-- bootstd
+12:24:09.344  bootmeth      0  [   ]   bootmeth_extlinux     |   |-- extlinux
+12:24:09.345  bootmeth      1  [   ]   bootmeth_script       |   |-- script
+12:24:09.345  bootmeth      2  [   ]   bootmeth_efi_mgr      |   |-- efi_mgr
+12:24:09.346  bootmeth      3  [   ]   bootmeth_efi          |   |-- efi
+12:24:09.347  bootmeth      4  [   ]   bootmeth_pxe          |   |-- pxe
+12:24:09.347  bootmeth      5  [   ]   vbe_simple            |   `-- vbe_simple
+12:24:09.348  efi           0  [   ]   EFI block driver      `-- efi
+12:24:09.348 => md.l 0x26024040 1
+12:24:15.909 26024040: 5242c300                             ..BR
+12:24:15.909 => mw.l 0x26024040 0xef08a53c; md.l 0x26024040 1; reset
+12:24:31.688 26024040: ef08a53c                             <...
+12:24:31.688 resetting ...

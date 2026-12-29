@@ -104,7 +104,9 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 - Width `0xffff`: the global reset (first or second) ends up like a power-on reset: marker lost, reset status 0, NULs on the UART, ~0.3 s longer.
 - Width 0 or 1: plain warm reset, marker kept, status bit 0 (first global reset).
 - So the length matters, not just non-zero. Only 0, 1 and `0xffff` tested; threshold unknown.
-- Inference, not proven: the reset output pulse makes something outside the SoC (PMIC?) reset it. May depend on the board.
+- Likely mechanism, not proven: TF-A `system_reset_init()` enables the first/tsadc/wdt reset output and muxes `tsadc_shut_m0`; the pulse
+  goes out on that pin and comes back as NPOR. TF-A's RK3576 code says so for its os_reg0 ("will be reset by NPOR. So disable
+  tsadc_shut_m0") and turns the output off for a BootROM request; the RK3588 `rockchip_soc_soft_reset()` doesn't. May depend on the board.
 - `0xfd588084` is not 0 after power-on: near-random, a few bits differ per boot. Nothing writes it (A2, A4), so it's a valid marker.
 - `reset -w` is no way around clearing the width.
 - v2: the comment in patch 1/6 is wrong, the reset doesn't "clear the boot mode register", it becomes a full reset.
@@ -122,6 +124,14 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 - B5: the x13s saw no USB device while `ums` ran with the hub port off (MaskROM did show up that way in B3). Not investigated.
 - Different from RK3588: here it's a warm reset in both cases (marker kept, same timing).
 - Trap: the OTG port back-powers the board. Switch the hub port off (USB data still works) and check that the old marker is gone after a power cut.
+
+## C. reComputer RK3576 Dev Kit (vendor BL31): no change needed (2026-12-29)
+
+- U-Boot v2026.07 (`P2e46`, without U8), vendor BL31 v1.24, DDR blob v1.12. `psci-sysreset` is bound first, so `reset` goes through BL31.
+- `mw.l 0x26024040 0xef08a53c; reset` → **MaskROM** (`2207:350e`).
+- Log: [`rk3576/recomputer-uart-log-download-flag-20261229.txt`](rk3576/recomputer-uart-log-download-flag-20261229.txt)
+- Mainline TF-A has code for it too (`rockchip_soc_soft_reset_check_rstout()`), not tested. All upstream RK3576 defconfigs enable `SYSRESET_PSCI`.
+- Not tested: the CRU reset (`rockchip_sysreset`) on RK3576.
 
 ## Reading them
 
