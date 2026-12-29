@@ -27,8 +27,8 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
     the flag works. Hook needed. Mainline TF-A doesn't set the bit.
   - RK3576 (reComputer, vendor BL31 v1.24): works as is through PSCI reset. No hook.
   - The old wording "TF-A sets SOC_CON1, which clears the register" was wrong for RK3588 and named the wrong firmware for RK3568.
-- Reply to Massimo: not on lore as of 2026-12-29. Drafts: [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt) (first,
-  before the tests), [`rockchip-download-key-results-massimo.txt`](rockchip-download-key-results-massimo.txt) (results).
+- Reply to Massimo: not on lore as of 2026-12-29. One draft, answers + test results:
+  [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
 - Open: RK3568, why OS_REG0 is lost and OS_REG11 isn't; RK3588, the tsadc_shut/NPOR path isn't proven; Edge 2 `ums` wasn't seen by the
   x13s with the hub port's power off; none of the hooks tested together with `SYSRESET_PSCI`.
 - Bench: all three boards on the x13s (UART + OTG). UART port by path: RK3568 `1.4.1`, RK3588 `1.4.2`, RK3576 `1.4.3`. Timestamped logs:
