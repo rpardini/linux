@@ -335,3 +335,17 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - x13s: `build_armbian rpardini-generic uboot BOARD=... BRANCH=edge EXT=rkusbboot ARTIFACT_IGNORE_CACHE=yes` (pulls `extensions` itself with the user's
   SSH agent; it goes on with the old tree if the pull fails). rkusbboot takes the first MaskROM device: only one board at a time.
 
+## reComputer RK3576 RAMBOOT on v2027.01-rc5, 2026-12-29 (`P9024`, vendor BL31 v1.24, hub switch off)
+
+- [x] Boots to the prompt, 8 GiB, env loaded from SPI NOR. (`pca953x gpio@21: Error reading output register` twice, same as on v2026.07.)
+- [x] Recovery key (ADC, `button-recovery`): `released`, and `pressed` when held. So the saradc works with its vref from the RK806.
+- [x] `rbrom` -> `2207:350e`, through PSCI, without a SoC hook.
+- [x] Key held -> `rockusb 0 mmc 0`, seen by the host. `rkdeveloptool ld` calls it "Maskrom" even so; iProduct "USB download gadget" tells them
+  apart. Probably because the gadget has bcdUSB 2.00 and rkdeveloptool looks at its low bit (from memory, not checked).
+- [x] `rkdeveloptool rd 3` from there -> real MaskROM (bcdDevice 1.00, no strings); the tool says "Reset Device OK". The UART shows one
+  `dwc3-generic-peripheral ...: request ... was not queued to ep1in-bulk` before the reset; cause not looked into, no visible effect.
+- [ ] Reading/writing the microSD over rockusb.
+- [ ] New DT: Ethernet, NVMe, microSD, USB host in U-Boot, then boot Linux.
+- Not flashed; SPI still has v2026.07.
+- U8 cover: add the reComputer results (rbrom, key, rd 3) before v2 goes out.
+
