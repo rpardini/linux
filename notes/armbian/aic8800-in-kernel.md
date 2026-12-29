@@ -43,9 +43,7 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 - Tested on the reComputer RK3576, vendor-next 6.12.81, two boots: attach and scan OK; the log shows the unblock waiting for the Wi-Fi driver's upload. The fix is installed on the board.
 - Not tested: a late card. A normal boot can't show the race there: the attach runs 15 to 45 s after the upload.
 - Sophgo: not touched (user). Its comment in `sophgo-sg200x-aic8800.sh` still says btlpm only adds an rfkill.
-- The reply to iav is a draft (user posts it, once the commit is in the PR):
-
-(draft text removed)
+- Replied to iav, 2026-12-29: <https://github.com/armbian/build/pull/12160#discussion_r5084931273>
 
 ## TODO: SDIO driver panics if the card goes away with a command queued (2026-12-29)
 
