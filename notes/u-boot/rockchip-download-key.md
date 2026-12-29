@@ -389,3 +389,10 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - Nothing pending (eg. the first reply): dwc3's `dwc3_gadget_ep_dequeue()` doesn't find it in its lists and logs that error. The reply is then queued normally.
 - In f_rockusb since bf2b72bef14 (2017), copied from f_fastboot (bc9071c9f31, 2015). The series doesn't touch it; we only see it because `rd` is the first command we send.
 - Expected with other commands, too, and without patch 7 (not tested). A fix would be a separate usb: gadget patch, not part of this series.
+
+### v2 ready to send (2026-12-29)
+
+- SoB on all 8 patches, cover has the RK3588/RK3576/RK3568 results, `b4 prep --check` OK (known warnings only), merges cleanly with upstream main af98660d596, no new replies.
+- `b4 prep --auto-to-cc` added Marek Vasut, but as a second To/Cc block below the changelog (shown in the mail body): merged by hand into the first block.
+- The reply to Massimo is on the list: https://lore.kernel.org/r/ee40ad9b-885b-4b61-9d1e-fbcd57477340@pardini.net
+- After the send: update the Armbian commits/patches with the v2 lore link.
