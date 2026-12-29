@@ -33,7 +33,13 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
   results, short code comments in 1 and 3-5, cover + changelog updated, Massimo in Cc. Register values unchanged (checked in the disassembly).
   Builds with `-Werror`: generic-rk3588 + rock-pi-4-rk3399 at every commit, generic-rk3568 at 1 and 6, ADC/button/hang/ums all on.
   Not run on a board. Backup: `backup/b4-rockchip-download-key-pre-v2-rework-20261229`.
-  Left: user review, then the same changes in UA5, UA4 (R35) and the Armbian patch files, board test.
+  Synced 2026-12-29 to UA5, UA4 (R35) and both Armbian patch files (committed on `extensions`, both `uboot` debs build).
+  Backups: `backup/v2027.01-rockchip-download-key-pre-dnl-v2-20261229`, `backup/v2027.01-rk3538-meko-r35-pre-dnl-v2-20261229`.
+  Left: board tests (R58X-Pro, R35), user review of the U8 commit messages.
+- Planned: bump `mixtile-edge2` (v2026.10, eMMC) and `recomputer-rk3576-devkit` edge (v2026.07, SPI) to v2027.01-rc5 + this series. Trial builds
+  OK. Recovery keys: Edge 2 `gpio-keys/key-recovery` (GPIO0_D6, already in its DT); reComputer `adc-keys-1/button-recovery`, only in the merged
+  mainline DT, which needs its `&pd_gpu` node dropped for v2027.01's rk3576.dtsi (no such label).
+- Don't start two Armbian `compile.sh` at once: they race for the host's dpkg lock.
 - Open: RK3568, why OS_REG0 is lost and OS_REG11 isn't; RK3588, the tsadc_shut/NPOR path isn't proven; Edge 2 `ums` wasn't seen by the
   x13s with the hub port's power off; none of the hooks tested together with `SYSRESET_PSCI`.
 - Bench: all three boards on the x13s (UART + OTG). UART port by path: RK3568 `1.4.1`, RK3588 `1.4.2`, RK3576 `1.4.3`. Timestamped logs:
