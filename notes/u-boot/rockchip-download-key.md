@@ -36,9 +36,11 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
   Synced 2026-12-29 to UA5, UA4 (R35) and both Armbian patch files (committed on `extensions`, both `uboot` debs build).
   Backups: `backup/v2027.01-rockchip-download-key-pre-dnl-v2-20261229`, `backup/v2027.01-rk3538-meko-r35-pre-dnl-v2-20261229`.
   Left: board tests (R58X-Pro, R35), user review of the U8 commit messages.
-- Planned: bump `mixtile-edge2` (v2026.10, eMMC) and `recomputer-rk3576-devkit` edge (v2026.07, SPI) to v2027.01-rc5 + this series. Trial builds
-  OK. Recovery keys: Edge 2 `gpio-keys/key-recovery` (GPIO0_D6, already in its DT); reComputer `adc-keys-1/button-recovery`, only in the merged
-  mainline DT, which needs its `&pd_gpu` node dropped for v2027.01's rk3576.dtsi (no such label).
+- **Bumped 2026-12-29** on `extensions` (user: patch copy per board, MaskROM action, merged mainline DT for the reComputer): `mixtile-edge2` and
+  `recomputer-rk3576-devkit` edge to v2027.01-rc5 + this series. Both build; **not board-tested**. Edge 2 key: `gpio-keys/key-recovery`
+  (GPIO0_D6); reComputer: `adc-keys-1/button-recovery`, DT without `&pd_gpu` (no label in v2027.01's rk3576.dtsi).
+  Next: RAMBOOT all from the x13s (`EXT=rkusbboot`, `/opt/build_armbian/extensions` there needs the new commits), then flash (Edge 2 eMMC,
+  reComputer SPI) only with the user's OK, with a backup first.
 - Don't start two Armbian `compile.sh` at once: they race for the host's dpkg lock.
 - Open: RK3568, why OS_REG0 is lost and OS_REG11 isn't; RK3588, the tsadc_shut/NPOR path isn't proven; Edge 2 `ums` wasn't seen by the
   x13s with the hub port's power off; none of the hooks tested together with `SYSRESET_PSCI`.
