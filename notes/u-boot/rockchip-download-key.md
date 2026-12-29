@@ -325,6 +325,11 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 ## Edge 2 RAMBOOT on v2027.01-rc5, 2026-12-29 (`P9024`, `EXT=rkusbboot`, hub switch off)
 
 - [x] Boots to the prompt, vendor BL31 v1.44. The default env is expected on RAMBOOT (SPL reports the SD as boot device, as on the R35).
+  Confirmed 2026-12-29: `/chosen/u-boot,spl-boot-device = "/mmc@fe2b0000"` (SD, no card), hence `Card did not respond` + default env.
+- [x] `Pa994` from RAM: `rockusb 0 mmc 0` + `rkdeveloptool rd 3` -> MaskROM (first time on RK3568); Linux 7.4-rc5 boots from eMMC.
+- **Flashed to eMMC 2026-12-29** (`Pa994-Hd4dd`, from its own Linux, read back identical, GPT and env unchanged).
+  Backup of the first 16 MiB: `runs/backups/mixtile-edge2-emmc-first16MiB-20261229.img`.
+  - [ ] cold boot from eMMC: env loads, Linux boots; then `rbrom`, `ums`
 - [x] `ums 0 mmc 0` without the manual override: 29.1 GB disk on the host. After Ctrl+C `0xfdca0008` = 0, so the override is dropped.
 - [x] `rbrom` -> `2207:350a`. First run of the RK3568 `rockchip_dnl_flag_retain_on_reset()` hook on a board.
 - [x] Recovery key reads `released`.
@@ -374,5 +379,5 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - Same `request ... was not queued to ep1in-bulk` line on `rd 3` as on the reComputer, so not RK3576-specific; harmless here, cause not looked into.
 - **Flashed to eMMC 2026-12-29** from Linux on NVMe (`P8d98-H1e62`, read back identical, GPT and env unchanged).
   Backup of the first 16 MiB: `runs/backups/r58x-pro-emmc-first16MiB-20261229.img`.
-  - [x] from eMMC (warm reboot): starts, env OK, `rbrom` -> MaskROM. Key and `rd 3` were tested from RAM; not repeated from eMMC.
+  - [x] from eMMC: starts, env OK, `rbrom` -> MaskROM, power cycle -> Linux from NVMe. Key and `rd 3` were tested from RAM; not repeated from eMMC.
 - R35 not tested with the updated series: board away (user, 2026-12-29).
