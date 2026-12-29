@@ -8,6 +8,15 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
 
 ## Resume here (2026-12-29)
 
+- **State, end of 2026-12-29:** v2 (RFC, 8 patches, SoB on all) is ready, the user sends it (`b4 send` in the worktree). Cover wording is final,
+  incl. the R35 paragraph (user). Tested on R58X-Pro, reComputer RK3576 and Edge 2, all three flashed with v2027.01-rc5 + the series.
+  R35: board away, not run with v2.
+- Armbian: one commit per board on `extensions` (R58X-Pro, R35, Edge 2, reComputer); the user cuts **one PR per board with prtool**.
+  Each one applies on its own to armbian/build main (checked 2026-12-29, 97f46866ed).
+- Next: v2 sent -> check lore, v2 link into the Armbian commits/PRs (they say "not sent yet"); replies; R35 when it's back;
+  dt-schema PR for the `/options/u-boot` properties; maybe send `gpio: pca953x: Enable the vcc-supply` (reComputer USB) upstream (ask the user).
+- Older entries below.
+
 - U8 `b4/rockchip-download-key` rebased onto uboot-upstream/next 76e22b74997 (v2027.01-rc5+): 6 patches + cover, range-diff
   identical, generic-rk3588 + generic-rk3568 build. Prefix RFC, SoB on all 6. **v1 (RFC) SENT 2026-12-26:** <https://lore.kernel.org/r/20261226-rockchip-download-key-v1-0-8820397a9455@pardini.net>;
   b4 bumped the branch to v2.
@@ -395,4 +404,4 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - SoB on all 8 patches, cover has the RK3588/RK3576/RK3568 results, `b4 prep --check` OK (known warnings only), merges cleanly with upstream main af98660d596, no new replies.
 - `b4 prep --auto-to-cc` added Marek Vasut, but as a second To/Cc block below the changelog (shown in the mail body): merged by hand into the first block.
 - The reply to Massimo is on the list: https://lore.kernel.org/r/ee40ad9b-885b-4b61-9d1e-fbcd57477340@pardini.net
-- After the send: update the Armbian commits/patches with the v2 lore link.
+- After the send: update the Armbian commits/PRs with the v2 lore link.
