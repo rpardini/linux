@@ -342,8 +342,11 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - [x] `rbrom` -> `2207:350e`, through PSCI, without a SoC hook.
 - [x] Key held -> `rockusb 0 mmc 0`, seen by the host. `rkdeveloptool ld` calls it "Maskrom" even so; iProduct "USB download gadget" tells them
   apart. Probably because the gadget has bcdUSB 2.00 and rkdeveloptool looks at its low bit (from memory, not checked).
-- [x] `rkdeveloptool rd 3` from there -> real MaskROM (bcdDevice 1.00, no strings); the tool says "Reset Device OK". The UART shows one
+- [ ] `rkdeveloptool rd 3` from there -> MaskROM enumerates, **but the next rkusbboot did nothing** (see below) (bcdDevice 1.00, no strings); the tool says "Reset Device OK". The UART shows one
   `dwc3-generic-peripheral ...: request ... was not queued to ep1in-bulk` before the reset; cause not looked into, no visible effect.
+  - rkusbboot sent usb471 and usb472 ("Done." twice), but no UART output at all, not even from the DDR blob, and the device stayed enumerated.
+    After `rbrom` the same command booted fine. Cause unknown: `rd 3` itself (reset with the dwc3 gadget active), or Claude's `lsusb -v` on the
+    MaskROM device in between, or a one-off. To do: repeat `rd 3` + rkusbboot without `lsusb -v`.
 - [ ] Reading/writing the microSD over rockusb.
 - [ ] New DT: Ethernet, NVMe, microSD, USB host in U-Boot, then boot Linux.
 - Not flashed; SPI still has v2026.07.
