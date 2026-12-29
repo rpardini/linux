@@ -78,6 +78,9 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 - [x] **B4**, real flag without clearing the bit, always run it:
   `mw.l 0xfdc20200 0xef08a53c; reset`
   Expect a normal boot if B1 lost the marker, MaskROM if it survived.
+- [x] **B5**, U-Boot's own `BOOT_UMS` value, bit cleared:
+  `mw.l 0xfdc20104 0x00040000; mw.l 0xfdc20200 0x5242c30c; reset`. `ums` starts by itself if the register survived.
+- [x] **B6**, same value, bit left alone: `mw.l 0xfdc20200 0x5242c30c; reset`
 
 ## Results
 
@@ -91,6 +94,8 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 | B2 | `00000000` | survived | `00000001` | |
 | B3 | `00000000` | n/a | n/a | MaskROM (`2207:350a`) |
 | B4 | `00000004` | n/a | n/a | normal boot, no MaskROM |
+| B5 | `00000000` | n/a | n/a | `ums` started: boot mode register kept |
+| B6 | `00000004` | n/a | n/a | normal boot: boot mode register lost |
 
 ### RK3588 conclusions (2026-12-29, R58X-Pro)
 
@@ -108,11 +113,13 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 
 - Setup: Armbian U-Boot v2026.10 (`Pf870`, without U8) from the eMMC, vendor BL31 v1.44, DDR blob v1.21. `reset` = `rockchip_sysreset`
   (`rk8xx_sysreset` is bound too, power off only).
-- Log: [`rk3568/edge2-uart-logs-reset-tests-b1-b4-20261229.txt`](rk3568/edge2-uart-logs-reset-tests-b1-b4-20261229.txt)
+- Log: [`rk3568/edge2-uart-logs-reset-tests-b1-b6-20261229.txt`](rk3568/edge2-uart-logs-reset-tests-b1-b6-20261229.txt)
 - The vendor BL31 sets the reset hold bit. The download flag works only with the bit cleared (B3 vs B4): **the RK3568 hook is needed, keep it**.
 - OS_REG11 (marker) survives either way, so it says nothing about the boot mode register (OS_REG0).
 - Reset status is 0 with the bit set, 1 with it cleared.
-- Why the flag is lost is open: OS_REG0 cleared by the reset, or kept but ignored by the first boot stage (reset status 0 looks like a cold boot).
+- With the bit set, OS_REG0 is lost before U-Boot reads it (B5 vs B6), not kept and ignored. Most likely the reset clears it; an early
+  blob clearing it when the reset status is 0 isn't excluded.
+- B5: the x13s saw no USB device while `ums` ran with the hub port off (MaskROM did show up that way in B3). Not investigated.
 - Different from RK3588: here it's a warm reset in both cases (marker kept, same timing).
 - Trap: the OTG port back-powers the board. Switch the hub port off (USB data still works) and check that the old marker is gone after a power cut.
 
