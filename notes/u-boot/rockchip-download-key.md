@@ -27,8 +27,8 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
     the flag works. Hook needed. Mainline TF-A doesn't set the bit.
   - RK3576 (reComputer, vendor BL31 v1.24): works as is through PSCI reset. No hook.
   - The old wording "TF-A sets SOC_CON1, which clears the register" was wrong for RK3588 and named the wrong firmware for RK3568.
-- Reply to Massimo: not on lore as of 2026-12-29. One draft, answers + test results:
-  [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
+- Reply to Massimo **sent by the user 2026-12-29** (<https://lore.kernel.org/r/ee40ad9b-885b-4b61-9d1e-fbcd57477340@pardini.net>), held by the U-Boot
+  list for moderation (post by non-member). Don't resend. Text: [`rockchip-download-key-reply-massimo.txt`](rockchip-download-key-reply-massimo.txt).
 - **v2 prepared 2026-12-29** (local, not reviewed by the user yet, not sent): 1/6 reworked as Massimo asked, detailed commit message with the test
   results, short code comments in 1 and 3-5, cover + changelog updated, Massimo in Cc. Register values unchanged (checked in the disassembly).
   Builds with `-Werror`: generic-rk3588 + rock-pi-4-rk3399 at every commit, generic-rk3568 at 1 and 6, ADC/button/hang/ums all on.
