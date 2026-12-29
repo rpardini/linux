@@ -329,7 +329,8 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
 - [x] `Pa994` from RAM: `rockusb 0 mmc 0` + `rkdeveloptool rd 3` -> MaskROM (first time on RK3568); Linux 7.4-rc5 boots from eMMC.
 - **Flashed to eMMC 2026-12-29** (`Pa994-Hd4dd`, from its own Linux, read back identical, GPT and env unchanged).
   Backup of the first 16 MiB: `runs/backups/mixtile-edge2-emmc-first16MiB-20261229.img`.
-  - [ ] cold boot from eMMC: env loads, Linux boots; then `rbrom`, `ums`
+  - [x] from eMMC (reboot, no cold boot done): env OK, `ums 0 mmc 0` seen by the x13s (hub off), `rbrom` -> MaskROM, power cycle -> Linux.
+  - The saved env boots the NVMe install; from RAM (default env) it boots the eMMC one. Not a regression.
 - [x] `ums 0 mmc 0` without the manual override: 29.1 GB disk on the host. After Ctrl+C `0xfdca0008` = 0, so the override is dropped.
 - [x] `rbrom` -> `2207:350a`. First run of the RK3568 `rockchip_dnl_flag_retain_on_reset()` hook on a board.
 - [x] Recovery key reads `released`.
