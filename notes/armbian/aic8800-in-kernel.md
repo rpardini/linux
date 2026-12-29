@@ -15,6 +15,7 @@ The DKMS extensions (`radxa-aic8800`, `brostrend-aic8800-dkms`) are deleted.
 - Kernel dir and symbols are `aic8800_sdk` / `AIC8800_SDK_*`, so they don't clash with upstream or the Orange Pi / sunxi vendor copies.
 - `AIC8800_SDK_SDIO` turns itself off when upstream's `AIC8800_WLAN_SUPPORT` or `BT_AIC` is on. `!FOO` is not enough for that in Kconfig (`!m` = `m`).
 - SDIO Bluetooth is on a UART: extension `aic8800-bluetooth` with `AIC8800_BT_UART`. USB Bluetooth needs nothing.
+- `aic8800_btlpm_sdio` is needed for the ordering (iav's review, see below): unblocking its rfkill uploads the firmware or waits for the upload.
 
 ## Upstream (2026-12)
 
@@ -34,6 +35,29 @@ modinfo -n aic8800_fdrv_sdio         # must be under kernel/drivers/net/wireless
 
 - kickpik2b images have an `aic_fw_path` option in `aic8800-wireless.conf`: remove that file.
 - Kernel headers are no longer forced into images for this.
+
+## Review of armbian/build#12160: attach before the firmware upload (2026-12-29)
+
+- iav: <https://github.com/armbian/build/pull/12160#discussion_r5081338150>. Correct: without btlpm, `aic-bluetooth` only waited for the SDIO device, so `hciattach` could run during the upload.
+- Fix, a separate commit on `extensions` ("extensions: aic8800-bluetooth: wait for the firmware before the attach"): load btlpm again, and move `rfkill unblock all` from `ExecStartPre` into `aic-bluetooth`, after the card is found. With a late card the driver gives up after 2 s and the rfkill callback still returns 0.
+- Tested on the reComputer RK3576, vendor-next 6.12.81, two boots: attach and scan OK; the log shows the unblock waiting for the Wi-Fi driver's upload. The fix is installed on the board.
+- Not tested: a late card. A normal boot can't show the race there: the attach runs 15 to 45 s after the upload.
+- Sophgo: not touched (user). Its comment in `sophgo-sg200x-aic8800.sh` still says btlpm only adds an rfkill.
+- The reply to iav is a draft (user posts it, once the commit is in the PR):
+
+(draft text removed)
+
+## TODO: SDIO driver panics if the card goes away with a command queued (2026-12-29)
+
+Not now (user). Vendor code, not caused by the Bluetooth fix. Trace: `/opt/linuxdev/dumps/aic8800/panic-1.txt` (not in git).
+
+- Trigger: `ip link set wlan0 down`, then at once unbind `2a320000.mmc` from `dwmmc_rockchip` (vendor-next 6.12.81). Normal boots don't do this.
+- Oops in `cmd_mgr_task_process+0x174`, address `dead000000000108`: a second `list_del()` of the same command.
+- Cause, `sdio/aic8800_fdrv/rwnx_cmds.c`: at teardown `cmd_mgr_drain()` removes the queued commands and completes them; the worker takes that for a reply and removes its command again. `cmd_mgr_queue()` has the same pattern.
+- Fix to port by hand: the USB driver's "aic8800: fix-usb-timed-out-cmd-retire" (<https://github.com/radxa-pkg/aic8800/pull/131>), and its follow-ups where they apply (`fix-usb-rejected-cmd-free`, `fix-usb-wake-lock-owner`, `fix-usb-dropped-scan-start`, `fix-usb-cmd-worker-stop`). Wake lock and timeout code differ on SDIO.
+- Suspected second bug, from reading the code only: `rmmod aic8800_fdrv_sdio` after an unbind. `aicwf_sdio_remove()` frees `sdiodev`, `aicwf_sdio_exit()` still uses `g_rwnx_plat->sdiodev`.
+- The fix would go into armbian/drivers#5 (or a follow-up PR); the pin in `drivers_network.sh` moves with it.
+- Test: repeat the trigger with the UART watched, `sync` first (the panic left freshly written files at 0 bytes). No `rmmod` after the unbind until the second bug is fixed. Copy `/var/lib/systemd/pstore/console-ramoops-0` before the next reboot, which overwrites it.
 
 ## Open
 
