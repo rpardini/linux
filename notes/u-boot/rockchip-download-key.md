@@ -358,6 +358,7 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
   - Fix in Armbian (**board-tested OK 2026-12-29**, `Pa994`, RAMBOOT: no expander errors, both hubs, dongle, USB 3 stick at 5 Gb/s; core
     init about 0.4 s faster without the I2C timeouts): `gpio-pca953x-enable-vcc-supply.patch`, 5 ms startup delay, GPIO_HOG=y. The driver patch is generic, a candidate for upstream (ask the user).
 - **Flashed to SPI 2026-12-29** from Linux (`flashcp -p`, `Pa994-Haa3a`, no backup, user's choice); read back identical, env at 0xc00000 unchanged.
-  Next: cold boot from SPI, then the Recovery key and `rbrom` from there.
+  - [x] Cold boot from SPI: `Pa994-Haa3a`, env OK, no expander errors, key `released`, Linux from NVMe, both Ethernet links up.
+  - [ ] From SPI: Recovery key held at power-on -> rockusb, `rd 3` -> MaskROM (only tested from RAM so far).
 - U8 cover: add the reComputer results (rbrom, key, rd 3) before v2 goes out.
 
