@@ -300,3 +300,16 @@ the b4 cover text without the tracking block, in sync with the b4 branch as of 2
   work without a card (from the code).
 - Board tests to do: `rbrom` at the prompt (Edge 2, R58X-Pro, R35, reComputer); reComputer Recovery key -> rockusb, `rkdeveloptool ld`, `rd 3`
   -> MaskROM.
+
+## Edge 2: `ums` needs the hub port's power switch on (user, 2026-12-29; cause not proven)
+
+- MaskROM works with the hub switch off; `ums 0 ...` doesn't. The R58X-Pro and the reComputer do `ums` with the switch off.
+- Theory: no VBUS from the hub -> the USB2 PHY reports bvalid = 0 -> dwc3 doesn't connect. U-Boot's `phy-rockchip-inno-usb2.c` neither checks nor
+  overrides it. The USBDP PHY driver's bvalid override (RK3576/RK3588) is `__maybe_unused` and never called, so that isn't the difference.
+- Open: do the other two feed their own VBUS (USB-C + fusb302 + `vcc5v0_otg`; the Edge 2 OTG port, also USB-C, has no such supply in its DT), or
+  do the SoC defaults differ? The user can't measure VBUS.
+- Test, hub switch off, approved by the user (reads on all three, write on the Edge 2):
+  - bvalid status: Edge 2 `md.l 0xfdca00c0 1` bit 9; R58X-Pro `md.l 0xfd5d00c0 1` bit 6; reComputer `md.l 0x2602e080 1` bit 0
+  - Edge 2 override: `mw.l 0xfdca0008 0xc000c000` (vendor 6.1 `bvalid_grf_sel` = { 0x0008, 15, 14, 0, 3 }), then `ums 0 mmc 0`
+- If confirmed, the fix goes in Armbian, Edge 2 only (user); not in U8, not upstream.
+
