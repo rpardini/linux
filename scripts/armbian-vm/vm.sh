@@ -4,7 +4,8 @@
 D=/opt/linuxdev/runs/online-lookups-vm/${1:?}; cd "$D" || exit 1
 if [ ! -w /dev/kvm ]; then [ -z "$KVM_SG" ] || exit 1; export KVM_SG=1; exec sg kvm -c "$0 $1"; fi
 acc=(-M virt,gic-version=3 -accel kvm -cpu host); [ "$ACCEL" = tcg ] && acc=(-M virt -accel tcg,thread=multi -cpu max,pauth-impdef=on)
-exec qemu-system-aarch64 -name "$1" "${acc[@]}" -smp 4 -m 2G \
+gui=(); [ -n "$GUI" ] && gui=(-device virtio-gpu-pci,xres=1280,yres=800 -device virtio-keyboard-pci -device virtio-tablet-pci)
+exec qemu-system-aarch64 -name "$1" "${acc[@]}" "${gui[@]}" -smp 4 -m 2G \
   -bios /usr/share/qemu-efi-aarch64/QEMU_EFI.fd \
   -drive if=virtio,format=raw,file=disk.img -device virtio-rng-pci \
   -netdev user,id=n0 -device virtio-net-pci,netdev=n0,romfile= -object filter-dump,id=f0,netdev=n0,file=net.pcap \
