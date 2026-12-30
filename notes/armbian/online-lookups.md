@@ -25,18 +25,14 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 - PRs: armbian/build#12214 and armbian/external#369. CodeRabbit's 3 findings are fixed: #369 is force-pushed (`1364a23`); for #12214 the last
   two commits on `extensions` are rewritten, and the user force-pushes and re-cuts the PR.
   Backup: `extensions-backup-pre-review-fixes-20261230`.
-- Next: VM test, with KVM (user, 2026-12-30: emulation is too slow; get KVM working).
-  - Nested virtualization is on and `/dev/kvm` works, but guests hang: they boot to udev, then vCPUs stall in `cpu_do_idle`
-    (`rcu_sched detected expedited stalls`), also with 1 vCPU. `kernel-irqchip=off` hangs in the firmware. Emulated, the same image boots.
-    Matches the reported macOS bug. Workaround asked from the `lima-vms` session: `kvm-arm.vgic_v3_group1_trap=1` on this VM's
-    kernel command line, and a reboot. The 7.4 kernel here has the parameter.
-  - After the reboot: `cat /proc/cmdline`; `sudo dmesg | grep -i 'sysreg trapping'`; `stat -c %G /dev/kvm` must say `kvm`
-    (it was `clock` after an apt install, until `systemctl restart systemd-udevd`).
-  - Images are in `/opt/linuxdev/runs/online-lookups-vm/{yes,no}/image.img` (uefi-arm64 `cloud` trixie, kernel from the cache), wizard of #369 in `deb369/`.
-  - Scripts there, copies in `scripts/armbian-vm/`. Run `prep.sh` again for each: `vm-yes yes keep`, `vm-no-firstlogin no none`, `vm-no-wizard no 369`.
-    Then in tmux: `NICE=0 DRY_RUN=0 scripts/40-tmux-run.sh <run> -- env ACCEL=kvm <dir>/vm.sh <run>`. `seen.sh <run>` lists what it contacted.
-  - The user watches the serial console in the tmux window. The cloud kernel has only `hvc0`, no `ttyAMA0`; `prep.sh` sets `console=hvc0`.
-  - Drive the login with `tmux send-keys`: first login, second login, `/etc/cron.daily/armbian-featured`; then compare `yes` with `no`.
+- VM test done 2026-12-30 (uefi-arm64 `cloud` trixie, nested KVM): first boot, first login, second login, daily feed job, all traffic captured.
+  - `yes`, wizard 0.1.39: DNS for `ipinfo.io`, `ipwhois.app`, `ipv4`/`ipv6.whatismyip.akamai.com`, `github.armbian.com`; the motd shows the WAN address and a featured tip.
+  - `no` with `armbian-firstlogin`, and `no` with the wizard of #369: only NTP (`2.debian.pool.ntp.org`), no TCP connection at all; motd with the LAN address only.
+  - The desktop wizard isn't tested.
+  - The wizard hung on its last page with the images from `extensions`: "bsp: recover original armbian-install" has no `armbian-install --api`,
+    opens a dialog in the background and stops. Not from these PRs, upstream's `armbian-install` is fine; `prep.sh` puts that one in. Open: user decides.
+  - Scripts: `scripts/armbian-vm/` (work in `/opt/linuxdev/runs/online-lookups-vm/`). Needs `kvm-arm.vgic_v3_group1_trap=1` on this VM's kernel: without it guests hang, with it 10 of 10 boots were OK.
+    Serial console = the tmux window; the cloud kernel has only `hvc0`. Root shell in the guest: `dbg.py <run> <command>`.
 - Until the wizard change is released, wizard images still contact `ipinfo.io/ip` for the network check.
 - Open gap: the wizard runs `armbian-config --api` at startup (kernel list, desktop list). Its `set_runtime_variables` fetches
   `raw.githubusercontent.com/openzfs/.../META` with `wget` when apt knows a `zfs-dkms` candidate. The setting doesn't cover it;
