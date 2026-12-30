@@ -21,7 +21,13 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 - armbian-external: branch `firstrun-gui-online-lookups`, 1 commit on main of 2026-12-30. Replaces `firstrun-gui-external-access`.
   PR armbian/external#369, opened 2026-12-30 (signed off by the user). Slint, `SET_LANG_BASED_ON_LOCATION=n` and Enter key are merged (#334).
 - Tested: core function and scripts with stubbed `curl`/`ip`, config dumps (`yes`, `no`, bad value), 89/89 wizard tests in a trixie container.
-- Not tested: an image build, a real login or first login.
+- The user tested it on multiple devices (2026-12-30).
+- PRs: armbian/build#12214 and armbian/external#369. CodeRabbit's 3 findings are fixed: #369 is force-pushed (`1364a23`); for #12214 the last
+  two commits on `extensions` are rewritten, and the user force-pushes and re-cuts the PR.
+  Backup: `extensions-backup-pre-review-fixes-20261230`.
+- Next: VM test. This Lima VM has no `/dev/kvm` (starts at EL1). Asked the `lima-vms` session about nested virtualization; the user decides there.
+  Then, with the user's OK: apt `qemu-system-arm` + `qemu-efi-aarch64`. Proposed: uefi-arm64 trixie CLI images without cloud-init,
+  `no` with firstlogin, `no` with the text wizard from #369, `yes` to compare; capture traffic outside the VM over first boot, two logins, the daily feed job.
 - Until the wizard change is released, wizard images still contact `ipinfo.io/ip` for the network check.
 - Open gap: the wizard runs `armbian-config --api` at startup (kernel list, desktop list). Its `set_runtime_variables` fetches
   `raw.githubusercontent.com/openzfs/.../META` with `wget` when apt knows a `zfs-dkms` candidate. The setting doesn't cover it;
