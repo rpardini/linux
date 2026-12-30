@@ -1,0 +1,28 @@
+# Armbian: no unprompted online lookups in the image
+
+Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian's own scripts only; the default stays on,
+`common-rpardini.conf` turns it off. Was called `EXTERNAL_ACCESS` / extension `no-external-access` before; those names never got merged.
+
+- At build time: `IMAGE_ONLINE_LOOKUPS=yes|no`, default `yes`, anything else is an error. About the image, not the build (`OFFLINE_WORK`).
+- On the device: `ONLINE_LOOKUPS=no` in `/etc/default/armbian-online-lookups`. No file means yes. The core writes it into the image only
+  for `no` (not the BSP: the BSP version doesn't hash the setting).
+- `no` also presets `SET_LANG_BASED_ON_LOCATION=n` in `/root/.not_logged_in_yet`, unless `firstboot.conf` answers it. Needed because
+  the published wizard (0.1.39) doesn't read the file yet. Can go once the wizard change is released.
+- `FIRSTRUN_GEOLOCATION` is dropped.
+- Readers: `20-ip-info` (WAN address), `cron.daily/armbian-featured`, `armbian-firstlogin`, `armbian-firstrun-gui`.
+- Network check when off: a default route, nothing sent. A captive portal counts as online.
+- `SET_LANG_BASED_ON_LOCATION=y` in a preset still turns the location lookup on.
+- Left alone on purpose: NetworkManager's connectivity check (`network-test.debian.org`, every 5 min, desktops), apt timers, fwupd, NTP.
+
+## Resume here (2026-12-30)
+
+- armbian-build `extensions`: 4 commits at the tip, plus "rpardini: conf: IMAGE_ONLINE_LOOKUPS=no" further down. The old commits are dropped.
+  Backup branch: `extensions-backup-pre-online-lookups-20261230`. The branch is rewritten: pushing it needs force.
+- armbian-external: branch `firstrun-gui-online-lookups`, 1 commit on main of 2026-12-30. Replaces `firstrun-gui-external-access`.
+  Needs the user's SoB. **Prepared, don't send: the user will ask.** Slint, `SET_LANG_BASED_ON_LOCATION=n` and Enter key are merged (#334).
+- Tested: core function and scripts with stubbed `curl`/`ip`, config dumps (`yes`, `no`, bad value), 89/89 wizard tests in a trixie container.
+- Not tested: an image build, a real login or first login.
+- Until the wizard change is released, wizard images still contact `ipinfo.io/ip` for the network check.
+- Open gap: the wizard runs `armbian-config --api` at startup (kernel list, desktop list). Its `set_runtime_variables` fetches
+  `raw.githubusercontent.com/openzfs/.../META` with `wget` when apt knows a `zfs-dkms` candidate. The setting doesn't cover it;
+  from reading the code, not measured. Known and accepted: leave configng alone (user, 2026-12-23).
