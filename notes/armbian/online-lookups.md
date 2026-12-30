@@ -25,13 +25,18 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 - PRs: armbian/build#12214 and armbian/external#369. CodeRabbit's 3 findings are fixed: #369 is force-pushed (`1364a23`); for #12214 the last
   two commits on `extensions` are rewritten, and the user force-pushes and re-cuts the PR.
   Backup: `extensions-backup-pre-review-fixes-20261230`.
-- Next: VM test. The user had the `lima-vms` session switch this Lima VM to nested virtualization and shut it down (2026-12-30); M4 Pro, macOS 26.7.5.
-  After the reboot check `ls -l /dev/kvm` and `sudo dmesg | grep -iE 'kvm|EL2'`. If test VMs hang or fail: a reported macOS bug with
-  kernels newer than 6.17, workaround kernel parameter `kvm-arm.vgic_v3_group1_trap=1` here (https://forum.proxmox.com/posts/876927/, untested).
-  Run `-accel kvm -cpu host -M virt`, no savevm/loadvm, fresh qcow2 overlay per run, user networking + `filter-dump` for the pcap.
-  Fallback: qemu with hvf on the Mac.
-  Then, with the user's OK: apt `qemu-system-arm` + `qemu-efi-aarch64`. Proposed: uefi-arm64 trixie CLI images without cloud-init,
-  `no` with firstlogin, `no` with the text wizard from #369, `yes` to compare; capture traffic outside the VM over first boot, two logins, the daily feed job.
+- Next: VM test, with KVM (user, 2026-12-30: emulation is too slow; get KVM working).
+  - Nested virtualization is on and `/dev/kvm` works, but guests hang: they boot to udev, then vCPUs stall in `cpu_do_idle`
+    (`rcu_sched detected expedited stalls`), also with 1 vCPU. `kernel-irqchip=off` hangs in the firmware. Emulated, the same image boots.
+    Matches the reported macOS bug. Workaround asked from the `lima-vms` session: `kvm-arm.vgic_v3_group1_trap=1` on this VM's
+    kernel command line, and a reboot. The 7.4 kernel here has the parameter.
+  - After the reboot: `cat /proc/cmdline`; `sudo dmesg | grep -i 'sysreg trapping'`; `stat -c %G /dev/kvm` must say `kvm`
+    (it was `clock` after an apt install, until `systemctl restart systemd-udevd`).
+  - Images are in `/opt/linuxdev/runs/online-lookups-vm/{yes,no}/image.img` (uefi-arm64 `cloud` trixie, kernel from the cache), wizard of #369 in `deb369/`.
+  - Scripts there, copies in `scripts/armbian-vm/`. Run `prep.sh` again for each: `vm-yes yes keep`, `vm-no-firstlogin no none`, `vm-no-wizard no 369`.
+    Then in tmux: `NICE=0 DRY_RUN=0 scripts/40-tmux-run.sh <run> -- env ACCEL=kvm <dir>/vm.sh <run>`. `seen.sh <run>` lists what it contacted.
+  - The user watches the serial console in the tmux window. The cloud kernel has only `hvc0`, no `ttyAMA0`; `prep.sh` sets `console=hvc0`.
+  - Drive the login with `tmux send-keys`: first login, second login, `/etc/cron.daily/armbian-featured`; then compare `yes` with `no`.
 - Until the wizard change is released, wizard images still contact `ipinfo.io/ip` for the network check.
 - Open gap: the wizard runs `armbian-config --api` at startup (kernel list, desktop list). Its `set_runtime_variables` fetches
   `raw.githubusercontent.com/openzfs/.../META` with `wget` when apt knows a `zfs-dkms` candidate. The setting doesn't cover it;
