@@ -25,7 +25,11 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 - PRs: armbian/build#12214 and armbian/external#369. CodeRabbit's 3 findings are fixed: #369 is force-pushed (`1364a23`); for #12214 the last
   two commits on `extensions` are rewritten, and the user force-pushes and re-cuts the PR.
   Backup: `extensions-backup-pre-review-fixes-20261230`.
-- Next: VM test. This Lima VM has no `/dev/kvm` (starts at EL1). Asked the `lima-vms` session about nested virtualization; the user decides there.
+- Next: VM test. The user had the `lima-vms` session switch this Lima VM to nested virtualization and shut it down (2026-12-30); M4 Pro, macOS 26.7.5.
+  After the reboot check `ls -l /dev/kvm` and `sudo dmesg | grep -iE 'kvm|EL2'`. If test VMs hang or fail: a reported macOS bug with
+  kernels newer than 6.17, workaround kernel parameter `kvm-arm.vgic_v3_group1_trap=1` here (https://forum.proxmox.com/posts/876927/, untested).
+  Run `-accel kvm -cpu host -M virt`, no savevm/loadvm, fresh qcow2 overlay per run, user networking + `filter-dump` for the pcap.
+  Fallback: qemu with hvf on the Mac.
   Then, with the user's OK: apt `qemu-system-arm` + `qemu-efi-aarch64`. Proposed: uefi-arm64 trixie CLI images without cloud-init,
   `no` with firstlogin, `no` with the text wizard from #369, `yes` to compare; capture traffic outside the VM over first boot, two logins, the daily feed job.
 - Until the wizard change is released, wizard images still contact `ipinfo.io/ip` for the network check.
