@@ -16,6 +16,8 @@ Kwiboo contrib (fetched 2026-12-14, none upstream): `tpl` (RK3588/RK3568/RK3576 
   Each one applies on its own to armbian/build main (checked 2026-12-29, 97f46866ed).
 - Next: watch v1 on lore for replies; when v2 is sent, its link into the Armbian patches; R35 when it's back;
   dt-schema PR for the `/options/u-boot` properties; maybe send `gpio: pca953x: Enable the vcc-supply` (reComputer USB) upstream (ask the user).
+- **Why not PSCI reset?** (2026-12-30) [`rockchip-download-key-psci.md`](rockchip-download-key-psci.md): PSCI alone doesn't keep the flag on RK3588, keep the
+  hook. New suspect for the RK3588 loss: the RK806 reset mode (not proven; may affect the "Presumably" sentence in patch 1/8). No test planned (user).
 - Older entries below.
 
 - U8 `b4/rockchip-download-key` rebased onto uboot-upstream/next 76e22b74997 (v2027.01-rc5+): 6 patches + cover, range-diff
