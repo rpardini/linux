@@ -19,7 +19,7 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 - armbian-build `extensions`: 4 commits at the tip, plus "rpardini: conf: IMAGE_ONLINE_LOOKUPS=no" further down. The old commits are dropped.
   Backup branch: `extensions-backup-pre-online-lookups-20261230`. The branch is rewritten: pushing it needs force.
 - armbian-external: branch `firstrun-gui-online-lookups`, 1 commit on main of 2026-12-30. Replaces `firstrun-gui-external-access`.
-  Needs the user's SoB. **Prepared, don't send: the user will ask.** Slint, `SET_LANG_BASED_ON_LOCATION=n` and Enter key are merged (#334).
+  PR armbian/external#369, opened 2026-12-30 (signed off by the user). Slint, `SET_LANG_BASED_ON_LOCATION=n` and Enter key are merged (#334).
 - Tested: core function and scripts with stubbed `curl`/`ip`, config dumps (`yes`, `no`, bad value), 89/89 wizard tests in a trixie container.
 - Not tested: an image build, a real login or first login.
 - Until the wizard change is released, wizard images still contact `ipinfo.io/ip` for the network check.
