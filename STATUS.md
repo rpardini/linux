@@ -82,6 +82,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | U6 | [U-Boot Genio mt8195 / NIO-12L: boot order, mem size, bind, btrfs, load addrs](notes/u-boot/genio-mt8195-nio-12l.md) | armbian-only | open: no next step recorded | `mainline/genio-mt8195-nio-12l` | 2026-11-06 |
 | U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
+| UA1 | [Armbian U-Boot tree for U2, with DEBUG and full PD logs](notes/u-boot/armbian-tree-blade3-edge-usbpd.md) | debug | keep | `armbian-tree/blade3-edge-20261022-debug-usbpd` | 2026-11-06 |
 | UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
 
 <!-- /notes-index -->
@@ -126,7 +127,6 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| UA1 | Armbian context for U2 (+DEBUG, + full PD logs "keep forever") | `armbian-tree/blade3-edge-20261022-debug-usbpd` | debug | keep | |
 | UA3 | Blade 3 vendor u-boot PD tracing | `armbian-tree/blade3-vendor-20261022-pd-debug` | debug | | from `armbian-armsurvivors-mixtile-blade3-vendor-20261022` (diverged from fork) |
 | UA5 | Armbian backport of U8 on v2027.01-rc5 (source of `v2027.01/` `board_mekotronics-r58x-pro/rockchip-boot_mode-download-key-to-maskrom.patch`) | `armbian-tree/v2027.01-rockchip-download-key` | wip | keep in sync with U8; on the R58X-Pro eMMC, board-tested 2026-12-25 | worktree `u-boot-v2027.01-rockchip-download-key`; notes [`notes/u-boot/rockchip-download-key/README.md`](notes/u-boot/rockchip-download-key/README.md) |
 
