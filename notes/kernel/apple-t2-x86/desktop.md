@@ -1,6 +1,7 @@
+<!-- notes: old text, kept as is -->
 # KA7: desktop for Apple T2 (and maybe generic): research
 
-Part of KA7 ([apple-t2-x86.md](apple-t2-x86.md)). Started 2026-12-17. Nothing designed yet: questions open.
+Part of KA7 ([apple-t2-x86.md](README.md)). Started 2026-12-17. Nothing designed yet: questions open.
 
 ## Direction (user, 2026-12-17)
 
@@ -14,7 +15,7 @@ Part of KA7 ([apple-t2-x86.md](apple-t2-x86.md)). Started 2026-12-17. Nothing de
   piece (user, 2026-12-18).
 - Browser: separate extension `desktop-chrome-chromium` (choice variable). All desktop extensions: prefix `desktop-`.
 - Same code turns a CLI install into a desktop (users start from CLI images): designed in
-  [../armbian-rootfs-extension-hooks.md](../armbian-rootfs-extension-hooks.md), "Live install".
+  [../armbian-rootfs-extension-hooks.md](../../armbian-rootfs-extension-hooks.md), "Live install".
 - Package set, first cut (user OK'd, tune later): `plasma-desktop`, `plasma-workspace`, `kwin-wayland`, `plasma-nm`,
   `plasma-pa`, `powerdevil`, `kscreen`, `bluedevil`, `xdg-desktop-portal-kde`; `konsole`, `dolphin`, `kate`, `ark`,
   `spectacle`, `gwenview`, `okular`; PipeWire (`pipewire-pulse`, `wireplumber`), fonts, NetworkManager. No PIM/akonadi,
@@ -45,8 +46,8 @@ Part of KA7 ([apple-t2-x86.md](apple-t2-x86.md)). Started 2026-12-17. Nothing de
 - So: trixie can only use SDDM; forky has both SDDM and Plasma Login Manager. No Plasma in trixie-backports.
 - Fedora 45 KDE (the KaiT2en install on the Mac): `plasmalogin.service` as display manager.
 
-Core hooks design for this: [../armbian-rootfs-extension-hooks.md](../armbian-rootfs-extension-hooks.md).
-Implementation plan: [../armbian-rootfs-desktop-implementation.md](../armbian-rootfs-desktop-implementation.md).
+Core hooks design for this: [../armbian-rootfs-extension-hooks.md](../../armbian-rootfs-extension-hooks.md).
+Implementation plan: [../armbian-rootfs-desktop-implementation.md](../../armbian-rootfs-desktop-implementation.md).
 
 ## Reference install: Fedora 45 KDE + KaiT2en on the MBP16,1 internal NVMe
 

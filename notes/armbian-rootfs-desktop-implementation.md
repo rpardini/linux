@@ -1,7 +1,7 @@
 # Plan: rootfs extension hooks + desktop-simple-kde + desktop-chrome-chromium (armbian-build)
 
 Implementation plan (agreed 2026-12-18, from the planning session). Design: [armbian-rootfs-extension-hooks.md](armbian-rootfs-extension-hooks.md);
-desktop decisions: [kernel/apple-t2-desktop.md](kernel/apple-t2-desktop.md). Status of the steps: "Progress" at the end.
+desktop decisions: [kernel/apple-t2-x86/desktop.md](kernel/apple-t2-x86/desktop.md). Status of the steps: "Progress" at the end.
 
 ## Context
 
@@ -10,7 +10,7 @@ pulls apt.armbian.com into the rootfs build (`SKIP_ARMBIAN_REPO=no`, `-armbianre
 Instead: generic rootfs hooks in the core, correctly hashed, so extensions can add repos and packages to the cached
 rootfs; then simple `desktop-*` extensions on top. The same code must also turn a running CLI install into a desktop
 (Armbian users start from CLI images). Design (agreed 2026-12-18): `linuxdev-status/notes/armbian-rootfs-extension-hooks.md`;
-desktop decisions: `notes/kernel/apple-t2-desktop.md`. Implementation starts 2026-12-19.
+desktop decisions: `notes/kernel/apple-t2-x86/desktop.md`. Implementation starts 2026-12-19.
 
 Constraints: configng / `BUILD_DESKTOP` / `custom_apt_repo` untouched and unused by new code; assume
 `SKIP_ARMBIAN_REPO=yes` only; existing rootfs versions must not change when no new hook is implemented (upstream-able).
@@ -108,7 +108,7 @@ Constraints: configng / `BUILD_DESKTOP` / `custom_apt_repo` untouched and unused
 - Desktop on the Mac (needs the user at the screen): login, Wayland session, Wi-Fi via plasma-nm, sound devices visible,
   dGPU stays suspended at idle (`/sys/bus/pci/devices/0000:03:00.0/power/runtime_status`).
 - `bash -n` + `lib/tools/shellfmt.sh` on touched files; `gen-library.sh` diff only adds the new file.
-- After: notes `Resume here` in `apple-t2-x86.md` / `apple-t2-desktop.md`, commit linuxdev-status.
+- After: notes `Resume here` in `apple-t2-x86/README.md` / `apple-t2-x86/desktop.md`, commit linuxdev-status.
 
 ## Progress
 
