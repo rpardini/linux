@@ -11,17 +11,10 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 
 | ID | Topic | Status | Next | Branch | Updated |
 |---|---|---|---|---|---|
-| K1 | [RK3588 NPU enablements in board DTs](notes/kernel/rk3588-npu-enablements.md) | merged | nothing left upstream | `b4/arm64-dts-rockchip-rk3588-npu-enablements` | 2026-11-06 |
-| K2 | [Radxa Zero 2: type-C controller, NPU](notes/kernel/radxa-zero2-typec-npu.md) | merged | nothing left upstream | `b4/arm64-dts-amlogic-radxa-zero2-additions` | 2026-11-06 |
-| K3 | [NanoPC-T6 regulator names per schematic](notes/kernel/nanopc-t6-regulator-names.md) | merged | nothing left upstream | `b4/rk3588-dts-rockchip-nanopct6-fix-schematic-names` | 2026-11-06 |
-| K4 | [RTL8125 PCIe Ethernet in DT on rk35xx boards](notes/kernel/rk3588-rtl8125-dt.md) | merged | drop the Armbian patch once the tree has it | `b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4` | 2026-12-05 |
-| K4b | [dt-bindings: net: realtek,rtl8125 (split out of K4)](notes/kernel/rtl8125-binding.md) | merged | drop the Armbian patch once the tree has it | `b4/dt-bindings-net-realtek-rtl8125` | 2026-12-05 |
 | K6 | [rk35xx MAC addresses from OTP (on Charkov's unique-id series)](notes/kernel/rk35xx-otp-nvmem/README.md) | wip | watch for Charkov's v6 or merge, then make a b4 branch with our RK3588/RK356x DT patches | `mainline/rk35xx-otp-nvmem` | 2026-12-16 |
-| K7 | [NIO-12L: i2c3 on the 40-pin header, drop i2c2 drive-strength](notes/kernel/nio-12l-i2c-40-pin.md) | parked | nothing here: continue in K8 | `b4/nio-12l-add-i2c-40-pin` | 2026-12-01 |
 | K8 | [Radxa NIO 12L DT fixes: UFS lanes, i2c2, i2c3 on 40-pin, LEDs](notes/kernel/nio-12l-fixes.md) | prepared | user: review the cover wording, add SoB, check b4 send -o; the user sends | `b4/nio-12l-fixes` | 2026-12-01 |
 | K9 | [RK3588 naneng-combphy SATA pipe_con1 offset (SATA stuck at 1.5 Gb/s)](notes/kernel/rk3588-combphy-sata2-6g.md) | sent v2 | wait for Vinod Koul to apply v2 (linux-phy) | `b4/rk3588-combphy-sata2-6g` | 2026-12-16 |
 | K10 | [Seeed reComputer RK3588 Dev Kit (binding + board DT)](notes/kernel/rk3588-recomputer-devkit.md) | wip | make a b4 prep branch | `mainline/recomputer-rk3588-devkit` | 2026-12-15 |
-| K11 | [Seeed reComputer RK3576 Dev Kit board DT](notes/kernel/rk3576-recomputer-devkit/README.md) | merged | nothing left upstream | `b4/rk3576-recomputer-devkit` | 2026-12-08 |
 | K12 | [Mixtile Blade 3 (RK3588) board DT](notes/kernel/rk3588-mixtile-blade3/README.md) | sent v2 | decide on Sashiko's USB-C1 finding (v2 3/4), then wait for Heiko | `b4/rk3588-mixtile-blade3` | 2026-12-16 |
 | K13 | [RK3528 TSADC: binding, thermal driver, dtsi, E24C enable](notes/kernel/rk3528-tsadc.md) | needs port | port onto v7.3, then b4 prep |  | 2026-11-07 |
 | K14 | [pmdomain/rockchip: dev_err_probe() on probe errors](notes/kernel/rockchip-pmdomain-dev-err-probe.md) | needs port | port onto v7.3 |  | 2026-11-07 |
@@ -34,17 +27,13 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 | K21 | [rk3588: enable the NPU on all remaining boards](notes/kernel/rk3588-npu-all-boards.md) | wip | rebase on v7.3 and drop what K1 merged | `mainline/rk3588-npu-all-boards` | 2026-11-06 |
 | K22 | [auxdisplay TM16xx: fix SPI autoload (on Lessard's v6 series)](notes/kernel/tm16xx-spi-autoload.md) | wip | reply on Lessard's thread | `mainline/tm16xx-spi-autoload` | 2026-11-06 |
 | K23 | [MT8195 HDMI CEC: binding, driver, HDMI v2 notifier, DT (NIO-12L)](notes/kernel/mt8195-cec/README.md) | prepared | user reviews the wording and adds SoB, then b4 send --dry-run; the user sends | `b4/mt8195-cec` | 2026-11-15 |
-| K24 | [snps_hdmirx: CEC adapter takes the source's physical address](notes/kernel/snps-hdmirx-cec-phys-addr.md) | parked | analyze and fix later |  | 2026-11-12 |
-| K25 | [MT8195 HDMI: vblank timeout WARN + runtime PM underflow on CRTC disable](notes/kernel/mt8195-hdmi-unplug-vblank-warn.md) | parked | prove it's pre-existing (build without K23 3102), check lore, analyze |  | 2026-11-14 |
 | K26 | [mtk-vcodec stateless: guard the empty capture queue](notes/kernel/mtk-vcodec-cap-to-disp-guard.md) | wip | check if the Collabora patch is upstream-bound | `mainline/mtk-vcodec-cap-to-disp-guard` | 2026-11-13 |
-| K27 | [MDP3: MT2110T/MT2110R (10-bit MediaTek tiled) input on MT8195](notes/kernel/mtk-mdp3-mt2110.md) | parked | nothing planned: 10-bit already works through the CPU detile | `mainline/mtk-mdp3-mt2110` | 2026-11-13 |
 | K28 | [vb2 dma-contig: cache maintenance in begin/end_cpu_access (chewitt)](notes/kernel/vb2-dc-noncoherent-cpu-sync.md) | wip | open: no next step recorded (chewitt's patch, not on lore as of 2026-11-13) | `mainline/vb2-dc-noncoherent-cpu-sync` | 2026-11-13 |
 | K29 | [mtk-mdp3: pm_runtime for GCE power control (the MDP3 hang fix)](notes/kernel/mtk-mdp3-gce-pm-runtime.md) | wip | user decides: ping or resend upstream | `mainline/mtk-mdp3-gce-pm-runtime` | 2026-11-14 |
 | K30 | [Mekotronics R58X-Pro (RK3588) board DT](notes/kernel/rk3588-meko-r58x-pro/README.md) | sent v4 | wait for review of v4; check lore with scripts/20-lore.sh all K30 | `b4/rk3588-mekotronics-r58x-pro` | 2026-12-25 |
 | K31 | [Khadas Edge2 (RK3588S) MCU + fan control (Efe's series, we only track it)](notes/kernel/khadas-edge2-mcu.md) | wip | ask Efe to review/test on an Edge2 and take it upstream | `mainline/khadas-edge2-mcu` | 2026-11-20 |
 | K32 | [clk core: send POST_RATE_CHANGE whenever PRE_RATE_CHANGE was sent](notes/kernel/clk-post-rate-change.md) | wip | run clk KUnit and add a test for the unchanged-rate case, then b4 prep | `mainline/clk-post-rate-change` | 2026-11-20 |
 | K33 | [OnePlus 5 (cheeseburger, MSM8998) on mainline for Armbian](notes/kernel/msm8998-oneplus5/README.md) | wip | send the u_serial gs_close() fix to linux-usb (ask the user first) | `mainline/msm8998-oneplus5` | 2026-11-22 |
-| K34 | [PCIe endpoint / vNTB fixes from the Blade 3 board-to-board U.2 link](notes/kernel/rk3588-mixtile-blade3-pcie-ep/README.md) | parked | restart only if Koichiro Den's eDMA-backed ntb_transport becomes available | `mainline/pcie-ep-ntb-fixes` | 2026-11-30 |
 | K35 | [FriendlyElec CM3588 NAS HDMI audio (+ node sort)](notes/kernel/rk3588-cm3588-nas-hdmi-audio.md) | prepared | user adds SoB, then b4 send -o for review (no test statement); the user sends | `b4/rk3588-cm3588-nas-hdmi-audio` | 2026-11-30 |
 | K36 | [RK3588 eMMC HS400 writes: TX DLL tap 0x9 + clk-phase-mmc-hs400](notes/kernel/rk3588-emmc-hs400/README.md) | prepared | user sends the series mid-January | `b4/rk3588-emmc-hs400-txtap` | 2026-12-25 |
 | K37 | [snps_hdmirx (RK3588 HDMI RX) audio cold start: reset the audio domain](notes/kernel/hdmirx-audio-cold-start.md) | prepared | user sends the series; then 20-lore.sh all K37 and regen Armbian 1235 with the lore link | `b4/hdmirx-audio-cold-start` | 2026-12-15 |
@@ -57,6 +46,37 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 | KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests |  | 2027-01-01 |
 | RK1 | [Vendor 6.1: Blade 3 fusb302 PD console tracing](notes/kernel/rk61-blade3-fusb302-pd-debug.md) | debug | keep | `rk61/blade3-fusb302-pd-debug` | 2026-11-06 |
 | RK2 | [Vendor 6.1 bcmdhd: build SDIO and PCIe as two modules](notes/kernel/rk61-bcmdhd-pcie-sdio.md) | wip | nothing for us: someone else is picking it up | `rk61/bcmdhd-pcie-sdio` | 2026-11-06 |
+| RK15 | [Vendor 6.1: reComputer RK3576 Dev Kit adc keys](notes/kernel/rk61-recomputer-rk3576-adc-keys.md) | wip | user: open the PR to armbian/linux-rockchip | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-11-23 |
+| RK16 | [Vendor 6.1: Meko R58X-Pro eMMC HS400 (port of K36 2/2)](notes/kernel/rk3588-emmc-hs400/rk16.md) | sent v1 | wait for PR #658; add the K36 lore link once K36 is sent | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
+| RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
+| RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
+| U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
+| U2 | [U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1](notes/u-boot/blade3-fusb302-tcpm.md) | needs port | port onto v2026.10 |  | 2026-11-07 |
+| U3 | [U-Boot: PXE/extlinux over HTTP(S) + docs](notes/u-boot/pxe-http-boot.md) | wip | make a b4 prep branch | `mainline/pxe-http-boot` | 2026-11-06 |
+| U4 | [U-Boot RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board](notes/u-boot/rk3528-e24c.md) | wip | open: no next step recorded | `mainline/rk3528-e24c` | 2026-11-06 |
+| U6 | [U-Boot Genio mt8195 / NIO-12L: boot order, mem size, bind, btrfs, load addrs](notes/u-boot/genio-mt8195-nio-12l.md) | armbian-only | open: no next step recorded | `mainline/genio-mt8195-nio-12l` | 2026-11-06 |
+| U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
+| U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
+| UA1 | [Armbian U-Boot tree for U2, with DEBUG and full PD logs](notes/u-boot/armbian-tree-blade3-edge-usbpd.md) | debug | keep | `armbian-tree/blade3-edge-20261022-debug-usbpd` | 2026-11-06 |
+| UA3 | [Blade 3 vendor U-Boot PD tracing](notes/u-boot/armbian-tree-blade3-vendor-pd-debug.md) | debug | open: no next step recorded | `armbian-tree/blade3-vendor-20261022-pd-debug` | 2026-11-06 |
+| UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
+| UA5 | [Armbian backport of U8 (download key) on v2027.01-rc5](notes/u-boot/armbian-tree-download-key.md) | wip | keep in sync with U8 | `armbian-tree/v2027.01-rockchip-download-key` | 2026-12-29 |
+
+### Merged, landed, parked, dropped
+
+| ID | Topic | Status | Next | Branch | Updated |
+|---|---|---|---|---|---|
+| K1 | [RK3588 NPU enablements in board DTs](notes/kernel/rk3588-npu-enablements.md) | merged | nothing left upstream | `b4/arm64-dts-rockchip-rk3588-npu-enablements` | 2026-11-06 |
+| K2 | [Radxa Zero 2: type-C controller, NPU](notes/kernel/radxa-zero2-typec-npu.md) | merged | nothing left upstream | `b4/arm64-dts-amlogic-radxa-zero2-additions` | 2026-11-06 |
+| K3 | [NanoPC-T6 regulator names per schematic](notes/kernel/nanopc-t6-regulator-names.md) | merged | nothing left upstream | `b4/rk3588-dts-rockchip-nanopct6-fix-schematic-names` | 2026-11-06 |
+| K4 | [RTL8125 PCIe Ethernet in DT on rk35xx boards](notes/kernel/rk3588-rtl8125-dt.md) | merged | drop the Armbian patch once the tree has it | `b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4` | 2026-12-05 |
+| K4b | [dt-bindings: net: realtek,rtl8125 (split out of K4)](notes/kernel/rtl8125-binding.md) | merged | drop the Armbian patch once the tree has it | `b4/dt-bindings-net-realtek-rtl8125` | 2026-12-05 |
+| K7 | [NIO-12L: i2c3 on the 40-pin header, drop i2c2 drive-strength](notes/kernel/nio-12l-i2c-40-pin.md) | parked | nothing here: continue in K8 | `b4/nio-12l-add-i2c-40-pin` | 2026-12-01 |
+| K11 | [Seeed reComputer RK3576 Dev Kit board DT](notes/kernel/rk3576-recomputer-devkit/README.md) | merged | nothing left upstream | `b4/rk3576-recomputer-devkit` | 2026-12-08 |
+| K24 | [snps_hdmirx: CEC adapter takes the source's physical address](notes/kernel/snps-hdmirx-cec-phys-addr.md) | parked | analyze and fix later |  | 2026-11-12 |
+| K25 | [MT8195 HDMI: vblank timeout WARN + runtime PM underflow on CRTC disable](notes/kernel/mt8195-hdmi-unplug-vblank-warn.md) | parked | prove it's pre-existing (build without K23 3102), check lore, analyze |  | 2026-11-14 |
+| K27 | [MDP3: MT2110T/MT2110R (10-bit MediaTek tiled) input on MT8195](notes/kernel/mtk-mdp3-mt2110.md) | parked | nothing planned: 10-bit already works through the CPU detile | `mainline/mtk-mdp3-mt2110` | 2026-11-13 |
+| K34 | [PCIe endpoint / vNTB fixes from the Blade 3 board-to-board U.2 link](notes/kernel/rk3588-mixtile-blade3-pcie-ep/README.md) | parked | restart only if Koichiro Den's eDMA-backed ntb_transport becomes available | `mainline/pcie-ep-ntb-fixes` | 2026-11-30 |
 | RK3 | [Vendor 6.1 mfd/clk rk8xx: platform_device_id names](notes/kernel/rk61-rk8xx-platform-device-id.md) | landed | nothing left |  | 2026-11-06 |
 | RK4 | [Vendor 6.1: Mixtile Edge 2 clkout2; Blade 3 RTL8125 + fan](notes/kernel/rk61-mixtile-edge2-blade3-fixes.md) | landed | nothing left |  | 2026-11-06 |
 | RK5 | [Vendor 6.1: reComputer RK3588 RTL8125 in DT](notes/kernel/rk61-recomputer-rk3588-rtl8125.md) | landed | nothing left |  | 2026-11-06 |
@@ -69,22 +89,7 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 | RK12 | [Vendor 6.1: drop the in-tree aic8800 sdio driver](notes/kernel/rk61-drop-aic8800-sdio.md) | landed | nothing left |  | 2026-11-06 |
 | RK13 | [Vendor 6.1: CM3588 dynamic dclk fix](notes/kernel/rk61-cm3588-dynamic-dclk.md) | landed | nothing left |  | 2026-11-06 |
 | RK14 | [Vendor 6.1 stmmac: no IFF_UNICAST_FLT without address regs (+ backport)](notes/kernel/rk61-stmmac-unicast-flt.md) | landed | nothing left |  | 2026-11-06 |
-| RK15 | [Vendor 6.1: reComputer RK3576 Dev Kit adc keys](notes/kernel/rk61-recomputer-rk3576-adc-keys.md) | wip | user: open the PR to armbian/linux-rockchip | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-11-23 |
-| RK16 | [Vendor 6.1: Meko R58X-Pro eMMC HS400 (port of K36 2/2)](notes/kernel/rk3588-emmc-hs400/rk16.md) | sent v1 | wait for PR #658; add the K36 lore link once K36 is sent | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
-| RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
-| RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
-| U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
-| U2 | [U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1](notes/u-boot/blade3-fusb302-tcpm.md) | needs port | port onto v2026.10 |  | 2026-11-07 |
-| U3 | [U-Boot: PXE/extlinux over HTTP(S) + docs](notes/u-boot/pxe-http-boot.md) | wip | make a b4 prep branch | `mainline/pxe-http-boot` | 2026-11-06 |
-| U4 | [U-Boot RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board](notes/u-boot/rk3528-e24c.md) | wip | open: no next step recorded | `mainline/rk3528-e24c` | 2026-11-06 |
 | U5 | [U-Boot: RK3588 stable GMAC MAC fdt fixup](notes/u-boot/rk3588-stable-gmac-mac.md) | parked | open: no next step recorded | `mainline/rk3588-stable-gmac-mac` | 2026-11-06 |
-| U6 | [U-Boot Genio mt8195 / NIO-12L: boot order, mem size, bind, btrfs, load addrs](notes/u-boot/genio-mt8195-nio-12l.md) | armbian-only | open: no next step recorded | `mainline/genio-mt8195-nio-12l` | 2026-11-06 |
-| U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
-| U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
-| UA1 | [Armbian U-Boot tree for U2, with DEBUG and full PD logs](notes/u-boot/armbian-tree-blade3-edge-usbpd.md) | debug | keep | `armbian-tree/blade3-edge-20261022-debug-usbpd` | 2026-11-06 |
-| UA3 | [Blade 3 vendor U-Boot PD tracing](notes/u-boot/armbian-tree-blade3-vendor-pd-debug.md) | debug | open: no next step recorded | `armbian-tree/blade3-vendor-20261022-pd-debug` | 2026-11-06 |
-| UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
-| UA5 | [Armbian backport of U8 (download key) on v2027.01-rc5](notes/u-boot/armbian-tree-download-key.md) | wip | keep in sync with U8 | `armbian-tree/v2027.01-rockchip-download-key` | 2026-12-29 |
 
 <!-- /notes-index -->
 
