@@ -1,6 +1,7 @@
+<!-- notes: old text, kept as is -->
 # RK3539 (Meko R35, RK17): HDMI output, rkmpp decode, CEC
 
-Board: see [`rk3539-meko-r35.md`](rk3539-meko-r35.md). Image: Armbian trixie `kodi-gbm` (kodi-rockchip-gbm
+Board: see [`README.md`](README.md). Image: Armbian trixie `kodi-gbm` (kodi-rockchip-gbm
 `20261211-2310-kodi-Piers-ffmpeg-81rkmpp`), vendor 6.1.172, board on a 4K HDR TV (HDMI 2.x mode).
 
 ## HDMI capped at 1080p (found 2026-12-12)

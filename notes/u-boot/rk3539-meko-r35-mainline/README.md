@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 Goal: replace the factory Android U-Boot (blueberry "v5") on the R35 eMMC with mainline + Kwiboo's RK3538/RK3539 support,
 as Armbian board patches. RAMBOOT (`EXT=rkusbboot`), SD and eMMC boot. This note is shared with [U7](../rk3539-meko-r35-kwiboo.md).
-Board and kernel side: [RK17 note](../../kernel/rk3539-meko-r35.md).
+Board and kernel side: [RK17 note](../../kernel/rk3539-meko-r35/README.md).
 
 ## Resume here
 
@@ -32,7 +32,7 @@ Board and kernel side: [RK17 note](../../kernel/rk3539-meko-r35.md).
 - MaskROM from a running mainline U-Boot: `mw.l 0xfd181000 0xef08a53c; reset`, then RAMBOOT. Or the download key at power-on.
   - RK3538/RK3539 only. The factory `rbrom` command went away with the factory U-Boot.
   - The host (x13s, USB-A to USB-A cable on the `ums`/OTG port) sees `2207:351b`.
-- Untested hard recovery: short SARADC ch0 to GND (MaskROM pads: [RK17 note](../../kernel/rk3539-meko-r35.md), schematics).
+- Untested hard recovery: short SARADC ch0 to GND (MaskROM pads: [RK17 note](../../kernel/rk3539-meko-r35/schematics.md), schematics).
 - Writing U-Boot to the eMMC: follow [checklist step 8](ramboot-checklist.md) (backup first, idblock second).
   - Check that `mmcblk0` is the eMMC. Partition 1 must start after 10 MiB (sector 20480).
 - **Never `fw_setenv` on an empty env**: it saves only that variable (no bootcmd). The first save comes from U-Boot.

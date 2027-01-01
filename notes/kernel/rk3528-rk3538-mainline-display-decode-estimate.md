@@ -7,7 +7,7 @@ Written 2026-12-12. Quick survey based on greps, not a code read. Inputs:
 - `kernel-collabora-rockchip-devel`
 - Kwiboo U-Boot (`u-boot-rk3539-meko-r35-kwiboo`, RK17 / UA4)
 
-Related: [rk3539-meko-r35.md](rk3539-meko-r35.md), [rk3539-media-rkmpp.md](rk3539-media-rkmpp.md).
+Related: [RK17](rk3539-meko-r35/README.md), [media](rk3539-meko-r35/media.md).
 
 ## What exists
 
