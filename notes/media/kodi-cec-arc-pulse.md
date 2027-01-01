@@ -3,7 +3,7 @@
 Design notes for continuing later. Written 2026-12-16, after the vendor-kernel ARC work on blade3a.
 This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/` (since 2026-12-16).
 
-- **Kernel / hardware side:** `notes/kernel/rockchip-hdmi-arc-earc.md`. It covers research, TRM register facts, debug history, and the "Automatic ARC in the vendor kernel" / "Product goal and design" sections.
+- **Kernel / hardware side:** `notes/kernel/rk-vendor-arc-not-earc/` (topic RK18). It covers research, TRM register facts, debug history, and the "Automatic ARC in the vendor kernel" / "Product goal and design" sections.
 - **kodi-rockchip-deb repo:** `le-media-kodi-vdec/kodi-rockchip-deb/`. Always commit on `main` there, no feature branches; CI builds after the user pushes.
 - **Media project notes:** `notes/media/`.
 

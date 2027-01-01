@@ -77,4 +77,4 @@ All GPIOs in the DT match. The key points were verified by hand.
   - Needs `rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch` (Igor's hdmirx DT 3/4 + 4/4).
   - Upstream: a follow-up after 3/4 lands. Details: "HDMI-In audio" in [K30 hdmirx-audio.md](../rk3588-meko-r58x-pro/hdmirx-audio.md).
 - HDMI0 is wired for eARC (C440/C441, `HDMI0_eARC+/-`, schematic p.19).
-  - blade3a is the main ARC/eARC development target, with a TV that does both: [rockchip-hdmi-arc-earc.md](../rockchip-hdmi-arc-earc.md)
+  - blade3a is the main ARC/eARC development target, with a TV that does both: [RK18](../rk-vendor-arc-not-earc/README.md)
