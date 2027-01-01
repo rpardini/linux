@@ -66,7 +66,7 @@ comes up in ARC mode, and the GRF routes ARC to SPDIF_RXn (`rockchip,hdmi-arc`).
 
 ## Userspace: the `kodi-cec-arc-pulse` daemon
 
-- Spec and state: [`kodi-cec-arc-pulse.md`](../../media/kodi-cec-arc-pulse.md). Code: `kodi-rockchip-deb/kodi-cec-arc-pulse/`.
+- Spec and state: [`kodi-cec-arc-pulse/`](../../media/kodi-cec-arc-pulse/README.md). Code: `kodi-rockchip-deb/kodi-cec-arc-pulse/`.
 - The standby-wake fix (kodi-rockchip-deb `35f77cf`, image `trixie-20261216-1607`) was not yet verified on the board.
 
 ## Files

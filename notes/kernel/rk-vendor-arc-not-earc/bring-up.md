@@ -105,7 +105,7 @@ Its board access rules are superseded by the stricter ones in [`README.md`](READ
 
 ## Product goal and design (user, 2026-12-16)
 
-- **Full daemon spec: `notes/media/kodi-cec-arc-pulse.md`.**
+- **Full daemon spec: `notes/media/kodi-cec-arc-pulse/`.**
 - **Simplification finding (2026-12-16):** with ARC active, `echo off > earc; echo "sel 1" > earc` (CMDC_CONTROL 0x10, h14arc 0, discovery off) **still captures clean audio**. The PHY ARC override + GRF routing are enough; the controller discovery/H14BARC dance isn't needed. Done: 0d206bea04b72 (on top, pushed) reverts the controller commit c4aa66f7769d2; the glue now only sets the GRF route. Kodi DPMS must be off, because ARC dies with the HDMI PHY (see the daemon notes).
 
 - **Goal:** the TV's audio (YouTube, Netflix, ... on the TV itself) plays out of big speakers on a USB sound card attached to an RK3588 board (Blade 3, or later a Meko R58X-Pro, wiring untested, no schematic). The board runs kodi-rockchip-gbm + PulseAudio (system mode) + sendspin in containers (compose or k8s), is always on, and never suspends. HDMI carries video only; Kodi and sendspin play to PulseAudio → USB speakers.
