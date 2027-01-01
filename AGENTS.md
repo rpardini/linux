@@ -11,7 +11,7 @@ Instructions for AI agents working under `~/linuxdev` (= `/opt/linuxdev`). This 
 | `kernel/`, `u-boot/` | main trees (all blobs present: the `kernel/` partial clone was fixed 2026-12-11, see `notes/git-performance.md`; `10-vm-clone-main.sh --blobless` remains for new hosts). Remotes are listed in `linuxdev-status/remotes.tsv` |
 | `kernel-<slug>/`, `u-boot-<slug>/` | per-topic git worktrees of the main trees (eg. `kernel-rk3588-rtl-eth`, `kernel-cec`) |
 | `kernel-collabora-rockchip-devel/` | read-only reference worktree, detached at `kernel-collabora-rk3588/rockchip-devel` (Sebastian Reichel / Collabora RK3588 integration tree). Use it for all mainline Rockchip work to see which pending series exist, their order, and rebased versions of them. Refresh: `git fetch kernel-collabora-rk3588 && git checkout --detach kernel-collabora-rk3588/rockchip-devel` |
-| `linuxdev-status/` | this repo: `STATUS.md` (human tracker), `topics.tsv` (machine data per topic), `remotes.tsv`, `armbian.tsv`, `notes/`, `scripts/` |
+| `linuxdev-status/` | this repo: `STATUS.md` (tracker: generated index, plus hand-written rows of topics not converted yet), `topics.tsv` (machine data per topic), `remotes.tsv`, `armbian.tsv`, `notes/`, `scripts/` |
 | `lore/` | lei store and saved searches, per-topic mail and Sashiko reviews (see `notes/lore-lei.md`) |
 | `armbian-build/` | Armbian build framework. Patch paths in STATUS are relative to `armbian-build/patch/` |
 | `le-media-kodi-vdec/` | MediaTek vdec / Kodi / LibreELEC userspace clones (kodi-rockchip-deb, ffmpeg, libreelec, kodi, gstreamer, mesa, fluster, linux-firmware), made by `10-vm-clone-main.sh le-media-kodi-vdec/<x>`. Notes and plan: `notes/media/` |
@@ -22,7 +22,9 @@ Instructions for AI agents working under `~/linuxdev` (= `/opt/linuxdev`). This 
 - Topic IDs: K = kernel mainline, KA = kernel Armbian trees, RK = Rockchip vendor 6.1, U/UA = u-boot.
 - Keep `STATUS.md` and `topics.tsv` IDs in sync.
 - Don't track push state (pushed / not pushed / "fork push pending") in `STATUS.md` or notes: it goes stale every cycle. `scripts/03-verify.sh` is the source of truth.
-- Per-topic notes go in `notes/kernel/` and `notes/u-boot/`, linked from the STATUS row's Notes column.
+- Per-topic notes go in `notes/<area>/`. Before touching notes or `STATUS.md`, load the `topic-notes` skill (`linuxdev-status/.claude/skills/`).
+  - Read a topic with `scripts/05-notes.py show <ID>`. Update it with its `set` and `log` commands, and edit prose with the Edit tool, not `sed` or Python.
+  - Never edit the generated table in `STATUS.md`. Don't convert old notes unless the user asks.
 
 ## topics.tsv
 
@@ -37,6 +39,7 @@ Columns: `id repo branch source mode base picks remote b4 slug`.
 
 All of them default to **dry-run** (they print commands). `DRY_RUN=0` executes. `ONLY='^(K4|U1)$'` restricts to topics.
 
+- `05-notes.py show|set|log|new|index|lint`: topic notes and the `STATUS.md` index. A pre-commit hook runs `lint` and only warns.
 - `01-make-branches.sh`, `02-push.sh`, `03-verify.sh`: create, push (no force) and verify topic branches against the forks.
 - `10-vm-clone-main.sh <repo>`: create a main tree.
 - `11-vm-checkout.sh <ID> [--worktree [path]]`: check out a topic. The worktree defaults to `<repo>-<slug|id>`.
