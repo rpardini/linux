@@ -3,6 +3,7 @@ id: K29
 title: "mtk-mdp3: pm_runtime for GCE power control (the MDP3 hang fix)"
 status: wip
 next: "user decides: ping or resend upstream"
+todo: decide
 updated: 2026-11-14
 ---
 

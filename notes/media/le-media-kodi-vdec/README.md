@@ -1,4 +1,5 @@
 # MediaTek vdec / Kodi: HW video decode on Genio (MT8195/MT8395)
+<!-- todo: deploy kodi-gbm-rockchip on the NIO-12L through k8s (ask first) -->
 
 HW decode in Kodi (GBM/GLES, DRM PRIME) on the Radxa NIO-12L (Genio 1200, Mali-G57), started 2026-11-12.
 Via the kodi-rockchip-deb container/deb on Armbian kernels, then LibreELEC ([PR #10891](https://github.com/LibreELEC/LibreELEC.tv/pull/10891)).

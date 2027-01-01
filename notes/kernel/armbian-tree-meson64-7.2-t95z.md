@@ -3,6 +3,7 @@ id: KA5
 title: Armbian meson64-7.2 tree for the T95Z Plus (holds K20, K22)
 status: armbian-only
 next: keep until K20 is ported
+todo: watch
 updated: 2026-11-06
 ---
 

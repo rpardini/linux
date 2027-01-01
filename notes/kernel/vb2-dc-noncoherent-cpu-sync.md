@@ -3,6 +3,7 @@ id: K28
 title: "vb2 dma-contig: cache maintenance in begin/end_cpu_access (chewitt)"
 status: wip
 next: "open: no next step recorded (chewitt's patch, not on lore as of 2026-11-13)"
+todo: watch
 updated: 2026-11-13
 ---
 

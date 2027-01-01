@@ -3,6 +3,7 @@ id: RK15
 title: "Vendor 6.1: reComputer RK3576 Dev Kit adc keys"
 status: wip
 next: "user: open the PR to armbian/linux-rockchip"
+todo: ready
 updated: 2026-11-23
 ---
 

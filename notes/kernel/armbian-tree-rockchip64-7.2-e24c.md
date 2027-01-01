@@ -3,6 +3,7 @@ id: KA2
 title: Armbian rockchip64-7.2 tree with the E24C USB work
 status: armbian-only
 next: keep until K15 is ported
+todo: watch
 updated: 2026-11-06
 ---
 

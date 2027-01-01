@@ -1,4 +1,5 @@
 # kodi-cec-arc-pulse: TV audio (HDMI ARC) → PulseAudio → USB speakers, plus CEC for Kodi
+<!-- todo: deploy the fixed image on rk3588ng (user), then check audio after a TV power-on -->
 
 A daemon that owns the HDMI port's CEC adapter: it does the ARC handshake with the TV, loops the TV's audio to a USB sound card,
 and takes over Kodi's CEC duties. Written 2026-12-16. It has no topic ID.

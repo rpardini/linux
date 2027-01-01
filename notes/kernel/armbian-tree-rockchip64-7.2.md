@@ -3,6 +3,7 @@ id: KA1
 title: Armbian rockchip64-7.2 tree (holds K13, K14, K15, K17)
 status: armbian-only
 next: keep until its topics are ported
+todo: watch
 updated: 2026-11-06
 ---
 

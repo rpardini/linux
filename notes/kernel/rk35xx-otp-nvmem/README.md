@@ -3,6 +3,7 @@ id: K6
 title: rk35xx MAC addresses from OTP (on Charkov's unique-id series)
 status: wip
 next: watch for Charkov's v6 or merge, then make a b4 branch with our RK3588/RK356x DT patches
+todo: watch
 updated: 2026-12-16
 ---
 

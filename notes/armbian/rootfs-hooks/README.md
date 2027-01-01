@@ -1,4 +1,5 @@
 # armbian-build: rootfs extension hooks and desktop extensions
+<!-- todo: implement the hooks, then desktop-simple-kde (for KA7) -->
 
 Generic rootfs hooks in the core, hashed correctly, so extensions can add repos and packages to the cached rootfs; then simple
 `desktop-*` extensions on top. The first user is topic [KA7](../../kernel/apple-t2-x86/README.md) (`desktop-simple-kde`).

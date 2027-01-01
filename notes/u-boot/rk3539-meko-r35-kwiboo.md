@@ -3,6 +3,7 @@ id: U7
 title: "Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo"
 status: prepared
 next: Re-think U7 completely (user) before anything goes to Kwiboo
+todo: decide
 updated: 2026-12-25
 ---
 

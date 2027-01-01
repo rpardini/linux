@@ -3,6 +3,7 @@ id: U6
 title: "U-Boot Genio mt8195 / NIO-12L: boot order, mem size, bind, btrfs, load addrs"
 status: armbian-only
 next: "open: no next step recorded"
+todo: watch
 updated: 2026-11-06
 ---
 

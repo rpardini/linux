@@ -3,6 +3,7 @@ id: KA6
 title: RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)
 status: armbian-only
 next: "watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches"
+todo: watch
 updated: 2027-01-01
 ---
 

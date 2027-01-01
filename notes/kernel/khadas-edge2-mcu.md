@@ -3,6 +3,7 @@ id: K31
 title: "Khadas Edge2 (RK3588S) MCU + fan control (Efe's series, we only track it)"
 status: wip
 next: "ask Efe to review/test on an Edge2 and take it upstream"
+todo: watch
 updated: 2026-11-20
 ---
 

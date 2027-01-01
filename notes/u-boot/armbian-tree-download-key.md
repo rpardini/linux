@@ -3,6 +3,7 @@ id: UA5
 title: Armbian backport of U8 (download key) on v2027.01-rc5
 status: wip
 next: keep in sync with U8
+todo: watch
 updated: 2026-12-29
 ---
 

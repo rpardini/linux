@@ -1,4 +1,5 @@
 # AIC8800: from DKMS to armbian/drivers
+<!-- todo: fix the SDIO driver panic on card removal (follow-up PR) -->
 
 AIC8800 Wi-Fi/BT is built with the kernel by `drivers_network.sh` (`driver_aic8800`), like `swt6621s`.
 The DKMS extensions (`radxa-aic8800`, `brostrend-aic8800-dkms`) are deleted. It has no topic ID.

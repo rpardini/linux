@@ -3,6 +3,7 @@ id: K14
 title: "pmdomain/rockchip: dev_err_probe() on probe errors"
 status: needs port
 next: "user decides: drop it, mainline has an equivalent"
+todo: decide
 branch: none
 updated: 2027-01-01
 ---

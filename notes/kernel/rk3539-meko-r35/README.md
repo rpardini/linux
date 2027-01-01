@@ -3,6 +3,7 @@ id: RK17
 title: Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)
 status: wip
 next: wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen)
+todo: watch
 branch: nyanmisaka-rk-6.1-rkr7.2-fixes
 updated: 2027-01-01
 ---

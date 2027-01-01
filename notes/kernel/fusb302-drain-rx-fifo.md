@@ -3,6 +3,7 @@ id: K16
 title: "fusb302: drain RX FIFO on TX_SUCCESS/GCRCSENT"
 status: wip
 next: "user decides: drop it in favour of Alexey Charkov's series, or test and review that one"
+todo: decide
 updated: 2027-01-01
 ---
 

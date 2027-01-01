@@ -1,4 +1,5 @@
 # Armbian CI on GitHub Actions: `armsurvivors/armbian-release`
+<!-- todo: update the note where the repos moved on -->
 
 How the armsurvivors Armbian CI is built and run, and its image profiles (first one: "Mike-Mekotronics", RK17 + K30).
 Written 2026-12-13. It has no topic ID.

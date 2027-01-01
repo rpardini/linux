@@ -1,4 +1,5 @@
 # Armbian: no unprompted online lookups in the image
+<!-- todo: drop the location preset once a wizard newer than 0.1.39 is released -->
 
 A core variable that stops Armbian's own scripts from asking external servers unasked. It has no topic ID.
 

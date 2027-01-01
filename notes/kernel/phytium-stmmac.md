@@ -3,6 +3,7 @@ id: K18
 title: "net: stmmac: Phytium DWMAC glue"
 status: wip
 next: "user decides: send it, after reading Andrew Lunn's reply on the 2026-08 RFC"
+todo: decide
 updated: 2027-01-01
 ---
 
