@@ -75,6 +75,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
+| U2 | [U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1](notes/u-boot/blade3-fusb302-tcpm.md) | needs port | port onto v2026.10 |  | 2026-11-07 |
 | U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
 | UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
@@ -121,7 +122,6 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| U2 | tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 USB-C1 sink-only; Sebastian Reichel's tcpm fixes | — (on UA1; was `mainline/blade3-fusb302-tcpm`) | needs port | port onto v2026.10 | `rk3588-mixtile-blade3-u-boot.dtsi` is not in v2026.10; Arm: `u-boot/v2026.10/board_mixtile-blade3/020-*`; reports `notes/u-boot/BLADE3-USBPD-REPORT.md`, `Blade3-usbpd-powering-submit.md` |
 | UA1 | Armbian context for U2 (+DEBUG, + full PD logs "keep forever") | `armbian-tree/blade3-edge-20261022-debug-usbpd` | debug | keep | |
 | U3 | PXE/extlinux over HTTP(S) + docs | `mainline/pxe-http-boot` | wip | b4 prep | Arm: `u-boot/v2026.{07,10}/pxe-over-http-v0.patch`; Armbian context UA2 `armbian-tree/pxe-http-boot` (has DEBUG) |
 | U4 | RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board | `mainline/rk3528-e24c` | wip | | on Kwiboo's WIP rk3528; Arm: `u-boot/v2026.07/board_radxa-e24c/` |
