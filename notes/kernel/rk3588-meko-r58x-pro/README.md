@@ -111,4 +111,4 @@ Vendor prefix, `rockchip.yaml` entry and DTS, reworked from the Armbian DT.
   [v3](https://sashiko.dev/#/patchset/20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13%40pardini.net) (1),
   [v4](https://sashiko.dev/#/patchset/20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be%40pardini.net).
 - Local mail: `lore/topics/K30/`; lore research: `lore/research/rk3588-*`.
-- Related: [K32 clk fix](dp-audio.md), [K37](hdmirx-audio.md), K31 (Khadas Edge2 MCU, Efe's), [sdmmc rules](../rockchip-sdmmc-cd-gpios.md).
+- Related: [K32 clk fix](dp-audio.md), [K37](../hdmirx-audio-cold-start.md), K31 (Khadas Edge2 MCU, Efe's), [sdmmc rules](../rockchip-sdmmc-cd-gpios.md).
