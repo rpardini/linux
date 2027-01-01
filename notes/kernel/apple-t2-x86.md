@@ -86,6 +86,17 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   https://github.com/armbian/armbian.github.io/pull/649 (2027-01-01), branch `apple-x86-assets`.
 - Draft PR replies: [../armbian/pr-replies-11952-11955.md](../armbian/pr-replies-11952-11955.md).
 
+## Old linuxt2 patches dropped from generic uefi-x86 (2027-01-01)
+
+- Two commits at the tip of armbian-build `extensions`: "uefi-x86-6.12 (legacy)" and "uefi-x86-6.18 (oldlts): drop all Apple T2
+  (linuxt2) patches". The user cuts one PR from both. Backup: `extensions-backup-pre-uefi-t2-drop-20270101`.
+- Trap: `APPLE_BCE` (`default m`) selected `SOUND`/`SND`, so config rewrites had dropped both lines. They're back in the two configs;
+  without them no sound driver at all is built.
+- Kept in 6.18: `INPUT_PROP_PRESSUREPAD`, `test_fortify`. Kept everywhere: mainline Apple driver options (older Macs, keyboards, mice).
+- Dropped with the rest (user): i915 "Discard large BIOS framebuffers".
+- Checked: full configs with/without the patches, patches apply, `rewrite-kernel-config` changes nothing. Not compiled: CI does that
+  (user: no local builds of these kernels).
+
 ## Resume here (state 2026-12-18)
 
 - History rewritten 2026-12-18 on armbian-build `extensions`: 2 commits for the PR: (1) family + board (sync code
