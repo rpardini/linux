@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K11: DT details and schematic cross-check (2026-11-23)
 
-Cut from the old note: the other sections. Full text: `git show 4944910:notes/kernel/rk3576-recomputer-devkit.md`.
+Cut from the old note: the other sections. Full text: `git show 609ad5f:notes/kernel/rk3576-recomputer-devkit.md`.
 
 ## Changes vs the Armbian DT
 

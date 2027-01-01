@@ -27,7 +27,7 @@ one side in PCIe endpoint mode. First Armbian-only (overlay + kernel config), la
 
 - **Parked 2026-11-29 (user):** 3.5 Gbit/s doesn't beat 2x RTL8125 (5 Gbit/s bonded).
 - The user replied to Koichiro Den by hand on 2026-11-30.
-  - The [old drafts](k34-koichiro-mail-drafts.md) are superseded and may differ from what was sent.
+  - The old drafts (`drafts/kernel/rk3588-mixtile-blade3-pcie-ep/k34-koichiro-mail-drafts.md`) are superseded and may differ from what was sent.
 - Best measured: about 3.5 Gbit/s each way (16 MB MW, WC, 64-bit pref MW, embedded doorbell, A76 IRQs).
   - RC→EP 3.56, EP→RC 3.07, bidir 2.12+2.03, -P4 3.28; ping RTT 0.38–0.60 ms.
 - Remote DMA via vNTB v10 and ntb_transport fixes v4 were tested on the pair.
@@ -92,5 +92,5 @@ one side in PCIe endpoint mode. First Armbian-only (overlay + kernel config), la
 
 - [debug.md](debug.md): the 2026-11-29 debug rounds, root cause, results and the upstream (lore) landscape.
 - [hardware.md](hardware.md): schematics, breakout wiring, clocks, layouts, overlay sketch, software.
-- [k34-koichiro-mail-drafts.md](k34-koichiro-mail-drafts.md): superseded mail drafts.
+- `drafts/kernel/rk3588-mixtile-blade3-pcie-ep/k34-koichiro-mail-drafts.md`: superseded mail drafts.
 - [log.md](log.md): history.

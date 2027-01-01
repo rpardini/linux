@@ -2,7 +2,7 @@
 # U8: board tests
 
 Excerpts of the old single note, as written at the time; later entries supersede earlier ones (eg. "Not flashed" for the Edge 2).
-Removed: the state, design and history. Full text: `git show 7ff5e82:notes/u-boot/rockchip-download-key.md`.
+Removed: the state, design and history. Full text: `git show 507e7f1:notes/u-boot/rockchip-download-key.md`.
 
 ## Board test (2026-12-14): PASS
 

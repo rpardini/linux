@@ -276,7 +276,7 @@
 ## 2026-12-13
 
 - Image meko-26.12.13-2213 (HS400); user flashed it per its README with rkdeveloptool: works.
-- [Mail to Mike](rk3539-meko-r35-email-mike-2026-12-13.txt): image ready for testing.
+- Mail to Mike (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-13.txt`): image ready for testing.
 - #645 and #647 merged.
 
 ## 2026-12-14
@@ -330,10 +330,10 @@
 
 ### Mails
 
-- [eMMC findings](rk3539-meko-r35-email-mike-2026-12-15.txt), [HS200 + soak test](rk3539-meko-r35-email-mike-2026-12-15-hs200.txt).
-- [No desktop on R35, offer R58X-Pro](rk3539-meko-r35-email-mike-2026-12-15-desktop.txt) (superseded 12-22);
+- eMMC findings (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15.txt`), HS200 + soak test (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-hs200.txt`).
+- No desktop on R35, offer R58X-Pro (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-desktop.txt`) (superseded 12-22);
   asks Mike for a 4 GB unit and old test units.
-- [GNOME via armbian-config](rk3539-meko-r35-email-mike-2026-12-15-desktop-2-configng.txt).
+- GNOME via armbian-config (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-desktop-2-configng.txt`).
 
 ## 2026-12-20
 
@@ -345,7 +345,7 @@
 - GNOME + Chrome image boots; hardware decoding once `/dev/mpp_service` is accessible (rk35xx has no udev rule;
   fixed in the `rockchip-vaapi` extension).
 - GHA profile builds R35 GNOME next to Kodi (user).
-- [Mail to Mike](rk3539-meko-r35-email-mike-2026-12-22-chrome.txt): release meko-26.12.22-2245.
+- Mail to Mike (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-22-chrome.txt`): release meko-26.12.22-2245.
 
 ## 2026-12-27
 

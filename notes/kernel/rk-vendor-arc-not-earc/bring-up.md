@@ -3,7 +3,7 @@
 # RK18: ARC bring-up on the boards, eARC attempt, product design (2026-12-16)
 
 Removed: the title, the "Resume here" block, and the research that follows (now [`research.md`](research.md)).
-Full text: `git show 9506d5f:notes/kernel/rockchip-hdmi-arc-earc.md`.
+Full text: `git show 0f2d1d3:notes/kernel/rockchip-hdmi-arc-earc.md`.
 
 A session record. Commit hashes are pre-consolidation, and the `earc` debugfs and DEBUG bridge code are gone.
 Its board access rules are superseded by the stricter ones in [`README.md`](README.md).

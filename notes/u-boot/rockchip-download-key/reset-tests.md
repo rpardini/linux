@@ -1,7 +1,7 @@
 <!-- notes: old text, kept as is -->
 # U8: does the boot mode register survive the reset? (R58X-Pro, Edge 2)
 
-For the reply to Massimo ([draft](reply-massimo.txt)). Uses the U-Boot already on the eMMC, no builds.
+For the reply to Massimo (draft (`drafts/u-boot/rockchip-download-key/reply-massimo.txt`)). Uses the U-Boot already on the eMMC, no builds.
 Idea: write a marker to a spare OS_REG next to the boot mode register, reset, see if it's still there.
 
 Rules:

@@ -2,7 +2,7 @@
 # U8: review analysis, design, related series
 
 Excerpts of the old single note, as written at the time (2026-12-14 to 2026-12-29); parts are superseded, see [`README.md`](README.md).
-Removed: the state, board tests and history. Full text: `git show 7ff5e82:notes/u-boot/rockchip-download-key.md`.
+Removed: the state, board tests and history. Full text: `git show 507e7f1:notes/u-boot/rockchip-download-key.md`.
 
 ## Kwiboo contrib (2026-12-14)
 

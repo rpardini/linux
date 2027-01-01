@@ -2,7 +2,7 @@
 # K23: board test of 2026-11-12
 
 Cut out of the old K23 note; only the "Board test" section is here.
-Full text: `git show 3370721:notes/kernel/mt8195-cec.md`. As written then: check [README.md](README.md) for what is true now.
+Full text: `git show e5d4234:notes/kernel/mt8195-cec.md`. As written then: check [README.md](README.md) for what is true now.
 The logs it names are next to this file (`2026-11-12-*.txt`).
 
 ## Board test (2026-11-12)

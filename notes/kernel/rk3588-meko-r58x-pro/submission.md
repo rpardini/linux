@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K30: submission (review points, changes vs the Armbian DT)
 
-Cut out of the old K30 note; decisions are also in the README. Full text: `git show 1d4dc68:notes/kernel/rk3588-meko-r58x-pro.md`.
+Cut out of the old K30 note; decisions are also in the README. Full text: `git show 060292b:notes/kernel/rk3588-meko-r58x-pro.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 ## v1 review feedback

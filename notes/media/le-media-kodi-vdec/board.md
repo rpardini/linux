@@ -2,7 +2,7 @@
 <!-- notes: excerpt of old text -->
 
 Cut out of the old main note. **Read the safety rules in [README.md](README.md) first**: the node is in a production cluster.
-Full text: `git show 6eb0c68:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
+Full text: `git show 72f9326:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
 
 ## Board state
 

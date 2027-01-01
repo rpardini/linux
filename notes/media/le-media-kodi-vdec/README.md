@@ -115,6 +115,6 @@ Clones in `/opt/linuxdev/le-media-kodi-vdec/` (`scripts/10-vm-clone-main.sh le-m
 - [board.md](board.md): NIO board state and how UFS was written
 - [tooling.md](tooling.md): clones, build tools, test recipes, Kodi test setup
 - [libreelec-pr-10891.md](libreelec-pr-10891.md): the PR and the reviewers' guidance (as of 2026-11-12)
-- [pr-10891-comment-2026-11-12.md](pr-10891-comment-2026-11-12.md): the comment posted on the PR
-- [armbian-pr-11362-11363-review.md](armbian-pr-11362-11363-review.md): CodeRabbit rounds and reply texts
+- `drafts/media/le-media-kodi-vdec/pr-10891-comment-2026-11-12.md`: the comment posted on the PR
+- `drafts/media/le-media-kodi-vdec/armbian-pr-11362-11363-review.md`: CodeRabbit rounds and reply texts
 - [img/](img/): PR screenshots

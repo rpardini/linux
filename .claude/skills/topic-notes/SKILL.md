@@ -27,6 +27,7 @@ Run the script from `/opt/linuxdev/linuxdev-status`. It only prints changes unle
 - **`TODO.md`**: all generated, from `status` and `next`. `set <ID> todo=ready|decide|work|watch` moves a topic to another group.
   - Use `decide` when only the user can take the next step, `watch` when there's nothing for us to do now.
   - Projects without an ID: `<!-- todo: next action -->` under the title. Keep it current by hand, then run `index`.
+- **Drafts** (mails, list replies, Tested-by, PR replies): `drafts/`, gitignored, never `notes/`. This repo is public.
 - Push state goes nowhere: `scripts/03-verify.sh` knows it.
 - **Claude's memory:** nothing about a topic with an ID. Don't create or update topic memories; old ones are frozen until conversion.
 

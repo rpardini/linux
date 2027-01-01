@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K30: board tests
 
-Cut out of the old K30 note; SD, DP audio, HDMI-In and U-Boot are in their own files. Full text: `git show 1d4dc68:notes/kernel/rk3588-meko-r58x-pro.md`.
+Cut out of the old K30 note; SD, DP audio, HDMI-In and U-Boot are in their own files. Full text: `git show 060292b:notes/kernel/rk3588-meko-r58x-pro.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 ## Board tests (user)

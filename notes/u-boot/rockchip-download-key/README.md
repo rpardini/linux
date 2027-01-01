@@ -112,7 +112,7 @@ Holding the Recovery key gets a board with mainline U-Boot into MaskROM mode. RF
 - **[`cover.txt`](cover.txt) is stale (seen 2027-01-01): it has the v1 text. Don't apply it over the b4 cover.**
   - The user edits that file directly. To use it again: first copy the b4 cover text into it.
   - Then apply with `GIT_EDITOR="cp <that file>" b4 prep --edit-cover` in the b4 worktree (backup branch first).
-- [`reply-massimo.txt`](reply-massimo.txt): the reply as drafted (sent).
+- `drafts/u-boot/rockchip-download-key/reply-massimo.txt`: the reply as drafted (sent).
 
 ## Files
 

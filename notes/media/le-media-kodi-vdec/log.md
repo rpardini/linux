@@ -1,7 +1,7 @@
 # MediaTek vdec / Kodi: log
 
 History by date, oldest first. Current state: [README.md](README.md).
-The old plan note (full resume blocks and the original design) is `git show 6eb0c68:notes/media/le-media-kodi-vdec-plan.md`.
+The old plan note (full resume blocks and the original design) is `git show 72f9326:notes/media/le-media-kodi-vdec-plan.md`.
 
 ## 2026-01-11
 
@@ -17,7 +17,7 @@ The old plan note (full resume blocks and the original design) is `git show 6eb0
   - A, no board writes: notes, FFmpeg/Kodi/kodi-rockchip-deb/LibreELEC rework, native FFmpeg build loop
   - B, board: scp.img, GStreamer/fluster baseline, FFmpeg, Kodi container, K26
   - verification targets: `ffmpeg -hwaccels` lists `v4l2request`, Mesa 26.1.6 in the image, fluster pass rates recorded
-- Phase 0: clones under `le-media-kodi-vdec/`; `remotes.tsv` and scripts updated (commits `f4d2536`, `40aa1fc`)
+- Phase 0: clones under `le-media-kodi-vdec/`; `remotes.tsv` and scripts updated (commits `579d367`, `35bfc53`)
 - Kernel IDs K26 and K27 added, later K28 and K29
 - Findings that shaped the work (since handled):
   - the node had no `scp.img`, so `mtk-vcodec-dec` couldn't load firmware
@@ -36,7 +36,7 @@ The old plan note (full resume blocks and the original design) is `git show 6eb0
   - LibreELEC `957538b1a0`, `424ce54491`
 - AV1 10-bit Kodi segfault fixed: Kodi `282a09a58b`, kodi-rockchip-deb `0220831`, LibreELEC `691a0686ea`
 - 10-bit CPU detile to P010: FFmpeg `c45b2cfba5`, Kodi `552f13298c`, kodi-rockchip-deb `fac74f5`, LibreELEC `483bb4a5c3`
-- Comment with results posted on the LE PR: [text](pr-10891-comment-2026-11-12.md)
+- Comment with results posted on the LE PR: text (`drafts/media/le-media-kodi-vdec/pr-10891-comment-2026-11-12.md`)
 - Branches at the end of the day, nothing pushed at that point:
   - LibreELEC `mediatek-genio` `424ce54491` (kernel still 7.2), armbian-build `extensions` `8c93af5e2`
   - kodi-rockchip-deb MediaTek commits `25df920`..`9008c03`
@@ -73,7 +73,7 @@ The old plan note (full resume blocks and the original design) is `git show 6eb0
 
 ## 2026-11-14
 
-- Armbian PRs #11362 (CEC) / #11363 (MDP3): 3 CodeRabbit rounds: [review](armbian-pr-11362-11363-review.md)
+- Armbian PRs #11362 (CEC) / #11363 (MDP3): 3 CodeRabbit rounds: review (`drafts/media/le-media-kodi-vdec/armbian-pr-11362-11363-review.md`)
   - PR heads `06134b3df` / `353281d45` matched local `extensions` (`34310e649` CEC, `e06b7b69a` media)
   - backups: `backup/extensions-pre-cr-fixes`, `-pre-cr2`, `-pre-cr3`
   - K23 fixes (backups `b4/mt8195-cec-backup-pre-cr-fixes`, `-pre-cr2`, `-pre-cr3`), K29 "v3"

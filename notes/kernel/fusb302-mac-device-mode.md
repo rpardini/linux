@@ -78,7 +78,7 @@ Charkov v2 is based on usb-next without the cleanup, so patches 2/6 and 4/6 don'
 
 The board still runs a kernel built with the port (2026-12-04): no regressions seen with the Mac. RTL8156 and DP alt mode (A2119) were not retested with it. Going back means reinstalling a kernel built without it.
 
-Report draft for Alexey / Sebastian (not sent): [`fusb302-charkov-v2-report-draft.md`](fusb302-charkov-v2-report-draft.md).
+Report draft for Alexey / Sebastian (not sent): `drafts/kernel/fusb302-charkov-v2-report-draft.md`.
 
 The upstream DT (v3) and the K11 cover don't change: device mode stays unclaimed.
 

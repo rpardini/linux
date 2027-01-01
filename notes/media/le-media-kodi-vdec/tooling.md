@@ -2,7 +2,7 @@
 <!-- notes: excerpt of old text -->
 
 Cut out of the old main note and plan (dated 2026-11-12/13): branch table, tools, test recipes, Kodi test setup. Current branches: [README.md](README.md).
-Full text: `git show 6eb0c68:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
+Full text: `git show 72f9326:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
 
 ## Layout (`/opt/linuxdev/le-media-kodi-vdec/`)
 

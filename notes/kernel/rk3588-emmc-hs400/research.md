@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K36: research (2026-12-07 / 08)
 
-Excerpt of the old note: outdated parts removed. Full text: `git show 4f26495:notes/kernel/rk3588-emmc-hs400.md`.
+Excerpt of the old note: outdated parts removed. Full text: `git show 02ea327:notes/kernel/rk3588-emmc-hs400.md`.
 Current state: [README.md](README.md).
 
 ## K12 v1 3/4 thread (lore, `20-lore.sh all K12`), as of 2026-12-07

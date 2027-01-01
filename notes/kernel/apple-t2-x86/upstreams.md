@@ -2,7 +2,7 @@
 # KA7: upstreams and how they move
 
 Cut out of the old KA7 note; only the "Upstreams and how they move" section is here.
-Full text: `git show 7ceb631:notes/kernel/apple-t2-x86.md`.
+Full text: `git show e43d74a:notes/kernel/apple-t2-x86.md`.
 
 ## Upstreams and how they move (researched 2026-12-16/17)
 

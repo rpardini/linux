@@ -4,7 +4,7 @@
 Cut unchanged from the old single-file note. Describes the unit as shipped: Android and the factory U-Boot are now gone from it.
 
 - Removed: everything else (now in [README](README.md), [log](log.md), [schematics](schematics.md)).
-- Full text: `git show a8a1708:notes/kernel/rk3539-meko-r35.md`
+- Full text: `git show 2bd155e:notes/kernel/rk3539-meko-r35.md`
 
 ## Files
 

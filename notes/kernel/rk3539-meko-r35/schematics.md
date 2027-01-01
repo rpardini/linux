@@ -4,7 +4,7 @@
 Cut unchanged from the old single-file note.
 
 - Removed: everything else (now in [README](README.md), [log](log.md), [factory](factory.md)).
-- Full text: `git show a8a1708:notes/kernel/rk3539-meko-r35.md`
+- Full text: `git show 2bd155e:notes/kernel/rk3539-meko-r35.md`
 
 ## Schematics (2026-12-11)
 

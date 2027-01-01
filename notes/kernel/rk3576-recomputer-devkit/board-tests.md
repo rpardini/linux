@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K11: board tests and the fixes they led to
 
-Cut from the old note: the other sections. Full text: `git show 4944910:notes/kernel/rk3576-recomputer-devkit.md`.
+Cut from the old note: the other sections. Full text: `git show 609ad5f:notes/kernel/rk3576-recomputer-devkit.md`.
 
 ## DT fixes to do (from board tests)
 

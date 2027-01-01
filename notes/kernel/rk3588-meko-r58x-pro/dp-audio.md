@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K30: DP audio over S/PDIF (and the K32 clk bug)
 
-Cut out of the old K30 note; only the "DP audio" section is here. Full text: `git show 1d4dc68:notes/kernel/rk3588-meko-r58x-pro.md`.
+Cut out of the old K30 note; only the "DP audio" section is here. Full text: `git show 060292b:notes/kernel/rk3588-meko-r58x-pro.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 ## DP audio (2026-11-20)

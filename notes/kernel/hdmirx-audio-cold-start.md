@@ -51,7 +51,7 @@ Found on the Meko R58X-Pro (K30), while fixing NicoD's "no HDMI-In audio" report
 - Branch cover (2027-01-01): To Dmitry Osipenko, Mauro, **Heiko Stuebner**.
   - Cc Igor, Hans (`hverkuil+cisco@kernel.org`), linux-rockchip, linux-media, `kernel@collabora.com`,
     linux-arm-kernel.
-  - [tested-by facts](hdmirx-audio-tested-by.md) also say Heiko is in To.
+  - tested-by facts (`drafts/kernel/hdmirx-audio-tested-by.md`) also say Heiko is in To.
 
 ## Armbian
 
@@ -69,7 +69,7 @@ Found on the Meko R58X-Pro (K30), while fixing NicoD's "no HDMI-In audio" report
 
 ## Links
 
-- [Tested-by facts for Igor's 3/4](hdmirx-audio-tested-by.md), with a short version of this fix.
+- Tested-by facts for Igor's 3/4 (`drafts/kernel/hdmirx-audio-tested-by.md`), with a short version of this fix.
 - The user's Tested-by reply announces this fix
   ([lore](https://lore.kernel.org/r/2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net)).
   - Dmitry answered "feel free to send fixes"

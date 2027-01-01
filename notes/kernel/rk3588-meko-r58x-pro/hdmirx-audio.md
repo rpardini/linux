@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K30: HDMI-In audio, sound card names, K37
 
-Cut out of the old K30 note; only the "HDMI-In audio" section is here. Full text: `git show 1d4dc68:notes/kernel/rk3588-meko-r58x-pro.md`.
+Cut out of the old K30 note; only the "HDMI-In audio" section is here. Full text: `git show 060292b:notes/kernel/rk3588-meko-r58x-pro.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 ### HDMI-In audio (2026-12-15)
@@ -54,6 +54,6 @@ As written then: check [README.md](README.md) for what is true now.
     - C, userspace (Armbian): a virtual always-silent "HDMI In" source + a WirePlumber script that links the hw source when audio is present. Hacky, PipeWire only, needs B's signal or retries.
   - Open: would NicoD's OBS plugin work on mainline if B used the vendor control names? Not checked.
 - **K30 follow-up (not now):** once 3/4 is upstream (or in a v5, as a stated dependency), add `&hdmi_receiver_sound { status = "okay"; };` to the K30 DTS next to the existing `&i2s7_8ch`.
-- Tested-by for 3/4: sent 2026-12-15 (https://lore.kernel.org/r/2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net), with a nudge to Heiko; facts in [`hdmirx-audio-tested-by.md`](../hdmirx-audio-tested-by.md).
-- Board test 2026-12-15 (edge 7.4-rc6, HDMI0 out → HDMI-In loopback cable, 2160p30): **works**. Card `RK3588 HDMI-IN` present. Cold `arecord` → EIO until one v4l2 stream cycle. Tones L 440 / R 1000 come back exact at 48k and 44.1k (same RMS); 60 s with no xrun or dropout. Details: [`hdmirx-audio-tested-by.md`](../hdmirx-audio-tested-by.md). Board left on this kernel (`armbianEnv.txt.bak-20261215-pre-hdmirx-audio`).
+- Tested-by for 3/4: sent 2026-12-15 (https://lore.kernel.org/r/2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net), with a nudge to Heiko; facts in `drafts/kernel/hdmirx-audio-tested-by.md`.
+- Board test 2026-12-15 (edge 7.4-rc6, HDMI0 out → HDMI-In loopback cable, 2160p30): **works**. Card `RK3588 HDMI-IN` present. Cold `arecord` → EIO until one v4l2 stream cycle. Tones L 440 / R 1000 come back exact at 48k and 44.1k (same RMS); 60 s with no xrun or dropout. Details: `drafts/kernel/hdmirx-audio-tested-by.md`. Board left on this kernel (`armbianEnv.txt.bak-20261215-pre-hdmirx-audio`).
 

@@ -3,7 +3,7 @@
 # RK18: PR description of armbian/linux-rockchip #650
 
 Removed: the note's header lines and review summary (now in [`README.md`](README.md) and [`log.md`](log.md)).
-Full text: `git show 9506d5f:notes/kernel/rk-vendor-arc-not-earc.md`.
+Full text: `git show 0f2d1d3:notes/kernel/rk-vendor-arc-not-earc.md`.
 
 ## PR description
 

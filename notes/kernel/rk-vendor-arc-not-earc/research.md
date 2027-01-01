@@ -3,7 +3,7 @@
 # RK18: HDMI ARC/eARC research, RK3588 / RK3576 / RK3538 / RK3528 (2026-12-15)
 
 Removed: the "Resume here" block, the blade3a session of 2026-12-16 (now [`bring-up.md`](bring-up.md)) and the product design.
-Full text: `git show 9506d5f:notes/kernel/rockchip-hdmi-arc-earc.md`.
+Full text: `git show 0f2d1d3:notes/kernel/rockchip-hdmi-arc-earc.md`.
 
 Written before anything was built or tested. Its plans are superseded; the current state is in [`README.md`](README.md).
 

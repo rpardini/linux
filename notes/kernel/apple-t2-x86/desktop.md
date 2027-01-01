@@ -2,7 +2,7 @@
 # KA7: desktop for Apple T2 (and maybe generic): research
 
 Part of KA7 ([README.md](README.md)). Started 2026-12-17. Designed and planned on 2026-12-18, not implemented.
-Only this intro was changed. Old text: `git show 6f6d8e6:notes/kernel/apple-t2-desktop.md`.
+Only this intro was changed. Old text: `git show 62ef063:notes/kernel/apple-t2-desktop.md`.
 
 ## Direction (user, 2026-12-17)
 

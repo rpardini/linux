@@ -2,7 +2,7 @@
 # KA7: findings on the MacBookPro16,1
 
 Cut out of the old KA7 note; only the "Findings" section is here (boot, EFI, Wi-Fi/Bluetooth, graphics, image).
-Full text: `git show 7ceb631:notes/kernel/apple-t2-x86.md`.
+Full text: `git show e43d74a:notes/kernel/apple-t2-x86.md`.
 As written then: check [README.md](README.md) for what is true now (board, family and branch have since been renamed).
 
 ## Findings

@@ -2,7 +2,7 @@
 # K23: MT8195 CEC hardware facts and vendor references
 
 Cut out of the old K23 note; only these two sections are here.
-Full text: `git show 3370721:notes/kernel/mt8195-cec.md`. As written then: check [README.md](README.md) for what is true now.
+Full text: `git show e5d4234:notes/kernel/mt8195-cec.md`. As written then: check [README.md](README.md) for what is true now.
 
 ## Hardware facts (from the vendor kernel)
 

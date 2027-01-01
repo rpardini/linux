@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K11: Armbian commits (history as of 2026-11-23)
 
-Cut from the old note: the other sections. Full text: `git show 4944910:notes/kernel/rk3576-recomputer-devkit.md`.
+Cut from the old note: the other sections. Full text: `git show 609ad5f:notes/kernel/rk3576-recomputer-devkit.md`.
 
 ## Armbian (armbian-build `extensions`, 2026-11-23, on top of b53cfb2a7)
 

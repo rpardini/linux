@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K30: Armbian, and the U-Boot Recovery key
 
-Cut out of the old K30 note; only the "Armbian" section is here. Full text: `git show 1d4dc68:notes/kernel/rk3588-meko-r58x-pro.md`.
+Cut out of the old K30 note; only the "Armbian" section is here. Full text: `git show 060292b:notes/kernel/rk3588-meko-r58x-pro.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 ## Armbian (armbian-build `extensions`)

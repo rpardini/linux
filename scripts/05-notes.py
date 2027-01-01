@@ -27,7 +27,7 @@ A note is "converted" when it starts with a header that has an id. Other notes a
 DRY_RUN=1 (default) prints the changes as a diff; DRY_RUN=0 writes them.
 
 Once per clone (new host):
-  git config core.hooksPath scripts/hooks                       # lint warnings at commit, never blocks
+  git config core.hooksPath scripts/hooks                       # blocks drafts, warns on lint
   mkdir -p ../.claude && ln -s ../linuxdev-status/.claude/skills ../.claude/skills   # skills in sessions started one level up
 """
 import datetime

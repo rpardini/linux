@@ -189,7 +189,7 @@ History, oldest first. Current state: [README.md](README.md).
   - in-tree rk3588: 36 boards with hs400; 6 with hs200 (sige7, tiger, jaguar, nanopi, radxa-cm5, blade3)
     - 2 with neither (orangepi-5b, -5-pro)
   - no maintainer ruling on lore; Johan Jonker asked to remove it on Helios64 (2020)
-  - draft reply: `notes/kernel/rk3588-emmc-hs400/reply-shawn-k12-v1-3of4.txt`
+  - draft reply: `drafts/kernel/rk3588-emmc-hs400/reply-shawn-k12-v1-3of4.txt`
 - v2 prepared (user): 3/4 drops `mmc-hs200-1_8v`; the stock DTB still gets HS200 on blade3c; no trailers on v1
   - Armbian: "eMMC: drop redundant mmc-hs200-1_8v" in the 7.4 DT
 - HS400 history
@@ -235,4 +235,4 @@ History, oldest first. Current state: [README.md](README.md).
 ## 2027-01-01
 
 - Note converted from one file (`notes/kernel/rk3588-mixtile-blade3.md`) and its `STATUS.md` rows
-  - the old text: `git show f9d57ed:notes/kernel/rk3588-mixtile-blade3.md`
+  - the old text: `git show d233dbe:notes/kernel/rk3588-mixtile-blade3.md`

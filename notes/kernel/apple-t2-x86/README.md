@@ -32,7 +32,7 @@ Test hardware: the user's MacBookPro16,1.
 - The generic uefi-x86 T2 patch drop is a separate PR, cut by the user (2 commits at the tip of `extensions`).
 - Waiting for the user:
   - Reboot into the newest kernel, then check dGPU sleep again, with and without a monitor.
-  - Send the `Tested-by` for the i915 patch: [draft](i915-fbdev-tested-by.txt).
+  - Send the `Tested-by` for the i915 patch: draft (`drafts/kernel/apple-t2-x86/i915-fbdev-tested-by.txt`).
   - Desktop image for the full tests: same SSD or another drive?
 - **Desktop: designed and planned (2026-12-18), not implemented.** KDE Plasma, Wayland only (user).
   - Missing in `armbian-build`, on all branches (2027-01-01): `rootfs-hooks.sh` and `desktop-simple-kde`.
@@ -110,7 +110,7 @@ Test hardware: the user's MacBookPro16,1.
 - [desktop.md](desktop.md): desktop research and the Fedora + KaiT2en reference install.
   - [Implementation plan](../../armbian/rootfs-hooks/plan.md),
     [hooks design](../../armbian/rootfs-hooks/design.md).
-- [PR replies](../../armbian/pr-replies-11952-11955.md).
+- PR replies (`drafts/armbian/pr-replies-11952-11955.md`).
 - [log.md](log.md): history, backups.
 - Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2en-NixOS,kait2en.github.io}`
   (remote `kait2en-upstream`, in `remotes.tsv`).

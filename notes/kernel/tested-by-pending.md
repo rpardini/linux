@@ -12,7 +12,7 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
 
 ### Igor Paunovic: arm64: dts: rockchip: add HDMI RX audio on RK3588 (v4 3/4)
 
-- https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com. Tested on the Meko 2026-12-15 (loopback); facts in [`hdmirx-audio-tested-by.md`](hdmirx-audio-tested-by.md). The user replies.
+- https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com. Tested on the Meko 2026-12-15 (loopback); facts in `drafts/kernel/hdmirx-audio-tested-by.md`. The user replies.
 - **Sent by the user 2026-12-15 13:36 +0100**: https://lore.kernel.org/r/2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net
 - Replies: Dmitry Osipenko "feel free to send fixes" (K37) and asks Heiko to apply the DT ([lore](https://lore.kernel.org/r/798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com)); Heiko: past -rc7, undecided between a temporary branch now and after the merge window ([lore](https://lore.kernel.org/r/CS85QZpsSnSzhI_U2uHIiQ@sntech.de)); Dmitry: media parts merged ([lore](https://lore.kernel.org/r/897c85e3-c7e2-4173-b2d3-e11a8a3e245d@collabora.com)).
 
@@ -43,10 +43,10 @@ Tag: `Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (R
     - offers to send them once the series lands, "unless you'd rather carry them, just let me know"
 - Alexey answered 2026-12-04: we should send the RK3588/RK356x DT patches ourselves ([lore](https://lore.kernel.org/r/CAKTNdwELt+WfahUyM9sc6CsAdynvC+wfVWciS877e=d5HQcGaQ@mail.gmail.com)). Core series still in discussion (David Laight on 3/5), no v6 (checked 2026-12-16). Thread state then: Andrew Lunn R-b on 3/5 (after an EPROBE_DEFER question), Rob Herring R-b on 1/5 and 2/5, Ryan Leung Tested-by on 3/5 (RK3528 NanoPi R28S).
 - Thread mbox: `lore/topics/K6/mbox/charkov-v5.mbx` (fetched by hand; K6 isn't a b4 branch).
-- Drafts A/B/C dropped from here once sent; they're in git history (linuxdev-status `d4874bf`).
+- Drafts A/B/C dropped from here once sent; they're in `drafts/kernel/tested-by-pending-with-charkov-drafts-d4874bf.md`.
 
 Sebastian Reichel's five below: all sent by the user on 2026-11-21 (to the cover letters, or to the single patch for the OOB cache one), drafts in
-[`tested-by-replies-2026-11-20.md`](tested-by-replies-2026-11-20.md). The inno-usb2 entry is obsolete (v5 already applied); kept for the record.
+`drafts/kernel/tested-by-replies-2026-11-20.md`. The inno-usb2 entry is obsolete (v5 already applied); kept for the record.
 
 ### Sebastian Reichel: usb: dwc3: introduce Rockchip glue driver v19
 

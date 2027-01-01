@@ -19,7 +19,7 @@ Bootloader: mainline U-Boot, see [UA4](../../u-boot/rk3539-meko-r35-mainline/REA
   - It blocks the wizard. Fix: https://github.com/armbian/external/pull/378
   - Mike's three images have `INSTALL_CLONE_SUPPORTED=no` (`targets-mike-mekotronics.yaml`): no scan, resize at boot.
   - Rebuilt as meko-27.01.01-2269; all three build logs say "no copy to another drive: resize at boot". Not board-tested.
-  - Next: Mike retests ([mail](rk3539-meko-r35-email-mike-2027-01-01-wizard.txt); the file doesn't say if it was sent).
+  - Next: Mike retests (mail (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2027-01-01-wizard.txt`); the file doesn't say if it was sent).
 - Left alone (user): `armbian-firstlogin` switches the kernel before the deferred resize, the desktop switch after it.
 - GNOME + Chrome: hardware decoding works, YouTube too (user, 2026-12-27). 1080p usable, 4K60 drops frames.
   - See [rockchip-vaapi + Chrome](../../media/rockchip-vaapi-chrome.md).
@@ -79,7 +79,7 @@ Bootloader: mainline U-Boot, see [UA4](../../u-boot/rk3539-meko-r35-mainline/REA
 - `mtd_vendor_storage` stuck in deferred probe; WiFi MAC from vendor storage (today: from the SoC serial).
 - IR remote test, CEC remote passthrough, suspend. Which remote ships with the box is not known.
 - DT `chip-en-gpios` instead of the sdio-pwrseq reset (works as is).
-- Soak test + eMMC IDs from Mike ([mail](rk3539-meko-r35-email-mike-2026-12-15-hs200.txt), recorded as a draft).
+- Soak test + eMMC IDs from Mike (mail (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-hs200.txt`), recorded as a draft).
 - Upstreaming the Seekwave driver changes to retro98boy/swt6621s.
 - Upstream PR material: initrd cache hash covers the Plymouth theme; drop of the `ShowStatus=error` drop-in (cc Igor).
 
@@ -109,9 +109,9 @@ Bootloader: mainline U-Boot, see [UA4](../../u-boot/rk3539-meko-r35-mainline/REA
 - [`media.md`](media.md): HDMI 4K cap, MPP SoC detection, playback checks, CEC.
 - [U7](../../u-boot/rk3539-meko-r35-kwiboo.md): U-Boot board for Kwiboo.
 - [Booting from USB via the factory U-Boot](rk3539-meko-r35-uboot-usb-boot.txt) (units still on factory firmware).
-- Mails to Mike: [12-13](rk3539-meko-r35-email-mike-2026-12-13.txt), [12-15](rk3539-meko-r35-email-mike-2026-12-15.txt),
-  [HS200](rk3539-meko-r35-email-mike-2026-12-15-hs200.txt),
-  [desktop](rk3539-meko-r35-email-mike-2026-12-15-desktop.txt),
-  [configng](rk3539-meko-r35-email-mike-2026-12-15-desktop-2-configng.txt),
-  [Chrome](rk3539-meko-r35-email-mike-2026-12-22-chrome.txt),
-  [wizard](rk3539-meko-r35-email-mike-2027-01-01-wizard.txt).
+- Mails to Mike: 12-13 (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-13.txt`), 12-15 (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15.txt`),
+  HS200 (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-hs200.txt`),
+  desktop (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-desktop.txt`),
+  configng (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-15-desktop-2-configng.txt`),
+  Chrome (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2026-12-22-chrome.txt`),
+  wizard (`drafts/kernel/rk3539-meko-r35/rk3539-meko-r35-email-mike-2027-01-01-wizard.txt`).

@@ -1,7 +1,7 @@
 <!-- notes: excerpt of old text -->
 # K30: work on v1 to v4
 
-Cut out of the old K30 note; only the "Resume here" section is here. Full text: `git show 1d4dc68:notes/kernel/rk3588-meko-r58x-pro.md`.
+Cut out of the old K30 note; only the "Resume here" section is here. Full text: `git show 060292b:notes/kernel/rk3588-meko-r58x-pro.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 - **2026-12-22 vendor image:** GNOME + Chrome with hardware decoding, tested OK by the user; Plymouth now enabled in the board file. See [rockchip-vaapi + Chrome](../../media/rockchip-vaapi-chrome.md).

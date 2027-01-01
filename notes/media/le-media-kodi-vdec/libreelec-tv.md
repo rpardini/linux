@@ -2,7 +2,7 @@
 <!-- notes: excerpt of old text -->
 
 Cut out of the old main note: GUI/audio/WiFi fixes, the lost-IPI lockup, the MT6360 IRQ storm, the HDMI S24 bug, the playback matrix.
-Full text: `git show 6eb0c68:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
+Full text: `git show 72f9326:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
 
 ## LibreELEC on the TV (2026-11-13 ~14:00)
 

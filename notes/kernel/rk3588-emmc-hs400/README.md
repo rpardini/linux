@@ -46,7 +46,7 @@ vendor and U-Boot use 0x9. Found via Shawn Lin's review of K12 v1 3/4.
 
 - Heiko (K12 thread): no unitless tap values in DT. The user's [reply](https://lore.kernel.org/all/7879086d-64e4-4369-b41d-b7666151cc4c@pardini.net/) has the unit math.
   - The reply guesses the constant's name is a mix-up with CMDOUT. That's wrong, the name is stale.
-  - Open: whether the [follow-up draft](reply-heiko-k12-v1-3of4-followup-stale-name.txt) was sent.
+  - Open: whether the follow-up draft (`drafts/kernel/rk3588-emmc-hs400/reply-heiko-k12-v1-3of4-followup-stale-name.txt`) was sent.
 - Shawn Lin, K12 thread: [no DT for now](https://lore.kernel.org/r/c94f689d-64ec-4d01-964d-ec30f883d819@rock-chips.com).
 - Competing fix by Rippanda12 (Indiedroid Nova, Samsung CUTB42/BJTD4R fail at 0xA).
   - [patch](https://github.com/ameriDroid/linux-rockchip/tree/mainline-emmc-hs400): TX 0x9 + `TAP_VALUE_SEL` on all lines + CMDOUT both edges, RK3588 only.
@@ -75,5 +75,5 @@ vendor and U-Boot use 0x9. Found via Shawn Lin's review of K12 v1 3/4.
 - [log.md](log.md): history, backups.
 - Scripts: [blade3c-hs400.sh](blade3c-hs400.sh), [blade3c-knobs.sh](blade3c-knobs.sh), [dllregs.sh](dllregs.sh), [k36-boot-test.sh](k36-boot-test.sh), [tap-math-check.py](tap-math-check.py).
 - [debug-patches/](debug-patches/): DEBUG kernel patches with the runtime knobs.
-- Reply texts: [to Shawn](reply-shawn-k12-v1-3of4.txt), [to Heiko](reply-heiko-k12-v1-3of4-tap-degrees.txt).
+- Reply texts: to Shawn (`drafts/kernel/rk3588-emmc-hs400/reply-shawn-k12-v1-3of4.txt`), to Heiko (`drafts/kernel/rk3588-emmc-hs400/reply-heiko-k12-v1-3of4-tap-degrees.txt`).
 - Related: [K12 Blade 3](../rk3588-mixtile-blade3/README.md), [K30 Meko R58X-Pro](../rk3588-meko-r58x-pro/README.md).

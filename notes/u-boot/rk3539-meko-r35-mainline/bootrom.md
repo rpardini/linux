@@ -2,7 +2,7 @@
 <!-- notes: excerpt of old text -->
 
 Cut from the old UA4 note; removed: the test rounds, decisions and build notes (now in `README.md` and `log.md`).
-Full text: `git show ac2fc80:notes/u-boot/rk3539-meko-r35-mainline.md`.
+Full text: `git show a36694a:notes/u-boot/rk3539-meko-r35-mainline.md`.
 
 ## DDR, factory blobs (rkbin)
 

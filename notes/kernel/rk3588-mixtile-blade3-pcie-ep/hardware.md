@@ -2,7 +2,7 @@
 # K34: sources, hardware findings, layouts, overlay sketch, software
 
 Cut out of the old K34 note: everything from "Sources" to the end.
-Full text: `git show 7a8aaaf:notes/kernel/rk3588-mixtile-blade3-pcie-ep.md`.
+Full text: `git show da5651b:notes/kernel/rk3588-mixtile-blade3-pcie-ep.md`.
 As written then: check [README.md](README.md) for what is true now (the kernel config list is long since applied).
 
 ## Sources

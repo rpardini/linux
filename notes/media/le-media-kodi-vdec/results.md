@@ -2,7 +2,7 @@
 <!-- notes: excerpt of old text -->
 
 Cut out of the old main note: usability assessment, conformance, Kodi runs, real clips, Rockchip baseline. History and later changes are in [log.md](log.md).
-Full text: `git show 6eb0c68:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
+Full text: `git show 72f9326:notes/media/le-media-kodi-vdec.md` (plan: `...-plan.md`). Current state: [README.md](README.md).
 
 ## Usability assessment (2026-11-12): how usable is it for regular Kodi use?
 

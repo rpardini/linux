@@ -2,7 +2,7 @@
 # UA6: reference (as of 2026-11-08)
 
 Sections of the old `genio-mainline-work.md`, unchanged. Removed: status, repos and branches, open items (now in the README).
-Full text: `git show 71a9822:notes/u-boot/genio-mainline-work.md`.
+Full text: `git show 1602241:notes/u-boot/genio-mainline-work.md`.
 
 **Deploying needs the user's OK: the board is a production k8s node since 2026-11-16.**
 The worktree `u-boot-genio-mainline` is gone: check out `armbian/genio-nio12l` for a local build.

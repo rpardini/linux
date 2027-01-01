@@ -92,6 +92,6 @@ updated: 2026-12-08
 - [`board-tests.md`](board-tests.md): test plan and results, DT fixes F1-F5, vendor DT fixes V1/V2.
 - [`dt.md`](dt.md): changes against the Armbian DT, schematic cross-check, checks.
 - [`armbian.md`](armbian.md): the Armbian commits and drops of 2026-11-23, Wi-Fi/BT test.
-- [`reply-shawn-v1.md`](reply-shawn-v1.md): draft of the reply to Shawn Lin, sent edited.
+- `drafts/kernel/rk3576-recomputer-devkit/reply-shawn-v1.md`: draft of the reply to Shawn Lin, sent edited.
 - [`log.md`](log.md): history.
 - `dumps/recomputer-rk3576/` (in `~/linuxdev`): logs and schematics.

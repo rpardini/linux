@@ -27,6 +27,12 @@ Instructions for AI agents working under `~/linuxdev` (= `/opt/linuxdev`). This 
   - Never edit `TODO.md` or the generated table in `STATUS.md`. Don't convert old notes unless the user asks.
   - Topic state goes only in the notes. Never create or update Claude memories for a topic with an ID; old ones are frozen, and the note wins.
 
+## Drafts are private
+
+- This repo is public. Mail to people (eg. Mike), list reply and Tested-by drafts, and PR replies or comments go in `linuxdev-status/drafts/` (gitignored, mirrors `notes/`), never in `notes/`.
+- Don't paste their text into notes or commit messages. Notes may name the file as plain text (`drafts/...`), not as a link.
+- The pre-commit hook blocks files that look like drafts.
+
 ## topics.tsv
 
 Columns: `id repo branch source mode base picks remote b4 slug`.

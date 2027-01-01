@@ -2,7 +2,7 @@
 # K34: bring-up and debugging, 2026-11-29
 
 Cut out of the old K34 note: the "Resume here" items from "session 2" on (debug rounds, root cause, results,
-upstream landscape). Full text: `git show 7a8aaaf:notes/kernel/rk3588-mixtile-blade3-pcie-ep.md`.
+upstream landscape). Full text: `git show da5651b:notes/kernel/rk3588-mixtile-blade3-pcie-ep.md`.
 As written then: check [README.md](README.md) for what is true now.
 
 - 2026-11-29 (session 2): boards wired (one cable, A↔B). blade3a = root@192.168.66.145 (eMMC), blade3c = root@192.168.66.123 (sata2); both Armbian edge 7.4.0-rc4, same freedom (debs, reboots).
@@ -59,7 +59,7 @@ As written then: check [README.md](README.md) for what is true now.
 - **v10 tested on the Blade 3 pair (2026-11-29):** K34 worktree branch `test/vntb-remote-dma-v10-on-7.4` = v7.4-rc4 + v10 (b4 am, clean) + ours (ntb_transport MW align, vntb mw_get_align rebased on v10 06/10: BAR-size align only when the MW owns its BAR, EPC align otherwise; DEBUG mw_64pref) + ntb_transport fixes v4 (15, clean). Armbian userpatches: `zz-den-vntb-remote-dma-v10.patch`, `zzz-local-k34-*`, `zzz-local-zdebug-vntb-mw-64pref.patch`, `zzzz-den-ntb-transport-fixes-v4.patch`; old local patches moved to the session scratchpad (`userpatches-old/`); ntb_hw_epf hack + use_wc debug dropped.
   - dma_bar unset (regression): netdev 3.30/3.01 Gbit/s, RTT 0.6–1.2 ms. `dma_bar=5` (ctrl 0, mw1 2, db 4, 1912:0030): BAR5 appears on the RC, ntb_hw_epf discovers the exported eDMA (**2 dmaengine channels under 0001:11:00.0** on the RC), netdev 3.42/3.05 Gbit/s. → Tested-by material for v10 (new EP + new host, dedicated DMA BAR; regression with DMA export off).
   - With ntb_transport fixes v4 added (`zzzz-den-…`): netdev 3.42/3.05 Gbit/s; **our link-cleanup UAF no longer reproduces** (RC `rmmod ntb_netdev ntb_transport` with EP netdev idle and with EP→RC traffic: EP stays up 2+ min, previously oops at ~80 s). → drop K34 #2 (covered by his v4), give Tested-by.
-  - Mail drafts for the user (Tested-by v10 + findings/questions; Tested-by fixes v4): [`k34-koichiro-mail-drafts.md`](k34-koichiro-mail-drafts.md). Superseded: the user replied by hand (2026-11-30).
+  - Mail drafts for the user (Tested-by v10 + findings/questions; Tested-by fixes v4): `drafts/kernel/rk3588-mixtile-blade3-pcie-ep/k34-koichiro-mail-drafts.md`. Superseded: the user replied by hand (2026-11-30).
 - **User-facing script + unit (2026-11-29):** armbian-build `userpatches/extensions/mixtile-blade3-vntb-net/`: `blade3-vntb-net.sh auto|ep|rc` (installed as /usr/sbin), `blade3-vntb-net.service` (Type=simple, ROLE=auto, `/etc/default/blade3-vntb-net` for ROLE/IP/MW/CPU), hook installs + enables it and adds `u2-pcie-ep` to DEFAULT_OVERLAYS. `auto`: starts the local EP, then waits for either its own EP link-up (`pcie-sys-ep` IRQ count rises → EP) or `ntb_hw_epf` binding on its RC (→ RC: tears down the never-linked local EP first, so only one ntb_netdev). Tested by hand-installing on both + reboot: blade3a ep, blade3c rc, 3.49/3.04 Gbit/s, RTT ~0.5 ms; manual ep/rc and rc-first ordering also tested. Not yet tested in an image build (`ENABLE_EXTENSIONS=mixtile-blade3-vntb-net`). Relies on the local kernel userpatches (mw_64pref, 16 MB MW fixes).
 - Next (old): install the new kernel on both, start pci-epf-test on both EPs, rescan both RCs, see which board enumerates (= which breakout port is J2), run kselftest, then vNTB + iperf3.
 - Optional still open: cable continuity of the refclk pins (J2 A7/A8 ↔ J3 C7/C8).

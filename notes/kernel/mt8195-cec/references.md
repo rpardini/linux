@@ -2,7 +2,7 @@
 # K23: lore and references used to prepare v1
 
 Cut out of the old K23 note; only this section is here.
-Full text: `git show 3370721:notes/kernel/mt8195-cec.md`.
+Full text: `git show e5d4234:notes/kernel/mt8195-cec.md`.
 
 ## Lore and references used to prepare v1
 
