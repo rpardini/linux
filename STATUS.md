@@ -27,6 +27,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K13 | [RK3528 TSADC: binding, thermal driver, dtsi, E24C enable](notes/kernel/rk3528-tsadc.md) | needs port | port onto v7.3, then b4 prep |  | 2026-11-07 |
 | K14 | [pmdomain/rockchip: dev_err_probe() on probe errors](notes/kernel/rockchip-pmdomain-dev-err-probe.md) | needs port | port onto v7.3 |  | 2026-11-07 |
 | K15 | [Radxa E24C mainline DT: USB, EEPROM MACs](notes/kernel/rk3528-radxa-e24c-dt.md) | needs port | port onto v7.3 |  | 2026-11-07 |
+| K16 | [fusb302: drain RX FIFO on TX_SUCCESS/GCRCSENT](notes/kernel/fusb302-drain-rx-fifo.md) | wip | send it | `mainline/fusb302-drain-rx-fifo` | 2026-11-06 |
 | K23 | [MT8195 HDMI CEC: binding, driver, HDMI v2 notifier, DT (NIO-12L)](notes/kernel/mt8195-cec/README.md) | prepared | user reviews the wording and adds SoB, then b4 send --dry-run; the user sends | `b4/mt8195-cec` | 2026-11-15 |
 | K24 | [snps_hdmirx: CEC adapter takes the source's physical address](notes/kernel/snps-hdmirx-cec-phys-addr.md) | parked | analyze and fix later |  | 2026-11-12 |
 | K25 | [MT8195 HDMI: vblank timeout WARN + runtime PM underflow on CRTC disable](notes/kernel/mt8195-hdmi-unplug-vblank-warn.md) | parked | prove it's pre-existing (build without K23 3102), check lore, analyze |  | 2026-11-14 |
@@ -66,7 +67,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| K16 | fusb302: drain RX FIFO on TX_SUCCESS/GCRCSENT | `mainline/fusb302-drain-rx-fifo` | wip | send | Arm: `rockchip64-7.{3,4}/912-*`; DEBUG tracing patch only on KA3 |
 | K17 | drm/rockchip vop2: arm POST_BUF_EMPTY irq after modeset | `mainline/vop2-post-buf-empty-irq` | wip | test + send | from KA1; **not in Armbian** |
 | K18 | net: stmmac: Phytium DWMAC glue | `mainline/phytium-stmmac` | wip | | Arm: `uefi-arm64-7.3/0001-*` |
 | K19 | X13s: camera rotation; iris accept Gen1 fw; iris fw reload on hang | — (on KA4; was `mainline/x13s-iris-camera`) | needs port | port onto v7.3 | camera rotation applies; iris patches conflict in `iris_platform_vpu3x.c`; Arm: `sc8280xp-edge/030{1,3}-*` (v7.3.6+ needs the `0017-0` iris autodetect backport, see notes §8); notes in `notes/kernel/x13s-*`; Armbian context KA4 |
