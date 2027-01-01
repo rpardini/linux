@@ -59,6 +59,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | RK1 | [Vendor 6.1: Blade 3 fusb302 PD console tracing](notes/kernel/rk61-blade3-fusb302-pd-debug.md) | debug | keep | `rk61/blade3-fusb302-pd-debug` | 2026-11-06 |
 | RK2 | [Vendor 6.1 bcmdhd: build SDIO and PCIe as two modules](notes/kernel/rk61-bcmdhd-pcie-sdio.md) | wip | nothing for us: someone else is picking it up | `rk61/bcmdhd-pcie-sdio` | 2026-11-06 |
 | RK3 | [Vendor 6.1 mfd/clk rk8xx: platform_device_id names](notes/kernel/rk61-rk8xx-platform-device-id.md) | landed | nothing left |  | 2026-11-06 |
+| RK4 | [Vendor 6.1: Mixtile Edge 2 clkout2; Blade 3 RTL8125 + fan](notes/kernel/rk61-mixtile-edge2-blade3-fixes.md) | landed | nothing left |  | 2026-11-06 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
@@ -103,7 +104,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Old local branch | Landed as |
 |---|---|---|---|
-| RK4 | Mixtile Edge 2 clkout2; Blade 3 RTL8125 + fan | `rk-6.1-rkr7.2-mixtile-edge2-blade3-fixes` | rkr7.2 7fab4e2c, d3e25dbc, 5aa56286 |
 | RK5 | reComputer RK3588: RTL8125 in DT | `rk-6.1-rkr7.2-seeed-rek3588-stable-mac-rtl` | rkr7.2 8a0a8989 |
 | RK6 | reComputer RK3588: fan curve | `rk-6.1-rkr7.2-rek3588-fine-tune-fan` | rkr7.2 a2d22aab |
 | RK7 | vk2c21: sysfs brightness | `rk-6.1-rkr7.2-vk2c21-brightness` | rkr7.2 5ef479b1 |
