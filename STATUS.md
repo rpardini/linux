@@ -30,7 +30,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K36 | [RK3588 eMMC HS400 writes: TX DLL tap 0x9 + clk-phase-mmc-hs400](notes/kernel/rk3588-emmc-hs400/README.md) | prepared | user sends the series mid-January | `b4/rk3588-emmc-hs400-txtap` | 2026-12-25 |
 | K37 | [snps_hdmirx (RK3588 HDMI RX) audio cold start: reset the audio domain](notes/kernel/hdmirx-audio-cold-start.md) | prepared | user sends the series; then 20-lore.sh all K37 and regen Armbian 1235 with the lore link | `b4/hdmirx-audio-cold-start` | 2026-12-15 |
 | KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2027-01-01 |
-| KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | desktop image for the audio/Touch Bar/suspend tests; ask the user which desktop and which drive |  | 2027-01-01 |
+| KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests |  | 2027-01-01 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
 

@@ -1,7 +1,8 @@
-<!-- notes: old text, kept as is -->
+<!-- notes: excerpt of old text -->
 # KA7: desktop for Apple T2 (and maybe generic): research
 
-Part of KA7 ([apple-t2-x86.md](README.md)). Started 2026-12-17. Nothing designed yet: questions open.
+Part of KA7 ([README.md](README.md)). Started 2026-12-17. Designed and planned on 2026-12-18, not implemented.
+Only this intro was changed. Old text: `git show 6f6d8e6:notes/kernel/apple-t2-desktop.md`.
 
 ## Direction (user, 2026-12-17)
 

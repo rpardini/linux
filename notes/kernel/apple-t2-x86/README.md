@@ -2,7 +2,7 @@
 id: KA7
 title: Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora
 status: wip
-next: desktop image for the audio/Touch Bar/suspend tests; ask the user which desktop and which drive
+next: implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests
 branch: none
 updated: 2027-01-01
 ---
@@ -33,10 +33,13 @@ Test hardware: the user's MacBookPro16,1.
 - Waiting for the user:
   - Reboot into the newest kernel, then check dGPU sleep again, with and without a monitor.
   - Send the `Tested-by` for the i915 patch: [draft](i915-fbdev-tested-by.txt).
-  - Desktop image for the full tests: which desktop (GNOME/KDE suggested), same SSD or another drive?
+  - Desktop image for the full tests: same SSD or another drive?
+- **Desktop: designed and planned (2026-12-18), not implemented.** KDE Plasma, Wayland only (user).
+  - Missing in `armbian-build`, on all branches (2027-01-01): `rootfs-hooks.sh` and `desktop-simple-kde`.
+  - Only `desktop-chrome-chromium` exists (2026-12-22). It uses image hooks, not the planned rootfs hooks.
+  - Start from the [implementation plan](../../armbian-rootfs-desktop-implementation.md).
 - Open: the notes want 2 commits and no sync output on the PR; #11955 has 3, one the "import KaiT2en" sync.
 - Open: the notes say the PR "has to be re-cut" after the rename; GitHub already shows the new title (2027-01-01).
-- Open: `extensions` has `desktop-chrome-chromium` but no `desktop-simple-kde` and no `rootfs-hooks.sh`.
 - Open: `remotes.tsv` still names `BOARD=mac-x86-t2`.
 - Open: not checked on lore whether the i915 `Tested-by` was sent.
 
