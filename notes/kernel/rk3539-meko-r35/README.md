@@ -55,7 +55,7 @@ Bootloader: mainline U-Boot, see [UA4](../../u-boot/rk3539-meko-r35-mainline/REA
 - Armbian `extensions`: `mekotronics-r35.csc` (mainline U-Boot v2027.01-rc5, extlinux), `kodi-gbm`, `rkdvlploader`.
   - rk35xx-vendor config: `CPU_RK3538`, `ROCKCHIP_DMA`, `SWT6621S`.
   - MCE remote DT: `userpatches/kernel/rk35xx-vendor-6.1/dt/rk3539-mekotronics-r35-mce-ir.dts`.
-- Images: GHA profile `mike-mekotronics` ([CI note](../../armbian/gha-ci-armbian-release.md)), releases `meko-*` on
+- Images: GHA profile `mike-mekotronics` ([CI note](../../armbian/gha-ci-armbian-release/README.md)), releases `meko-*` on
   https://github.com/armsurvivors/armbian-release/releases ; built with `EXT=rkdvlploader` (loaders + README.flashing.txt).
 - Dumps: `~/linuxdev/dumps/meko-r35/` (see [factory](factory.md)).
 
