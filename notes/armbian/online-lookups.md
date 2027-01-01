@@ -17,7 +17,7 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 Merged 2026-12-31: armbian/build#12214 and armbian/external#369. Follow-ups, PRs opened 2027-01-01:
 - drive-scan fix (armbian-external `firstrun-gui-drive-scan-no-freeze`): https://github.com/armbian/external/pull/378
 - `--api` without menu updates (armbian-configng `api-skip-menu-updates`): https://github.com/armbian/configng/pull/1266
-- 2027-01-01: CodeRabbit finding on the drive-scan PR fixed locally (amended): no "Making Windows smaller" during the retry scan. Needs a force-push.
+- 2027-01-01: CodeRabbit finding on the drive-scan PR fixed locally (amended): no "Making Windows smaller" during the retry scan. In the PR since 2027-01-01.
 
 ## Resume here (2026-12-30)
 
