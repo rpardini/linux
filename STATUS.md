@@ -85,6 +85,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | UA1 | [Armbian U-Boot tree for U2, with DEBUG and full PD logs](notes/u-boot/armbian-tree-blade3-edge-usbpd.md) | debug | keep | `armbian-tree/blade3-edge-20261022-debug-usbpd` | 2026-11-06 |
 | UA3 | [Blade 3 vendor U-Boot PD tracing](notes/u-boot/armbian-tree-blade3-vendor-pd-debug.md) | debug | open: no next step recorded | `armbian-tree/blade3-vendor-20261022-pd-debug` | 2026-11-06 |
 | UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
+| UA5 | [Armbian backport of U8 (download key) on v2027.01-rc5](notes/u-boot/armbian-tree-download-key.md) | wip | keep in sync with U8 | `armbian-tree/v2027.01-rockchip-download-key` | 2026-12-29 |
 
 <!-- /notes-index -->
 
@@ -128,7 +129,6 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| UA5 | Armbian backport of U8 on v2027.01-rc5 (source of `v2027.01/` `board_mekotronics-r58x-pro/rockchip-boot_mode-download-key-to-maskrom.patch`) | `armbian-tree/v2027.01-rockchip-download-key` | wip | keep in sync with U8; on the R58X-Pro eMMC, board-tested 2026-12-25 | worktree `u-boot-v2027.01-rockchip-download-key`; notes [`notes/u-boot/rockchip-download-key/README.md`](notes/u-boot/rockchip-download-key/README.md) |
 
 ## MediaTek vdec / Kodi (`le-media-kodi-vdec`)
 
