@@ -70,6 +70,19 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   kernel built (`linux-image-fedora-x86-t2` 7.3.9, all 18 kait2en modules incl. t2-ave/t2-sidecar, D0000);
   kernel artifact versions of uefi-x86 edge/current and mekotronics-r58x-pro edge identical with/without the change.
 
+## Renamed to `apple-x86` (2027-01-01)
+
+- Igor's request on armbian/build#11955, user agreed: `BOARD=apple-x86 BRANCH=current`, family and `LINUXFAMILY` `apple-x86`,
+  patch dir `archive/apple-x86-current`, config `linux-apple-x86-current`. Names below this section are the old ones.
+- Same 3 commits on armbian-build `extensions`, renamed; the PR has to be re-cut. Backup: `extensions-backup-pre-pr-fixes-20270101`.
+- Pre-T2 Intel Macs: should boot, untested on purpose (user). No nouveau/radeon; `applesmc`, `hid_apple`, `apple_gmux` blacklisted.
+- Checked: sync without bump + `rewrite-kernel-config` give the same files as on the branch. No kernel or image built since the rename.
+- Without a bump the sync fails once Fedora's `fNN` branch has moved: dist-git refuses to serve the locked commit by sha. Not fixed.
+  Workaround: fetch `f45` with `--shallow-since` in `cache/sources/kait2en-fedora-kernel`, check out the commit, sync with `OFFLINE_WORK=yes`;
+  then `rewrite-kernel-config` *without* `OFFLINE_WORK` (offline, the kernel tree keeps the patched HEAD and all patches fail).
+- Existing installs (the MBP16,1) don't upgrade across the rename: other package names for the kernel and BSP.
+- armbian.github.io has the board assets as `apple-t2-x86` (#616, merged): they need a rename PR, else the asset check on #11955 fails.
+
 ## Resume here (state 2026-12-18)
 
 - History rewritten 2026-12-18 on armbian-build `extensions`: 2 commits for the PR: (1) family + board (sync code
