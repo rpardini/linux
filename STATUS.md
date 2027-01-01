@@ -18,6 +18,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K4 | [RTL8125 PCIe Ethernet in DT on rk35xx boards](notes/kernel/rk3588-rtl8125-dt.md) | merged | drop the Armbian patch once the tree has it | `b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4` | 2026-12-05 |
 | K4b | [dt-bindings: net: realtek,rtl8125 (split out of K4)](notes/kernel/rtl8125-binding.md) | merged | drop the Armbian patch once the tree has it | `b4/dt-bindings-net-realtek-rtl8125` | 2026-12-05 |
 | K6 | [rk35xx MAC addresses from OTP (on Charkov's unique-id series)](notes/kernel/rk35xx-otp-nvmem/README.md) | wip | watch for Charkov's v6 or merge, then make a b4 branch with our RK3588/RK356x DT patches | `mainline/rk35xx-otp-nvmem` | 2026-12-16 |
+| K7 | [NIO-12L: i2c3 on the 40-pin header, drop i2c2 drive-strength](notes/kernel/nio-12l-i2c-40-pin.md) | parked | nothing here: continue in K8 | `b4/nio-12l-add-i2c-40-pin` | 2026-12-01 |
 | K8 | [Radxa NIO 12L DT fixes: UFS lanes, i2c2, i2c3 on 40-pin, LEDs](notes/kernel/nio-12l-fixes.md) | prepared | user: review the cover wording, add SoB, check b4 send -o; the user sends | `b4/nio-12l-fixes` | 2026-12-01 |
 | K9 | [RK3588 naneng-combphy SATA pipe_con1 offset (SATA stuck at 1.5 Gb/s)](notes/kernel/rk3588-combphy-sata2-6g.md) | sent v2 | wait for Vinod Koul to apply v2 (linux-phy) | `b4/rk3588-combphy-sata2-6g` | 2026-12-16 |
 | K11 | [Seeed reComputer RK3576 Dev Kit board DT](notes/kernel/rk3576-recomputer-devkit/README.md) | merged | nothing left upstream | `b4/rk3576-recomputer-devkit` | 2026-12-08 |
@@ -61,7 +62,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| K7 | Nio-12L: i2c3 on 40-pin, drop i2c2 drive-strength | `b4/nio-12l-add-i2c-40-pin` | parked | outdated (v7.1 base); folded into K8 (2026-12-01). v1/v2 had no human replies (Sashiko only) | change-id `20260624-nio-12l-add-i2c-40-pin-19e0482fd835` |
 | K10 | Seeed reComputer RK3588 Dev Kit (binding + 15 DT patches) | `mainline/recomputer-rk3588-devkit` | wip | b4 prep | Armbian 7.4 DT enables HDMI-In audio (`&hdmi_receiver_sound` + `&i2s7_8ch`, untested, 2026-12-15); upstream after Igor's hdmirx DT 3/4 lands (see [K30 HDMI-In audio](notes/kernel/rk3588-meko-r58x-pro/hdmirx-audio.md)); includes K11 + PWMv4/counter build fixups underneath; alt attempts `v7.2-rc2-…-claude`, `…-copilot-FAIL` |
 | K13 | RK3528 TSADC: binding, thermal driver, dtsi, E24C enable | — (on KA1; was `mainline/rk3528-tsadc`) | needs port | port onto v7.3, then b4 prep | conflicts in `rockchip_thermal.c` at patch 2/4 (binding applies); picks in `topics.tsv` (commented-out row) |
 | K14 | pmdomain/rockchip: dev_err_probe() on probe errors | — (on KA1; was `mainline/pmdomain-rockchip-dev-err-probe`) | needs port | port onto v7.3 | conflicts in `pm-domains.c`; from KA1; original sat on top of a revert of Bozeman's pmdomain patch |
