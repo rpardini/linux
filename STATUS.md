@@ -43,6 +43,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K29 | [mtk-mdp3: pm_runtime for GCE power control (the MDP3 hang fix)](notes/kernel/mtk-mdp3-gce-pm-runtime.md) | wip | user decides: ping or resend upstream | `mainline/mtk-mdp3-gce-pm-runtime` | 2026-11-14 |
 | K30 | [Mekotronics R58X-Pro (RK3588) board DT](notes/kernel/rk3588-meko-r58x-pro/README.md) | sent v4 | wait for review of v4; check lore with scripts/20-lore.sh all K30 | `b4/rk3588-mekotronics-r58x-pro` | 2026-12-25 |
 | K31 | [Khadas Edge2 (RK3588S) MCU + fan control (Efe's series, we only track it)](notes/kernel/khadas-edge2-mcu.md) | wip | ask Efe to review/test on an Edge2 and take it upstream | `mainline/khadas-edge2-mcu` | 2026-11-20 |
+| K32 | [clk core: send POST_RATE_CHANGE whenever PRE_RATE_CHANGE was sent](notes/kernel/clk-post-rate-change.md) | wip | run clk KUnit and add a test for the unchanged-rate case, then b4 prep | `mainline/clk-post-rate-change` | 2026-11-20 |
 | K33 | [OnePlus 5 (cheeseburger, MSM8998) on mainline for Armbian](notes/kernel/msm8998-oneplus5/README.md) | wip | send the u_serial gs_close() fix to linux-usb (ask the user first) | `mainline/msm8998-oneplus5` | 2026-11-22 |
 | K34 | [PCIe endpoint / vNTB fixes from the Blade 3 board-to-board U.2 link](notes/kernel/rk3588-mixtile-blade3-pcie-ep/README.md) | parked | restart only if Koichiro Den's eDMA-backed ntb_transport becomes available | `mainline/pcie-ep-ntb-fixes` | 2026-11-30 |
 | K35 | [FriendlyElec CM3588 NAS HDMI audio (+ node sort)](notes/kernel/rk3588-cm3588-nas-hdmi-audio.md) | prepared | user adds SoB, then b4 send -o for review (no test statement); the user sends | `b4/rk3588-cm3588-nas-hdmi-audio` | 2026-11-30 |
@@ -77,7 +78,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| K32 | clk core: send POST_RATE_CHANGE whenever PRE_RATE_CHANGE was sent. PRE goes out on the predicted rate, POST only if the read-back rate changed; on RK3588 the CRU's assigned AUPLL rate (786432000) rounds to the current 786431991, so the spdif2/spdif5 frac notifiers remux to the gated frac divider and never back (DP audio over S/PDIF: no DMA, EIO). Found on the Meko (K30) | `mainline/clk-post-rate-change` (v7.4-rc3 + 1 commit; worktree `kernel-clk-post-rate-change`) | wip | tested on the Meko (DP0/DP1 audio, PRE/POST paired at boot); Armbian `rk35xx-1247-clk-send-post-rate-change-when-pre-was-sent`. Before b4: run clk KUnit, add a test for the unchanged-rate case; To linux-clk (Stephen Boyd, Michael Turquette), Cc linux-rockchip | notes [`rk3588-meko-r58x-pro/dp-audio.md`](notes/kernel/rk3588-meko-r58x-pro/dp-audio.md) |
 
 ### Kernel Armbian trees (KA; full patched trees, README commit + my work on top)
 
