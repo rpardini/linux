@@ -31,7 +31,7 @@ Run the script from `/opt/linuxdev/linuxdev-status`. It only prints changes unle
 
 - Prose: the Edit tool. New file: the Write tool. Header, log and index: the script.
 - No `sed` or Python replacements, and no shell heredocs, in notes. This includes one-line fixes, `STATUS.md` rows and conversions.
-  - Only exception: a mechanical rename over many files.
+  - Exceptions: a mechanical rename over many files, and copying old text unchanged into a new file (`sed -n 'A,Bp' old >> new`).
 - Read whole lines. Don't cut them with `cut -c`: the end of the line can contradict its start.
 
 ## Style
@@ -73,14 +73,16 @@ Good, in the log:
    - Rewrite into short bullets. Don't add facts, and mark what you can't confirm as open.
 3. Old reports and research: keep the text, don't rewrite it.
    - Whole, unedited files only: add `<!-- notes: old text, kept as is -->` in the first 5 lines. Lint then checks only its links.
+     - Fixing its links is fine, and it still counts as unedited.
    - Dense reference cut out of an old note (register tables, quotes): `<!-- notes: excerpt of old text -->` instead.
      - Say below the title what was removed, and give the `git show <commit>:<path>` of the full text.
    - Everything else gets rewritten into bullets, without a marker.
    - Raw logs stay where they are.
-4. Remove the old `STATUS.md` row and "Sent series" section. Then run `index`.
-5. Fix the links that step 1 found. Move facts that only the memory file has into the note.
+4. Run `DRY_RUN=0 scripts/05-notes.py drop <ID>`: it removes the old `STATUS.md` row and "Sent series" section, and updates the index.
+5. Fix the links that step 1 found, also in `AGENTS.md`, other topics' notes and logs. Change only the link there. Move facts that only the memory file has into the note.
    - Then delete the memory file and its `MEMORY.md` line. Don't leave a pointer: one memory covers all topics.
    - Delete only this topic's own memory, never a working rule that mentions it.
+   - Other memories: replace `[[deleted-name]]` with `topic <ID>`, and change nothing else in them.
 6. Check for lost facts: every hash, backup branch, msgid, link, date, board address and user decision from the old text.
    - Compare with a script, not by eye. List for the user what you left out on purpose.
    - Safety rules and warnings (boards, bootloader, power) must all survive. If two notes disagree, keep the stricter one and say so.

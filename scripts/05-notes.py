@@ -7,6 +7,8 @@ Usage: [DRY_RUN=0] scripts/05-notes.py <command> [args]
   log <ID> <text> [sub-text...]   append a bullet, with optional sub-bullets, under today's date in the log
   new <ID> <area/slug> <title>    create a note from the template, eg. new K40 kernel/rk3588-foo "RK3588 foo fix"
       [--dir]                     ... as a directory: README.md + log.md (large topics)
+  drop <ID>                       after a conversion: remove the old hand-written row and "### ID: ..." section from
+                                  STATUS.md, then regenerate the index
   index                           regenerate the table in STATUS.md (between the notes-index markers)
   lint                            check converted notes and the index. Read-only; exit 1 on problems.
 
@@ -228,6 +230,31 @@ def cmd_new(tid, where, title, *opts):
     write(ROOT / "STATUS.md", status_text({path: head}))
 
 
+def hand_written(tid, text):
+    """(spans, kinds) of a topic's old row and "### ID: ..." section in STATUS.md, outside the generated index."""
+    a, b = text.index(BEGIN), text.index(END)
+    i, spans, kinds = re.escape(tid), [], []
+    for kind, rx in (("row", rf"^\| *{i} *\|.*\n"), ("section", rf"^### {i}:.*\n(?:(?!#{{1,3}} ).*\n)*")):
+        for m in re.finditer(rx, text, re.M):
+            if not a < m.start() < b:
+                spans.append(m.span())
+                kinds.append(kind)
+    return spans, kinds
+
+
+def cmd_drop(tid):
+    find(tid)  # only for converted topics: the row may be the only record of any other
+    text = status_text()
+    spans, kinds = hand_written(tid, text)
+    if not spans:
+        die(f"{tid}: no hand-written row or section in STATUS.md")
+    if len(kinds) != len(set(kinds)):
+        die(f"{tid}: more than one {' or '.join(sorted({k for k in kinds if kinds.count(k) > 1}))}, remove by hand")
+    for s, e in sorted(spans, reverse=True):
+        text = text[:s] + text[e:]
+    write(ROOT / "STATUS.md", text)
+
+
 def visible(line):
     """Line length without link targets and bare URLs, which can't be wrapped."""
     line = re.sub(r"\]\([^)\s]*\)", "]", line)
@@ -265,6 +292,8 @@ def cmd_lint():
         if tid in seen:
             bad.append(f"{rel}: id {tid} is also in {seen[tid]}")
         seen[tid] = rel
+        if hand_written(tid, (ROOT / "STATUS.md").read_text())[0]:
+            bad.append(f"STATUS.md: {tid} is converted but still has a hand-written row or section: drop {tid}")
         if tid not in br and not head.get("branch"):
             bad.append(f"{rel}: {tid} is not in topics.tsv (add it, or set branch=none)")
         size = len(re.split(r"^## Log$", body, flags=re.M)[0].splitlines())
@@ -290,6 +319,7 @@ def cmd_lint():
 
 def main(argv):
     cmds = {"show": (cmd_show, 1, 1), "set": (cmd_set, 2, 99), "log": (cmd_log, 2, 99), "new": (cmd_new, 3, 4),
+            "drop": (cmd_drop, 1, 1),
             "index": (lambda: write(ROOT / "STATUS.md", status_text()), 0, 0), "lint": (cmd_lint, 0, 0)}
     if not argv or argv[0] not in cmds:
         sys.exit(__doc__)
