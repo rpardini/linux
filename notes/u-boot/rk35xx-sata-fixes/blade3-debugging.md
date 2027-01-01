@@ -1,5 +1,8 @@
 # Mixtile Blade 3: mSATA (sata2) boot in U-Boot
 
+> Historical report of 2026-10-24, before the series was sent. Current state: [README.md](README.md).
+> The patches, commit hashes, subjects and recipients below are the first versions.
+
 Date: 2026-10-24
 Tree: mainline U-Boot v2026.10 + Armbian patches
 Defconfig: `configs/mixtile-blade3-rk3588_defconfig`
@@ -156,7 +159,7 @@ index 0431d370716..4422a88f70b 100644
 | Piece | Where | What |
 |-------|-------|------|
 | Driver fix | `patch/u-boot/v2026.10/general-ata-dwc_ahci-fall-back-to-phy-in-sata-port-subnode.patch` | the patch above |
-| U-Boot DT | `patch/u-boot/v2026.10/dt_uboot/rk3588-mixtile-blade3-u-boot.dtsi` | always `&sata2` okay, `&pcie2x1l1` disabled (U-Boot has no use for Wi-Fi/LTE cards; Linux re-initialises the combphy) |
+| U-Boot DT | `patch/u-boot/v2026.10/dt_uboot/rk3588-mixtile-blade3-u-boot.dtsi` | always `&sata2` okay, `&pcie2x1l1` disabled (no Wi-Fi/LTE use in U-Boot; Linux re-initialises the combphy) |
 | Boot order | `config/boards/mixtile-blade3.csc` | `mmc1 nvme scsi mmc0 pxe dhcp spi` (`scsi` was left out before) |
 | Linux | existing `rockchip-rk3588-sata2.dtso` | `overlays=sata2` in `armbianEnv.txt` (rk3588 `OVERLAY_PREFIX`) |
 

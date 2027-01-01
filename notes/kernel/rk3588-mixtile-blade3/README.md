@@ -71,7 +71,7 @@ New board, not upstream before: vendor prefix, `rockchip.yaml` entry, DTS and a 
   - [U.2 PCIe endpoint, board to board](../rk3588-mixtile-blade3-pcie-ep.md) (parked; fixes in K34)
   - [eMMC HS400](../rk3588-emmc-hs400.md) (K36)
   - [RK806 warning at poweroff](../rk806-spi-poweroff-atomic-warn.md) (wait for 7.5)
-  - U-Boot: [SATA](../../u-boot/BLADE3-SATA-REPORT.md), [USB-PD](../../u-boot/BLADE3-USBPD-REPORT.md), [USB-PD powering](../../u-boot/Blade3-usbpd-powering-submit.md)
+  - U-Boot: [SATA](../../u-boot/rk35xx-sata-fixes/blade3-debugging.md), [USB-PD](../../u-boot/BLADE3-USBPD-REPORT.md), [USB-PD powering](../../u-boot/Blade3-usbpd-powering-submit.md)
 
 ## Links
 

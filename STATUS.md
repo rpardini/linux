@@ -13,6 +13,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | ID | Topic | Status | Next | Branch | Updated |
 |---|---|---|---|---|---|
 | K12 | [Mixtile Blade 3 (RK3588) board DT](notes/kernel/rk3588-mixtile-blade3/README.md) | sent v2 | decide on Sashiko's USB-C1 finding (v2 3/4), then wait for Heiko | `b4/rk3588-mixtile-blade3` | 2026-12-16 |
+| U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
 
 <!-- /notes-index -->
 
@@ -90,15 +91,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 - Sashiko v2 (no findings): <https://sashiko.dev/#/patchset/20261123-rk3588-mekotronics-r58x-pro-v2-0-2a3430cf5f88%40pardini.net>
 - Lore, v3 thread: <https://lore.kernel.org/all/20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net/>
 - Sashiko v3 (1 finding on 3/3, volume dial polarity; resolved locally for v4, no reply on-list, see the K30 row): <https://sashiko.dev/#/patchset/20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13%40pardini.net>
-
-### U1: RK3588/RK356x SATA fixes, u-boot (sent v2)
-
-- Lore, v2 thread: <https://lore.kernel.org/u-boot/20261127-rk3588-sata-fixes-v2027-01-v2-0-dbdf7770972a@pardini.net/>
-- Patchwork, U-Boot (ozlabs, v2 cover): <https://patchwork.ozlabs.org/project/uboot/cover/20261127-rk3588-sata-fixes-v2027-01-v2-0-dbdf7770972a@pardini.net/>
-- Lore, v1 thread: <https://lore.kernel.org/u-boot/20261109-rk3588-sata-fixes-v2027-01-v1-0-e54ca8e68f18@pardini.net/>
-- Lore, all versions: <https://lore.kernel.org/all/?q=b%3A20261024-rk3588-sata-fixes-v2027-01-892bf10a3512>
-- Patchwork, U-Boot (ozlabs, v1 cover): <https://patchwork.ozlabs.org/project/uboot/cover/20261109-rk3588-sata-fixes-v2027-01-v1-0-e54ca8e68f18@pardini.net/>
-- Sashiko: none (doesn't cover the U-Boot list)
 
 ## Kernel mainline (K)
 
@@ -187,7 +179,6 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| U1 | RK3588/RK356x SATA: dwc_ahci sata-port PHY, ahci READ CAPACITY last LBA, combphy pipe_con1 (sata2 6G, K9 twin) | `b4/rk35xx-sata-fixes` | sent v2 (2026-11-27, 4 patches; v1 2026-11-09, main v2027.01-rc1+) | Tested-by Igor Velkov on RK3568 ODROID-M1 sata2, whole series on v2027.01-rc5 (2026-12-23, [lore](https://lore.kernel.org/r/20261223-044500-re-rk356x-sata-7c1e94d2@iav.lv)); not in main/next (2026-12-25); await apply by Quentin (Quentin Schulz is the sole U-Boot Rockchip custodian (`u-boot@0leil.net`; added 2026-07-07 `275e9e48275`, Kever removed 2026-11-09 `07fac80ab48`; stale `uboot-upstream/master` still lists Kever)); all 4 have his R-b; fixes, so eligible for v2027.01 `main` (rc5 2026-12-21, release 2027-01-04) or `next`. v2 tested on Blade 3 (scsi scan, SATA boot, UMS). Quentin Schulz reviewed v1 2026-11-26: R-b on 2/3 and 3/3, 1/3 reworked to match Linux's libahci_platform and split in two at his request (2026-11-27, see notes); v2: Quentin's R-b on 1/4 and 2/4 too (2026-11-27), so all 4 patches have R-b (checked 2026-12-16, nothing new, not applied); 3/3 Yifeng authorship (as in K9 v2) waits for K9 to be merged (user 2026-11-15); no Sashiko (U-Boot list not covered). Links: [Sent series](#u1-rk3588rk356x-sata-fixes-u-boot-sent-v2) | change-id `20261024-rk3588-sata-fixes-v2027-01-892bf10a3512`; worktree `u-boot-rk35xx-sata-fixes`; Arm: `u-boot/v2026.10/rk35xx-sata-fixes-v2.patch`; notes `notes/u-boot/rk35xx-sata-fixes.md`, `notes/u-boot/BLADE3-SATA-REPORT.md` |
 | U2 | tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 USB-C1 sink-only; Sebastian Reichel's tcpm fixes | — (on UA1; was `mainline/blade3-fusb302-tcpm`) | needs port | port onto v2026.10 | `rk3588-mixtile-blade3-u-boot.dtsi` is not in v2026.10; Arm: `u-boot/v2026.10/board_mixtile-blade3/020-*`; reports `notes/u-boot/BLADE3-USBPD-REPORT.md`, `Blade3-usbpd-powering-submit.md` |
 | UA1 | Armbian context for U2 (+DEBUG, + full PD logs "keep forever") | `armbian-tree/blade3-edge-20261022-debug-usbpd` | debug | keep | |
 | U3 | PXE/extlinux over HTTP(S) + docs | `mainline/pxe-http-boot` | wip | b4 prep | Arm: `u-boot/v2026.{07,10}/pxe-over-http-v0.patch`; Armbian context UA2 `armbian-tree/pxe-http-boot` (has DEBUG) |
