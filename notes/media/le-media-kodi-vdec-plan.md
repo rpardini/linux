@@ -42,7 +42,7 @@ In a new session, say "continue the MediaTek vdec plan in `notes/media/le-media-
     - TX reported before RX
     - `disable_irq()` in remove
     - `pm_lock` mutex + `suspended` flag
-    - details in `notes/kernel/mt8195-cec.md`
+    - details in `notes/kernel/mt8195-cec/README.md`
   - Fixed in **K29** "v3" (worktree `kernel-K29`, branch `mainline/mtk-mdp3-gce-pm-runtime`): GCE PM refs balanced on submit failure; `[rpardini: …]` note; Angelo's R-b dropped; topics.tsv `keep`.
   - Not changed, replied: vb2 `3202` direction (CodeRabbit withdrew it); MDP3 error-path leak (pre-existing in mainline v7.3; candidate for a separate upstream mtk-mdp3 cleanup patch).
 - **LE** `mediatek-genio` (local, not pushed), on top of `4c26c67451`: `0e1e544a56` (round 1), `b32b291ea6` (round 2), `c947509de9` (round 3).

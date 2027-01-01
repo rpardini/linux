@@ -82,7 +82,7 @@ mtk_hdmi_v2_isr_thread
 
 ## Links
 
-- K23 test notes: [mt8195-cec.md](mt8195-cec.md).
+- K23 test notes: [mt8195-cec](mt8195-cec/README.md).
 
 ## Log
 

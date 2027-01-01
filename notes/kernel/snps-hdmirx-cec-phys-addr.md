@@ -70,7 +70,7 @@ In `drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c` (v7.4-rc1+ tree):
 
 ## Links
 
-- K23 test notes: [mt8195-cec.md](mt8195-cec.md).
+- K23 test notes: [mt8195-cec](mt8195-cec/README.md).
 
 ## Log
 
