@@ -156,6 +156,10 @@ Board differences, Android vs EVB1:
 ## Resume here: status (2026-12-11)
 
 **Next steps when resuming:**
+- (2027-01-01) Mike's "Enter does nothing" in the first-run wizard: most likely the drive scan for the copy to another drive, which
+  blocks the wizard (fix: armbian/external#378). Mike's three images now get `INSTALL_CLONE_SUPPORTED=no`
+  (`targets-mike-mekotronics.yaml`): no scan, resize at boot. Checked in the config only. Next: rebuild the images, Mike retests.
+  Known, left alone (user): `armbian-firstlogin` switches the kernel before the deferred resize, the desktop switch after it.
 - (2026-12-22) GNOME + Chrome image: boots, hardware decoding OK once /dev/mpp_service is accessible (the rk35xx family has no udev rule; fixed in the `rockchip-vaapi` extension). 1080p usable, 4K60 drops frames. See [rockchip-vaapi + Chrome](../media/rockchip-vaapi-chrome.md).
 - (2026-12-27) Rebuilt GNOME image: YouTube decoded on the CPU, `libva-drm2` was missing. Fixed in the `rockchip-vaapi` extension and by hand on the board; YouTube now plays in hardware (user). See [rockchip-vaapi + Chrome](../media/rockchip-vaapi-chrome.md).
 0. (2026-12-15) eMMC: HS200 fixes Mike's RX14MB (4 GB eMCP), see "eMMC: HS200 default (2026-12-14/15)". Variant
