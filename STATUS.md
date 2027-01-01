@@ -70,6 +70,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | RK12 | [Vendor 6.1: drop the in-tree aic8800 sdio driver](notes/kernel/rk61-drop-aic8800-sdio.md) | landed | nothing left |  | 2026-11-06 |
 | RK13 | [Vendor 6.1: CM3588 dynamic dclk fix](notes/kernel/rk61-cm3588-dynamic-dclk.md) | landed | nothing left |  | 2026-11-06 |
 | RK14 | [Vendor 6.1 stmmac: no IFF_UNICAST_FLT without address regs (+ backport)](notes/kernel/rk61-stmmac-unicast-flt.md) | landed | nothing left |  | 2026-11-06 |
+| RK15 | [Vendor 6.1: reComputer RK3576 Dev Kit adc keys](notes/kernel/rk61-recomputer-rk3576-adc-keys.md) | wip | user: open the PR to armbian/linux-rockchip | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-11-23 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
@@ -107,7 +108,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| RK15 | reComputer RK3576 Dev Kit: adc keys (recovery press threshold, maskrom key) | `nyanmisaka-rk-6.1-rkr7.2-fixes` (on top of RK1's DEBUG commit) | wip | board-tested 2026-11-23 on vendor 6.1.172; PR to armbian/linux-rockchip (user) | DT fixes V1/V2 from K11 board tests; worktree `kernel-rk61-fixes`; notes [`notes/kernel/rk3576-recomputer-devkit/board-tests.md`](notes/kernel/rk3576-recomputer-devkit/board-tests.md) |
 | RK16 | Meko R58X-Pro eMMC HS400 on vendor 6.1: port of K36 2/2 (`clk-phase-mmc-hs400` in the vendor sdhci-of-dwcmshc) + Meko vendor DT `<45 22>` (TX tap 0x2; vendor tap 9 fails every write, as on mainline) | `nyanmisaka-rk-6.1-rkr7.2-fixes` (on top of RK15; commits "mmc: sdhci-of-dwcmshc: support clk-phase-mmc-hs400 on Rockchip", "arm64: dts: meko-r58x-pro: eMMC HS400 TX tap 0x2" (rebased onto armbian rk-6.1-rkr7.2 2026-12-15)) | prepared | board-tested 2026-12-08 on vendor 6.1.172 (Meko: 8 GiB written/read back, 191/314 MB/s, 0 errors); add the K36 lore link to the driver commit message | worktree `kernel-rk61-fixes`; notes [`notes/kernel/rk3588-emmc-hs400/rk16.md`](notes/kernel/rk3588-emmc-hs400/rk16.md) |
 
 ### Landed in armbian/linux-rockchip (checked 2026-11-06; not migrated)

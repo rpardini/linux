@@ -23,7 +23,7 @@ updated: 2026-12-08
   - T-DP4: cold boot with the DP adapter plugged in.
   - USB-C device mode with an Intel Mac: worked once, not reliable (tcpm, not DT).
     - See [`fusb302-mac-device-mode.md`](../fusb302-mac-device-mode.md). The report draft to Charkov is unsent.
-- RK15 (vendor 6.1 adc-keys fix) has its own `STATUS.md` row; the user opens that PR.
+- Vendor 6.1 adc-keys fix: [RK15](../rk61-recomputer-rk3576-adc-keys.md); the user opens that PR.
 
 ## Board
 
