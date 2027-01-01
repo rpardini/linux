@@ -9,12 +9,19 @@ This file is the spec; the code lives in `kodi-rockchip-deb/kodi-cec-arc-pulse/`
 
 ## Resume here
 
-- **State (2026-12-16, end of the ARC session):**
+- **State (checked against kodi-rockchip-deb on 2027-01-01):**
+  - Phases 1-4 are done: CEC core, PulseAudio loopback, Kodi JSON-RPC, container image. All of it is on `main`.
+    - Ignore "not pushed" in the 2026-12-16 entries below: it's outdated.
+  - Newest commit: `35f77cf` (2026-12-16), the claim watchdog and standby-mute fix; image `trixie-20261216-1607`.
+    - **Not verified on the board**, as far as this note records.
+  - Phase 5 (rk3588ng Kubernetes): committed in kohntarkosz-clusters, deploying is the user's call.
+    - Not checked on 2027-01-01: that repo is on the user's machine.
+- **State before the daemon was written (2026-12-16, end of the ARC session):**
   - **Kernel:** done; history consolidated locally on 2026-12-16 into 6 commits (see the table; branch `nyanmisaka-rk-6.1-rkr7.2-fixes`, backup `backup/nyanmisaka-rk-6.1-rkr7.2-fixes-pre-consolidate-20261216` = old HEAD `29e11d407bdf4`). Legacy ARC comes up automatically (PHY sideband + GRF route); eARC is dropped for good.
   - **Boards proven:** blade3a (TX0, `/dev/cec0`, `rockchiphdmi0ar`) and the reComputer RK3588 (TX1, `/dev/cec1`, `rockchiphdmi1ar`; its TX0 has no EDID).
   - **CEC handshake:** proven by hand with cec-ctl.
   - **PulseAudio loopback:** proven by hand on the reComputer's k8s pulse pod, about 58 ms, user heard it.
-  - **The daemon `kodi-cec-arc-pulse`: no code exists yet.** Everything below is the spec. Decisions are confirmed by the user unless marked **OPEN**.
+  - The sections from "Goal" on are the spec written then. Decisions are confirmed by the user unless marked **OPEN**.
 - **Implementation (2026-12-16, session "arc-pulse-cec-daemon-implementation"):**
   - Phase 1 (CEC core) written: `kodi-rockchip-deb/kodi-cec-arc-pulse/` (`src/kodi_cec_arc_pulse/`: `cec_uapi.py` ctypes structs + ioctls, `cec_adapter.py`, `cec_msgs.py`, `core.py` follower/ARC/SAM logic, `portsel.py`, `config.py`, `main.py`). Stdlib only. 37 pytest tests (`uv run --python 3.13 --group dev pytest`).
   - Struct sizes / ioctl numbers checked against the kernel header with a C program: cec_msg 56, cec_log_addrs 92, cec_caps 76, cec_event 80.
