@@ -68,7 +68,7 @@ New board, not upstream before: vendor prefix, `rockchip.yaml` entry, DTS and a 
 - [board-tests.md](board-tests.md): boards, safety rules, test results, what isn't tested.
 - [log.md](log.md): history, backups.
 - Related notes:
-  - [U.2 PCIe endpoint, board to board](../rk3588-mixtile-blade3-pcie-ep.md) (parked; fixes in K34)
+  - [U.2 PCIe endpoint, board to board](../rk3588-mixtile-blade3-pcie-ep/README.md) (parked; fixes in K34)
   - [eMMC HS400](../rk3588-emmc-hs400/README.md) (K36)
   - [RK806 warning at poweroff](../rk806-spi-poweroff-atomic-warn.md) (wait for 7.5)
   - U-Boot: [SATA](../../u-boot/rk35xx-sata-fixes/blade3-debugging.md), [USB-PD](../../u-boot/BLADE3-USBPD-REPORT.md), [USB-PD powering](../../u-boot/Blade3-usbpd-powering-submit.md)
