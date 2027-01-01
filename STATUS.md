@@ -12,6 +12,8 @@ Topics that aren't converted yet are in the hand-written sections below.
 
 | ID | Topic | Status | Next | Branch | Updated |
 |---|---|---|---|---|---|
+| K4 | [RTL8125 PCIe Ethernet in DT on rk35xx boards](notes/kernel/rk3588-rtl8125-dt.md) | merged | drop the Armbian patch once the tree has it | `b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4` | 2026-12-05 |
+| K4b | [dt-bindings: net: realtek,rtl8125 (split out of K4)](notes/kernel/rtl8125-binding.md) | merged | drop the Armbian patch once the tree has it | `b4/dt-bindings-net-realtek-rtl8125` | 2026-12-05 |
 | K6 | [rk35xx MAC addresses from OTP (on Charkov's unique-id series)](notes/kernel/rk35xx-otp-nvmem/README.md) | wip | watch for Charkov's v6 or merge, then make a b4 branch with our RK3588/RK356x DT patches | `mainline/rk35xx-otp-nvmem` | 2026-12-16 |
 | K8 | [Radxa NIO 12L DT fixes: UFS lanes, i2c2, i2c3 on 40-pin, LEDs](notes/kernel/nio-12l-fixes.md) | prepared | user: review the cover wording, add SoB, check b4 send -o; the user sends | `b4/nio-12l-fixes` | 2026-12-01 |
 | K9 | [RK3588 naneng-combphy SATA pipe_con1 offset (SATA stuck at 1.5 Gb/s)](notes/kernel/rk3588-combphy-sata2-6g.md) | sent v2 | wait for Vinod Koul to apply v2 (linux-phy) | `b4/rk3588-combphy-sata2-6g` | 2026-12-16 |
@@ -43,27 +45,6 @@ Inventory as of 2026-11-06 (kernel v7.3 / u-boot v2026.10).
 
 Per-series links for what's on the lists. Lore `b:` search by change-id finds every version's cover letter; open the thread for replies. Local copies: `lore/topics/<ID>/` (`scripts/20-lore.sh all <ID>`; `up` re-fetches every topic's per-version mboxes). Last checked 2026-12-05.
 
-### K4: RTL8125 PCIe Ethernet in DT (merged, Heiko's tree)
-
-- v6 applied (6/6) by Heiko Stuebner 2026-11-13: 1/6 `4eda11fb5710`, 2/6 `cd745c39406c`, 3/6 `2184164a940c`, 4/6 `ce3c2a83e246`, 5/6 `1d3e2e77edc3`, 6/6 `44020ac2d5ed`
-- v6 2/6 (ROCK 5 family): Sebastian Reichel R-b + T-b (ROCK 5B+), 2026-11-11
-- Lore, v6 thread: <https://lore.kernel.org/all/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-0-91f1efefba0b@pardini.net/>
-- Lore, all versions: <https://lore.kernel.org/all/?q=b%3A20260524-rk3588-dts-rtl-eth-describe-dt-alias-c1ed187b7c50>
-- Patchwork, linux-rockchip (v6 cover): <https://patchwork.kernel.org/project/linux-rockchip/cover/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-0-91f1efefba0b@pardini.net/>
-- Sashiko:
-  - v6 (no findings): <https://sashiko.dev/#/patchset/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-0-91f1efefba0b%40pardini.net>
-  - v5 (2/7 with findings): <https://sashiko.dev/#/patchset/20260910-rk3588-dts-rtl-eth-describe-dt-alias-v5-0-c1b9e5f10cd6%40pardini.net>
-  - v1–v4: `lore/topics/K4/sashiko/v{1..4}.md` (each has its web link)
-
-### K4b: dt-bindings: net: realtek,rtl8125 (merged into net-next)
-
-- Applied to net-next by Jakub Kicinski 2026-11-11: <https://git.kernel.org/netdev/net-next/c/711c458f6f34>
-- Lore, v1 thread: <https://lore.kernel.org/all/20261109-dt-bindings-net-realtek-rtl8125-v1-1-cff4b8a8be66@pardini.net/>
-- Patchwork:
-  - netdevbpf: <https://patchwork.kernel.org/project/netdevbpf/patch/20261109-dt-bindings-net-realtek-rtl8125-v1-1-cff4b8a8be66@pardini.net/>
-  - devicetree: <https://patchwork.kernel.org/project/devicetree/patch/20261109-dt-bindings-net-realtek-rtl8125-v1-1-cff4b8a8be66@pardini.net/>
-- Sashiko v1 (no findings): <https://sashiko.dev/#/patchset/20261109-dt-bindings-net-realtek-rtl8125-v1-1-cff4b8a8be66%40pardini.net>
-
 ## Kernel mainline (K)
 
 | ID | Topic | Branch | Status | Next | Notes |
@@ -71,8 +52,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 | K1 | rk3588 NPU enablements | `b4/arm64-dts-rockchip-rk3588-npu-enablements` | merged (v2, v6.20/7.0 cycle) | — | change-id `20251230-arm64-dts-rockchip-rk3588-npu-enablements-1e2830d2e7b0` |
 | K2 | Radxa Zero 2: type-C controller, NPU | `b4/arm64-dts-amlogic-radxa-zero2-additions` | merged (v2, v6.20/7.0 cycle) | — | change-id `20260114-arm64-dts-amlogic-radxa-zero2-additions-905549fbed3e` |
 | K3 | NanoPC-T6 regulator names per schematic | `b4/rk3588-dts-rockchip-nanopct6-fix-schematic-names` | merged (v1) | — | change-id `20260603-rk3588-dts-rockchip-nanopct6-fix-schematic-names-a1b8d27f82e7` |
-| K4 | RTL8125 PCIe Ethernet in DT (NanoPC-T6, ROCK 5 family/ITX, CM3588-NAS, R5S, R6C) | `b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4` | merged (v6 applied by Heiko 2026-11-13, all 6 patches; sent 2026-11-09 on v7.4-rc1, binding split out to K4b) | — (drop the Armbian patch once the tree has it). Sebastian Reichel R-b + T-b (ROCK 5B+) on 2/6; Sashiko v6 no findings. Links: [Sent series](#k4-rtl8125-pcie-ethernet-in-dt-merged-heikos-tree) | change-id `20260524-rk3588-dts-rtl-eth-describe-dt-alias-c1ed187b7c50`; worktree `kernel-rk3588-rtl-eth`; Arm: `kernel/archive/rockchip64-7.4/rk3588-1220-…-many-boards.patch` (b4 dump; 7.3 hand-made, v6 does not apply); notes `notes/kernel/rk3588-rtl8125-dt.md`; lore `lore/topics/K4` |
-| K4b | dt-bindings: net: `realtek,rtl8125` (split from K4 v5 1/7, Rob's R-b) | `b4/dt-bindings-net-realtek-rtl8125` | merged (v1 applied to net-next 2026-11-11, `711c458f6f34`; mainline in the 7.5 merge window) | — (drop the Armbian patch once the tree has it). Sashiko v1 no findings. Links: [Sent series](#k4b-dt-bindings-net-realtekrtl8125-merged-into-net-next) | change-id `20261108-dt-bindings-net-realtek-rtl8125-991226c1733f`; base net-next/main; worktree `kernel-rtl8125-binding`; Arm: `kernel/archive/rockchip64-7.4/rk3588-1219-dt-bindings-net-realtek-rtl8125-v1.patch`; notes `notes/kernel/rk3588-rtl8125-dt.md` |
 | K7 | Nio-12L: i2c3 on 40-pin, drop i2c2 drive-strength | `b4/nio-12l-add-i2c-40-pin` | parked | outdated (v7.1 base); folded into K8 (2026-12-01). v1/v2 had no human replies (Sashiko only) | change-id `20260624-nio-12l-add-i2c-40-pin-19e0482fd835` |
 | K10 | Seeed reComputer RK3588 Dev Kit (binding + 15 DT patches) | `mainline/recomputer-rk3588-devkit` | wip | b4 prep | Armbian 7.4 DT enables HDMI-In audio (`&hdmi_receiver_sound` + `&i2s7_8ch`, untested, 2026-12-15); upstream after Igor's hdmirx DT 3/4 lands (see [K30 HDMI-In audio](notes/kernel/rk3588-meko-r58x-pro/hdmirx-audio.md)); includes K11 + PWMv4/counter build fixups underneath; alt attempts `v7.2-rc2-…-claude`, `…-copilot-FAIL` |
 | K13 | RK3528 TSADC: binding, thermal driver, dtsi, E24C enable | — (on KA1; was `mainline/rk3528-tsadc`) | needs port | port onto v7.3, then b4 prep | conflicts in `rockchip_thermal.c` at patch 2/4 (binding applies); picks in `topics.tsv` (commented-out row) |
