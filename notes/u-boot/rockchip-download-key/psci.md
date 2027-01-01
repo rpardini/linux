@@ -1,6 +1,7 @@
+<!-- notes: old text, kept as is -->
 # U8: why not just reset through PSCI? (2026-12-30)
 
-Side research for [U8](rockchip-download-key.md), from code, disassembly and the RK3588 TRM only. Nothing new was run on a board, no code changed.
+Side research for [U8](README.md), from code, disassembly and the RK3588 TRM only. Nothing new was run on a board, no code changed.
 
 ## Short answer
 
@@ -64,7 +65,7 @@ Theory, **not proven**: with width `0xffff` the pulse makes RK806 restart, so th
 ## Test that would settle it (not planned: user, 2026-12-30)
 
 R58X-Pro from RAM, without the hook, `PMIC_RK8XX` + SPI on, `rockchip,reset-mode` 0/1/2, each with CRU and PSCI reset; marker test as in
-[reset tests](rockchip-download-key-reset-tests.md). Only the mode matters = theory confirmed.
+[reset tests](reset-tests.md). Only the mode matters = theory confirmed.
 
 ## Possible follow-ups, separate from U8
 

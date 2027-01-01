@@ -315,7 +315,7 @@ Board/kernel side: `notes/kernel/rk3539-meko-r35.md` (RK17).
 - The 4 net backports and the OHCI/EHCI fix are in rc5: dropped.
 - Armbian `extensions`, 3 commits: common patches carried to `v2027.01/`; R35 bump; R58X-Pro bump. Files moved out of `v2026.10/`.
 - Builds OK (Armbian debs: R35 vendor 136/136 patches, R58X-Pro edge 22/22). Board-tested 2026-12-25, both on eMMC: R35 (results in
-  the [checklist](rk3539-meko-r35-ramboot-checklist.md)) and R58X-Pro ([U8 notes](rockchip-download-key.md)).
+  the [checklist](rk3539-meko-r35-ramboot-checklist.md)) and R58X-Pro ([U8 notes](rockchip-download-key/README.md)).
 - Backups: `backup/*-pre-kwiboo-rebase-20261225` (our 4 branches + Kwiboo's old rk3562, rk3506, ci-clk).
 - U7 untouched, to be re-thought (user).
 - Next: the U7 rethink. Optional on the R35: microSD, USB stick and `ums` in U-Boot, `mw.l` → MaskROM. Loader in `dumps/meko-r35/ramboot/`

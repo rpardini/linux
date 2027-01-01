@@ -1,6 +1,7 @@
+<!-- notes: old text, kept as is -->
 # U8: does the boot mode register survive the reset? (R58X-Pro, Edge 2)
 
-For the reply to Massimo ([draft](rockchip-download-key-reply-massimo.txt)). Uses the U-Boot already on the eMMC, no builds.
+For the reply to Massimo ([draft](reply-massimo.txt)). Uses the U-Boot already on the eMMC, no builds.
 Idea: write a marker to a spare OS_REG next to the boot mode register, reset, see if it's still there.
 
 Rules:
@@ -100,7 +101,7 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 ### RK3588 conclusions (2026-12-29, R58X-Pro)
 
 - Setup: U-Boot v2027.01-rc5 (`P6eab`) from the eMMC, mainline BL31 v2.13.0, only `rockchip_sysreset` bound. Power cut before each test.
-- Log: [`rk3588/meko-r58x-uart-logs-reset-tests-a1-a4-20261229.txt`](rk3588/meko-r58x-uart-logs-reset-tests-a1-a4-20261229.txt)
+- Log: [`rk3588/meko-r58x-uart-logs-reset-tests-a1-a4-20261229.txt`](../rk3588/meko-r58x-uart-logs-reset-tests-a1-a4-20261229.txt)
 - Width `0xffff`: the global reset (first or second) ends up like a power-on reset: marker lost, reset status 0, NULs on the UART, ~0.3 s longer.
 - Width 0 or 1: plain warm reset, marker kept, status bit 0 (first global reset).
 - So the length matters, not just non-zero. Only 0, 1 and `0xffff` tested; threshold unknown.
@@ -115,7 +116,7 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 
 - Setup: Armbian U-Boot v2026.10 (`Pf870`, without U8) from the eMMC, vendor BL31 v1.44, DDR blob v1.21. `reset` = `rockchip_sysreset`
   (`rk8xx_sysreset` is bound too, power off only).
-- Log: [`rk3568/edge2-uart-logs-reset-tests-b1-b6-20261229.txt`](rk3568/edge2-uart-logs-reset-tests-b1-b6-20261229.txt)
+- Log: [`rk3568/edge2-uart-logs-reset-tests-b1-b6-20261229.txt`](../rk3568/edge2-uart-logs-reset-tests-b1-b6-20261229.txt)
 - The vendor BL31 sets the reset hold bit. The download flag works only with the bit cleared (B3 vs B4): **the RK3568 hook is needed, keep it**.
 - OS_REG11 (marker) survives either way, so it says nothing about the boot mode register (OS_REG0).
 - Reset status is 0 with the bit set, 1 with it cleared.
@@ -129,7 +130,7 @@ md.l 0xfdc2022c 1; md.l 0xfdd200e0 1
 
 - U-Boot v2026.07 (`P2e46`, without U8), vendor BL31 v1.24, DDR blob v1.12. `psci-sysreset` is bound first, so `reset` goes through BL31.
 - `mw.l 0x26024040 0xef08a53c; reset` → **MaskROM** (`2207:350e`).
-- Log: [`rk3576/recomputer-uart-log-download-flag-20261229.txt`](rk3576/recomputer-uart-log-download-flag-20261229.txt)
+- Log: [`rk3576/recomputer-uart-log-download-flag-20261229.txt`](../rk3576/recomputer-uart-log-download-flag-20261229.txt)
 - Mainline TF-A has code for it too (`rockchip_soc_soft_reset_check_rstout()`), not tested. All upstream RK3576 defconfigs enable `SYSRESET_PSCI`.
 - Not tested: the CRU reset (`rockchip_sysreset`) on RK3576.
 
