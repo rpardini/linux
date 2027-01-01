@@ -22,19 +22,22 @@ Run the script from `/opt/linuxdev/linuxdev-status`. It only prints changes unle
 - **Log** (`log.md`, or `## Log` at the end of a single file): what happened, by date. Append only, through `log`.
   - Read it only when the main note doesn't answer the question.
 - **Reference files** in the directory: hardware, schematics, test results.
+- **Directory or single file:** a directory if the note would pass 150 lines, or if the topic has companion files. Otherwise one file.
 - **`STATUS.md`**: the table between the `notes-index` markers is generated. Change the note's header instead.
 - Push state goes nowhere: `scripts/03-verify.sh` knows it.
 
 ## Editing
 
-- Prose: the Edit tool (Write for a new file). Header, log and index: the script.
-- No `sed` or Python rewrites of notes. Only exception: a mechanical rename over many files.
+- Prose: the Edit tool. New file: the Write tool. Header, log and index: the script.
+- No `sed` or Python replacements, and no shell heredocs, in notes. This includes one-line fixes, `STATUS.md` rows and conversions.
+  - Only exception: a mechanical rename over many files.
 - Read whole lines. Don't cut them with `cut -c`: the end of the line can contradict its start.
 
 ## Style
 
 - One fact per bullet, at most 200 characters (URLs don't count). Details go in sub-bullets.
 - `next` is one action, at most 120 characters. `status` is only the status word.
+- `updated` is the date the state was last checked against reality, not the last edit. `set` writes today.
 - Dates, backup branches and superseded plans belong in the log.
 
 Bad:
@@ -56,3 +59,23 @@ Good, in the log:
 
 - They have no header, and their state is in a hand-written `STATUS.md` row. Edit them as they are.
 - Don't convert a note unless the user asks.
+
+## Converting a note
+
+1. Read all of it: the old note, its companion files, the `STATUS.md` row, its "Sent series" section, and Claude's memory file for the topic.
+   - Find links to it: `grep -rn` for the file name and for the ID, here and in the memory directory.
+2. Write the new files by hand. `new` and `log` don't fit here: they use today's date, and `new` refuses an existing slug.
+   - `git mv` the old note to its new place, so that its history follows.
+   - Main note: header (fields: see `05-notes.py`), then "Resume here", decisions, links. Only what is true now.
+   - Log: `## YYYY-MM-DD` headings, oldest first, with the real dates. Superseded decisions go here.
+   - `updated`: the date of the last recorded check. Converting is not a check.
+   - Rewrite into short bullets. Don't add facts, and mark what you can't confirm as open.
+3. Old reports and research: keep the text, don't rewrite it.
+   - Add `<!-- notes: old text, kept as is -->` in the first 5 lines. Lint then checks only its links.
+   - Raw logs stay where they are.
+4. Remove the old `STATUS.md` row and "Sent series" section. Then run `index`.
+5. Fix the links that step 1 found. Make the memory file and its `MEMORY.md` line a short pointer to the note.
+   - First move facts that only the memory has into the note.
+6. Check for lost facts: every hash, backup branch, msgid, link, date, board address and user decision from the old text.
+   - Compare with a script, not by eye. List for the user what you left out on purpose.
+7. Run `lint`. Commit one topic per commit, and never push.
