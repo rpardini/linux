@@ -1,3 +1,4 @@
+<!-- notes: old text, kept as is -->
 <!-- Opened 2026-12-28: https://github.com/armbian/firmware/pull/170 . armbian/firmware, base master, head rpardini:aic8800-sdk-v5
 Title: aic8800: update SDIO and USB firmware to the V5.0 SDK (January 2026) -->
 #### aic8800: update SDIO and USB firmware to the V5.0 SDK (January 2026)
