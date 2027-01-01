@@ -74,6 +74,6 @@ In `drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c` (v7.4-rc1+ tree):
 
 ## Log
 
-## 2026-11-12
+### 2026-11-12
 
 - Found during the K23 CEC board test; note written, not started.

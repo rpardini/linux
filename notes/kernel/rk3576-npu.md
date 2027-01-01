@@ -61,7 +61,7 @@ Not my series: Jiaxing Hu's rocket + pmdomain series, carried in Armbian `rockch
 
 ## Log
 
-## 2026-11-23
+### 2026-11-23
 
 - Rocket v17 5–12 rebased onto v7.4-rc4 for Armbian 7.4.
   - v17 1–4 landed in v7.4-rc4 through drm-misc-fixes: clocks by name, job_lock, synchronize_irq before reset,
@@ -83,11 +83,11 @@ Not my series: Jiaxing Hu's rocket + pmdomain series, carried in Armbian `rockch
   - pmdomain v17: Tested-by Vladimir Bely (R76S) and Sidong (RK3588); no maintainer reply yet.
     Ulf dropped v15/v16 on 2026-11-13 and asked for a rebase, which v17 was.
 
-## 2026-11-24
+### 2026-11-24
 
 - Armbian moved to rocket v18, pmdomain as applied by Ulf, plus the IOMMU bank fix
   ("rockchip64-7.4: RK3576 NPU: rocket v18, pmdomain as applied, iommu bank fix").
 
-## 2027-01-01
+### 2027-01-01
 
 - Note rechecked against the v18 files in `armbian-build`, and upstream state in the local `kernel/` refs.

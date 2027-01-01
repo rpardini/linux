@@ -86,13 +86,13 @@ mtk_hdmi_v2_isr_thread
 
 ## Log
 
-## 2026-11-12
+### 2026-11-12
 
 - Found during the K23 hotplug test: WARN and underflow on every HDMI unplug.
   - First reading: after HPD low, fbdev disables the CRTC and the vblank never arrives because the HDMI link is gone.
   - Superseded on 2026-11-14: it isn't about HPD.
 
-## 2026-11-14
+### 2026-11-14
 
 - Same WARN on reboot with HDMI connected.
 - Checked upstream since v7.3: only refactors.

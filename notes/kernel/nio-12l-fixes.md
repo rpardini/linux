@@ -71,7 +71,7 @@ updated: 2026-12-01
 
 ## Log
 
-## 2026-12-01
+### 2026-12-01
 
 - v1 prepared as a new b4 series, not sent.
   - K7 (i2c2 + i2c3, sent v1/v2 2026-06-24) folded in (user).

@@ -63,7 +63,7 @@ Enables `hdmi0_sound`/`hdmi1_sound` (I2S is already on in the SoM dtsi), plus a 
 
 ## Log
 
-## 2026-11-30
+### 2026-11-30
 
 - Started from the Armbian `rk3588-1210` patch; HDMI1 video was already upstream, so only the audio part is left.
 - Armbian `rockchip64-7.4` trimmed to the audio part.

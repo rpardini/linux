@@ -68,7 +68,8 @@ Good, in the log:
 2. Write the new files by hand. `new` and `log` don't fit here: they use today's date, and `new` refuses an existing slug.
    - `git mv` the old note to its new place, so that its history follows.
    - Main note: header (fields: see `05-notes.py`), then "Resume here", decisions, links. Only what is true now.
-   - Log: `## YYYY-MM-DD` headings, oldest first, with the real dates. Superseded decisions go here.
+   - Log: one heading per date, oldest first, with the real dates. Superseded decisions go here.
+     - `## YYYY-MM-DD` in `log.md`; `### YYYY-MM-DD` under `## Log` in a single-file note.
    - `updated`: the date of the last recorded check. Converting is not a check.
    - Rewrite into short bullets. Don't add facts, and mark what you can't confirm as open.
 3. Old reports and research: keep the text, don't rewrite it.

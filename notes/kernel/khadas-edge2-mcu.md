@@ -66,6 +66,6 @@ updated: 2026-11-20
 
 ## Log
 
-## 2026-11-20
+### 2026-11-20
 
 - Ported Efe's series to v7.4-rc3 and restored the Armbian patch on `extensions`.
