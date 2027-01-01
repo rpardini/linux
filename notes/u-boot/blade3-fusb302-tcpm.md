@@ -2,9 +2,9 @@
 id: U2
 title: "U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1"
 status: needs port
-next: port onto v2026.10
+next: port the 2 conflicting patches to U-Boot main; compare with Andres Cera's fusb302 series
 branch: none
-updated: 2026-11-07
+updated: 2027-01-01
 ---
 
 # U2: tcpm/fusb302 fixes for the Blade 3
@@ -22,3 +22,11 @@ updated: 2026-11-07
 
 - Reports: [USB-PD power input](BLADE3-USBPD-REPORT.md), [text for the submission](Blade3-usbpd-powering-submit.md)
 - Former branch: `mainline/blade3-fusb302-tcpm`
+
+## Log
+
+### 2027-01-01
+
+- Checked against U-Boot main af98660d596 (2026-12-24) and lore: 5 of 7 patches apply
+  - conflicts: the RX FIFO patch (`fusb302.c`) and the Blade 3 dtsi, which isn't upstream
+  - overlap: Andres Cera's v2, 2026-12-17: https://lore.kernel.org/r/BL0PR07MB413206C1068639A39E04A856FB5D2@BL0PR07MB4132.namprd07.prod.outlook.com

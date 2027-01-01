@@ -16,16 +16,16 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 | K9 | [RK3588 naneng-combphy SATA pipe_con1 offset (SATA stuck at 1.5 Gb/s)](notes/kernel/rk3588-combphy-sata2-6g.md) | sent v2 | wait for Vinod Koul to apply v2 (linux-phy) | `b4/rk3588-combphy-sata2-6g` | 2026-12-16 |
 | K10 | [Seeed reComputer RK3588 Dev Kit (binding + board DT)](notes/kernel/rk3588-recomputer-devkit.md) | wip | make a b4 prep branch | `mainline/recomputer-rk3588-devkit` | 2026-12-15 |
 | K12 | [Mixtile Blade 3 (RK3588) board DT](notes/kernel/rk3588-mixtile-blade3/README.md) | sent v2 | decide on Sashiko's USB-C1 finding (v2 3/4), then wait for Heiko | `b4/rk3588-mixtile-blade3` | 2026-12-16 |
-| K13 | [RK3528 TSADC: binding, thermal driver, dtsi, E24C enable](notes/kernel/rk3528-tsadc.md) | needs port | port onto v7.3, then b4 prep |  | 2026-11-07 |
-| K14 | [pmdomain/rockchip: dev_err_probe() on probe errors](notes/kernel/rockchip-pmdomain-dev-err-probe.md) | needs port | port onto v7.3 |  | 2026-11-07 |
-| K15 | [Radxa E24C mainline DT: USB, EEPROM MACs](notes/kernel/rk3528-radxa-e24c-dt.md) | needs port | port onto v7.3 |  | 2026-11-07 |
-| K16 | [fusb302: drain RX FIFO on TX_SUCCESS/GCRCSENT](notes/kernel/fusb302-drain-rx-fifo.md) | wip | send it | `mainline/fusb302-drain-rx-fifo` | 2026-11-06 |
-| K17 | [drm/rockchip vop2: arm POST_BUF_EMPTY irq after modeset](notes/kernel/vop2-post-buf-empty-irq.md) | wip | test, then send | `mainline/vop2-post-buf-empty-irq` | 2026-11-06 |
-| K18 | [net: stmmac: Phytium DWMAC glue](notes/kernel/phytium-stmmac.md) | wip | open: no next step recorded | `mainline/phytium-stmmac` | 2026-11-06 |
-| K19 | [X13s: camera rotation; iris Gen1 firmware and firmware reload on hang](notes/kernel/x13s-iris-camera.md) | needs port | port onto v7.3 |  | 2026-11-23 |
-| K20 | [Sunvell T95Z Plus: DT, IR pull-up, blue remote keytable](notes/kernel/t95z-plus.md) | needs port | port onto v7.3 |  | 2026-11-07 |
-| K21 | [rk3588: enable the NPU on all remaining boards](notes/kernel/rk3588-npu-all-boards.md) | wip | rebase on v7.3 and drop what K1 merged | `mainline/rk3588-npu-all-boards` | 2026-11-06 |
-| K22 | [auxdisplay TM16xx: fix SPI autoload (on Lessard's v6 series)](notes/kernel/tm16xx-spi-autoload.md) | wip | reply on Lessard's thread | `mainline/tm16xx-spi-autoload` | 2026-11-06 |
+| K13 | [RK3528 TSADC: binding, thermal driver, dtsi, E24C enable](notes/kernel/rk3528-tsadc.md) | needs port | port the thermal driver patch to current mainline, then b4 prep |  | 2027-01-01 |
+| K14 | [pmdomain/rockchip: dev_err_probe() on probe errors](notes/kernel/rockchip-pmdomain-dev-err-probe.md) | needs port | user decides: drop it, mainline has an equivalent |  | 2027-01-01 |
+| K15 | [Radxa E24C mainline DT: USB, EEPROM MACs](notes/kernel/rk3528-radxa-e24c-dt.md) | needs port | port to current mainline; the base E24C DT has to go in first |  | 2027-01-01 |
+| K16 | [fusb302: drain RX FIFO on TX_SUCCESS/GCRCSENT](notes/kernel/fusb302-drain-rx-fifo.md) | wip | user decides: drop it in favour of Alexey Charkov's series, or test and review that one | `mainline/fusb302-drain-rx-fifo` | 2027-01-01 |
+| K17 | [drm/rockchip vop2: arm POST_BUF_EMPTY irq after modeset](notes/kernel/vop2-post-buf-empty-irq.md) | wip | test, then send | `mainline/vop2-post-buf-empty-irq` | 2027-01-01 |
+| K18 | [net: stmmac: Phytium DWMAC glue](notes/kernel/phytium-stmmac.md) | wip | user decides: send it, after reading Andrew Lunn's reply on the 2026-08 RFC | `mainline/phytium-stmmac` | 2027-01-01 |
+| K19 | [X13s: camera rotation; iris Gen1 firmware and firmware reload on hang](notes/kernel/x13s-iris-camera.md) | needs port | port the rotation and Gen1 patches; answer Tobias Hahn's report with the reload patch |  | 2027-01-01 |
+| K20 | [Sunvell T95Z Plus: DT, IR pull-up, blue remote keytable](notes/kernel/t95z-plus.md) | needs port | port to current mainline |  | 2027-01-01 |
+| K21 | [rk3588: enable the NPU on all remaining boards](notes/kernel/rk3588-npu-all-boards.md) | wip | rebase and keep only the 11 boards that mainline doesn't enable yet | `mainline/rk3588-npu-all-boards` | 2027-01-01 |
+| K22 | [auxdisplay TM16xx: fix SPI autoload (on Lessard's v6 series)](notes/kernel/tm16xx-spi-autoload.md) | wip | reply on Lessard's v6 thread | `mainline/tm16xx-spi-autoload` | 2027-01-01 |
 | K23 | [MT8195 HDMI CEC: binding, driver, HDMI v2 notifier, DT (NIO-12L)](notes/kernel/mt8195-cec/README.md) | prepared | user reviews the wording and adds SoB, then b4 send --dry-run; the user sends | `b4/mt8195-cec` | 2026-11-15 |
 | K26 | [mtk-vcodec stateless: guard the empty capture queue](notes/kernel/mtk-vcodec-cap-to-disp-guard.md) | wip | check if the Collabora patch is upstream-bound | `mainline/mtk-vcodec-cap-to-disp-guard` | 2026-11-13 |
 | K28 | [vb2 dma-contig: cache maintenance in begin/end_cpu_access (chewitt)](notes/kernel/vb2-dc-noncoherent-cpu-sync.md) | wip | open: no next step recorded (chewitt's patch, not on lore as of 2026-11-13) | `mainline/vb2-dc-noncoherent-cpu-sync` | 2026-11-13 |
@@ -45,15 +45,15 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 | KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2027-01-01 |
 | KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests |  | 2027-01-01 |
 | RK1 | [Vendor 6.1: Blade 3 fusb302 PD console tracing](notes/kernel/rk61-blade3-fusb302-pd-debug.md) | debug | keep | `rk61/blade3-fusb302-pd-debug` | 2026-11-06 |
-| RK2 | [Vendor 6.1 bcmdhd: build SDIO and PCIe as two modules](notes/kernel/rk61-bcmdhd-pcie-sdio.md) | wip | nothing for us: someone else is picking it up | `rk61/bcmdhd-pcie-sdio` | 2026-11-06 |
+| RK2 | [Vendor 6.1 bcmdhd: build SDIO and PCIe as two modules](notes/kernel/rk61-bcmdhd-pcie-sdio.md) | wip | nothing for us: someone else is picking it up | `rk61/bcmdhd-pcie-sdio` | 2027-01-01 |
 | RK15 | [Vendor 6.1: reComputer RK3576 Dev Kit adc keys](notes/kernel/rk61-recomputer-rk3576-adc-keys.md) | wip | user: open the PR to armbian/linux-rockchip | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-11-23 |
 | RK16 | [Vendor 6.1: Meko R58X-Pro eMMC HS400 (port of K36 2/2)](notes/kernel/rk3588-emmc-hs400/rk16.md) | sent v1 | wait for PR #658; add the K36 lore link once K36 is sent | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
-| U2 | [U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1](notes/u-boot/blade3-fusb302-tcpm.md) | needs port | port onto v2026.10 |  | 2026-11-07 |
-| U3 | [U-Boot: PXE/extlinux over HTTP(S) + docs](notes/u-boot/pxe-http-boot.md) | wip | make a b4 prep branch | `mainline/pxe-http-boot` | 2026-11-06 |
-| U4 | [U-Boot RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board](notes/u-boot/rk3528-e24c.md) | wip | open: no next step recorded | `mainline/rk3528-e24c` | 2026-11-06 |
+| U2 | [U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1](notes/u-boot/blade3-fusb302-tcpm.md) | needs port | port the 2 conflicting patches to U-Boot main; compare with Andres Cera's fusb302 series |  | 2027-01-01 |
+| U3 | [U-Boot: PXE/extlinux over HTTP(S) + docs](notes/u-boot/pxe-http-boot.md) | wip | port to U-Boot main, then make a b4 prep branch | `mainline/pxe-http-boot` | 2027-01-01 |
+| U4 | [U-Boot RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board](notes/u-boot/rk3528-e24c.md) | wip | rebase on U-Boot main: VPU, SFC and the E24C board are left | `mainline/rk3528-e24c` | 2027-01-01 |
 | U6 | [U-Boot Genio mt8195 / NIO-12L: boot order, mem size, bind, btrfs, load addrs](notes/u-boot/genio-mt8195-nio-12l.md) | armbian-only | open: no next step recorded | `mainline/genio-mt8195-nio-12l` | 2026-11-06 |
 | U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
