@@ -72,7 +72,10 @@ Good, in the log:
    - `updated`: the date of the last recorded check. Converting is not a check.
    - Rewrite into short bullets. Don't add facts, and mark what you can't confirm as open.
 3. Old reports and research: keep the text, don't rewrite it.
-   - Add `<!-- notes: old text, kept as is -->` in the first 5 lines. Lint then checks only its links.
+   - Whole, unedited files only: add `<!-- notes: old text, kept as is -->` in the first 5 lines. Lint then checks only its links.
+   - Dense reference cut out of an old note (register tables, quotes): `<!-- notes: excerpt of old text -->` instead.
+     - Say below the title what was removed, and give the `git show <commit>:<path>` of the full text.
+   - Everything else gets rewritten into bullets, without a marker.
    - Raw logs stay where they are.
 4. Remove the old `STATUS.md` row and "Sent series" section. Then run `index`.
 5. Fix the links that step 1 found. Move facts that only the memory file has into the note.
@@ -80,4 +83,6 @@ Good, in the log:
    - Delete only this topic's own memory, never a working rule that mentions it.
 6. Check for lost facts: every hash, backup branch, msgid, link, date, board address and user decision from the old text.
    - Compare with a script, not by eye. List for the user what you left out on purpose.
+   - Safety rules and warnings (boards, bootloader, power) must all survive. If two notes disagree, keep the stricter one and say so.
+   - Check that the worktrees and branches the main note names still exist (`git worktree list`, `git branch --list`).
 7. Run `lint`. Commit one topic per commit, and never push.

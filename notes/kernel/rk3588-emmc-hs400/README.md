@@ -26,7 +26,8 @@ vendor and U-Boot use 0x9. Found via Shawn Lin's review of K12 v1 3/4.
 ## Work tree
 
 - Branch `b4/rk3588-emmc-hs400-txtap`, worktree `kernel-rk3588-emmc-hs400-txtap`.
-- Debug worktree `kernel-rk3588-emmc-hs400`: port branch `k36-armbian-port-v4`, knobs branch `k36-meko-debug`.
+- Armbian port branch `k36-armbian-port-v4`, debug knobs branch `k36-meko-debug`: both in `kernel/`, without a worktree.
+  - Their old debug worktree `kernel-rk3588-emmc-hs400` is gone (checked 2027-01-01).
 - Auto-to-cc: Ulf, Adrian, Heiko, Yifeng, Sebastian, linux-mmc/arm/rockchip. Shawn Lin is added as To (user).
 
 ## Decisions (user)

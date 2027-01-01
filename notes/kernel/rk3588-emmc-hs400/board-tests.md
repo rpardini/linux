@@ -6,6 +6,7 @@ Current state: [README.md](README.md).
 
 - `root@192.168.66.123` (default of `k36-boot-test.sh`). Rootfs on NVMe.
 - U-Boot lives on the eMMC, no SPI NOR: **never write below 8 GiB**. The restored eMMC has U-Boot + Armbian `p1` up to ~2.85 GiB.
+- **Don't boot a kernel without K36 with an HS400 DTB:** it uses tap 0xA, and eMMC writes fail. Use an HS200 DTB there.
 - eMMC: SanDisk DA4128 116 GiB (manfid 0x45, 02/2022), CARD_TYPE 0x57 (HS400), STROBE_SUPPORT 1.
 - extlinux is non-interactive (`prompt 0`, no top-level `menu`: noisy UART). Default `edge` at the last K36 test.
   - extlinux backup from before the clk-phase test: `.bak-20261208-pre-k36v2`. DTB variants were in `/boot/dtb-k36test/`.
@@ -93,7 +94,7 @@ Current state: [README.md](README.md).
   - Sige7 (`board-armsom-sige7-emmc-hs400es.patch`; Sige7S is already HS400 ES via coolpi-4b)
   - NanoPi R6S/R6C (`board-nanopi-r6-emmc-hs400es.patch`, shared `rk3588s-nanopi.dtsi`)
   - NanoPi M6 and reComputer RK3588 (Armbian-only DTs, HS200 → HS400 ES; the reComputer is in production, can't test)
-  - Patches were written on branch `armbian-rk3588-emmc-dts` (debug worktree).
+  - Patches were written on branch `armbian-rk3588-emmc-dts`.
 - Not changed (user): r58x-4g / r58-4x4 (HS400 at tap 9, likely broken too), Core3588E, NanoPC-T6 150 MHz opt-in overlay.
 - NanoPC-T6 LTS is production: hands off.
 - iav's finding on PR 11777: with `clk-phase-mmc-hs400` on RK3576/RK3562, STRBIN is written without `DLL_TAP_VALUE_SEL`.

@@ -12,7 +12,8 @@
 - `extlinux.conf` edits and reboots are OK. Ask before risky USB-C1 power tests.
 - **Never swap USB-C1 back to device while DP alt mode is active.**
   - It resets the port, the dock drops VBUS and the board loses power. Happened 2026-11-28; unsynced files were lost.
-- **Never write to the eMMC below 1 GiB.** U-Boot is there, and the Blade 3 has no SPI NOR. Wiped once, 2026-12-07.
+- **Never write to the eMMC below 8 GiB.** U-Boot is there, and the Blade 3 has no SPI NOR. Wiped once, 2026-12-07.
+  - The restored eMMC also has an Armbian `p1` up to ~2.85 GiB. Details: [K36 board tests](../rk3588-emmc-hs400/board-tests.md).
 
 ## Results with the series DT (2026-11-28 unless noted)
 

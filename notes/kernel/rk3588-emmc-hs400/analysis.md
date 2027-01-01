@@ -1,7 +1,8 @@
-<!-- notes: old text, kept as is -->
+<!-- notes: excerpt of old text -->
 # K36: DLL analysis
 
-Text from the old note. Current state: [README.md](README.md).
+Excerpt of the old note: outdated parts removed, one later finding added. Full text: `git show 4f26495:notes/kernel/rk3588-emmc-hs400.md`.
+Current state: [README.md](README.md).
 
 ## DLL registers in HS400 ES (devmem / dbg print)
 
