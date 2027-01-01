@@ -58,7 +58,8 @@ Good, in the log:
 
 ## Notes that aren't converted yet
 
-- They have no header, and their state is in a hand-written `STATUS.md` row. Edit them as they are.
+- Every topic with an ID has a converted note (2027-01-01), except UA2, which is described in U3's. What's left are old reports and notes without an ID.
+- They have no header. Edit them as they are.
 - Don't convert a note unless the user asks.
 
 ## Converting a note
