@@ -23,7 +23,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K31 | [Khadas Edge2 (RK3588S) MCU + fan control (Efe's series, we only track it)](notes/kernel/khadas-edge2-mcu.md) | wip | ask Efe to review/test on an Edge2 and take it upstream | `mainline/khadas-edge2-mcu` | 2026-11-20 |
 | K35 | [FriendlyElec CM3588 NAS HDMI audio (+ node sort)](notes/kernel/rk3588-cm3588-nas-hdmi-audio.md) | prepared | user adds SoB, then b4 send -o for review (no test statement); the user sends | `b4/rk3588-cm3588-nas-hdmi-audio` | 2026-11-30 |
 | K36 | [RK3588 eMMC HS400 writes: TX DLL tap 0x9 + clk-phase-mmc-hs400](notes/kernel/rk3588-emmc-hs400/README.md) | prepared | user sends the series mid-January | `b4/rk3588-emmc-hs400-txtap` | 2026-12-25 |
-| KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | recheck this note against armbian-build: it has v18-named NPU patches now, the note describes v17 | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2026-11-23 |
+| KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2027-01-01 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
 
