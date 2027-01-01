@@ -49,6 +49,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K35 | [FriendlyElec CM3588 NAS HDMI audio (+ node sort)](notes/kernel/rk3588-cm3588-nas-hdmi-audio.md) | prepared | user adds SoB, then b4 send -o for review (no test statement); the user sends | `b4/rk3588-cm3588-nas-hdmi-audio` | 2026-11-30 |
 | K36 | [RK3588 eMMC HS400 writes: TX DLL tap 0x9 + clk-phase-mmc-hs400](notes/kernel/rk3588-emmc-hs400/README.md) | prepared | user sends the series mid-January | `b4/rk3588-emmc-hs400-txtap` | 2026-12-25 |
 | K37 | [snps_hdmirx (RK3588 HDMI RX) audio cold start: reset the audio domain](notes/kernel/hdmirx-audio-cold-start.md) | prepared | user sends the series; then 20-lore.sh all K37 and regen Armbian 1235 with the lore link | `b4/hdmirx-audio-cold-start` | 2026-12-15 |
+| KA1 | [Armbian rockchip64-7.2 tree (holds K13, K14, K15, K17)](notes/kernel/armbian-tree-rockchip64-7.2.md) | armbian-only | keep until its topics are ported | `armbian-tree/rockchip64-7.2-20260915` | 2026-11-06 |
 | KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2027-01-01 |
 | KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests |  | 2027-01-01 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
@@ -83,7 +84,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Branch | Holds |
 |---|---|---|
-| KA1 | `armbian-tree/rockchip64-7.2-20260915` | K13, K14, K15, K17 + rkvdec VP9 picks |
 | KA2 | `armbian-tree/rockchip64-7.2-20260813-e24c` | E24C USB + Kwiboo/Bozeman pmdomain picks |
 | KA3 | `armbian-tree/rockchip64-7.3-20261022-blade3-fusb302` | K16 + fusb302 DEBUG + K9 |
 | KA4 | `armbian-tree/sc8280xp-7.3-20261104-x13s` | K19 + claude notes |
