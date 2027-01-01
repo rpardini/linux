@@ -1,6 +1,6 @@
 # id	repo	branch	source	mode	base	picks	remote	b4	slug
 # repo: kernel|u-boot (dir name of the main tree). mode: keep (branch already canonical) | copy (branch := source tip) | pick (branch := base + cherry-picked picks, oldest first)
-# branch: LOCAL name; pushed as $PUSH_PREFIX<branch> (default linuxdev-work/), eg. b4/x -> linuxdev-work/b4/x. remote: push target remote name (see remotes.tsv; kernel-* / uboot-* prefixed). b4: y = restore b4 branch config on checkout. Use '-' for empty fields. slug: optional short name for worktree dirs (11-vm-checkout.sh --worktree -> <repo>-<slug>; default <repo>-<id>).
+# branch: LOCAL name; pushed as $PUSH_PREFIX<branch> (default linuxdev-work/; PLAIN_BRANCHES in lib.sh: no prefix), eg. b4/x -> linuxdev-work/b4/x. remote: push target remote name (see remotes.tsv; kernel-* / uboot-* prefixed). b4: y = restore b4 branch config on checkout. Use '-' for empty fields. slug: optional short name for worktree dirs (11-vm-checkout.sh --worktree -> <repo>-<slug>; default <repo>-<id>).
 # Rows commented out with #<id>: pick does not apply on plain upstream (depends on Armbian patches); needs a manual port. Picks kept for reference.
 K1	kernel	b4/arm64-dts-rockchip-rk3588-npu-enablements	-	keep	-	-	kernel-rpardini-linux	y	-
 K2	kernel	b4/arm64-dts-amlogic-radxa-zero2-additions	-	keep	-	-	kernel-rpardini-linux	y	-

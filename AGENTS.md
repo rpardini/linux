@@ -28,7 +28,7 @@ Instructions for AI agents working under `~/linuxdev` (= `/opt/linuxdev`). This 
 
 Columns: `id repo branch source mode base picks remote b4 slug`.
 
-- `branch` is the local name. On the forks it's `linuxdev-work/<branch>`.
+- `branch` is the local name. On the forks it's `linuxdev-work/<branch>`. Exceptions, same name without the prefix: `PLAIN_BRANCHES` in `scripts/lib.sh` (the vendor 6.1 branch that Armbian builds fetch).
 - `b4=y` restores the b4 branch config on checkout.
 - `slug` names the worktree dir (`<repo>-<slug>`). Use `-` for an empty field.
 - Rows commented out as `#<id>` are picks that need a manual port.

@@ -86,7 +86,9 @@ each_remote() {
 has_branch() { g "$1" rev-parse -q --verify "refs/heads/$2" > /dev/null; }
 
 # remote_branch <local>: name of the branch on the fork.  local_branch <remote>: inverse.
-remote_branch() { echo "${PUSH_PREFIX}$1"; }
+# Branches with the same name on the fork, no prefix: Armbian builds fetch them by that name (common-rpardini.conf).
+PLAIN_BRANCHES=" nyanmisaka-rk-6.1-rkr7.2-fixes "
+remote_branch() { [[ "$PLAIN_BRANCHES" == *" $1 "* ]] && echo "$1" || echo "${PUSH_PREFIX}$1"; }
 local_branch() { echo "${1#"$PUSH_PREFIX"}"; }
 
 # b4_tracking <id|branch>: sets TOPIC_ID, TOPIC_REPO, TOPIC_BRANCH, TOPIC_JSON (b4 tracking JSON).
