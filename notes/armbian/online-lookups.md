@@ -14,8 +14,9 @@ Decided 2026-12-23, reworked 2026-12-30: a core variable, no extension. Armbian'
 - `SET_LANG_BASED_ON_LOCATION=y` in a preset still turns the location lookup on.
 - Left alone on purpose: NetworkManager's connectivity check (`network-test.debian.org`, every 5 min, desktops), apt timers, fwupd, NTP.
 
-Merged 2026-12-31: armbian/build#12214 and armbian/external#369. Follow-ups, not sent: the drive-scan fix (armbian-external
-`firstrun-gui-drive-scan-no-freeze`) and `--api` without menu updates (armbian-configng `api-skip-menu-updates`), both rebased 2027-01-01.
+Merged 2026-12-31: armbian/build#12214 and armbian/external#369. Follow-ups, PRs opened 2027-01-01:
+- drive-scan fix (armbian-external `firstrun-gui-drive-scan-no-freeze`): https://github.com/armbian/external/pull/378
+- `--api` without menu updates (armbian-configng `api-skip-menu-updates`): https://github.com/armbian/configng/pull/1266
 
 ## Resume here (2026-12-30)
 
