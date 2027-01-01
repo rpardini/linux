@@ -32,6 +32,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2027-01-01 |
 | KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests |  | 2027-01-01 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
+| U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
 | UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
 
@@ -127,7 +128,6 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 | U5 | RK3588 stable GMAC MAC fdt fixup | `mainline/rk3588-stable-gmac-mac` | parked | | from `rk3588-stable-gmac-of-wip`; `rk3588-stable-gmac-of` has copilot-iteration history |
 | U6 | Genio mt8195 / Nio-12L: boot order, mem size fixup, bind, btrfs, load addrs | `mainline/genio-mt8195-nio-12l` | armbian-only | | Arm: `u-boot/u-boot-genio/33xx-*` |
 | UA3 | Blade 3 vendor u-boot PD tracing | `armbian-tree/blade3-vendor-20261022-pd-debug` | debug | | from `armbian-armsurvivors-mixtile-blade3-vendor-20261022` (diverged from fork) |
-| U7 | Mekotronics R35 board + integrated-PHY reset fix + SARADC download key fix, on Kwiboo's `rk3562` branch (for the user to send to Kwiboo; still on his old rk3562, to be completely re-thought, user 2026-12-25; the R35 board tests are done) | `mainline/rk3539-mekotronics-r35` | prepared | builds, savedefconfig clean, checkpatch clean, SoB added | worktree `u-boot-rk3539-meko-r35-kwiboo`; notes [`notes/u-boot/rk3539-meko-r35-mainline/README.md`](notes/u-boot/rk3539-meko-r35-mainline/README.md) |
 | UA5 | Armbian backport of U8 on v2027.01-rc5 (source of `v2027.01/` `board_mekotronics-r58x-pro/rockchip-boot_mode-download-key-to-maskrom.patch`) | `armbian-tree/v2027.01-rockchip-download-key` | wip | keep in sync with U8; on the R58X-Pro eMMC, board-tested 2026-12-25 | worktree `u-boot-v2027.01-rockchip-download-key`; notes [`notes/u-boot/rockchip-download-key/README.md`](notes/u-boot/rockchip-download-key/README.md) |
 
 ## MediaTek vdec / Kodi (`le-media-kodi-vdec`)

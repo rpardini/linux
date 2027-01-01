@@ -9,7 +9,7 @@ updated: 2026-12-25
 # UA4: mainline U-Boot for the Mekotronics R35 (RK3539)
 
 Goal: replace the factory Android U-Boot (blueberry "v5") on the R35 eMMC with mainline + Kwiboo's RK3538/RK3539 support,
-as Armbian board patches. RAMBOOT (`EXT=rkusbboot`), SD and eMMC boot. This note is shared with U7.
+as Armbian board patches. RAMBOOT (`EXT=rkusbboot`), SD and eMMC boot. This note is shared with [U7](../rk3539-meko-r35-kwiboo.md).
 Board and kernel side: [RK17 note](../../kernel/rk3539-meko-r35.md).
 
 ## Resume here
