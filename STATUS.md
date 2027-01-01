@@ -61,6 +61,7 @@ Generated from the note headers: change those, not this table (`scripts/05-notes
 | UA3 | [Blade 3 vendor U-Boot PD tracing](notes/u-boot/armbian-tree-blade3-vendor-pd-debug.md) | debug | open: no next step recorded | `armbian-tree/blade3-vendor-20261022-pd-debug` | 2026-11-06 |
 | UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
 | UA5 | [Armbian backport of U8 (download key) on v2027.01-rc5](notes/u-boot/armbian-tree-download-key.md) | wip | keep in sync with U8 | `armbian-tree/v2027.01-rockchip-download-key` | 2026-12-29 |
+| UA6 | [Mainline U-Boot on the Radxa NIO-12L (Genio 1200) in Armbian](notes/u-boot/genio-mainline/README.md) | armbian-only | bump Genio from v2027.01-rc2 to rc5 or the final release, build, then ask before flashing | `armbian/genio-nio12l` | 2027-01-01 |
 
 ### Merged, landed, parked, dropped
 

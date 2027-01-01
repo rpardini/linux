@@ -59,3 +59,4 @@ UA4	u-boot	armbian-tree/v2027.01-rk3538-meko-r35	-	keep	-	-	uboot-rpardini-armbi
 U7	u-boot	mainline/rk3539-mekotronics-r35	-	keep	-	-	uboot-rpardini-armbian	-	rk3539-meko-r35-kwiboo
 U8	u-boot	b4/rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	y	rockchip-download-key
 UA5	u-boot	armbian-tree/v2027.01-rockchip-download-key	-	keep	-	-	uboot-rpardini-armbian	-	v2027.01-rockchip-download-key
+UA6	u-boot	armbian/genio-nio12l	-	keep	-	-	uboot-rpardini-armbian	-	genio-mainline

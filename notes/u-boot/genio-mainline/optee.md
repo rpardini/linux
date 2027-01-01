@@ -1,9 +1,10 @@
+<!-- notes: old text, kept as is -->
 # Radxa NIO-12L (Genio 1200 / MT8395): OP-TEE actually running
 
 Work of 2026-11-08. Armbian built OP-TEE and packed it into the FIP, but OP-TEE never ran. It now runs and Linux uses it.
-Related: `genio-mainline-work.md` (mainline u-boot), boot logs in `genio-mainline/`.
+Related: [README](README.md) (mainline u-boot); the boot logs are in this directory.
 
-## Symptom (`genio-mainline/000.10th.boot.txt`)
+## Symptom (`000.10th.boot.txt`)
 
 - BL2 loads image id 3 (BL31) and 5 (BL33), never 4 (BL32).
 - BL31: `WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC`s destined for OPTEE will return SMC_UNK` and `ERROR: Error initializing runtime service opteed_fast`.
@@ -32,7 +33,7 @@ Related: `genio-mainline-work.md` (mainline u-boot), boot logs in `genio-mainlin
 Build check: BL2's `bl2_mem_params_descs` now has the BL32 entry (image base `0x431fffe4`, pc `0x43200000`). OP-TEE's `out/arm-plat-mediatek/conf.mk` has `CFG_DRAM_SIZE=0x400000000`.
 Deb: `linux-u-boot-radxa-nio-12l-edge_…2027.01-rc1-Sdfcf-Pd8b4-H8c4e-…deb`. It was flashed with `cat fip.img > /dev/sda` + `cmp` (OK).
 
-## Verified on the board (`genio-mainline/000.11th.boot.optee.txt`)
+## Verified on the board (`000.11th.boot.optee.txt`)
 
 - BL2: `Loading image id=4 at address 0x431fffe4`, `Image id=4 loaded: 0x431fffe4 - 0x4325f790`.
 - BL31: `Initializing BL32`. OP-TEE banner `OP-TEE version: ab5d0acf (gcc 14.2.0) … aarch64` (3.19 based) with the usual "configuration might be insecure" warning. All 8 CPUs initialize. No "No OPTEE" warning.

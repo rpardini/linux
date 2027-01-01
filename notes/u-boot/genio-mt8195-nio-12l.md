@@ -10,4 +10,4 @@ updated: 2026-11-06
 
 - Boot order, memory size fixup, bind, btrfs and load addresses.
 - Armbian: `u-boot/u-boot-genio/33xx-*`.
-- Related: mainline U-Boot on the NIO-12L, the later work: [notes](genio-mainline-work.md), [OP-TEE](genio-optee.md)
+- Related: mainline U-Boot on the NIO-12L, the later work: [UA6](genio-mainline/README.md)

@@ -1,34 +1,11 @@
-# Radxa NIO-12L (Genio 1200 / MT8395): mainline u-boot in Armbian
+<!-- notes: excerpt of old text -->
+# UA6: reference (as of 2026-11-08)
 
-Work of 2026-11-07/08. Mainline u-boot (v2027.01-rc1) now replaces the vendor u-boot (MediaTek aiot 2022.10) as BL33 on the NIO-12L.
-It is the default for `BRANCH=edge`. Vendor TF-A, OP-TEE, libdram/libbase and the FIP packaging are unchanged.
+Sections of the old `genio-mainline-work.md`, unchanged. Removed: status, repos and branches, open items (now in the README).
+Full text: `git show 71a9822:notes/u-boot/genio-mainline-work.md`.
 
-## Status (10th boot, warm reboot, all OK)
-
-| Feature | State | Notes |
-|---|---|---|
-| Boot to Linux (UFS) | OK | bootstd runs Armbian's unchanged `boot-genio.cmd` |
-| RAM size autodetect | OK | 16 GiB from the TF-A/libdram boot argument; kernel DT memory node fixed up |
-| UFS, SD | OK | SD runs at HS 50 MHz (no MT6360 driver, so no UHS 1.8 V) |
-| Env | OK | UFS LUN1 (`scsi 1:0`) offset 0x0, same spot as Collabora/vendor builds; `fw_env.config` follows |
-| Ethernet | OK | DHCP, ping, wget (HTTP) with lwIP; MAC passed to Linux |
-| `serial#` / `ethaddr` | OK | from the UFS serial; stable MAC `12:f3:ae:d1:ac:1e` |
-| USB-C gadget (UMS) | OK | `ums 0 scsi 2` (UFS, 4 KiB sectors), `ums 0 usb 0` |
-| USB-A ports | OK | VIA VL805 xHCI behind PCIe (`pcie0`); cold and warm boot |
-| LEDs, preboot blink | built | `blue:heartbeat`, `red:panic`; not explicitly checked |
-| OP-TEE 3.19 | OK (11th boot) | BL2 loads BL32; Linux `optee: revision 3.19`, `/dev/tee0`; u-boot optee driver probes. Details: `genio-optee.md` |
-| On-board u-boot update (`write_uboot_platform`) | built, **untested** | all updates so far used `cat fip.img > /dev/sda` |
-
-## Repos and branches
-
-- `armbian-build`, branch `extensions`: 27 commits on top of `93209f021` (last 3: OP-TEE), reworked history.
-  - **Not pushed yet**: it is 24 ahead / 21 behind `armbian-armsurvivors/extensions`, so it needs `git push --force-with-lease armbian-armsurvivors extensions`.
-  - Backups: `extensions-backup-pre-rework` (before restructuring), `extensions-backup-pre-bodies` (before the patch-summary messages).
-- `u-boot-genio-mainline`, branch `armbian/genio-nio12l`: off `v2027.01-rc1`, 22 commits; the source of the patches.
-  - Backup: `armbian/genio-nio12l-backup-pre-trailers`.
-  - `ARMBIAN:` commits (DT/dtsi) and `configs: radxa nio-12l` commits are shipped as overlay files, not patches.
-- `u-boot-genio-vendor`: reference only (vendor 2022.10 + Armbian patches).
-- Commit trailer everywhere: `Assisted-by: Claude Opus 5.5` (never `Co-Authored-By`).
+**Deploying needs the user's OK: the board is a production k8s node since 2026-11-16.**
+The worktree `u-boot-genio-mainline` is gone: check out `armbian/genio-nio12l` for a local build.
 
 ## Armbian layout
 
@@ -120,16 +97,3 @@ Gotchas:
 | `000.10th.boot.txt` | final, reworked history (`Pd8b4`): everything OK, boots to login |
 | `000.11th.boot.optee.txt` | OP-TEE runs (BL2 image id 4, OP-TEE banner, Linux optee 3.19, `/dev/tee*`); CAPT-k8s image (PXE first is expected) |
 
-## Open items / next steps
-
-- Test `write_uboot_platform`: `armbian-install` option 5, or `FORCE_UBOOT_UPDATE=yes dpkg -i …`, then `cmp` and reboot.
-- Push `armbian-build` `extensions` (force); delete the backup branches when happy.
-- `pxe-over-http-v0.patch` still has 4 `Co-Authored-By: Claude Opus 4.8` lines (copied unchanged from v2026.10).
-- Check the LEDs/preboot blink, a USB keyboard on USB-A, SD boot priority (SD with an image before UFS), and PXE/HTTP boot.
-- Measure the boot time cost of `PCI_INIT_R`.
-- OP-TEE: run `optee` in u-boot, tee-supplicant + xtest in Linux, SHM above 8 GiB.
-
-- Cosmetic: VPPSYS0 "failed to get subsys clk" (vppsys0 clock controller missing); the EFI boot manager tries its auto entries first; the `1001` patch prints 34 alias lines on every kernel boot.
-- Not done: PCIe PHY efuse calibration; MT6360 driver (SD UHS, USB-C role switch/host); USB-C host role in u-boot; RNG for HTTPS (port MT8188 TRNG to MT8195 TF-A + OP-TEE HWRNG PTA).
-- Upstreaming candidates: patches 0010-0140, except the Armbian-specific dts/defconfig/overlays.
-- Bump to the final v2027.01 when released (`BOOTBRANCH` + patch dir).
