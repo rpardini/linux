@@ -21,6 +21,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K7 | [NIO-12L: i2c3 on the 40-pin header, drop i2c2 drive-strength](notes/kernel/nio-12l-i2c-40-pin.md) | parked | nothing here: continue in K8 | `b4/nio-12l-add-i2c-40-pin` | 2026-12-01 |
 | K8 | [Radxa NIO 12L DT fixes: UFS lanes, i2c2, i2c3 on 40-pin, LEDs](notes/kernel/nio-12l-fixes.md) | prepared | user: review the cover wording, add SoB, check b4 send -o; the user sends | `b4/nio-12l-fixes` | 2026-12-01 |
 | K9 | [RK3588 naneng-combphy SATA pipe_con1 offset (SATA stuck at 1.5 Gb/s)](notes/kernel/rk3588-combphy-sata2-6g.md) | sent v2 | wait for Vinod Koul to apply v2 (linux-phy) | `b4/rk3588-combphy-sata2-6g` | 2026-12-16 |
+| K10 | [Seeed reComputer RK3588 Dev Kit (binding + board DT)](notes/kernel/rk3588-recomputer-devkit.md) | wip | make a b4 prep branch | `mainline/recomputer-rk3588-devkit` | 2026-12-15 |
 | K11 | [Seeed reComputer RK3576 Dev Kit board DT](notes/kernel/rk3576-recomputer-devkit/README.md) | merged | nothing left upstream | `b4/rk3576-recomputer-devkit` | 2026-12-08 |
 | K12 | [Mixtile Blade 3 (RK3588) board DT](notes/kernel/rk3588-mixtile-blade3/README.md) | sent v2 | decide on Sashiko's USB-C1 finding (v2 3/4), then wait for Heiko | `b4/rk3588-mixtile-blade3` | 2026-12-16 |
 | K23 | [MT8195 HDMI CEC: binding, driver, HDMI v2 notifier, DT (NIO-12L)](notes/kernel/mt8195-cec/README.md) | prepared | user reviews the wording and adds SoB, then b4 send --dry-run; the user sends | `b4/mt8195-cec` | 2026-11-15 |
@@ -62,7 +63,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| K10 | Seeed reComputer RK3588 Dev Kit (binding + 15 DT patches) | `mainline/recomputer-rk3588-devkit` | wip | b4 prep | Armbian 7.4 DT enables HDMI-In audio (`&hdmi_receiver_sound` + `&i2s7_8ch`, untested, 2026-12-15); upstream after Igor's hdmirx DT 3/4 lands (see [K30 HDMI-In audio](notes/kernel/rk3588-meko-r58x-pro/hdmirx-audio.md)); includes K11 + PWMv4/counter build fixups underneath; alt attempts `v7.2-rc2-…-claude`, `…-copilot-FAIL` |
 | K13 | RK3528 TSADC: binding, thermal driver, dtsi, E24C enable | — (on KA1; was `mainline/rk3528-tsadc`) | needs port | port onto v7.3, then b4 prep | conflicts in `rockchip_thermal.c` at patch 2/4 (binding applies); picks in `topics.tsv` (commented-out row) |
 | K14 | pmdomain/rockchip: dev_err_probe() on probe errors | — (on KA1; was `mainline/pmdomain-rockchip-dev-err-probe`) | needs port | port onto v7.3 | conflicts in `pm-domains.c`; from KA1; original sat on top of a revert of Bozeman's pmdomain patch |
 | K15 | Radxa E24C mainline DT: USB, EEPROM MACs | — (on KA1/KA2; was `mainline/radxa-e24c-mainline-dt`) | needs port | port onto v7.3 | `rk3528-radxa-e24c.dts` is not in v7.3; from KA1/KA2; vendor-kernel twin RK11 (landed) |
