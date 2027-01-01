@@ -22,7 +22,7 @@ updated: 2026-11-14
 ## Links
 
 - Original patch: https://lore.kernel.org/r/20250829091727.3745415-4-jason-jh.lin@mediatek.com
-- Part of the MediaTek vdec / Kodi work: [notes](../media/le-media-kodi-vdec.md)
+- Part of the MediaTek vdec / Kodi work: [notes](../media/le-media-kodi-vdec/README.md)
 
 ## Log
 

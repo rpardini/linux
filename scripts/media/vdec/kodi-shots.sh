@@ -1,9 +1,9 @@
 #!/bin/bash
-# kodi-shots.sh <clip> <renderer> <prefix>: PR screenshots (full-res PNG via the Blade3 HDMI-RX) into linuxdev-status/notes/media/img/
+# kodi-shots.sh <clip> <renderer> <prefix>: PR screenshots (full-res PNG via the Blade3 HDMI-RX) into linuxdev-status/notes/media/le-media-kodi-vdec/img/
 set -u
 CLIP=$1; R=$2; PFX=$3
 NIO=root@192.168.66.83; BLADE=root@192.168.66.145; IMG=kodi-rockchip-gbm:trixie-v4l2requests
-HERE=$(cd "$(dirname "$0")" && pwd); OUT=/opt/linuxdev/linuxdev-status/notes/media/img; mkdir -p "$OUT"
+HERE=$(cd "$(dirname "$0")" && pwd); OUT=/opt/linuxdev/linuxdev-status/notes/media/le-media-kodi-vdec/img; mkdir -p "$OUT"
 rpc() { curl -s -m 10 -H 'Content-Type: application/json' -d "$1" http://192.168.66.83:8080/jsonrpc; echo; }
 act() { rpc "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"Input.ExecuteAction\",\"params\":{\"action\":\"$1\"}}" >/dev/null; }
 win() { rpc "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"GUI.ActivateWindow\",\"params\":{\"window\":\"$1\"}}" >/dev/null; }

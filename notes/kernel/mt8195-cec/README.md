@@ -97,4 +97,4 @@ On the NIO-12L, mainline logs "Failed to find CEC node" (`mtk_cec.c` only does M
   - SFT measurement: [sft_test.py](sft_test.py) (NIO) and [sft_rx.py](sft_rx.py) (receiver).
 - [references.md](references.md): lore and documents used for v1; saved in `/opt/linuxdev/lore/topics/K23/refs/`.
 - [log.md](log.md): history.
-- Related: [K24](../snps-hdmirx-cec-phys-addr.md), [Armbian PR review drafts](../../media/armbian-pr-11362-11363-review.md).
+- Related: [K24](../snps-hdmirx-cec-phys-addr.md), [Armbian PR review drafts](../../media/le-media-kodi-vdec/armbian-pr-11362-11363-review.md).

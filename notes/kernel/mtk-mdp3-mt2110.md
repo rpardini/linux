@@ -19,4 +19,4 @@ updated: 2026-11-13
 
 ## Links
 
-- Part of the MediaTek vdec / Kodi work: [notes](../media/le-media-kodi-vdec.md)
+- Part of the MediaTek vdec / Kodi work: [notes](../media/le-media-kodi-vdec/README.md)

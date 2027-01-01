@@ -1,6 +1,7 @@
 # LibreELEC PR #10891: "Mediatek: add initial project with Genio device"
 
-<https://github.com/LibreELEC/LibreELEC.tv/pull/10891>. Read in full 2026-11-12. Main note: [le-media-kodi-vdec.md](le-media-kodi-vdec.md).
+<!-- notes: old text, kept as is -->
+<https://github.com/LibreELEC/LibreELEC.tv/pull/10891>. Read in full 2026-11-12. Main note: [le-media-kodi-vdec.md](README.md).
 
 ## State
 
@@ -89,5 +90,5 @@ Branch `mediatek-genio` (off `le-upstream/master`) is done except the kernel:
 
 ## For the PR description (2026-11-12)
 
-- Tested in the kodi-rockchip-deb container on the NIO-12L with the same FFmpeg/Kodi patches. See `le-media-kodi-vdec.md` "Usability assessment" and the screenshots in `notes/media/img/`.
+- Tested in the kodi-rockchip-deb container on the NIO-12L with the same FFmpeg/Kodi patches. See [results.md](results.md) "Usability assessment" and the screenshots in [img/](img/).
 - The August "one frame then hang" was the kernel (MDP3 GCE pm_runtime, K29), not LibreELEC.
