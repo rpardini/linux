@@ -1,7 +1,8 @@
 # Mekotronics R35: RAMBOOT checklist, U-Boot v2027.01-rc5 (2026-12-25)
+<!-- notes: old text, kept as is -->
 
 Tests UA4 (`armbian-tree/v2027.01-rk3538-meko-r35`: Kwiboo's rebased work + U8 download key). Steps 1-7 run from RAM and don't
-write the eMMC. Story: [`rk3539-meko-r35-mainline.md`](rk3539-meko-r35-mainline.md).
+write the eMMC. Story: [`README.md`](README.md).
 
 **BootROM (MaskROM) from a running U-Boot**, any mainline U-Boot on the R35, old or new:
 
