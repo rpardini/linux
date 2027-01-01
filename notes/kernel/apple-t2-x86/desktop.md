@@ -16,7 +16,7 @@ Only this intro was changed. Old text: `git show 6f6d8e6:notes/kernel/apple-t2-d
   piece (user, 2026-12-18).
 - Browser: separate extension `desktop-chrome-chromium` (choice variable). All desktop extensions: prefix `desktop-`.
 - Same code turns a CLI install into a desktop (users start from CLI images): designed in
-  [../armbian-rootfs-extension-hooks.md](../../armbian-rootfs-extension-hooks.md), "Live install".
+  [armbian/rootfs-hooks/design.md](../../armbian/rootfs-hooks/design.md), "Live install".
 - Package set, first cut (user OK'd, tune later): `plasma-desktop`, `plasma-workspace`, `kwin-wayland`, `plasma-nm`,
   `plasma-pa`, `powerdevil`, `kscreen`, `bluedevil`, `xdg-desktop-portal-kde`; `konsole`, `dolphin`, `kate`, `ark`,
   `spectacle`, `gwenview`, `okular`; PipeWire (`pipewire-pulse`, `wireplumber`), fonts, NetworkManager. No PIM/akonadi,
@@ -47,8 +47,8 @@ Only this intro was changed. Old text: `git show 6f6d8e6:notes/kernel/apple-t2-d
 - So: trixie can only use SDDM; forky has both SDDM and Plasma Login Manager. No Plasma in trixie-backports.
 - Fedora 45 KDE (the KaiT2en install on the Mac): `plasmalogin.service` as display manager.
 
-Core hooks design for this: [../armbian-rootfs-extension-hooks.md](../../armbian-rootfs-extension-hooks.md).
-Implementation plan: [../armbian-rootfs-desktop-implementation.md](../../armbian-rootfs-desktop-implementation.md).
+Core hooks design for this: [armbian/rootfs-hooks/design.md](../../armbian/rootfs-hooks/design.md).
+Implementation plan: [armbian/rootfs-hooks/plan.md](../../armbian/rootfs-hooks/plan.md).
 
 ## Reference install: Fedora 45 KDE + KaiT2en on the MBP16,1 internal NVMe
 

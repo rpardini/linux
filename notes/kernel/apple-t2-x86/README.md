@@ -37,7 +37,7 @@ Test hardware: the user's MacBookPro16,1.
 - **Desktop: designed and planned (2026-12-18), not implemented.** KDE Plasma, Wayland only (user).
   - Missing in `armbian-build`, on all branches (2027-01-01): `rootfs-hooks.sh` and `desktop-simple-kde`.
   - Only `desktop-chrome-chromium` exists (2026-12-22). It uses image hooks, not the planned rootfs hooks.
-  - Start from the [implementation plan](../../armbian-rootfs-desktop-implementation.md).
+  - Start from the [implementation plan](../../armbian/rootfs-hooks/plan.md).
 - Open: the notes want 2 commits and no sync output on the PR; #11955 has 3, one the "import KaiT2en" sync.
 - Open: the notes say the PR "has to be re-cut" after the rename; GitHub already shows the new title (2027-01-01).
 - Open: `remotes.tsv` still names `BOARD=mac-x86-t2`.
@@ -108,8 +108,8 @@ Test hardware: the user's MacBookPro16,1.
 - [findings.md](findings.md): boot bugs and GRUB debug entries, EFI boot control, Wi-Fi/Bluetooth, graphics, image.
 - [upstreams.md](upstreams.md): how KaiT2en-Fedora/Arch/NixOS and Fedora dist-git move.
 - [desktop.md](desktop.md): desktop research and the Fedora + KaiT2en reference install.
-  - [Implementation plan](../../armbian-rootfs-desktop-implementation.md),
-    [hooks design](../../armbian-rootfs-extension-hooks.md).
+  - [Implementation plan](../../armbian/rootfs-hooks/plan.md),
+    [hooks design](../../armbian/rootfs-hooks/design.md).
 - [PR replies](../../armbian/pr-replies-11952-11955.md).
 - [log.md](log.md): history, backups.
 - Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2en-NixOS,kait2en.github.io}`

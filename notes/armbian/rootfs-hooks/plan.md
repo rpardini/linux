@@ -1,7 +1,7 @@
 # Plan: rootfs extension hooks + desktop-simple-kde + desktop-chrome-chromium (armbian-build)
 
-Implementation plan (agreed 2026-12-18, from the planning session). Design: [armbian-rootfs-extension-hooks.md](armbian-rootfs-extension-hooks.md);
-desktop decisions: [kernel/apple-t2-x86/desktop.md](kernel/apple-t2-x86/desktop.md). Status of the steps: "Progress" at the end.
+Implementation plan (agreed 2026-12-18, from the planning session). Design: [design.md](design.md);
+desktop decisions: [desktop research](../../kernel/apple-t2-x86/desktop.md). Status of the steps: "Progress" at the end.
 
 ## Context
 
@@ -9,7 +9,7 @@ KA7 (Apple T2) needs a KDE desktop for full hardware tests. The user doesn't wan
 pulls apt.armbian.com into the rootfs build (`SKIP_ARMBIAN_REPO=no`, `-armbianrepo`, a `git log` hash of a clone).
 Instead: generic rootfs hooks in the core, correctly hashed, so extensions can add repos and packages to the cached
 rootfs; then simple `desktop-*` extensions on top. The same code must also turn a running CLI install into a desktop
-(Armbian users start from CLI images). Design (agreed 2026-12-18): `linuxdev-status/notes/armbian-rootfs-extension-hooks.md`;
+(Armbian users start from CLI images). Design (agreed 2026-12-18): `linuxdev-status/notes/armbian/rootfs-hooks/design.md`;
 desktop decisions: `notes/kernel/apple-t2-x86/desktop.md`. Implementation starts 2026-12-19.
 
 Constraints: configng / `BUILD_DESKTOP` / `custom_apt_repo` untouched and unused by new code; assume

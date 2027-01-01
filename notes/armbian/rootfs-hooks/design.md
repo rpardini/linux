@@ -1,7 +1,7 @@
-# armbian-build: rootfs extension hooks (design draft, 2026-12-18)
+# armbian-build: rootfs extension hooks (design, 2026-12-18)
 
-For KA7's `desktop-simple-kde` ([kernel/apple-t2-x86/desktop.md](kernel/apple-t2-x86/desktop.md)), but generic and meant for
-upstream. Nothing implemented. Open questions at the end.
+For KA7's `desktop-simple-kde` ([desktop research](../../kernel/apple-t2-x86/desktop.md)), but generic and meant for
+upstream. Not implemented: see [README.md](README.md).
 
 ## Constraints (user, 2026-12-18)
 
@@ -173,5 +173,5 @@ truth, run at build time in the chroot and later on a running system, with the s
 
 ## Open questions
 
-- None for the core design (2026-12-18). Desktop questions: [kernel/apple-t2-x86/desktop.md](kernel/apple-t2-x86/desktop.md).
-- Implementation plan and progress: [armbian-rootfs-desktop-implementation.md](armbian-rootfs-desktop-implementation.md).
+- None for the core design (2026-12-18). Desktop questions: [desktop research](../../kernel/apple-t2-x86/desktop.md).
+- Implementation plan and progress: [plan.md](plan.md).
