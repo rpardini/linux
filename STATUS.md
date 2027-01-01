@@ -51,6 +51,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K37 | [snps_hdmirx (RK3588 HDMI RX) audio cold start: reset the audio domain](notes/kernel/hdmirx-audio-cold-start.md) | prepared | user sends the series; then 20-lore.sh all K37 and regen Armbian 1235 with the lore link | `b4/hdmirx-audio-cold-start` | 2026-12-15 |
 | KA1 | [Armbian rockchip64-7.2 tree (holds K13, K14, K15, K17)](notes/kernel/armbian-tree-rockchip64-7.2.md) | armbian-only | keep until its topics are ported | `armbian-tree/rockchip64-7.2-20260915` | 2026-11-06 |
 | KA2 | [Armbian rockchip64-7.2 tree with the E24C USB work](notes/kernel/armbian-tree-rockchip64-7.2-e24c.md) | armbian-only | keep until K15 is ported | `armbian-tree/rockchip64-7.2-20260813-e24c` | 2026-11-06 |
+| KA3 | [Armbian rockchip64-7.3 tree for the Blade 3 fusb302 work](notes/kernel/armbian-tree-rockchip64-7.3-blade3-fusb302.md) | armbian-only | keep for the fusb302 DEBUG patch | `armbian-tree/rockchip64-7.3-20261022-blade3-fusb302` | 2026-11-06 |
 | KA6 | [RK3576 NPU (rocket) in Armbian rockchip64-7.4 (Jiaxing Hu's series)](notes/kernel/rk3576-npu.md) | armbian-only | watch rocket v18 upstream; at the 7.5 base drop the pmdomain and Lausen patches | `armbian-tree/rk3576-npu-v17-v7.4-rc4` | 2027-01-01 |
 | KA7 | [Apple T2 / Intel Macs in Armbian (apple-x86), following KaiT2en-Fedora](notes/kernel/apple-t2-x86/README.md) | wip | implement the rootfs hooks and desktop-simple-kde, or pick another image for the hardware tests |  | 2027-01-01 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
@@ -85,7 +86,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Branch | Holds |
 |---|---|---|
-| KA3 | `armbian-tree/rockchip64-7.3-20261022-blade3-fusb302` | K16 + fusb302 DEBUG + K9 |
 | KA4 | `armbian-tree/sc8280xp-7.3-20261104-x13s` | K19 + claude notes |
 | KA5 | `armbian-tree/meson64-7.2-20260923-t95z` | K20, K22 |
 
