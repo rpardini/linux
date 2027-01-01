@@ -76,4 +76,4 @@ vendor and U-Boot use 0x9. Found via Shawn Lin's review of K12 v1 3/4.
 - Scripts: [blade3c-hs400.sh](blade3c-hs400.sh), [blade3c-knobs.sh](blade3c-knobs.sh), [dllregs.sh](dllregs.sh), [k36-boot-test.sh](k36-boot-test.sh), [tap-math-check.py](tap-math-check.py).
 - [debug-patches/](debug-patches/): DEBUG kernel patches with the runtime knobs.
 - Reply texts: [to Shawn](reply-shawn-k12-v1-3of4.txt), [to Heiko](reply-heiko-k12-v1-3of4-tap-degrees.txt).
-- Related: [K12 Blade 3](../rk3588-mixtile-blade3/README.md), [K30 Meko R58X-Pro](../rk3588-meko-r58x-pro.md).
+- Related: [K12 Blade 3](../rk3588-mixtile-blade3/README.md), [K30 Meko R58X-Pro](../rk3588-meko-r58x-pro/README.md).

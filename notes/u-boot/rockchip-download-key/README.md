@@ -79,7 +79,7 @@ Holding the Recovery key gets a board with mainline U-Boot into MaskROM mode. RF
 | Mekotronics R35 (RK3539) | away; only v1's patches were board-tested (2026-12-25) |
 
 - Details: [`board-tests.md`](board-tests.md). R35 checklist: [`../rk3539-meko-r35-ramboot-checklist.md`](../rk3539-meko-r35-ramboot-checklist.md).
-- R58X-Pro story: [K30 notes](../../kernel/rk3588-meko-r58x-pro.md), "U-Boot Recovery key".
+- R58X-Pro story: [K30 notes](../../kernel/rk3588-meko-r58x-pro/armbian.md), "U-Boot Recovery key".
 
 ## Bench safety
 
