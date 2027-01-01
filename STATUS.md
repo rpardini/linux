@@ -77,6 +77,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
 | U2 | [U-Boot tcpm/fusb302: drain RX FIFO, delay BC_LVL; Blade 3 sink-only USB-C1](notes/u-boot/blade3-fusb302-tcpm.md) | needs port | port onto v2026.10 |  | 2026-11-07 |
 | U3 | [U-Boot: PXE/extlinux over HTTP(S) + docs](notes/u-boot/pxe-http-boot.md) | wip | make a b4 prep branch | `mainline/pxe-http-boot` | 2026-11-06 |
+| U4 | [U-Boot RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board](notes/u-boot/rk3528-e24c.md) | wip | open: no next step recorded | `mainline/rk3528-e24c` | 2026-11-06 |
 | U7 | [Mekotronics R35 U-Boot board on Kwiboo's rk3562, to send to Kwiboo](notes/u-boot/rk3539-meko-r35-kwiboo.md) | prepared | Re-think U7 completely (user) before anything goes to Kwiboo | `mainline/rk3539-mekotronics-r35` | 2026-12-25 |
 | U8 | [U-Boot: Rockchip download key to MaskROM](notes/u-boot/rockchip-download-key/README.md) | sent v1 | watch v1 on lore for replies; v2 stays on hold until v1 gets more review | `b4/rockchip-download-key` | 2026-12-29 |
 | UA4 | [Mekotronics R35 (RK3539) mainline U-Boot for Armbian](notes/u-boot/rk3539-meko-r35-mainline/README.md) | wip | Re-think U7 (user); optional R35 tests in U-Boot: microSD, USB stick, ums, mw.l to MaskROM | `armbian-tree/v2027.01-rk3538-meko-r35` | 2026-12-25 |
@@ -124,7 +125,6 @@ Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solv
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
 | UA1 | Armbian context for U2 (+DEBUG, + full PD logs "keep forever") | `armbian-tree/blade3-edge-20261022-debug-usbpd` | debug | keep | |
-| U4 | RK3528: SFC/WDT/VPU/OTP/USB nodes + Radxa E24C board | `mainline/rk3528-e24c` | wip | | on Kwiboo's WIP rk3528; Arm: `u-boot/v2026.07/board_radxa-e24c/` |
 | U5 | RK3588 stable GMAC MAC fdt fixup | `mainline/rk3588-stable-gmac-mac` | parked | | from `rk3588-stable-gmac-of-wip`; `rk3588-stable-gmac-of` has copilot-iteration history |
 | U6 | Genio mt8195 / Nio-12L: boot order, mem size fixup, bind, btrfs, load addrs | `mainline/genio-mt8195-nio-12l` | armbian-only | | Arm: `u-boot/u-boot-genio/33xx-*` |
 | UA3 | Blade 3 vendor u-boot PD tracing | `armbian-tree/blade3-vendor-20261022-pd-debug` | debug | | from `armbian-armsurvivors-mixtile-blade3-vendor-20261022` (diverged from fork) |
