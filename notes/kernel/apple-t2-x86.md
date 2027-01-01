@@ -81,7 +81,10 @@ Reference clones: `~/linuxdev/kaiT2en-armbian/{KaiT2en-Fedora,KaiT2en-Arch,KaiT2
   Workaround: fetch `f45` with `--shallow-since` in `cache/sources/kait2en-fedora-kernel`, check out the commit, sync with `OFFLINE_WORK=yes`;
   then `rewrite-kernel-config` *without* `OFFLINE_WORK` (offline, the kernel tree keeps the patched HEAD and all patches fail).
 - Existing installs (the MBP16,1) don't upgrade across the rename: other package names for the kernel and BSP.
-- armbian.github.io has the board assets as `apple-t2-x86` (#616, merged): they need a rename PR, else the asset check on #11955 fails.
+- Board file is `apple-x86.wip` (user, 2027-01-01).
+- armbian.github.io has the board assets as `apple-t2-x86` (#616, merged), so the asset check on #11955 fails until they're renamed:
+  local branch `apple-x86-assets` in `/opt/linuxdev/armbian.github.io`, not sent.
+- Draft PR replies: [../armbian/pr-replies-11952-11955.md](../armbian/pr-replies-11952-11955.md).
 
 ## Resume here (state 2026-12-18)
 
