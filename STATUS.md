@@ -31,6 +31,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | K17 | [drm/rockchip vop2: arm POST_BUF_EMPTY irq after modeset](notes/kernel/vop2-post-buf-empty-irq.md) | wip | test, then send | `mainline/vop2-post-buf-empty-irq` | 2026-11-06 |
 | K18 | [net: stmmac: Phytium DWMAC glue](notes/kernel/phytium-stmmac.md) | wip | open: no next step recorded | `mainline/phytium-stmmac` | 2026-11-06 |
 | K19 | [X13s: camera rotation; iris Gen1 firmware and firmware reload on hang](notes/kernel/x13s-iris-camera.md) | needs port | port onto v7.3 |  | 2026-11-23 |
+| K20 | [Sunvell T95Z Plus: DT, IR pull-up, blue remote keytable](notes/kernel/t95z-plus.md) | needs port | port onto v7.3 |  | 2026-11-07 |
 | K23 | [MT8195 HDMI CEC: binding, driver, HDMI v2 notifier, DT (NIO-12L)](notes/kernel/mt8195-cec/README.md) | prepared | user reviews the wording and adds SoB, then b4 send --dry-run; the user sends | `b4/mt8195-cec` | 2026-11-15 |
 | K24 | [snps_hdmirx: CEC adapter takes the source's physical address](notes/kernel/snps-hdmirx-cec-phys-addr.md) | parked | analyze and fix later |  | 2026-11-12 |
 | K25 | [MT8195 HDMI: vblank timeout WARN + runtime PM underflow on CRTC disable](notes/kernel/mt8195-hdmi-unplug-vblank-warn.md) | parked | prove it's pre-existing (build without K23 3102), check lore, analyze |  | 2026-11-14 |
@@ -70,7 +71,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| K20 | Sunvell T95Z Plus: DT, IR pull-up, blue remote keytable | — (on KA5; was `mainline/t95z-plus`) | needs port | port onto v7.3 | `meson-gxm-t95z-plus.dts` is not in v7.3; from KA5 |
 | K21 | rk3588: enable NPU on all remaining boards | `mainline/rk3588-npu-all-boards` | wip | rebase on v7.3, drop what K1 merged | alt `v7.1-rc4-add-rk3588-npu-all{,-sonnet}` |
 | K22 | auxdisplay TM16xx: fix SPI autoload (on Jean-François Lessard's TM16xx v6 series) | `mainline/tm16xx-spi-autoload` | wip | reply on Lessard's thread | branch includes his 6 patches; Arm: `meson64-7.3/general-driver-tm16xx-v6.patch` |
 | K26 | mtk-vcodec stateless: guard empty capture queue in `mtk_vdec_stateless_cap_to_disp` (upstream oopses on NULL) | `mainline/mtk-vcodec-cap-to-disp-guard` (pick of Collabora `29c8b5f5bf593` onto v7.3) | wip | **hit for real 2026-11-12: panic on FFmpeg AV1 svc vectors**; check if upstream-bound; carried in Armbian genio edge (3201, media PR commit on `extensions`) and LE Mediatek | from `kernel-collabora-mediatek` `wip/mtk/mtk-staging`; part of the [MediaTek vdec / Kodi](#mediatek-vdec--kodi-le-media-kodi-vdec) work |
