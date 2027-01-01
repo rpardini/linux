@@ -81,7 +81,7 @@ History, oldest first. Current state: [README.md](README.md).
   - pinctrl-0 = `sdmmc_bus4 sdmmc_clk sdmmc_cmd sdmmc_det_pin`
   - user chose `pcfg_pull_none`; in-tree split: Radxa pull_none (Heiko-applied), FriendlyELEC/LCKFB pull_up
   - amended into 3/4 and the Armbian DT commit, with a cover paragraph
-  - why a GPIO: runtime PM, see "cd-gpios" in `rk3576-recomputer-devkit.md`
+  - why a GPIO: runtime PM, see [`rockchip-sdmmc-cd-gpios.md`](../rockchip-sdmmc-cd-gpios.md)
 - Backups
   - `backup/rk3588-mixtile-blade3-20261201-pre-minipcie`
   - `backup/rk3588-mixtile-blade3-20261201-pre-cover-regulator`

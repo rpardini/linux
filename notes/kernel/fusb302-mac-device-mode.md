@@ -1,6 +1,6 @@
 # fusb302 (AW35615) USB-C device mode with an Intel Mac
 
-Found on K11 (reComputer RK3576, AW35615 driven by `fusb302`, source-only port, `data-role = "dual"`), 2026-12-04. Board test T-TC6 in [`rk3576-recomputer-devkit.md`](rk3576-recomputer-devkit.md).
+Found on K11 (reComputer RK3576, AW35615 driven by `fusb302`, source-only port, `data-role = "dual"`), 2026-12-04. Board test T-TC6 in [`board-tests.md`](rk3576-recomputer-devkit/board-tests.md).
 
 ## Result
 
