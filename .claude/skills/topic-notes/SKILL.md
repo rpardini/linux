@@ -25,6 +25,7 @@ Run the script from `/opt/linuxdev/linuxdev-status`. It only prints changes unle
 - **Directory or single file:** a directory if the note would pass 150 lines, or if the topic has companion files. Otherwise one file.
 - **`STATUS.md`**: the table between the `notes-index` markers is generated. Change the note's header instead.
 - Push state goes nowhere: `scripts/03-verify.sh` knows it.
+- **Claude's memory:** nothing about a topic with an ID. Don't create or update topic memories; old ones are frozen until conversion.
 
 ## Editing
 
@@ -74,8 +75,9 @@ Good, in the log:
    - Add `<!-- notes: old text, kept as is -->` in the first 5 lines. Lint then checks only its links.
    - Raw logs stay where they are.
 4. Remove the old `STATUS.md` row and "Sent series" section. Then run `index`.
-5. Fix the links that step 1 found. Make the memory file and its `MEMORY.md` line a short pointer to the note.
-   - First move facts that only the memory has into the note.
+5. Fix the links that step 1 found. Move facts that only the memory file has into the note.
+   - Then delete the memory file and its `MEMORY.md` line. Don't leave a pointer: one memory covers all topics.
+   - Delete only this topic's own memory, never a working rule that mentions it.
 6. Check for lost facts: every hash, backup branch, msgid, link, date, board address and user decision from the old text.
    - Compare with a script, not by eye. List for the user what you left out on purpose.
 7. Run `lint`. Commit one topic per commit, and never push.

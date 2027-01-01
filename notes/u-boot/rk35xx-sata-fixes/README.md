@@ -48,6 +48,7 @@ On-board SATA doesn't probe on RK3588 and on RK356x sata1/sata2. Also fixes the 
 - b4 quirks:
   - `b4 send` preflight fails with `needs-auto-to-cc` after patch changes, until `b4 prep --auto-to-cc` is rerun.
   - `--auto-to-cc` appends a second To/Cc block after the changelog: delete it. Recipients belong above `---`.
+- `git rebase --exec 'git commit --amend -s'` doubles the SoB when a Reviewed-by follows it. Happened on 3/4 and 4/4.
 
 ## Decisions (user)
 

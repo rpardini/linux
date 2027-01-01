@@ -25,6 +25,7 @@ Instructions for AI agents working under `~/linuxdev` (= `/opt/linuxdev`). This 
 - Per-topic notes go in `notes/<area>/`. Before touching notes or `STATUS.md`, load the `topic-notes` skill (`linuxdev-status/.claude/skills/`).
   - Read a topic with `scripts/05-notes.py show <ID>`. Update it with its `set` and `log` commands, and edit prose with the Edit tool, not `sed` or Python.
   - Never edit the generated table in `STATUS.md`. Don't convert old notes unless the user asks.
+  - Topic state goes only in the notes. Never create or update Claude memories for a topic with an ID; old ones are frozen, and the note wins.
 
 ## topics.tsv
 
