@@ -9,9 +9,9 @@ State checked on 2027-01-01 (GitHub and the local clones):
 
 - [armbian/external#334](https://github.com/armbian/external/pull/334) is merged (2026-12-23); text as opened: [pr-334.md](pr-334.md).
 - armbian-build: "armbian-firstlogin: no location lookup with SET_LANG_BASED_ON_LOCATION=n" is in `armbian-upstream/main`.
-- `FIRSTRUN_GEOLOCATION` was dropped on 2026-12-30: [online lookups](../online-lookups.md) replaced it.
+- `FIRSTRUN_GEOLOCATION` was dropped on 2026-12-30: [online lookups](../online-lookups/README.md) replaced it.
   - The 2026-12-23 plan of a separate armbian/build PR for it (also in the PR text) is obsolete.
-- Later wizard PRs, both merged: armbian/external#369 ([online lookups](../online-lookups.md)) and #378 (drive scan).
+- Later wizard PRs, both merged: armbian/external#369 ([online lookups](../online-lookups/README.md)) and #378 (drive scan).
 - Nothing is left to do for the three changes, apart from the untested items below.
 
 Not tested, as recorded 2026-12-23: text wizard with ratatui 0.30, rotated touch, amd64/riscv64.
