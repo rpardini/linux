@@ -206,7 +206,7 @@ History, oldest first. Current state: [README.md](README.md).
   - control with the HS200 DTB, same kernel: 6 passes of 2 GiB write + read-back OK
   - not tried: HS400 without enhanced strobe, HS400 with CQE off
 - Root cause: mainline's HS400 TX DLL tap 0xA is one past the working window (0..9) → topic K36
-  - vendor uses 9 since 2022-03 (ed08d01ec6a94); write-up: [rk3588-emmc-hs400.md](../rk3588-emmc-hs400.md)
+  - vendor uses 9 since 2022-03 (ed08d01ec6a94); write-up: [rk3588-emmc-hs400](../rk3588-emmc-hs400/README.md)
 - The HS200 control wrote from sector 0 and wiped U-Boot on the eMMC; the user restores it
   - the test script now writes at 1 GiB only
 - blade3c: vendor 6.1.172 kernel installed (fork 13d072474436, DT HS400 ES, `supports-cqe`), not tested at that point

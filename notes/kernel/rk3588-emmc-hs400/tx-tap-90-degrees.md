@@ -1,3 +1,4 @@
+<!-- notes: old text, kept as is -->
 # Why `DLL_TXCLK_TAPNUM_90_DEGREES` (0xA) is really 112.5 degrees
 
 K36 (RK3588 eMMC HS400 TX DLL tap), 2026-12-08. Sources:
