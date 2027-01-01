@@ -13,6 +13,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | ID | Topic | Status | Next | Branch | Updated |
 |---|---|---|---|---|---|
 | K1 | [RK3588 NPU enablements in board DTs](notes/kernel/rk3588-npu-enablements.md) | merged | nothing left upstream | `b4/arm64-dts-rockchip-rk3588-npu-enablements` | 2026-11-06 |
+| K2 | [Radxa Zero 2: type-C controller, NPU](notes/kernel/radxa-zero2-typec-npu.md) | merged | nothing left upstream | `b4/arm64-dts-amlogic-radxa-zero2-additions` | 2026-11-06 |
 | K4 | [RTL8125 PCIe Ethernet in DT on rk35xx boards](notes/kernel/rk3588-rtl8125-dt.md) | merged | drop the Armbian patch once the tree has it | `b4/rk3588-dts-rtl-eth-describe-dt-alias-v6-v7.4` | 2026-12-05 |
 | K4b | [dt-bindings: net: realtek,rtl8125 (split out of K4)](notes/kernel/rtl8125-binding.md) | merged | drop the Armbian patch once the tree has it | `b4/dt-bindings-net-realtek-rtl8125` | 2026-12-05 |
 | K6 | [rk35xx MAC addresses from OTP (on Charkov's unique-id series)](notes/kernel/rk35xx-otp-nvmem/README.md) | wip | watch for Charkov's v6 or merge, then make a b4 branch with our RK3588/RK356x DT patches | `mainline/rk35xx-otp-nvmem` | 2026-12-16 |
@@ -59,7 +60,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Branch | Status | Next | Notes |
 |---|---|---|---|---|---|
-| K2 | Radxa Zero 2: type-C controller, NPU | `b4/arm64-dts-amlogic-radxa-zero2-additions` | merged (v2, v6.20/7.0 cycle) | — | change-id `20260114-arm64-dts-amlogic-radxa-zero2-additions-905549fbed3e` |
 | K3 | NanoPC-T6 regulator names per schematic | `b4/rk3588-dts-rockchip-nanopct6-fix-schematic-names` | merged (v1) | — | change-id `20260603-rk3588-dts-rockchip-nanopct6-fix-schematic-names-a1b8d27f82e7` |
 | K7 | Nio-12L: i2c3 on 40-pin, drop i2c2 drive-strength | `b4/nio-12l-add-i2c-40-pin` | parked | outdated (v7.1 base); folded into K8 (2026-12-01). v1/v2 had no human replies (Sashiko only) | change-id `20260624-nio-12l-add-i2c-40-pin-19e0482fd835` |
 | K10 | Seeed reComputer RK3588 Dev Kit (binding + 15 DT patches) | `mainline/recomputer-rk3588-devkit` | wip | b4 prep | Armbian 7.4 DT enables HDMI-In audio (`&hdmi_receiver_sound` + `&i2s7_8ch`, untested, 2026-12-15); upstream after Igor's hdmirx DT 3/4 lands (see [K30 HDMI-In audio](notes/kernel/rk3588-meko-r58x-pro/hdmirx-audio.md)); includes K11 + PWMv4/counter build fixups underneath; alt attempts `v7.2-rc2-…-claude`, `…-copilot-FAIL` |
