@@ -68,6 +68,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | RK10 | [Vendor 6.1 rk3528: drop pcie2x1 skip-reset-in-config](notes/kernel/rk61-rk3528-pcie-skip-reset.md) | landed | nothing left |  | 2026-11-06 |
 | RK11 | [Vendor 6.1 Radxa E24C: labels/LEDs, EEPROM MACs, eth0 alias](notes/kernel/rk61-radxa-e24c-fixes.md) | landed | nothing left |  | 2026-11-06 |
 | RK12 | [Vendor 6.1: drop the in-tree aic8800 sdio driver](notes/kernel/rk61-drop-aic8800-sdio.md) | landed | nothing left |  | 2026-11-06 |
+| RK13 | [Vendor 6.1: CM3588 dynamic dclk fix](notes/kernel/rk61-cm3588-dynamic-dclk.md) | landed | nothing left |  | 2026-11-06 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
@@ -112,7 +113,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Old local branch | Landed as |
 |---|---|---|---|
-| RK13 | CM3588 dynamic dclk fix | `cm3588-backport-dclk-fix-from-fe` | rkr7.2 45f76186 |
 | RK14 | stmmac: no IFF_UNICAST_FLT without address regs (+ backport) | `stmmac_unicast_sans_address_registers` | rkr7.2 7a450901, 5ec51316 |
 
 Dropped: `mpp-report-zero-load-for-idle` — not needed on rkr7.2 (Rockchip solved it differently).
