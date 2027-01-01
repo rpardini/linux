@@ -1,6 +1,6 @@
 # K12 follow-up: Mixtile Blade 3 U.2 PCIe endpoint (board to board)
 
-Goal: link two Blade 3 (blade3a + blade3c) over the U.2 breakout boards + SFF-8643 cables, x4 split into 2x x2, one side in PCIe endpoint mode. First Armbian-only (overlay + kernel config), later possibly an upstream `.dtso` (K12 v2 or follow-up; **not** in K12 v1). Main board note: [`rk3588-mixtile-blade3.md`](rk3588-mixtile-blade3.md).
+Goal: link two Blade 3 (blade3a + blade3c) over the U.2 breakout boards + SFF-8643 cables, x4 split into 2x x2, one side in PCIe endpoint mode. First Armbian-only (overlay + kernel config), later possibly an upstream `.dtso` (K12 v2 or follow-up; **not** in K12 v1). Main board note: [`rk3588-mixtile-blade3/`](rk3588-mixtile-blade3/README.md).
 
 ## Resume here
 

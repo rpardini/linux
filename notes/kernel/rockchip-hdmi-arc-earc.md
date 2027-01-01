@@ -17,7 +17,7 @@ Research 2026-12-15. No STATUS topic yet (user's choice: notes only). Nothing ha
   - It will be connected to a TV that does **both ARC and eARC**.
   - Vendor and mainline kernels can be switched freely on it (user).
   - Port mapping: HDMI TX0 → `SPDIF_RX0` (0xfde08000), GRF `VO1_CON4`, PHY `hdptxphy0` / `hdptxphy_hdmi0`.
-  - Board history, boot and extlinux habits: `rk3588-mixtile-blade3.md`. K12 is the upstream DT series. Its worktree is `kernel-rk3588-mixtile-blade3` (hdmi0 + `hdmi0_sound` already enabled).
+  - Board history, boot and extlinux habits: `rk3588-mixtile-blade3/`. K12 is the upstream DT series. Its worktree is `kernel-rk3588-mixtile-blade3` (hdmi0 + `hdmi0_sound` already enabled).
 - **Next step options (ask the user which):**
   1. **Proof of HW on blade3a** (vendor rk-6.1/rk-6.12 Armbian or mainline + debug hacks). Try legacy ARC first, then eARC: the Blade 3 has no "ARC only" note. See "First test plan".
   2. **Mainline SPDIF RX driver first.** It's independently useful, and nothing else works without it. Base it on the vendor `rockchip_spdifrx.c`.
