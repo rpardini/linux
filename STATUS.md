@@ -65,6 +65,7 @@ Topics that aren't converted yet are in the hand-written sections below.
 | RK7 | [Vendor 6.1 vk2c21: sysfs brightness](notes/kernel/rk61-vk2c21-brightness.md) | landed | nothing left |  | 2026-11-06 |
 | RK8 | [Vendor 6.1: Meko R58X-Pro VK2C21 auxdisplay rework](notes/kernel/rk61-meko-r58x-pro-vk2c21.md) | landed | nothing left |  | 2026-11-06 |
 | RK9 | [Vendor 6.1 remotectl rockchip-pwm channel-3 IRQ (landed, then reverted)](notes/kernel/rk61-remotectl-pwm-channel3-irq.md) | landed | nothing left |  | 2026-11-06 |
+| RK10 | [Vendor 6.1 rk3528: drop pcie2x1 skip-reset-in-config](notes/kernel/rk61-rk3528-pcie-skip-reset.md) | landed | nothing left |  | 2026-11-06 |
 | RK17 | [Mekotronics R35 (RK3539) on vendor 6.1 + Armbian (Kodi rkmpp, GNOME)](notes/kernel/rk3539-meko-r35/README.md) | wip | wait for Mike to retest the meko-27.01.01-2269 images (first-setup screen) | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2027-01-01 |
 | RK18 | [HDMI ARC receive on RK3588, vendor 6.1 (legacy ARC, not eARC)](notes/kernel/rk-vendor-arc-not-earc/README.md) | sent v1 | user: update PR #650 if still needed (it may already have the fixes), then wait for merge | `nyanmisaka-rk-6.1-rkr7.2-fixes` | 2026-12-25 |
 | U1 | [RK3588/RK356x on-board SATA fixes, U-Boot](notes/u-boot/rk35xx-sata-fixes/README.md) | sent v2 | wait for Quentin Schulz to apply v2 | `b4/rk35xx-sata-fixes` | 2026-12-25 |
@@ -109,7 +110,6 @@ Per-series links for what's on the lists. Lore `b:` search by change-id finds ev
 
 | ID | Topic | Old local branch | Landed as |
 |---|---|---|---|
-| RK10 | rk3528: drop pcie2x1 skip-reset-in-config | `rk3528_pcie_fix_rkr7.2` | rkr7.2 4375436b |
 | RK11 | Radxa E24C: labels/LEDs, EEPROM MACs, eth0 alias | `e24c-fixes` | rkr7.2 428ab271, 7554973e, c5ab76fb, 6b54ea8c |
 | RK12 | drop in-tree aic8800 sdio | `rk-6.1-rkr7.2-drop-aic8800-sdio-in-tree` | rkr7.2 e27e16b7 |
 | RK13 | CM3588 dynamic dclk fix | `cm3588-backport-dclk-fix-from-fe` | rkr7.2 45f76186 |
